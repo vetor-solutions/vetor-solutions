@@ -1005,5 +1005,24 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   inicio();
 })();
 </script>
+
+<script>
+/* Vetor: contador leve de acessos ao site (Cloudflare Web Analytics via Worker vetor-acessos) */
+(function(){
+  function card(){
+    var tela=document.getElementById('telaPainel'); if(!tela||document.getElementById('vetorAcessos'))return;
+    var d=document.createElement('div'); d.id='vetorAcessos';
+    d.style.cssText='margin:12px 0;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px;font:14px system-ui';
+    d.innerHTML='<b>Acessos ao site</b> <span style="opacity:.65">(últimas 24 horas)</span><div id="vetorAcessosNum" style="margin-top:4px">Carregando…</div>';
+    tela.insertBefore(d, tela.firstChild);
+    fetch('https://vetor-acessos.vetorsolutions.workers.dev/').then(function(r){return r.json()}).then(function(j){
+      var p=(j.paths||[]).filter(function(x){return x.path.indexOf('/diferreira/')===0});
+      var v=p.reduce(function(a,x){return a+x.visits},0), w=p.reduce(function(a,x){return a+x.views},0);
+      document.getElementById('vetorAcessosNum').textContent=v+' visitas · '+w+' visualizações · atualizado '+(j.readAtLabel||'');
+    }).catch(function(){document.getElementById('vetorAcessosNum').textContent='Não consegui ler os acessos agora.'});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',card);else card();
+})();
+</script>
 </body>
 </html>
