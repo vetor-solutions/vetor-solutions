@@ -4,6 +4,18 @@
 
   let estado = null;
   let filtroEstoque = 'todos';
+  let filtroPedido = 'abertos';
+
+  /* DEMONSTRAÇÃO: usuário "lojista" e senha de teste entregue pela Vetor.
+   * Só o resumo (hash SHA-256) fica no código. Isto NÃO é segurança real:
+   * na versão oficial o login é conferido no servidor. */
+  const HASH_ACESSO_DEMO = '30297bf4cc211fbc48b9129b16524bbf66df7dc1f47c502984263e8a03e88b4a';
+  const CHAVE_SESSAO_ADMIN = 'emporio_admin_demo_ativo';
+
+  async function sha256(texto) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
   let timerToast = null;
 
   const $ = (id) => document.getElementById(id);
@@ -85,6 +97,7 @@
       produtos: { btn: 'tab-produtos', panel: 'painel-produtos' },
       estoque: { btn: 'tab-estoque', panel: 'painel-estoque' },
       destaques: { btn: 'tab-destaques', panel: 'painel-destaques' },
+      pedidos: { btn: 'tab-pedidos', panel: 'painel-pedidos' },
     };
     Object.entries(mapa).forEach(([chave, ids]) => {
       const ativo = chave === nome;
@@ -409,7 +422,80 @@
     }
   }
 
+  /* ---- Tela 4: Pedidos ---- */
+  const ABERTOS = ['aguardando', 'pago', 'separando', 'pronto', 'enviado'];
+
+  function renderPedidos() {
+    const D = window.DiCasaDemo;
+    const ul = $('lista-pedidos-admin');
+    ul.textContent = '';
+    const todos = D.pedidos().slice().sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
+    const abertos = todos.filter((p) => ABERTOS.includes(p.status));
+    const lista = filtroPedido === 'abertos' ? abertos : todos;
+    $('badge-pedidos').textContent = String(abertos.length);
+    $('badge-pedidos').hidden = abertos.length === 0;
+    $('resumo-pedidos').textContent = `${lista.length} ${lista.length === 1 ? 'pedido' : 'pedidos'} · ${abertos.length} em aberto`;
+
+    lista.forEach((p) => {
+      const li = document.createElement('li');
+      li.className = 'item-pedido';
+      const topo = document.createElement('div');
+      topo.className = 'item-pedido__topo';
+      const n = document.createElement('strong');
+      n.textContent = p.numero;
+      const total = document.createElement('span');
+      total.className = 'item-prod__preco';
+      total.textContent = formatarBRL(p.total);
+      topo.append(n, total);
+
+      const meta = document.createElement('p');
+      meta.className = 'item-prod__meta';
+      meta.textContent = `${D.formatarData(p.criadoEm)} · ${p.nome || 'Cliente'} · ${D.PAGAMENTO[p.pagamento] || p.pagamento} · ${p.entrega?.rotulo || ''}`;
+
+      const itens = document.createElement('p');
+      itens.className = 'item-pedido__itens';
+      itens.textContent = (p.itens || []).map((i) => `${i.qtd}x ${i.nome}`).join(' · ');
+
+      const rot = document.createElement('label');
+      rot.className = 'item-pedido__status';
+      const span = document.createElement('span');
+      span.textContent = 'Situação';
+      const sel = document.createElement('select');
+      sel.setAttribute('aria-label', `Situação do pedido ${p.numero}`);
+      Object.entries(D.STATUS).forEach(([k, v]) => {
+        const op = document.createElement('option');
+        op.value = k;
+        op.textContent = v;
+        sel.appendChild(op);
+      });
+      sel.value = p.status;
+      sel.addEventListener('change', () => {
+        D.atualizarStatusPedido(p.numero, sel.value);
+        mostrarToast(`Pedido ${p.numero}: ${D.STATUS[sel.value]}.`);
+        renderPedidos();
+      });
+      rot.append(span, sel);
+
+      li.append(topo, meta, itens, rot);
+      if (p.ficticio) {
+        const f = document.createElement('p');
+        f.className = 'item-prod__meta';
+        f.textContent = 'Pedido fictício da conta de teste.';
+        li.appendChild(f);
+      }
+      ul.appendChild(li);
+    });
+
+    if (!lista.length) {
+      const li = document.createElement('li');
+      li.className = 'resumo-lista';
+      li.textContent = 'Nenhum pedido em aberto. Faça uma compra de teste na loja para ver aparecer aqui.';
+      ul.appendChild(li);
+    }
+  }
+
   function renderTudo() {
+    renderPedidos();
     renderProdutos();
     renderEstoque();
     preencherFormBanner();
@@ -418,8 +504,9 @@
 
   async function entrarDemo() {
     try {
+      await window.DiCasaDemo.garantirSemente();
       estado = await window.ConectorPlanilha.listar();
-      sessionStorage.setItem('emporio_admin_demo_ativo', '1');
+      sessionStorage.setItem(CHAVE_SESSAO_ADMIN, '1');
       $('tela-login').hidden = true;
       $('area-painel').hidden = false;
       window.scrollTo(0, 0);
@@ -430,7 +517,39 @@
   }
 
   function init() {
-    $('btn-entrar-demo').addEventListener('click', entrarDemo);
+    $('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const usuario = $('login-usuario').value.trim().toLowerCase();
+      const hash = await sha256(`dicasa-admin-demo|${usuario}|${$('login-senha').value}`);
+      if (hash !== HASH_ACESSO_DEMO) {
+        $('login-erro').hidden = false;
+        $('login-senha').value = '';
+        $('login-senha').focus();
+        return;
+      }
+      $('login-erro').hidden = true;
+      $('login-senha').value = '';
+      entrarDemo();
+    });
+
+    $('btn-sair-painel').addEventListener('click', () => {
+      sessionStorage.removeItem(CHAVE_SESSAO_ADMIN);
+      $('area-painel').hidden = true;
+      $('tela-login').hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    $('tab-pedidos').addEventListener('click', () => { renderPedidos(); ativarAba('pedidos'); });
+    document.querySelectorAll('[data-filtro-pedido]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filtroPedido = btn.getAttribute('data-filtro-pedido');
+        document.querySelectorAll('[data-filtro-pedido]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderPedidos();
+      });
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === window.DiCasaDemo.CHAVES.CHAVE_PEDIDOS && !$('area-painel').hidden) renderPedidos();
+    });
 
     $('tab-produtos').addEventListener('click', () => ativarAba('produtos'));
     $('tab-estoque').addEventListener('click', () => ativarAba('estoque'));
@@ -462,7 +581,7 @@
       mostrarToast('Dados originais restaurados.');
     });
 
-    if (sessionStorage.getItem('emporio_admin_demo_ativo') === '1') {
+    if (sessionStorage.getItem(CHAVE_SESSAO_ADMIN) === '1') {
       entrarDemo();
     }
   }

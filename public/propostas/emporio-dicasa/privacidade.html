@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Política de Privacidade (modelo para revisão) | Empório DiCasa</title>
   <meta name="description" content="Modelo curto de política de privacidade para revisão jurídica na proposta de site do Empório DiCasa.">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
@@ -40,9 +42,11 @@
       <h2>Nesta demonstração</h2>
       <ul>
         <li><strong>Sem cookies de rastreamento:</strong> esta proposta não usa cookies de terceiros, Google Analytics, Pixel do Facebook nem Hotjar.</li>
-        <li><strong>Sem coleta de dados pessoais:</strong> o carrinho e a confirmação de idade não pedem nome, CPF, endereço, telefone nem cartão.</li>
-        <li><strong>Armazenamento apenas no seu aparelho:</strong> alterações feitas no painel de demonstração e os itens do carrinho ficam salvos somente no <code>localStorage</code> do seu navegador.</li>
-        <li><strong>Nenhuma venda real:</strong> o botão de finalizar apenas monta uma mensagem de texto para demonstração no WhatsApp.</li>
+        <li><strong>Nada sai do seu aparelho:</strong> a conta de teste, os pedidos, o carrinho e os dados digitados no checkout ficam somente no <code>localStorage</code> do seu navegador. Nenhum servidor recebe esses dados.</li>
+        <li><strong>Sem cartão:</strong> o checkout não tem campo para número de cartão. O pagamento por Pix ou cartão é uma simulação de tela, sem cobrança.</li>
+        <li><strong>Ofertas só se você quiser:</strong> no cadastro, a caixa de receber novidades vem desmarcada.</li>
+        <li><strong>Exclusão a qualquer momento:</strong> em Minha conta &gt; Meus dados, o botão “Excluir minha conta” apaga a conta e o histórico deste aparelho.</li>
+        <li><strong>Idade para bebidas:</strong> a data de nascimento do cadastro (ou do checkout) é usada só para liberar a compra de bebidas alcoólicas para maiores de 18 anos.</li>
       </ul>
     </section>
 
@@ -60,7 +64,7 @@
 
     <div class="acoes-pagina">
       <a href="index.html" class="btn btn--vinho">Voltar para a vitrine</a>
-      <a href="admin/index.html" class="btn btn--secundario">Ver painel de demonstração</a>
+      <a href="conta.html" class="btn btn--secundario">Minha conta</a>
     </div>
   </main>
 
@@ -68,11 +72,11 @@
     <div class="wrap rodape__inner">
       <div class="rodape__links">
         <a href="index.html">Vitrine</a>
-        <a href="admin/index.html">Painel do lojista</a>
+        <a href="conta.html">Minha conta</a>
         <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">Vetor Solutions</a>
       </div>
       <p class="rodape__nota">Demonstração sem vendas reais. Conteúdo de privacidade marcado como modelo para revisão.</p>
-      <p class="versao-tag">proposta v0.1 · 20/12/2026</p>
+      <p class="versao-tag">proposta v0.2 · 20/12/2026</p>
     </div>
   </footer>
 </body>

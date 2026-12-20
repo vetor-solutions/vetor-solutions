@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Minha conta | Empório DiCasa (demonstração)</title>
+  <meta name="description" content="Área do cliente da proposta de loja do Empório DiCasa. Demonstração sem dados reais.">
+  <meta property="og:title" content="Empório DiCasa — Uma nova vitrine (Proposta Vetor Solutions)">
+  <meta property="og:description" content="Demonstração de loja online feita pela Vetor Solutions para o Empório DiCasa em Três Corações/MG.">
+  <meta property="og:image" content="https://vetorsolutions.dev.br/propostas/emporio-dicasa/img/og-proposta-v1.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="sem-barra">
+  <a href="#conteudo" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <div class="faixa-proposta" role="note">
+    <span>Proposta de site feita pela Vetor Solutions para o Empório DiCasa. Demonstração, sem vendas reais.</span>
+    <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">vetorsolutions.dev.br</a>
+  </div>
+
+  <header class="topo-simples">
+    <div class="wrap topo-simples__inner">
+      <a href="index.html" class="brand-link" aria-label="Voltar para a loja do Empório DiCasa">
+        <img src="img/emporio-dicasa-logo.svg" alt="Empório DiCasa" width="168" height="48" class="logo-img">
+      </a>
+      <a href="index.html" class="btn btn--secundario">Voltar à loja</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap pagina-conta">
+    <!-- Visitante: entrar ou criar conta -->
+    <section id="bloco-visitante" aria-labelledby="titulo-conta" hidden>
+      <h1 id="titulo-conta" class="titulo-pagina">Minha conta</h1>
+      <p class="lead-texto">Entre para acompanhar seus pedidos e comprar mais rápido.</p>
+
+      <div class="aviso-demo aviso-demo--destaque">
+        <strong>Conta de teste:</strong> <span id="teste-email">cliente@dicasa.test</span> · senha <span id="teste-senha">demo1234</span>.
+        Os dados ficam só neste aparelho. Nada é enviado para servidor.
+        <button type="button" id="btn-usar-teste" class="btn btn--secundario btn--pequeno">Preencher a conta de teste</button>
+      </div>
+
+      <div class="abas-conta" role="tablist" aria-label="Entrar ou criar conta">
+        <button type="button" role="tab" id="aba-entrar" aria-controls="painel-entrar" aria-selected="true" class="abas-conta__btn">Entrar</button>
+        <button type="button" role="tab" id="aba-criar" aria-controls="painel-criar" aria-selected="false" class="abas-conta__btn">Criar conta</button>
+      </div>
+
+      <form id="painel-entrar" role="tabpanel" aria-labelledby="aba-entrar" class="cartao-form" novalidate>
+        <div class="campo-loja">
+          <label for="entrar-email">E-mail</label>
+          <input id="entrar-email" type="email" autocomplete="username" inputmode="email" required>
+        </div>
+        <div class="campo-loja">
+          <label for="entrar-senha">Senha</label>
+          <input id="entrar-senha" type="password" autocomplete="current-password" required minlength="8">
+        </div>
+        <p id="erro-entrar" class="msg-erro" role="alert" hidden></p>
+        <button type="submit" class="btn btn--vinho btn--cheio">Entrar</button>
+        <button type="button" id="btn-esqueci" class="btn btn--link">Esqueci minha senha</button>
+        <p id="msg-esqueci" class="msg-ok" role="status" hidden>
+          Se houver uma conta com esse e-mail, enviamos um link para criar uma senha nova. (Na demonstração, nenhum e-mail é enviado.)
+        </p>
+      </form>
+
+      <form id="painel-criar" role="tabpanel" aria-labelledby="aba-criar" class="cartao-form" hidden novalidate>
+        <div class="campo-loja">
+          <label for="criar-nome">Nome completo</label>
+          <input id="criar-nome" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo-loja">
+          <label for="criar-email">E-mail</label>
+          <input id="criar-email" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="grade-campos">
+          <div class="campo-loja">
+            <label for="criar-telefone">Celular (opcional)</label>
+            <input id="criar-telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(35) 9 0000-0000">
+          </div>
+          <div class="campo-loja">
+            <label for="criar-nascimento">Data de nascimento</label>
+            <input id="criar-nascimento" type="date" required autocomplete="bday">
+            <small>Usada para liberar a compra de bebidas alcoólicas (só maiores de 18).</small>
+          </div>
+        </div>
+        <div class="campo-loja">
+          <label for="criar-senha">Senha (mínimo 8 caracteres)</label>
+          <input id="criar-senha" type="password" autocomplete="new-password" required minlength="8">
+        </div>
+        <label class="check-loja">
+          <input id="criar-marketing" type="checkbox">
+          <span>Quero receber novidades e ofertas do Empório por e-mail ou WhatsApp. (Opcional, desmarcado.)</span>
+        </label>
+        <p class="nota-pequena">Ao criar a conta, você concorda com a <a href="privacidade.html">política de privacidade</a>. Você pode excluir a conta quando quiser.</p>
+        <p id="erro-criar" class="msg-erro" role="alert" hidden></p>
+        <button type="submit" class="btn btn--vinho btn--cheio">Criar minha conta</button>
+      </form>
+    </section>
+
+    <!-- Cliente logado -->
+    <section id="bloco-cliente" aria-labelledby="titulo-ola" hidden>
+      <div class="cliente-topo">
+        <div>
+          <p class="secao__kicker">Minha conta</p>
+          <h1 id="titulo-ola" class="titulo-pagina">Olá!</h1>
+        </div>
+        <button type="button" id="btn-sair" class="btn btn--secundario">Sair</button>
+      </div>
+
+      <div class="abas-conta" role="tablist" aria-label="Seções da conta">
+        <button type="button" role="tab" id="aba-pedidos" aria-controls="painel-pedidos" aria-selected="true" class="abas-conta__btn">Meus pedidos</button>
+        <button type="button" role="tab" id="aba-dados" aria-controls="painel-dados" aria-selected="false" class="abas-conta__btn">Meus dados</button>
+      </div>
+
+      <div id="painel-pedidos" role="tabpanel" aria-labelledby="aba-pedidos">
+        <ul id="lista-pedidos" class="lista-pedidos"></ul>
+        <div id="sem-pedidos" class="estado-vazio" hidden>
+          <h2 class="h3">Nenhum pedido ainda</h2>
+          <p>Seus pedidos aparecem aqui assim que você finalizar uma compra.</p>
+          <a href="index.html#catalogo" class="btn btn--vinho">Ver produtos</a>
+        </div>
+      </div>
+
+      <form id="painel-dados" role="tabpanel" aria-labelledby="aba-dados" class="cartao-form" hidden novalidate>
+        <div class="campo-loja">
+          <label for="dados-nome">Nome</label>
+          <input id="dados-nome" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo-loja">
+          <label for="dados-email">E-mail</label>
+          <input id="dados-email" type="email" disabled>
+        </div>
+        <div class="campo-loja">
+          <label for="dados-telefone">Celular</label>
+          <input id="dados-telefone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <label class="check-loja">
+          <input id="dados-marketing" type="checkbox">
+          <span>Receber novidades e ofertas do Empório.</span>
+        </label>
+        <button type="submit" class="btn btn--vinho btn--cheio">Salvar meus dados</button>
+        <div class="zona-lgpd">
+          <h2 class="h3">Seus dados, sua escolha</h2>
+          <p>Pela LGPD você pode pedir a exclusão da conta e do histórico a qualquer momento.</p>
+          <button type="button" id="btn-excluir" class="btn btn--perigo">Excluir minha conta</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__inner">
+      <div class="rodape__links">
+        <a href="index.html">Loja</a>
+        <a href="privacidade.html">Política de privacidade (modelo para revisão)</a>
+        <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">Vetor Solutions</a>
+      </div>
+      <p class="rodape__nota">Demonstração: contas e pedidos ficam só neste aparelho. Nenhum pagamento real.</p>
+      <p class="versao-tag">proposta v0.2 · 20/12/2026</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/conta-demo.js" defer></script>
+  <script src="js/conta.js" defer></script>
+</body>
+</html>

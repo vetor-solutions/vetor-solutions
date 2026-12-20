@@ -154,10 +154,27 @@
     return (dados.categorias || [])
       .map((cat) => {
         const itens = dados.produtos.filter((p) => p.grupo === cat.id);
-        return { ...cat, total: itens.length };
+        return { ...cat, total: itens.length, disponiveis: itens.filter((p) => p.disponivel !== false).length };
       })
       .filter((cat) => cat.total > 0)
       .slice(0, 6);
+  }
+
+  /* ---- Conta (demonstração): nome no topo quando logado ---- */
+  function atualizarContaTopo() {
+    const D = window.DiCasaDemo;
+    const u = D && D.usuarioAtual ? D.usuarioAtual() : null;
+    const el = $('txt-conta-topo');
+    if (!el) return;
+    el.textContent = u ? `Olá, ${u.nome.split(' ')[0]}` : 'Entrar';
+  }
+
+  /* Disponíveis primeiro; esgotados vão para o fim da lista. */
+  function disponiveisPrimeiro(lista) {
+    return lista
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => (Number(b.p.disponivel !== false) - Number(a.p.disponivel !== false)) || (a.i - b.i))
+      .map((x) => x.p);
   }
 
   /* ---- Preencher configurações da loja e banner ---- */
@@ -251,7 +268,9 @@
       nome.textContent = cat.nome;
       const qtd = document.createElement('span');
       qtd.className = 'cat-card__qtd';
-      qtd.textContent = `${cat.total} ${cat.total === 1 ? 'produto' : 'produtos'}`;
+      qtd.textContent = cat.disponiveis > 0
+        ? `${cat.disponiveis} ${cat.disponiveis === 1 ? 'disponível' : 'disponíveis'}`
+        : 'Reposição em breve · avise-me';
       corpo.append(nome, qtd);
 
       btn.append(imgWrap, corpo);
@@ -423,25 +442,29 @@
         $('titulo-catalogo').textContent = `Busca por “${termoBusca.trim()}”`;
       }
 
-      lista = dados.produtos.filter((p) => {
+      lista = disponiveisPrimeiro(dados.produtos.filter((p) => {
         if (categoriaAtiva && p.grupo !== categoriaAtiva) return false;
         if (!buscaNorm) return true;
         const alvo = normalizar(`${p.nome} ${p.nomeOriginal || ''} ${p.categoriaOriginal || ''} ${nomeGrupo(p.grupo)} ${p.marca || ''} ${p.descricao || ''}`);
         return alvo.includes(buscaNorm);
-      });
+      }));
     } else if (mostrarTodos) {
       $('kicker-catalogo').textContent = 'Catálogo completo';
       $('titulo-catalogo').textContent = 'Todos os produtos';
-      lista = [...dados.produtos];
+      lista = disponiveisPrimeiro([...dados.produtos]);
     } else {
       $('kicker-catalogo').textContent = 'Seleção da casa';
       $('titulo-catalogo').textContent = 'Destaques';
       const slugsDestaque = Array.isArray(dados.destaques) ? dados.destaques : [];
+      // Destaque só com produto disponível: nada de vitrine com "esgotado".
       lista = slugsDestaque
         .map((s) => dados.produtos.find((p) => p.slug === s))
-        .filter(Boolean);
-      if (!lista.length) {
-        lista = dados.produtos.slice(0, 6);
+        .filter((p) => p && p.disponivel !== false);
+      if (lista.length < 6) {
+        dados.produtos
+          .filter((p) => p.disponivel !== false && !lista.includes(p))
+          .slice(0, 6 - lista.length)
+          .forEach((p) => lista.push(p));
       }
     }
 
@@ -812,7 +835,12 @@
 
     const aviso = document.createElement('p');
     aviso.className = 'aviso-demo';
-    aviso.textContent = 'Demonstração: não pedimos nome, CPF, endereço nem cartão, e não existe pagamento real. Finalizar apenas monta a mensagem para o WhatsApp.';
+    aviso.textContent = 'Demonstração: o pagamento é simulado e nenhum valor é cobrado. O desconto do Pix acima é o mesmo aplicado no pagamento.';
+
+    const btnFinalizar = document.createElement('a');
+    btnFinalizar.className = 'btn btn--vinho btn--cheio';
+    btnFinalizar.href = 'checkout.html';
+    btnFinalizar.textContent = 'Finalizar compra';
 
     const linhasMsg = validos.map(({ prod, qtd }) => {
       const pTxt = prod.preco !== null ? formatarBRL(Number(prod.preco) * qtd) : 'a consultar';
@@ -838,22 +866,12 @@
     waIcon.width = 18;
     waIcon.height = 18;
     waIcon.className = 'icone-btn';
-    btnWa.append(waIcon, document.createTextNode('Finalizar no WhatsApp (demo)'));
+    btnWa.className = 'btn btn--secundario btn--cheio';
+    waIcon.src = 'img/icones/whatsapp-glyph-verde.svg';
+    btnWa.append(waIcon, document.createTextNode('Prefiro pedir pelo WhatsApp'));
 
-    const btnCopiar = document.createElement('button');
-    btnCopiar.type = 'button';
-    btnCopiar.className = 'btn btn--secundario btn--cheio';
-    btnCopiar.textContent = 'Copiar texto do pedido';
-    btnCopiar.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(msg);
-        mostrarToast('Mensagem do pedido copiada.');
-      } catch (_err) {
-        mostrarToast('Não foi possível copiar automaticamente.');
-      }
-    });
 
-    corpo.append(ul, resumo, aviso, btnWa, btnCopiar);
+    corpo.append(ul, resumo, btnFinalizar, btnWa, aviso);
   }
 
   /* ---- Fallback click-outside para <dialog closedby="any"> ---- */
@@ -986,7 +1004,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setTimeout(() => campoBusca.focus(), 180);
     });
-    $('nav-conta').addEventListener('click', () => $('modal-conta').showModal());
+    atualizarContaTopo();
 
     // Sincroniza se outra aba editar o admin
     window.addEventListener('storage', async (e) => {
@@ -997,6 +1015,8 @@
         renderCatalogo();
       } else if (e.key === CHAVE_CARRINHO) {
         atualizarContadoresCarrinho();
+      } else if (e.key === 'emporio_dicasa_sessao_v1') {
+        atualizarContaTopo();
       }
     });
 

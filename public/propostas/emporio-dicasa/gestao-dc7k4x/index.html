@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>Painel da Loja (Demonstração) | Empório DiCasa</title>
   <meta name="description" content="Demonstração de painel administrativo simples para o Empório DiCasa, feita pela Vetor Solutions.">
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
@@ -22,18 +24,27 @@
     Demonstração: as alterações ficam só neste aparelho
   </div>
 
-  <!-- Tela inicial de acesso (modo demonstração, sem senha padrão) -->
+  <!-- Tela de acesso (DEMONSTRAÇÃO: senha conferida no navegador; na versão oficial, no servidor) -->
   <main id="tela-login" class="tela-login">
     <div class="login-card">
       <img src="../img/emporio-dicasa-logo.svg" alt="Empório DiCasa" width="210" height="60" class="login-card__logo">
       <h1>Painel da Loja</h1>
       <p>Edite produtos, marque o que tem ou acabou e escolha os destaques da vitrine em poucos toques.</p>
-      <button type="button" id="btn-entrar-demo" class="btn btn--vinho btn--grande btn--cheio">
-        Entrar na demonstração
-      </button>
+      <form id="form-login" class="form-login" novalidate>
+        <div class="campo">
+          <label for="login-usuario">Usuário</label>
+          <input id="login-usuario" type="text" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" type="password" autocomplete="current-password" required>
+        </div>
+        <p id="login-erro" class="login-erro" role="alert" hidden>Usuário ou senha não conferem.</p>
+        <button type="submit" id="btn-entrar-demo" class="btn btn--vinho btn--grande btn--cheio">Entrar no painel</button>
+      </form>
       <a href="../index.html" class="btn btn--secundario btn--cheio">Voltar para a loja</a>
       <p class="login-card__nota">
-        <strong>Na versão oficial:</strong> o acesso usa login individual com troca de senha no primeiro acesso e grava direto numa planilha Google pelo conector pronto (<code>conector-planilha.js</code>).
+        <strong>Demonstração:</strong> este endereço não aparece em nenhum botão da loja. Na versão oficial, cada pessoa tem login próprio conferido no servidor, com troca de senha no primeiro acesso e limite de tentativas.
       </p>
     </div>
   </main>
@@ -48,6 +59,7 @@
         </a>
         <div class="painel-topo__acoes">
           <button type="button" id="btn-restaurar" class="btn btn--secundario">Restaurar dados originais</button>
+          <button type="button" id="btn-sair-painel" class="btn btn--secundario">Sair</button>
           <a href="../index.html" class="btn btn--vinho">Ver loja</a>
         </div>
       </div>
@@ -64,6 +76,9 @@
         </button>
         <button type="button" role="tab" id="tab-destaques" aria-controls="painel-destaques" aria-selected="false" class="aba-btn">
           Destaques
+        </button>
+        <button type="button" role="tab" id="tab-pedidos" aria-controls="painel-pedidos" aria-selected="false" class="aba-btn">
+          Pedidos <span id="badge-pedidos" class="pill-contador" hidden>0</span>
         </button>
       </div>
 
@@ -145,6 +160,19 @@
           <ul id="lista-destaques" class="lista-admin"></ul>
         </div>
       </section>
+
+      <!-- Tela 4: Pedidos (demonstração) -->
+      <section id="painel-pedidos" role="tabpanel" aria-labelledby="tab-pedidos" hidden>
+        <p class="dica-bloco">
+          Os pedidos feitos no checkout de demonstração <strong>neste aparelho</strong> aparecem aqui. Mude a situação e o cliente vê a mudança em <strong>Minha conta</strong>.
+        </p>
+        <div class="filtros-estoque" role="group" aria-label="Filtrar pedidos">
+          <button type="button" class="filtro-btn" data-filtro-pedido="abertos" aria-pressed="true">Em aberto</button>
+          <button type="button" class="filtro-btn" data-filtro-pedido="todos" aria-pressed="false">Todos</button>
+        </div>
+        <p id="resumo-pedidos" class="resumo-lista" aria-live="polite"></p>
+        <ul id="lista-pedidos-admin" class="lista-admin"></ul>
+      </section>
     </main>
   </div>
 
@@ -191,12 +219,13 @@
         <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">Vetor Solutions</a>
       </div>
       <p style="margin:0;color:#D7C6B4;">Modo demonstração: nenhuma senha ou chave real está neste código. As alterações ficam salvas apenas neste aparelho.</p>
-      <p class="versao-tag">proposta v0.1 · 20/12/2026</p>
+      <p class="versao-tag">proposta v0.2 · 20/12/2026</p>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="../js/conta-demo.js" defer></script>
   <script src="conector-planilha.js" defer></script>
   <script src="admin.js" defer></script>
 </body>

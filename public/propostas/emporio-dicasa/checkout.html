@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Finalizar compra | Empório DiCasa (demonstração)</title>
+  <meta name="description" content="Checkout simulado da proposta de loja do Empório DiCasa. Nenhuma cobrança real.">
+  <meta property="og:title" content="Empório DiCasa — Uma nova vitrine (Proposta Vetor Solutions)">
+  <meta property="og:description" content="Demonstração de loja online feita pela Vetor Solutions para o Empório DiCasa em Três Corações/MG.">
+  <meta property="og:image" content="https://vetorsolutions.dev.br/propostas/emporio-dicasa/img/og-proposta-v1.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="sem-barra">
+  <a href="#conteudo" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <div class="faixa-proposta" role="note">
+    <span>Checkout de demonstração: nenhuma cobrança acontece.</span>
+    <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">vetorsolutions.dev.br</a>
+  </div>
+
+  <header class="topo-simples">
+    <div class="wrap topo-simples__inner">
+      <a href="index.html" class="brand-link" aria-label="Voltar para a loja do Empório DiCasa">
+        <img src="img/emporio-dicasa-logo.svg" alt="Empório DiCasa" width="168" height="48" class="logo-img">
+      </a>
+      <span class="selo-seguro">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Compra segura
+      </span>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap checkout">
+    <h1 class="titulo-pagina">Finalizar compra</h1>
+
+    <ol class="stepper" aria-label="Etapas da compra">
+      <li data-passo="1" aria-current="step"><span>1</span> Identificação</li>
+      <li data-passo="2"><span>2</span> Entrega</li>
+      <li data-passo="3"><span>3</span> Pagamento</li>
+      <li data-passo="4"><span>4</span> Pronto</li>
+    </ol>
+
+    <div id="carrinho-vazio" class="estado-vazio" hidden>
+      <h2 class="h3">Seu carrinho está vazio</h2>
+      <p>Escolha alguns produtos na loja para testar a compra.</p>
+      <a href="index.html#catalogo" class="btn btn--vinho">Ver produtos</a>
+    </div>
+
+    <div id="checkout-grade" class="checkout__grade" hidden>
+      <div class="checkout__passos">
+
+        <!-- 1. Identificação -->
+        <section id="passo-1" class="cartao-form passo" aria-labelledby="p1-titulo">
+          <h2 id="p1-titulo" class="passo__titulo">1. Quem está comprando</h2>
+          <div id="p1-logado" hidden>
+            <p class="passo__resumo">Comprando como <strong id="p1-nome"></strong> (<span id="p1-email"></span>).</p>
+            <a href="conta.html" class="btn btn--link">Não é você? Trocar de conta</a>
+          </div>
+          <div id="p1-visitante" hidden>
+            <p class="passo__resumo">Já tem conta? <a href="conta.html?volta=checkout">Entrar</a> · Ou continue sem cadastro:</p>
+            <div class="campo-loja">
+              <label for="cv-nome">Nome completo</label>
+              <input id="cv-nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="grade-campos">
+              <div class="campo-loja">
+                <label for="cv-email">E-mail</label>
+                <input id="cv-email" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="campo-loja">
+                <label for="cv-telefone">Celular (WhatsApp)</label>
+                <input id="cv-telefone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(35) 9 0000-0000">
+              </div>
+            </div>
+            <div class="campo-loja" id="cv-nasc-bloco" hidden>
+              <label for="cv-nascimento">Data de nascimento</label>
+              <input id="cv-nascimento" type="date" autocomplete="bday">
+              <small>Obrigatória porque o carrinho tem bebida alcoólica (venda só para maiores de 18).</small>
+            </div>
+          </div>
+          <p id="p1-erro" class="msg-erro" role="alert" hidden></p>
+          <button type="button" id="p1-continuar" class="btn btn--vinho btn--cheio">Continuar para entrega</button>
+        </section>
+
+        <!-- 2. Entrega -->
+        <section id="passo-2" class="cartao-form passo" aria-labelledby="p2-titulo" hidden>
+          <h2 id="p2-titulo" class="passo__titulo">2. Como você quer receber</h2>
+          <fieldset class="opcoes">
+            <legend class="visually-hidden">Forma de entrega</legend>
+            <label class="opcao">
+              <input type="radio" name="entrega" value="retirada" checked>
+              <span class="opcao__texto"><strong>Retirar na loja</strong><small>Av. Des. José Alberto Weiss de Andrade, 664 · pronto em até 2 horas no horário da loja</small></span>
+              <span class="opcao__preco">Grátis</span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="entrega" value="local">
+              <span class="opcao__texto"><strong>Entrega em Três Corações</strong><small>No mesmo dia para pedidos até as 16h</small></span>
+              <span class="opcao__preco">R$ 12,00</span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="entrega" value="correios">
+              <span class="opcao__texto"><strong>Envio para outras cidades</strong><small>Correios, valor calculado pelo CEP</small></span>
+              <span class="opcao__preco" id="preco-correios">Pelo CEP</span>
+            </label>
+          </fieldset>
+
+          <div id="bloco-endereco" hidden>
+            <div class="grade-campos">
+              <div class="campo-loja">
+                <label for="end-cep">CEP</label>
+                <input id="end-cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000">
+              </div>
+              <div class="campo-loja">
+                <label for="end-numero">Número</label>
+                <input id="end-numero" type="text" inputmode="numeric" autocomplete="address-line2">
+              </div>
+            </div>
+            <div class="campo-loja">
+              <label for="end-rua">Rua e bairro</label>
+              <input id="end-rua" type="text" autocomplete="address-line1">
+            </div>
+            <div class="grade-campos">
+              <div class="campo-loja">
+                <label for="end-cidade">Cidade</label>
+                <input id="end-cidade" type="text" autocomplete="address-level2">
+              </div>
+              <div class="campo-loja">
+                <label for="end-complemento">Complemento (opcional)</label>
+                <input id="end-complemento" type="text">
+              </div>
+            </div>
+            <p id="info-frete" class="nota-pequena" aria-live="polite"></p>
+          </div>
+          <p id="p2-erro" class="msg-erro" role="alert" hidden></p>
+          <div class="passo__acoes">
+            <button type="button" class="btn btn--secundario" data-voltar="1">Voltar</button>
+            <button type="button" id="p2-continuar" class="btn btn--vinho">Continuar para pagamento</button>
+          </div>
+        </section>
+
+        <!-- 3. Pagamento -->
+        <section id="passo-3" class="cartao-form passo" aria-labelledby="p3-titulo" hidden>
+          <h2 id="p3-titulo" class="passo__titulo">3. Forma de pagamento</h2>
+          <fieldset class="opcoes">
+            <legend class="visually-hidden">Forma de pagamento</legend>
+            <label class="opcao">
+              <input type="radio" name="pagamento" value="pix" checked>
+              <span class="opcao__texto"><strong class="opcao__com-icone"><img src="img/icones/pix-simbolo-verde.svg" alt="" width="18" height="18"> Pix</strong><small id="txt-pix-desconto">Aprovação na hora</small></span>
+              <span class="opcao__preco" id="preco-pix"></span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="pagamento" value="cartao">
+              <span class="opcao__texto"><strong>Cartão de crédito</strong><small>Em até 3x sem juros</small></span>
+              <span class="opcao__preco" id="preco-cartao"></span>
+            </label>
+            <label class="opcao" id="opcao-retirada">
+              <input type="radio" name="pagamento" value="retirada">
+              <span class="opcao__texto"><strong>Pagar na retirada</strong><small>Pix, cartão ou dinheiro no balcão</small></span>
+              <span class="opcao__preco" id="preco-retirada"></span>
+            </label>
+          </fieldset>
+          <div class="campo-loja" id="bloco-parcelas" hidden>
+            <label for="parcelas">Parcelas</label>
+            <select id="parcelas"></select>
+          </div>
+          <p class="aviso-demo">Na loja oficial, o pagamento acontece no ambiente seguro do intermediador (ex.: Mercado Pago). O site do Empório nunca vê nem guarda o número do cartão.</p>
+          <div class="passo__acoes">
+            <button type="button" class="btn btn--secundario" data-voltar="2">Voltar</button>
+            <button type="button" id="p3-confirmar" class="btn btn--vinho">Confirmar pedido</button>
+          </div>
+        </section>
+
+        <!-- 3b. Pagar (simulação) -->
+        <section id="passo-pagar" class="cartao-form passo" aria-labelledby="pp-titulo" hidden>
+          <h2 id="pp-titulo" class="passo__titulo">Pagamento</h2>
+
+          <div id="pagar-pix" hidden>
+            <p class="passo__resumo">Abra o app do banco, escolha <strong>Pix</strong> e leia o código. Total: <strong id="pix-total"></strong></p>
+            <div class="pix-demo">
+              <div id="pix-qr" class="pix-demo__qr" role="img" aria-label="Código Pix de demonstração, sem valor"></div>
+              <span class="pix-demo__selo">DEMONSTRAÇÃO · NÃO PAGUE</span>
+            </div>
+            <div class="campo-loja">
+              <label for="pix-copia">Pix copia e cola</label>
+              <input id="pix-copia" type="text" readonly>
+            </div>
+            <button type="button" id="btn-copiar-pix" class="btn btn--secundario btn--cheio">Copiar código</button>
+            <p class="nota-pequena">O código expira em 30 minutos. Na demonstração ele não tem valor nenhum.</p>
+            <button type="button" id="btn-simular-pix" class="btn btn--wa btn--cheio">Simular pagamento confirmado</button>
+          </div>
+
+          <div id="pagar-cartao" hidden>
+            <div class="mp-mock" aria-label="Simulação do formulário seguro do intermediador">
+              <p class="mp-mock__topo">Ambiente seguro do intermediador (simulação)</p>
+              <div class="campo-loja">
+                <label for="mp-numero">Número do cartão</label>
+                <input id="mp-numero" type="text" value="•••• •••• •••• ••••" disabled>
+              </div>
+              <div class="grade-campos">
+                <div class="campo-loja">
+                  <label for="mp-validade">Validade</label>
+                  <input id="mp-validade" type="text" value="MM/AA" disabled>
+                </div>
+                <div class="campo-loja">
+                  <label for="mp-cvv">Código de segurança</label>
+                  <input id="mp-cvv" type="text" value="•••" disabled>
+                </div>
+              </div>
+              <p class="nota-pequena">Campos travados de propósito: nesta demonstração não se digita cartão. Na loja oficial, quem recebe esses dados é o Mercado Pago.</p>
+            </div>
+            <p class="passo__resumo">Total: <strong id="cartao-total"></strong></p>
+            <div class="passo__acoes">
+              <button type="button" id="btn-simular-recusa" class="btn btn--secundario">Simular cartão recusado</button>
+              <button type="button" id="btn-simular-cartao" class="btn btn--vinho">Simular pagamento aprovado</button>
+            </div>
+            <p id="msg-recusa" class="msg-erro" role="alert" hidden>Pagamento recusado pelo banco (simulação). Nenhum valor foi cobrado. Tente outro cartão ou escolha Pix.</p>
+          </div>
+        </section>
+
+        <!-- 4. Pronto -->
+        <section id="passo-4" class="cartao-form passo passo--ok" aria-labelledby="p4-titulo" hidden>
+          <div class="ok-icone" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h2 id="p4-titulo" class="passo__titulo">Pedido confirmado!</h2>
+          <p class="passo__resumo">Número do pedido: <strong id="ok-numero"></strong></p>
+          <p id="ok-texto" class="passo__resumo"></p>
+          <p class="aviso-demo">Pedido de demonstração: nenhum valor foi cobrado e nada foi enviado para a loja.</p>
+          <div class="passo__acoes passo__acoes--coluna">
+            <a id="ok-conta" href="conta.html" class="btn btn--vinho btn--cheio">Acompanhar em Minha conta</a>
+            <a id="ok-wa" href="#" class="btn btn--wa btn--cheio" target="_blank" rel="noopener noreferrer">
+              <img src="img/icones/whatsapp-glyph-branco.svg" alt="" width="18" height="18" class="icone-btn">
+              Falar com a loja sobre o pedido
+            </a>
+            <a href="index.html" class="btn btn--secundario btn--cheio">Voltar à loja</a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="checkout__resumo cartao-form" aria-labelledby="resumo-titulo">
+        <h2 id="resumo-titulo" class="passo__titulo">Resumo</h2>
+        <ul id="resumo-itens" class="resumo-itens"></ul>
+        <div class="carrinho-resumo">
+          <div class="carrinho-linha"><span>Subtotal</span><strong id="r-subtotal"></strong></div>
+          <div class="carrinho-linha"><span>Entrega</span><strong id="r-frete"></strong></div>
+          <div class="carrinho-linha" id="r-desc-linha" hidden><span id="r-desc-rotulo">Desconto no Pix</span><strong id="r-desconto"></strong></div>
+          <div class="carrinho-linha carrinho-linha--pix"><span>Total</span><span id="r-total"></span></div>
+        </div>
+        <a href="index.html#carrinho" id="r-editar" class="btn btn--link">Alterar carrinho</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__inner">
+      <div class="rodape__links">
+        <a href="index.html">Loja</a>
+        <a href="privacidade.html">Política de privacidade (modelo para revisão)</a>
+        <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">Vetor Solutions</a>
+      </div>
+      <p class="rodape__nota">Checkout simulado: sem cobrança, sem cartão, sem envio de dados.</p>
+      <p class="versao-tag">proposta v0.2 · 20/12/2026</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/conta-demo.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</body>
+</html>

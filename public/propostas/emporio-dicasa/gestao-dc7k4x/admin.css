@@ -268,10 +268,11 @@ button, input, select, textarea {
   gap: 8px;
 }
 
-/* Navegação com exatamente 3 abas grandes */
+/* Navegação com 4 abas grandes (2x2 no celular, 4 lado a lado no computador) */
+@media (min-width: 720px) { .abas { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 .abas {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-block: 18px 20px;
 }
@@ -731,3 +732,13 @@ dialog::backdrop {
   color: var(--suave);
   margin: 0 0 12px;
 }
+
+
+/* v0.2 · login do painel e pedidos (demonstração) */
+.form-login { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.login-erro { margin: 0; background: var(--vermelho-claro); color: var(--vermelho); border-radius: 10px; padding: 10px 12px; font-weight: 600; }
+.item-pedido { background: var(--cartao); border: 1.5px solid var(--borda); border-radius: var(--raio); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.item-pedido__topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.item-pedido__itens { margin: 0; font-size: 0.92rem; }
+.item-pedido__status { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem; }
+.item-pedido__status select { flex: 1; min-height: 48px; border-radius: 10px; border: 1.5px solid var(--borda); padding: 8px 12px; font-size: 1rem; background: #fff; color: var(--cacau); }
