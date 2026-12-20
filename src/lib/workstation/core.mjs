@@ -1,6 +1,6 @@
 // Lógica pura da Workstation pessoal (sem DOM, sem rede, testável em Node)
 
-export const VERSAO = 'v0.8.3';
+export const VERSAO = 'v0.8.4';
 export const FUSO = 'America/Sao_Paulo';
 
 export const AGENDAS = [

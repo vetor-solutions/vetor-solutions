@@ -48,5 +48,5 @@ A geometria oficial da logo está em `src/lib/logo.ts` (não altere).
 
 ## Cardápio do Hallúm (`hallum.vetorsolutions.dev.br`)
 
-Endereço público: **https://hallum.vetorsolutions.dev.br/** (redireciona para o caminho interno `/hallum/`, preservando caminho, parâmetros e âncora). Cardápio digital do **Hallúm Empório Bar** em `public/hallum/index.html` (arquivo único, noindex). Desde a v2.1 o cardápio vem de uma planilha Google, lida de um Apps Script próprio ("Hallúm admin do cardápio") ao abrir a página; o array `MENU_EMBUTIDO` é só o plano B e a última lista boa fica no navegador.
+Endereço público: **https://vetorsolutions.dev.br/hallum/** (redireciona para o caminho interno `/hallum/`, preservando caminho, parâmetros e âncora). Cardápio digital do **Hallúm Empório Bar** em `public/hallum/index.html` (arquivo único, noindex). Desde a v2.1 o cardápio vem de uma planilha Google, lida de um Apps Script próprio ("Hallúm admin do cardápio") ao abrir a página; o array `MENU_EMBUTIDO` é só o plano B e a última lista boa fica no navegador.
 O dono edita itens, fotos e preços por um painel escondido (`public/hallum-gestao-*/`, sem link no site, noindex, fora do sitemap; **não listar em lugar público**). Usuários, planilha e como zerar senha: `Clientes/Hallúm Cardápio/LEIA-ME.md`, seção 11.
