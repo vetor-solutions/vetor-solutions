@@ -34,7 +34,8 @@
   <meta name="twitter:description" content="Do Líbano para o Brasil · Queijo que une. Confira nosso cardápio digital.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Fira+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Fira+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Fira+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 
   <style>
     /* =====================================================================
@@ -601,16 +602,16 @@
   <span class="versao" aria-hidden="true">v2.7</span>
 
   <a class="whats-float" data-whats href="#" target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
-  <div class="preview-cursor" id="preview-cursor" aria-hidden="true"><img alt="" id="preview-img"></div>
+  <div class="preview-cursor" id="preview-cursor" aria-hidden="true"><img alt="" id="preview-img" width="320" height="240" decoding="async"></div>
 
   <script>
     document.documentElement.classList.add("js");
     /* Plano B: cardápio embutido. O cardápio vivo vem da planilha (painel escondido); se a leitura falhar, vale o último bom guardado no aparelho e, sem ele, este. */
     const MENU_EMBUTIDO = [
       {
-        categoria: "Vamos começar", foto: "fotos/palitos-de-hallum.jpg",
+        categoria: "Vamos começar", foto: "fotos/palitos-de-hallum.webp",
         itens: [
-          { nome: "Palitos de Hallúm", foto: "fotos/palitos-de-hallum.jpg", descricao: "Palitos de queijo hallúm da Cedro empanados e crocantes, servidos com nosso molho caseiro de Thousand Island.", preco: 32, assinatura: false },
+          { nome: "Palitos de Hallúm", foto: "fotos/palitos-de-hallum.webp", descricao: "Palitos de queijo hallúm da Cedro empanados e crocantes, servidos com nosso molho caseiro de Thousand Island.", preco: 32, assinatura: false },
           { nome: "Couvert", descricao: "Uma generosa seleção de salaminho, azeitona e queijo Nabulsi. Servido com crouton coberto de orégano.", preco: 42, assinatura: false },
           { nome: "Três Pastas", descricao: "Uma seleção diferenciada de coalhada seca, húmmus tahine e babaganush. Servido com pão libanês.", preco: 38, assinatura: false },
           { nome: "Pão de Alho e Hallúm", descricao: "Pão francês com pasta de alho caseira, coberto com queijo hallúm derretido, temperado com ervas e orégano.", preco: 18, assinatura: false },
@@ -624,22 +625,22 @@
         ]
       },
       {
-        categoria: "Com vontade de comer um hambúrguer?", foto: "fotos/hamburguer-hallum.jpg",
+        categoria: "Com vontade de comer um hambúrguer?", foto: "fotos/hamburguer-hallum.webp",
         itens: [
           { nome: "Libanês", descricao: "Hambúrguer de carne bovina de 150g, salada de repolho e cenoura, tomate e cebola roxa grelhados, mussarela e nosso molho rosé caseiro. Acompanha batatas fritas.", preco: 42, assinatura: false },
           { nome: "Frango", descricao: "150g de peito de frango grelhado, alface, tomate, picles e molho de alho caseiro. Acompanha batatas fritas.", preco: 40, assinatura: false },
-          { nome: "Hallúm", foto: "fotos/hamburguer-hallum.jpg", descricao: "Hambúrguer caseiro de carne bovina de 150g, hallúm empanado da Cedro, alface, tomate e rúcula, com nosso molho Thousand Island. Acompanha batatas fritas e páprica doce.", preco: 50, assinatura: false },
+          { nome: "Hallúm", foto: "fotos/hamburguer-hallum.webp", descricao: "Hambúrguer caseiro de carne bovina de 150g, hallúm empanado da Cedro, alface, tomate e rúcula, com nosso molho Thousand Island. Acompanha batatas fritas e páprica doce.", preco: 50, assinatura: false },
           { nome: "Salada Egg", descricao: "Hambúrguer caseiro de carne bovina de 150g, alface, tomate, ovo, cebola roxa, mussarela e nosso molho maionese. Acompanha batatas fritas.", preco: 45, assinatura: false },
           { nome: "Cheese", descricao: "Hambúrguer caseiro de carne bovina de 150g, queijo cheddar, bacon e molho barbecue. Acompanha batatas fritas.", preco: 42, assinatura: false },
           { nome: "Swiss Mushroom", descricao: "Hambúrguer caseiro de carne bovina de 150g, folhas de rúcula, cebola caramelizada com nosso molho especial de cogumelos e queijo parmesão. Acompanha batatas fritas.", preco: 48, assinatura: false }
         ]
       },
       {
-        categoria: "Quer uma salada leve?", foto: "fotos/salada-de-frango.jpg",
+        categoria: "Quer uma salada leve?", foto: "fotos/salada-de-frango.webp",
         itens: [
           { nome: "Salada de Hallúm", descricao: "Verduras frescas variadas, queijo hallúm grelhado, tomate cereja, azeitonas e nozes. Com molho balsâmico.", preco: 34, assinatura: false },
           { nome: "Salada Dúble Crème", descricao: "Verduras frescas variadas, queijo Dúble Crème, tomate cereja e azeitona. Com molho limão e maionese.", preco: 28, assinatura: false },
-          { nome: "Salada de Frango", foto: "fotos/salada-de-frango.jpg", descricao: "Verduras frescas variadas, peito de frango grelhado, tomate cereja e croutons. Com molho mostarda e mel.", preco: 32, assinatura: false },
+          { nome: "Salada de Frango", foto: "fotos/salada-de-frango.webp", descricao: "Verduras frescas variadas, peito de frango grelhado, tomate cereja e croutons. Com molho mostarda e mel.", preco: 32, assinatura: false },
           { nome: "Salada de Atum", descricao: "Massa tricolor al dente, atum, tomate, pepino, pimentão tricolor, milho e azeitonas pretas. Com molho de limão e maionese.", preco: 42, assinatura: false },
           { nome: "Adicional Bacon", descricao: "Adicional ao pedido.", preco: 4, assinatura: false },
           { nome: "Adicional Presunto", descricao: "Adicional ao pedido.", preco: 4, assinatura: false },
@@ -651,12 +652,12 @@
         ]
       },
       {
-        categoria: "A esfiha que você nunca comeu", foto: "fotos/esfiha-carne-e-queijo.jpg",
+        categoria: "A esfiha que você nunca comeu", foto: "fotos/esfiha-carne-e-queijo.webp",
         itens: [
           { nome: "Queijo", descricao: "Uma mistura de 4 tipos de queijo selecionados perfeitamente para atender seu gosto.", preco: 20, assinatura: false },
           { nome: "Coalhada", descricao: "Uma mistura de coalhada seca (cedro) e bacon.", preco: 24, assinatura: false },
           { nome: "Zaatar", descricao: "Zaatar tradicional libanês.", preco: 16, assinatura: false },
-          { nome: "Carne e Queijo", foto: "fotos/esfiha-carne-e-queijo.jpg", descricao: "Carne moída temperada com tempero especial, coberta com queijo prato, mussarela, maionese e tomate.", preco: 38, assinatura: false },
+          { nome: "Carne e Queijo", foto: "fotos/esfiha-carne-e-queijo.webp", descricao: "Carne moída temperada com tempero especial, coberta com queijo prato, mussarela, maionese e tomate.", preco: 38, assinatura: false },
           { nome: "Queijo Nabulsi", descricao: "O queijo Nabulsi é misturado com cominho preto, tomate cereja e orégano.", preco: 26, assinatura: false },
           { nome: "Chanklish", descricao: "Queijo chanklish da Cedro misturado com cebola e tomate.", preco: 24, assinatura: false },
           { nome: "Chocotella", descricao: "Chocolate Nutella com abacaxi e nozes.", preco: 28, assinatura: false },
@@ -664,7 +665,7 @@
         ]
       },
       {
-        categoria: "Pizza é a sua preferência?", foto: "fotos/pizza-frango-bbq-v2.jpg",
+        categoria: "Pizza é a sua preferência?", foto: "fotos/pizza-frango-bbq-v2.webp",
         itens: [
           { nome: "William", descricao: "Nosso molho especial de tomate, lombinho, champignon, azeitona preta, catupiry e gorgonzola.", preco: 72, preco2: 58, assinatura: false },
           { nome: "Calabresa", descricao: "Nosso molho especial de tomate com calabresa, cebola roxa, azeitona preta, tomate, orégano e mussarela.", preco: 69, preco2: 55, assinatura: false },
@@ -673,13 +674,13 @@
           { nome: "Marguerita", descricao: "Nosso molho especial de tomate, manjericão, tomate, mussarela e orégano.", preco: 60, preco2: 48, assinatura: false },
           { nome: "Libanesa", descricao: "Molho de tomate no estilo libanês, presunto, tomate, cebola, pimentão verde, milho, azeitonas pretas e cogumelos frescos, cobertos com mussarela e temperos libaneses.", preco: 72, preco2: 58, assinatura: false },
           { nome: "Frango Catupiry", descricao: "Nosso molho especial de tomate com frango desfiado, milho, palmito, mussarela e catupiry com orégano.", preco: 68, preco2: 54, assinatura: false },
-          { nome: "Frango BBQ", foto: "fotos/pizza-frango-bbq-v2.jpg", descricao: "Nosso molho especial BBQ, mussarela, cheddar, cubos de frango, cebola roxa, coentro e pickles.", preco: 72, preco2: 58, assinatura: false }
+          { nome: "Frango BBQ", foto: "fotos/pizza-frango-bbq-v2.webp", descricao: "Nosso molho especial BBQ, mussarela, cheddar, cubos de frango, cebola roxa, coentro e pickles.", preco: 72, preco2: 58, assinatura: false }
         ]
       },
       {
-        categoria: "Esqueceu-se das nossas porções?", foto: "fotos/prato-chef.jpg",
+        categoria: "Esqueceu-se das nossas porções?", foto: "fotos/prato-chef.webp",
         itens: [
-          { nome: "Prato Chef", foto: "fotos/prato-chef.jpg", descricao: "Costela bovina desfiada, batatas noisette, crème de parmesão e croutons. Sugestão do chef.", preco: 77, assinatura: false },
+          { nome: "Prato Chef", foto: "fotos/prato-chef.webp", descricao: "Costela bovina desfiada, batatas noisette, crème de parmesão e croutons. Sugestão do chef.", preco: 77, assinatura: false },
           { nome: "Mignon Supremo", descricao: "Uma combinação sofisticada de filé mignon com molho de gorgonzola e batatas fritas.", preco: 94, assinatura: false },
           { nome: "Mignon à Moda da Casa", descricao: "Uma combinação sofisticada de filé mignon com tomates, cebolas, batatas fritas e queijo mussarela gratinado.", preco: 118, assinatura: false },
           { nome: "Parmegiana", descricao: "Bife de filé mignon à milanesa, coberto com molho de tomate, ervilhas, batatas fritas e queijo mussarela.", preco: 54, assinatura: false },
@@ -701,7 +702,7 @@
         ]
       },
       {
-        categoria: "Sempre tem vontade da comida libanesa", foto: "fotos/prato-de-kafta.jpg",
+        categoria: "Sempre tem vontade da comida libanesa", foto: "fotos/prato-de-kafta.webp",
         itens: [
           { nome: "Labneh (cedro)", descricao: "Coalhada seca cremosa com azeite, acompanhada de pão libanês coberto de zaatar.", preco: 24, assinatura: false },
           { nome: "Húmmos (cedro)", descricao: "Pasta cremosa de grão-de-bico e tahine, acompanhada de pão libanês.", preco: 24, assinatura: false },
@@ -712,19 +713,19 @@
           { nome: "Tabule", descricao: "Receita típica libanesa: salsinha fresca, tomate, hortelã, trigo fino, cebola, suco de limão, temperos do Líbano e azeite de oliva.", preco: 38, assinatura: false },
           { nome: "Kibbe Cru", descricao: "Mistura de carne crua com trigo fino e temperos especiais do Líbano. Acompanha azeite, hortelã, cebola e húmmos.", preco: 48, assinatura: false },
           { nome: "Kibbe Frito/Mussarela", descricao: "Kibbe frito recheado com carne moída, cebola e nozes. Acompanha pastas de labneh e húmmos / ayran da Cedro.", preco: 54, assinatura: false },
-          { nome: "Sanduíche Hallúm e Bacon", foto: "fotos/sanduiche-hallum-e-bacon.jpg", descricao: "Uma deliciosa mistura de queijo Hallúm, bacon, maionese especial e tomate, envolto em um pão caseiro.", preco: 42, assinatura: false },
+          { nome: "Sanduíche Hallúm e Bacon", foto: "fotos/sanduiche-hallum-e-bacon.webp", descricao: "Uma deliciosa mistura de queijo Hallúm, bacon, maionese especial e tomate, envolto em um pão caseiro.", preco: 42, assinatura: false },
           { nome: "Hallúm Grelhado (cedro)", descricao: "Queijo hallúm grelhado, servido com tomate, pepino, azeitonas pretas e hortelã. Acompanha pão libanês.", preco: 36, assinatura: false },
           { nome: "Sanduíche Taouk", descricao: "1 espetinho de cubos de peito de frango marinados, servido com salada de repolho, alho, picles, tomate e uma pitada de zaatar, tudo envolto em pão libanês. Acompanha batatas fritas.", preco: 30, assinatura: false },
           { nome: "Sanduíche Kafta", descricao: "1 espetinho de kafta grelhado na chapa, com cebola, salsinha, picles e húmmus, tudo envolto em pão libanês. Acompanha batatas fritas.", preco: 38, assinatura: false },
           { nome: "Prato de Taouk", descricao: "2 espetinhos de cubos de peito de frango marinados e grelhados, servidos com salada de repolho, alho, picles e tomate. Acompanha batatas fritas.", preco: 40, assinatura: false },
-          { nome: "Prato de Kafta", foto: "fotos/prato-de-kafta.jpg", descricao: "2 espetinhos de kafta grelhados na chapa, acompanha pão coberto com cebola, salsinha, picles e húmmus. Acompanha batatas fritas.", preco: 48, assinatura: false },
+          { nome: "Prato de Kafta", foto: "fotos/prato-de-kafta.webp", descricao: "2 espetinhos de kafta grelhados na chapa, acompanha pão coberto com cebola, salsinha, picles e húmmus. Acompanha batatas fritas.", preco: 48, assinatura: false },
           { nome: "Arayés", descricao: "Pão libanês coberto com carne moída temperada e misturada com cebola, tomate e melaço de romã.", preco: 28, assinatura: false }
         ]
       },
       {
-        categoria: "Talvez adoçar seu paladar?", foto: "fotos/knefe.jpg",
+        categoria: "Talvez adoçar seu paladar?", foto: "fotos/knefe.webp",
         itens: [
-          { nome: "Knefe", foto: "fotos/knefe.jpg", descricao: "Sobremesa árabe tradicional feita com trigo fino, camada de queijo e regada com calda doce à base de açúcar, chamada atar.", preco: 28, assinatura: false },
+          { nome: "Knefe", foto: "fotos/knefe.webp", descricao: "Sobremesa árabe tradicional feita com trigo fino, camada de queijo e regada com calda doce à base de açúcar, chamada atar.", preco: 28, assinatura: false },
           { nome: "Ariche", descricao: "Queijo doce da Cedro feito com leite de vaca, servido com abacaxi ou açúcar e mel.", preco: 20, assinatura: false },
           { nome: "Malban", descricao: "O doce mais famoso e tradicional do Oriente Médio, de textura macia e mastigável.", preco: 5, assinatura: false },
           { nome: "Doces Árabes", descricao: "Uma seleção diferenciada de doces árabes. Peça ao garçom para escolher.", preco: 35, assinatura: false },
@@ -832,7 +833,8 @@
     const heroImgs = COM_FOTO.map(({ item }, i) => {
       const img = el("img");
       img.alt = "";
-      if (i === 0) img.src = item.foto; else img.dataset.src = item.foto;
+      img.width = 900; img.height = 675; img.decoding = "async";
+      if (i === 0) { img.src = item.foto; img.fetchPriority = "high"; } else img.dataset.src = item.foto;
       heroFotos.appendChild(img);
       return img;
     });
@@ -899,7 +901,7 @@
       a.href = linkPrato(grupo, item);
       const f = el("div", "card-foto");
       const img = el("img");
-      img.src = item.foto; img.alt = item.nome; img.loading = "lazy";
+      img.src = item.foto; img.alt = item.nome; img.loading = "lazy"; img.decoding = "async"; img.width = 900; img.height = 675;
       f.append(suavizar(img), el("span", "card-num", dois(i + 1)));
       const info = el("div", "card-info");
       const esq = el("div");
@@ -1019,7 +1021,7 @@
       topo.classList.toggle("sem-foto", !item.foto);
       if (item.foto) {
         const img = el("img", "prato-capa");
-        img.src = item.foto; img.alt = item.nome;
+        img.src = item.foto; img.alt = item.nome; img.decoding = "async"; img.width = 900; img.height = 675;
         area.appendChild(suavizar(img));
       }
       $("#prato-selo").hidden = !item.foto;

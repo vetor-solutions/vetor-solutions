@@ -713,6 +713,77 @@ export function gerarCaminhosAlaska(rows) {
   return [...porCor.entries()].map(([fill, segs]) => ({ fill, d: segs.join('') }));
 }
 
+/** Gera um único <path> de contorno 1px vetorial em volta da silhueta (evita 4x CSS drop-shadow). */
+export function gerarContornoAlaska(rows) {
+  const grade = pintarAlaska(rows);
+  const h = grade.length;
+  const w = h ? grade[0].length : 0;
+  const segs = [];
+  for (let y = -1; y <= h; y++) {
+    let x = -1;
+    while (x <= w) {
+      const ocupado = y >= 0 && y < h && x >= 0 && x < w && Boolean(grade[y][x]);
+      const viz =
+        !ocupado &&
+        ((y - 1 >= 0 && x >= 0 && x < w && Boolean(grade[y - 1][x])) ||
+          (y + 1 < h && x >= 0 && x < w && Boolean(grade[y + 1][x])) ||
+          (y >= 0 && y < h && x - 1 >= 0 && Boolean(grade[y][x - 1])) ||
+          (y >= 0 && y < h && x + 1 < w && Boolean(grade[y][x + 1])));
+      if (!viz) {
+        x++;
+        continue;
+      }
+      let len = 1;
+      while (x + len <= w) {
+        const nx = x + len;
+        const occN = y >= 0 && y < h && nx >= 0 && nx < w && Boolean(grade[y][nx]);
+        const vizN =
+          !occN &&
+          ((y - 1 >= 0 && nx >= 0 && nx < w && Boolean(grade[y - 1][nx])) ||
+            (y + 1 < h && nx >= 0 && nx < w && Boolean(grade[y + 1][nx])) ||
+            (y >= 0 && y < h && nx - 1 >= 0 && Boolean(grade[y][nx - 1])) ||
+            (y >= 0 && y < h && nx + 1 < w && Boolean(grade[y][nx + 1])));
+        if (!vizN) break;
+        len++;
+      }
+      segs.push(`M${x} ${y}h${len}v1h-${len}z`);
+      x += len;
+    }
+  }
+  return segs.join('');
+}
+
+/** Cria nós SVG de todos os quadros ausentes sob demanda (sem innerHTML). */
+function montarQuadrosRestantes(corpo, quadrosExistentes) {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const frag = document.createDocumentFragment();
+  for (const [nome, rows] of Object.entries(QUADROS_ALASKA)) {
+    if (quadrosExistentes.has(nome)) continue;
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'alaska-q');
+    svg.setAttribute('data-q', nome);
+    svg.setAttribute('viewBox', `-1 -1 ${LARGURA_ALASKA + 2} ${ALTURA_ALASKA + 2}`);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('hidden', '');
+    const contornoD = gerarContornoAlaska(rows);
+    if (contornoD) {
+      const pc = document.createElementNS(SVG_NS, 'path');
+      pc.setAttribute('d', contornoD);
+      pc.setAttribute('fill', 'var(--alaska-contorno)');
+      svg.appendChild(pc);
+    }
+    for (const c of gerarCaminhosAlaska(rows)) {
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', c.d);
+      p.setAttribute('fill', c.fill);
+      svg.appendChild(p);
+    }
+    frag.appendChild(svg);
+    quadrosExistentes.set(nome, svg);
+  }
+  if (frag.childNodes.length) corpo.appendChild(frag);
+}
+
 function lerPreferenciaLigada() {
   try {
     return localStorage.getItem(CHAVE_ALASKA) !== '0';
@@ -758,38 +829,67 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     };
   }
 
+  let quadrosMontados = false;
+  const garantirQuadros = () => {
+    if (quadrosMontados) return;
+    quadrosMontados = true;
+    montarQuadrosRestantes(corpo, quadros);
+  };
+
   const mediaCalmo = window.matchMedia('(prefers-reduced-motion: reduce)');
   let calmo = mediaCalmo.matches;
   let ligada = lerPreferenciaLigada();
   let telaAtiva = false;
   let rafId = 0;
+  let idleTimerId = 0;
   let timerBalaoCalmo = 0;
   let ocultaEm = 0;
+
+  if (!calmo && ligada) garantirQuadros();
+
+  // Cache de geometria para evitar forced reflow (getBoundingClientRect) dentro do loop de 60fps
+  let cacheVw = window.innerWidth;
+  let cacheVh = window.innerHeight;
+  let cacheLarg = 64;
+  let cacheAlt = 40;
+  let cacheTopo = 52;
+  let cacheCartoes = null;
+  let cacheSupRect = null;
+  const atualizarCacheViewport = () => {
+    cacheVw = window.innerWidth;
+    cacheVh = window.innerHeight;
+    cacheLarg = raiz.offsetWidth || 64;
+    cacheAlt = raiz.offsetHeight || 40;
+    const topbar = document.querySelector('.topbar');
+    cacheTopo = topbar ? topbar.getBoundingClientRect().bottom + 4 : 52;
+    cacheCartoes = [...document.querySelectorAll('#appPrincipal .card')];
+    cacheSupRect = sup ? sup.getBoundingClientRect() : null;
+  };
+  const atualizarCacheSup = () => {
+    cacheSupRect = sup ? sup.getBoundingClientRect() : null;
+  };
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const sorteia = (lista) => lista[Math.floor(Math.random() * lista.length)];
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-  const largura = () => raiz.offsetWidth || 64;
-  const altura = () => raiz.offsetHeight || 40;
+  const largura = () => cacheLarg || 64;
+  const altura = () => cacheAlt || 40;
   const unidade = () => largura() / 18;
   const modalAberto = () => Boolean(modalDetalhe && modalDetalhe.open);
 
-  const topoSeguro = () => {
-    const topbar = document.querySelector('.topbar');
-    return topbar ? topbar.getBoundingClientRect().bottom + 4 : 52;
-  };
+  const topoSeguro = () => cacheTopo;
 
   // Faixa livre no chão (borda inferior): respeita margem lateral discreta.
   const faixaChao = () => {
-    const maxX = Math.max(12, window.innerWidth - largura() - 16);
+    const maxX = Math.max(12, cacheVw - largura() - 16);
     return [12, maxX];
   };
 
   // Faixa de um painel (.card), respeitando os cantos arredondados (14px) para as patas não flutuarem.
   const faixa = (s) => {
     if (!s) return faixaChao();
-    const r = s.getBoundingClientRect();
+    const r = s === sup && cacheSupRect ? cacheSupRect : s.getBoundingClientRect();
     const folga = 14;
     const min = r.left + folga;
     const max = r.right - largura() - folga;
@@ -801,27 +901,28 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   };
 
   const chaoDe = (s) => {
-    if (!s) return window.innerHeight - altura();
-    return s.getBoundingClientRect().top - altura() + 1;
+    if (!s) return cacheVh - altura();
+    const r = s === sup && cacheSupRect ? cacheSupRect : s.getBoundingClientRect();
+    return r.top - altura() + 1;
   };
 
   // Só sobe em cartões visíveis com espaço livre acima da borda superior.
   const cabeNoCartao = (card) => {
     const r = card.getBoundingClientRect();
     if (r.width < largura() + 36 || r.height < 60) return false;
-    if (r.left < 0 || r.right > window.innerWidth) return false;
+    if (r.left < 0 || r.right > cacheVw) return false;
     // Garante espaço para a gata ficar empoleirada sem cobrir a barra superior.
     if (r.top < topoSeguro() + altura() + 4) return false;
-    if (r.top > window.innerHeight - 48) return false;
+    if (r.top > cacheVh - 48) return false;
     return true;
   };
 
   const aindaCabe = (card) => {
-    const r = card.getBoundingClientRect();
-    return r.width > largura() + 20 && r.top >= topoSeguro() + altura() - 4 && r.top <= window.innerHeight - 24;
+    const r = card === sup && cacheSupRect ? cacheSupRect : card.getBoundingClientRect();
+    return r.width > largura() + 20 && r.top >= topoSeguro() + altura() - 4 && r.top <= cacheVh - 24;
   };
 
-  const listarCartoes = () => [...document.querySelectorAll('#appPrincipal .card')];
+  const listarCartoes = () => (cacheCartoes && cacheCartoes.length ? cacheCartoes : [...document.querySelectorAll('#appPrincipal .card')]);
 
   let quadroAtual = '';
   const mostra = (nome) => {
@@ -867,6 +968,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   let sx = 0;
   let sy = 0;
   let destino = null;
+  let destinoRectLeft = 0;
   let dox = 0;
   let duracao = 600;
   let vy0 = 0;
@@ -917,7 +1019,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   const gravidade = () => 260 * unidade();
 
   const muda = (novo, agora) => {
-    if (estado === 'dorme' && novo !== 'dorme') esconderBalao();
+      if (estado === 'dorme' && novo !== 'dorme') esconderBalao();
     estado = novo;
     inicio = agora;
     if (novo === 'anda') {
@@ -995,10 +1097,11 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     sx = x;
     sy = chaoDe(sup) - y;
     destino = card;
+    destinoRectLeft = card ? card.getBoundingClientRect().left : 0;
     const [a, b] = faixa(card);
     const perto = clamp(x, a, b);
-    dox = (card ? rand(a, b) : perto) - (card ? card.getBoundingClientRect().left : 0);
-    const tx = (destino ? destino.getBoundingClientRect().left : 0) + dox;
+    dox = (card ? rand(a, b) : perto) - destinoRectLeft;
+    const tx = destinoRectLeft + dox;
     const ty = chaoDe(destino);
     const dist = Math.hypot(tx - sx, ty - sy);
     duracao = clamp(320 + dist * 0.55, 380, 780);
@@ -1082,6 +1185,12 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     vel = 0;
     y = 0;
     muda('ronrona', agora);
+    if (idleTimerId) {
+      clearTimeout(idleTimerId);
+      idleTimerId = 0;
+      agendarProximo(agora);
+    }
+    mostra('ronronaA');
   };
 
   hit.addEventListener('click', (ev) => {
@@ -1110,6 +1219,8 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       esconderBalao();
       fala('♥', 1500, 'amor');
       muda('estica', agora);
+      pararLoop();
+      passo(agora);
       return;
     }
     if (estado === 'ronrona') {
@@ -1119,6 +1230,8 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     }
     fala(sorteia(MIADOS_CARINHO), 1500, 'amor');
     muda(Math.random() < 0.55 ? 'ronrona' : 'pula', agora);
+    pararLoop();
+    passo(agora);
   });
 
   // Toque longo no celular = carinho
@@ -1231,30 +1344,54 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     { passive: true }
   );
 
+  const ESTADOS_ESTATICOS = new Set(['senta', 'dorme', 'lambe', 'estica', 'mia', 'ronrona', 'ourica', 'patinha']);
+  let timerResizeAlaska = 0;
   window.addEventListener(
     'resize',
     () => {
       if (!ligada || !telaAtiva) return;
-      if (calmo) {
-        posicionarCalma();
-        return;
-      }
-      if (sup && !aindaCabe(sup)) {
-        sup = null;
-      }
-      const [a, b] = faixa(sup);
-      x = clamp(x, a, b);
-      if (sup) ox = x - sup.getBoundingClientRect().left;
-      ultimoPx = NaN;
-      desenha(chaoDe(sup) - y);
+      if (timerResizeAlaska) clearTimeout(timerResizeAlaska);
+      timerResizeAlaska = setTimeout(() => {
+        atualizarCacheViewport();
+        if (calmo) {
+          posicionarCalma();
+          return;
+        }
+        if (sup && !aindaCabe(sup)) {
+          sup = null;
+          cacheSupRect = null;
+        }
+        const [a, b] = faixa(sup);
+        x = clamp(x, a, b);
+        if (sup && cacheSupRect) ox = x - cacheSupRect.left;
+        ultimoPx = NaN;
+        desenha(chaoDe(sup) - y);
+      }, 120);
     },
     { passive: true }
   );
+
+  const agendarProximo = (agora) => {
+    if (!ligada || !telaAtiva || document.hidden || calmo) return;
+    if (ESTADOS_ESTATICOS.has(estado)) {
+      const espera = estado === 'dorme' ? Math.max(250, Math.min(2000, fim - agora)) : 160;
+      idleTimerId = window.setTimeout(() => {
+        idleTimerId = 0;
+        passo(performance.now());
+      }, espera);
+    } else {
+      rafId = window.requestAnimationFrame(passo);
+    }
+  };
 
   let antes = performance.now();
 
   const passo = (agora) => {
     rafId = 0;
+    if (idleTimerId) {
+      clearTimeout(idleTimerId);
+      idleTimerId = 0;
+    }
     if (!ligada || !telaAtiva || document.hidden || calmo) return;
 
     const dt = Math.min(64, Math.max(0, agora - antes)) / 1000;
@@ -1267,7 +1404,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       const T = duracao / 1000;
       const ts = Math.min(t / 1000, T);
       const k = ts / T;
-      const tx = (destino ? destino.getBoundingClientRect().left : 0) + dox;
+      const tx = destinoRectLeft + dox;
       const ty = chaoDe(destino);
       const g = gravidade();
       const vy = (ty - sy - 0.5 * g * T * T) / T;
@@ -1281,15 +1418,16 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       x = px;
       if (k >= 1) {
         sup = destino;
+        atualizarCacheSup();
         x = tx;
-        ox = destino ? x - destino.getBoundingClientRect().left : 0;
+        ox = destino && cacheSupRect ? x - cacheSupRect.left : 0;
         muda('aterra', agora);
         desenha(chaoDe(sup));
       } else {
         desenha(py);
       }
       if (!balao.hidden && agora > balaoAte) esconderBalao();
-      rafId = window.requestAnimationFrame(passo);
+      agendarProximo(agora);
       return;
     }
 
@@ -1297,13 +1435,13 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     if (sup) {
       if (!aindaCabe(sup)) {
         sup = null;
+        cacheSupRect = null;
         const [a, b] = faixaChao();
         x = clamp(x, a, b);
         muda('aterra', agora);
-      } else {
-        const r = sup.getBoundingClientRect();
+      } else if (cacheSupRect) {
         const [a, b] = faixa(sup);
-        x = clamp(r.left + ox, a, b);
+        x = clamp(cacheSupRect.left + ox, a, b);
       }
     } else {
       const [a, b] = faixaChao();
@@ -1439,7 +1577,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       }
     }
 
-    if (sup) ox = x - sup.getBoundingClientRect().left;
+    if (sup && cacheSupRect) ox = x - cacheSupRect.left;
     if (agora >= fim) {
       y = 0;
       if (estado === 'dorme') {
@@ -1452,13 +1590,17 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
 
     if (!balao.hidden && agora > balaoAte) esconderBalao();
     desenha(chaoDe(sup) - y);
-    rafId = window.requestAnimationFrame(passo);
+    agendarProximo(agora);
   };
 
   const pararLoop = () => {
     if (rafId) {
       window.cancelAnimationFrame(rafId);
       rafId = 0;
+    }
+    if (idleTimerId) {
+      clearTimeout(idleTimerId);
+      idleTimerId = 0;
     }
   };
 
@@ -1481,15 +1623,17 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       return;
     }
     raiz.hidden = false;
+    atualizarCacheViewport();
     if (calmo) {
       posicionarCalma();
       return;
     }
+    garantirQuadros();
     if (document.hidden) return;
     antes = performance.now();
     ultimoPx = NaN;
     desenha(chaoDe(sup) - y);
-    rafId = window.requestAnimationFrame(passo);
+    agendarProximo(antes);
   };
 
   const atualizarBotao = () => {

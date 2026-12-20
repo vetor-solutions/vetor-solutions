@@ -86,16 +86,21 @@ import { VERSAO_SITES, CONFERIDO_EM } from '../../lib/workstation/meus-sites.mjs
       const token = lerToken();
       if (!token) return false;
       const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
       try {
         const r = await fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ acao: 'agenda', token, de: hoje, ate: hoje }),
+          signal: ctrl ? ctrl.signal : undefined,
         });
         const j = await r.json();
         return Boolean(j && j.ok);
       } catch {
         return false;
+      } finally {
+        if (tid) clearTimeout(tid);
       }
     }
 

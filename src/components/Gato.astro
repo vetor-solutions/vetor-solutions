@@ -760,7 +760,7 @@ const RACAO2 = ['..G.GG..', '........'];
 
 const cores: Record<string, string> = { ...CORES_GATO, R: '#DB3833', E: '#A82622', G: '#5C5C5C', P: '#EDEDED' };
 const svg = (rows: string[]) => {
-  let s = '';
+  const porCor = new Map<string, string[]>();
   rows.forEach((row, y) => {
     let x = 0;
     while (x < row.length) {
@@ -768,10 +768,16 @@ const svg = (rows: string[]) => {
       if (!cores[c]) { x++; continue; }
       let w = 1;
       while (row[x + w] === c) w++;
-      s += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${cores[c]}"/>`;
+      const fill = cores[c];
+      const seg = `M${x} ${y}h${w}v1h-${w}z`;
+      const lista = porCor.get(fill);
+      if (lista) lista.push(seg);
+      else porCor.set(fill, [seg]);
       x += w;
     }
   });
+  let s = '';
+  for (const [fill, segs] of porCor) s += `<path d="${segs.join('')}" fill="${fill}"/>`;
   return s;
 };
 const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
@@ -946,7 +952,14 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
   const raiz = document.querySelector<HTMLElement>('[data-gato]');
   const cena = document.querySelector<HTMLElement>('[data-cena]');
-  if (raiz && cena) iniciar(raiz, cena);
+  if (raiz && cena) {
+    const start = () => iniciar(raiz, cena);
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(start, { timeout: 1200 });
+    } else {
+      setTimeout(start, 600);
+    }
+  }
 
   type Prop = {
     tipo: string;
@@ -983,21 +996,31 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     el.querySelectorAll<SVGElement>('[data-q]').forEach((q) => quadros.set(q.dataset.q!, q));
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Cada visita, um gato: a pelagem é sorteada ao abrir o site e fica a mesma ao trocar de página.
+    // Cada visita, um gato: a pelagem é sorteada ao abrir o site e repintada sob demanda por quadro.
     // Para ver uma específica: ?gato=preto, laranja, alaska, frajola ou siames.
     const pelagem = escolhePelagem();
-    if (pelagem !== 'preto') {
-      const letra = Object.fromEntries(Object.entries(CORES_GATO).map(([l, cor]) => [cor.toLowerCase(), l]));
-      quadros.forEach((q) => {
-        const grade = Array.from({ length: 20 }, () => Array<string>(32).fill('.'));
-        q.querySelectorAll('rect').forEach((r) => {
-          const l = letra[(r.getAttribute('fill') ?? '').toLowerCase()];
-          const rx = Number(r.getAttribute('x')), ry = Number(r.getAttribute('y')), rw = Number(r.getAttribute('width'));
-          if (l) for (let i = 0; i < rw; i++) grade[ry][rx + i] = l;
-        });
-        q.innerHTML = svgPintado(grade.map((g) => g.join('')), pelagem);
+    const letra = Object.fromEntries(Object.entries(CORES_GATO).map(([l, cor]) => [cor.toLowerCase(), l]));
+    const pintados = new Set<string>();
+    const pintarQuadro = (nome: string) => {
+      if (pelagem === 'preto' || pintados.has(nome)) return;
+      const q = quadros.get(nome);
+      if (!q) return;
+      pintados.add(nome);
+      const grade = Array.from({ length: 20 }, () => Array<string>(32).fill('.'));
+      q.querySelectorAll('path').forEach((p) => {
+        const l = letra[(p.getAttribute('fill') ?? '').toLowerCase()];
+        if (!l) return;
+        const d = p.getAttribute('d') ?? '';
+        const rx = /M(\d+) (\d+)h(\d+)v1/g;
+        let m: RegExpExecArray | null;
+        while ((m = rx.exec(d))) {
+          const x = Number(m[1]), y = Number(m[2]), w = Number(m[3]);
+          if (y >= 0 && y < 20) for (let i = 0; i < w; i++) if (x + i < 32) grade[y][x + i] = l;
+        }
       });
-    }
+      q.innerHTML = svgPintado(grade.map((g) => g.join('')), pelagem);
+    };
+    pintarQuadro('sentaA');
     el.style.setProperty('--gato-contorno', CONTORNO[pelagem]);
 
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -1026,6 +1049,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     let atual = '';
     const mostra = (nome: string) => {
       if (nome === atual) return;
+      pintarQuadro(nome);
       quadros.get(atual)?.setAttribute('hidden', '');
       quadros.get(nome)?.removeAttribute('hidden');
       atual = nome;

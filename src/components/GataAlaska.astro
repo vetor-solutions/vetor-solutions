@@ -5,12 +5,13 @@ import {
   PALETA_ALASKA,
   QUADROS_ALASKA,
   gerarCaminhosAlaska,
+  gerarContornoAlaska,
 } from '../lib/workstation/gata.mjs';
 
-const quadrosPintados = Object.entries(QUADROS_ALASKA).map(([nome, rows]) => ({
-  nome,
-  caminhos: gerarCaminhosAlaska(rows),
-}));
+// SSR pré-renderiza apenas o quadro inicial (leve e mantém olho azul no HTML);
+// os demais quadros são montados sob demanda após o login em gata.mjs.
+const caminhoInicial = gerarCaminhosAlaska(QUADROS_ALASKA.sentaA);
+const contornoInicial = gerarContornoAlaska(QUADROS_ALASKA.sentaA);
 ---
 
 <div
@@ -22,19 +23,17 @@ const quadrosPintados = Object.entries(QUADROS_ALASKA).map(([nome, rows]) => ({
 >
   <p class="alaska-balao" data-alaska-balao hidden></p>
   <div class="alaska-corpo" data-alaska-corpo>
-    {quadrosPintados.map(({ nome, caminhos }) => (
-      <svg
-        class="alaska-q"
-        data-q={nome}
-        viewBox={`0 0 ${LARGURA_ALASKA} ${ALTURA_ALASKA}`}
-        shape-rendering="crispEdges"
-        hidden={nome !== 'sentaA'}
-      >
-        {caminhos.map((c) => (
-          <path d={c.d} fill={c.fill} />
-        ))}
-      </svg>
-    ))}
+    <svg
+      class="alaska-q"
+      data-q="sentaA"
+      viewBox={`-1 -1 ${LARGURA_ALASKA + 2} ${ALTURA_ALASKA + 2}`}
+      shape-rendering="crispEdges"
+    >
+      {contornoInicial && <path d={contornoInicial} fill="var(--alaska-contorno)" />}
+      {caminhoInicial.map((c) => (
+        <path d={c.d} fill={c.fill} />
+      ))}
+    </svg>
   </div>
   <span class="alaska-hit" data-alaska-hit></span>
 </div>
@@ -80,11 +79,6 @@ const quadrosPintados = Object.entries(QUADROS_ALASKA).map(([nome, rows]) => ({
     position: absolute;
     inset: 0;
     pointer-events: none;
-    filter:
-      drop-shadow(1px 0 0 var(--alaska-contorno))
-      drop-shadow(-1px 0 0 var(--alaska-contorno))
-      drop-shadow(0 1px 0 var(--alaska-contorno))
-      drop-shadow(0 -1px 0 var(--alaska-contorno));
   }
 
   .alaska-corpo.vira {

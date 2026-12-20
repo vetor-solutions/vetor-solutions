@@ -129,9 +129,9 @@ export function pinta(rows: string[], pel: Pelagem): (string | null)[][] {
   }));
 }
 
-/** Monta os retângulos do SVG, juntando pixels vizinhos da mesma cor. */
+/** Monta os caminhos SVG do gato agrupando pixels por cor (mínimo de nós DOM). */
 export function svgPintado(rows: string[], pel: Pelagem): string {
-  let s = '';
+  const porCor = new Map<string, string[]>();
   pinta(rows, pel).forEach((linha, y) => {
     let x = 0;
     while (x < linha.length) {
@@ -139,9 +139,16 @@ export function svgPintado(rows: string[], pel: Pelagem): string {
       if (!cor) { x++; continue; }
       let w = 1;
       while (linha[x + w] === cor) w++;
-      s += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${cor}"/>`;
+      const seg = `M${x} ${y}h${w}v1h-${w}z`;
+      const lista = porCor.get(cor);
+      if (lista) lista.push(seg);
+      else porCor.set(cor, [seg]);
       x += w;
     }
   });
+  let s = '';
+  for (const [fill, segs] of porCor) {
+    s += `<path d="${segs.join('')}" fill="${fill}"/>`;
+  }
   return s;
 }

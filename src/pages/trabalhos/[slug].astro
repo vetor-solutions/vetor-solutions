@@ -62,7 +62,7 @@ const schema = [
           <span class="work__in">
             {p.video ? (
               <video class="case__video" src={p.video} poster={p.video.replace('.mp4', '-poster.jpg')} autoplay muted loop playsinline preload="metadata" width="600" height="750" aria-label={`Demonstração: ${p.alt || p.titulo}`} />
-            ) : p.imagem ? <img src={portfolioImg(p.imagem).src} srcset={portfolioImg(p.imagem).srcset} sizes="(max-width: 760px) 92vw, 50vw" alt={p.alt || p.titulo} width="1200" height="1500" /> : <PixelArt nome={p.arte} />}
+            ) : p.imagem ? <img src={portfolioImg(p.imagem).src} srcset={portfolioImg(p.imagem).srcset} sizes="(max-width: 760px) 92vw, 50vw" alt={p.alt || p.titulo} width="1200" height="1500" fetchpriority="high" decoding="async" /> : <PixelArt nome={p.arte} />}
           </span>
           {ehDemo && <p class="work__demo">Demonstração · Vetor</p>}
         </div>
@@ -90,7 +90,7 @@ const schema = [
             {p.telas.map((t, n) => (
               <figure class="tela" data-reveal style={`--r:${n % 2}`}>
                 <a href={t.src} target="_blank" rel="noopener" aria-label={`Abrir em tamanho real: ${t.alt}`}>
-                  <img src={t.src} alt={t.alt} width="1536" height="864" loading="lazy" decoding="async" />
+                  <img src={t.src} alt={t.alt} width="800" height="450" loading="lazy" decoding="async" />
                 </a>
                 {t.legenda && <figcaption>{t.legenda}</figcaption>}
               </figure>

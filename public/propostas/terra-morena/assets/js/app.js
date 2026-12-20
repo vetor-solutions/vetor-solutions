@@ -137,7 +137,10 @@
   var P = {};
 
   var T = D.textos;
-  function img(src, alt, extra) { return '<img src="assets/img/' + src + '" alt="' + esc(alt) + '" loading="lazy"' + (extra || '') + '>'; }
+  var DIMS = {'atrio':[960,1201],'cinema':[960,600],'fachada':[960,540],'obra':[960,600],'praca-alimentacao':[960,600],'oficial/oficial-cinema':[650,512],'oficial/oficial-esquina':[581,624],'oficial/oficial-fachada':[866,798],'oficial/oficial-frente':[960,293],'oficial/oficial-lateral':[581,624],'oficial/oficial-office-hall':[960,606],'oficial/oficial-office-lounge':[960,620],'oficial/oficial-office-predio':[550,357],'oficial/oficial-office-recepcao':[960,620],'oficial/oficial-terraco':[960,735],'oficial/oficial-tour':[960,491]};
+  /* width/height reservam o espaço (evita salto de layout); o CSS continua mandando no tamanho */
+  function wh(src) { var k = String(src).replace(/^.*assets\/img\//, '').replace(/\.webp$/, ''), d = DIMS[k]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ''; }
+  function img(src, alt, extra) { return '<img src="assets/img/' + src + '" alt="' + esc(alt) + '"' + wh(src) + ' loading="lazy"' + (extra || '') + '>'; }
   function zapLink(c, msg) { return 'https://wa.me/' + c.zap + '?text=' + encodeURIComponent(msg || 'Olá! Vi o site do Shopping Terra Morena e quero saber mais.'); }
 
   P.inicio = function () {
@@ -147,7 +150,7 @@
     var faixaHtml = faixa.concat(faixa).map(function (t) { return '<span>' + t + '</span>'; }).join('');
     return '' +
     '<section class="hero hero--split" aria-label="Apresentação">' +
-      '<div class="hero-midia"><img src="assets/img/oficial/oficial-fachada.jpg" alt="Perspectiva do projeto: fachada do Shopping Terra Morena com palmeiras e o letreiro na entrada" fetchpriority="high"><span class="credito">Perspectiva do projeto</span></div>' +
+      '<div class="hero-midia"><img src="assets/img/oficial/oficial-fachada.webp" alt="Perspectiva do projeto: fachada do Shopping Terra Morena com palmeiras e o letreiro na entrada" width="866" height="798" fetchpriority="high"><span class="credito">Perspectiva do projeto</span></div>' +
       '<div class="hero-texto"><div class="hero-texto-in">' +
         '<p class="hero-sobre"><span class="pino"></span>Av. Rei Pelé, 1117 · Três Corações</p>' +
         linhas(['Um novo centro', 'para <span class="it">Três Corações</span>.'], 'h1', 't-xxl') +
@@ -176,7 +179,7 @@
     '<section class="sec sec--areia" aria-labelledby="t-local"><div class="wrap">' +
       '<div class="sec-topo"><div><span class="rotulo"><span class="num-sec">02</span>Fácil acesso!</span><div style="height:18px"></div>' + linhas([esc(T.localTitulo).replace('privilegiada', '<span class="it">privilegiada</span>')], 'h2', 't-l') + '</div>' +
       '<p class="lead reveal">' + esc(T.local) + '</p></div>' +
-      '<figure class="cortina panorama"><img src="assets/img/oficial/oficial-frente.jpg" alt="Perspectiva do projeto: frente do Shopping Terra Morena à noite, vista da avenida" loading="lazy"></figure>' +
+      '<figure class="cortina panorama"><img src="assets/img/oficial/oficial-frente.webp" alt="Perspectiva do projeto: frente do Shopping Terra Morena à noite, vista da avenida" width="960" height="293" loading="lazy"></figure>' +
       '<div class="diferenciais">' + T.diferenciais.map(function (d, i) { return '<div class="diferencial reveal"><span class="num-sec">0' + (i + 1) + '</span><b>' + esc(d.titulo) + '</b><p>' + esc(d.texto) + '</p></div>'; }).join('') + '</div>' +
     '</div></section>' +
 
@@ -192,7 +195,7 @@
     '<section class="sec sec--escura" aria-labelledby="t-cine"><div class="wrap cine-teaser">' +
       '<div><img class="cine-logo reveal" src="assets/img/marca/cinema-claro.svg" alt="Terra Morena Cinema" loading="lazy"><span class="rotulo rotulo--claro"><span class="num-sec">04</span>Cinema e cine-teatro</span><div style="height:22px"></div>' + linhas(['Diversão para', 'toda a <span class="it">família</span>'], 'h2', 't-xl') +
       '<p class="lead reveal" style="margin:28px 0 32px">' + esc(T.cinema) + '</p><a class="btn btn--ocre" href="#/cinema">Ver como fica a programação ' + I.seta + '</a></div>' +
-      '<div class="cine-visual reveal"><figure class="cortina">' + img('oficial/oficial-cinema.jpg', 'Identidade do Terra Morena Cinema: balde de pipoca nas poltronas vermelhas') + '</figure>' +
+      '<div class="cine-visual reveal"><figure class="cortina">' + img('oficial/oficial-cinema.webp', 'Identidade do Terra Morena Cinema: balde de pipoca nas poltronas vermelhas') + '</figure>' +
         '<div class="cartazes">' + D.filmes.slice(0, 3).map(cartaz).join('') + '</div></div>' +
     '</div></section>' +
 
@@ -228,10 +231,10 @@
         linhas(['Bem-estar para você', 'e seus <span class="it">clientes</span>'], naHome ? 'h2' : 'h1', 't-xl') + '</div>' +
         '<div><p class="lead reveal">' + esc(T.office) + '</p><ul class="lista-check reveal">' + T.officeItens.map(function (t, i) { return '<li><b>0' + (i + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('') + '</ul></div></div>' +
       '<div class="office-galeria">' +
-        '<figure class="cortina office-g1">' + img('oficial/oficial-office-recepcao.jpg', 'Perspectiva do projeto: recepção do Terra Morena Office') + '</figure>' +
-        '<figure class="cortina office-g2">' + img('oficial/oficial-office-predio.jpg', 'Perspectiva do projeto: fachada envidraçada do Office') + '</figure>' +
-        '<figure class="cortina office-g3">' + img('oficial/oficial-office-hall.jpg', 'Perspectiva do projeto: hall de entrada do Office') + '</figure>' +
-        (naHome ? '' : '<figure class="cortina office-g4">' + img('oficial/oficial-office-lounge.jpg', 'Perspectiva do projeto: área de espera do Office') + '</figure>') +
+        '<figure class="cortina office-g1">' + img('oficial/oficial-office-recepcao.webp', 'Perspectiva do projeto: recepção do Terra Morena Office') + '</figure>' +
+        '<figure class="cortina office-g2">' + img('oficial/oficial-office-predio.webp', 'Perspectiva do projeto: fachada envidraçada do Office') + '</figure>' +
+        '<figure class="cortina office-g3">' + img('oficial/oficial-office-hall.webp', 'Perspectiva do projeto: hall de entrada do Office') + '</figure>' +
+        (naHome ? '' : '<figure class="cortina office-g4">' + img('oficial/oficial-office-lounge.webp', 'Perspectiva do projeto: área de espera do Office') + '</figure>') +
       '</div>' +
       '<div class="diferenciais diferenciais--3">' + T.officeDestaques.map(function (d) { return '<div class="diferencial reveal"><b>' + esc(d.titulo) + '</b><p>' + esc(d.texto) + '</p></div>'; }).join('') + '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px">' + (naHome ? '<a class="btn" href="#/office">Conheça o Office ' + I.seta + '</a>' : '') + '<a class="btn btn--contorno" href="#/corretores">Fale com os corretores</a></div>' +
@@ -258,10 +261,10 @@
       '<p class="lead reveal">Da chegada pela Av. Rei Pelé até a recepção do Office: um passeio pelas perspectivas do projeto, cena a cena.</p></div>' +
       '<div class="tour reveal" id="tour" role="region" aria-roledescription="carrossel" aria-label="Tour pelo projeto">' +
         CENAS.map(function (c, i) {
-          var src = 'assets/img/oficial/oficial-' + c[0] + '.jpg';
+          var src = 'assets/img/oficial/oficial-' + c[0] + '.webp';
           return '<figure class="tour-cena' + (i === 0 ? ' is-ativa' : '') + '" aria-hidden="' + (i !== 0) + '">' +
             '<div class="tour-fundo" style="background-image:url(' + src + ')"></div>' +
-            '<img src="' + src + '" alt="' + esc(c[1]) + ': perspectiva do projeto"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
+            '<img src="' + src + '" alt="' + esc(c[1]) + ': perspectiva do projeto"' + wh(src) + ' loading="lazy">' +
             '<figcaption><span class="tour-n">' + String(i + 1).padStart(2, '0') + ' / ' + CENAS.length + '</span><strong>' + esc(c[1]) + '</strong>' + esc(c[2]) + '</figcaption></figure>';
         }).join('') +
         '<button class="tour-seta tour-seta--ant" type="button" data-tour-ant aria-label="Cena anterior">' + I.seta + '</button>' +
@@ -300,7 +303,7 @@
         '<p class="lead reveal" style="margin-top:26px">' + concl + ' de ' + D.obra.length + ' etapas concluídas. Na versão final, fotos novas do canteiro todo mês.</p>' +
         '<div class="reveal" style="margin-top:34px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="rotulo rotulo--claro">Avanço físico (ilustrativo)</span><b style="font:300 44px/1 var(--display)" data-contar="' + D.obraPercentual + '" data-sufixo="%">0%</b></div>' +
         '<div class="barra-obra"><i data-largura="' + D.obraPercentual + '"></i></div></div>' +
-        '<figure class="cortina" style="margin:34px 0 0;position:relative"><img src="assets/img/oficial/oficial-lateral.jpg" alt="Perspectiva do projeto: entrada lateral iluminada" loading="lazy"></figure>' +
+        '<figure class="cortina" style="margin:34px 0 0;position:relative"><img src="assets/img/oficial/oficial-lateral.webp" alt="Perspectiva do projeto: entrada lateral iluminada" width="581" height="624" loading="lazy"></figure>' +
       '</div>' +
       '<div><ol class="etapas">' + D.obra.map(function (e) {
         var st = { concluida: 'Concluída', andamento: 'Em andamento', prevista: 'Prevista' }[e.status];
@@ -341,7 +344,7 @@
         ? topoPagina('02', 'Gastronomia', ['Sabor de Minas,', 'mesa do <span class="it">mundo</span>.'], 'Do café coado com pão de queijo ao grelhado na parrilla: ' + base.length + ' operações entre a praça de alimentação e o café do térreo.')
         : topoPagina('01', 'Guia de lojas', ['Tudo o que', 'você <span class="it">procura</span>.'], esc(T.shopping))) +
       '<p class="nota-demo reveal">Prévia do guia: nomes de lojas ilustrativos, para mostrar busca, filtros e fichas funcionando.</p>' +
-      (modoGastro ? '<figure class="cortina" style="margin:0 0 48px;aspect-ratio:21/9;position:relative"><img src="assets/img/praca-alimentacao.jpg" alt="Imagem ilustrativa de uma área de alimentação" style="width:100%;height:100%;object-fit:cover"><span class="ilustrativa">Imagem ilustrativa</span></figure>' : '') +
+      (modoGastro ? '<figure class="cortina" style="margin:0 0 48px;aspect-ratio:21/9;position:relative"><img src="assets/img/praca-alimentacao.webp" alt="Imagem ilustrativa de uma área de alimentação" width="960" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="ilustrativa">Imagem ilustrativa</span></figure>' : '') +
       '<div class="ferramentas"><div class="busca"><label class="sr-only" for="busca">Buscar loja</label>' + I.busca.replace('<svg', '<svg aria-hidden="true"') + '<input id="busca" type="search" placeholder="' + (modoGastro ? 'Buscar restaurante ou prato' : 'Buscar loja, marca ou serviço') + '" autocomplete="off"></div>' +
       (cats.length ? '<div class="filtros" role="group" aria-label="Filtrar por segmento"><button class="filtro" data-cat="" aria-pressed="true">Todas <span class="qt">' + base.length + '</span></button>' +
         cats.map(function (c) { var n = base.filter(function (l) { return l.cat === c.id; }).length; return '<button class="filtro" data-cat="' + c.id + '" aria-pressed="false">' + c.nome + ' <span class="qt">' + n + '</span></button>'; }).join('') + '</div>' :
@@ -528,7 +531,7 @@
     return '<div style="padding-top:var(--header-h);background:var(--marrom-prof)"></div>' + blocoObra(false) +
       '<section class="sec"><div class="wrap"><div class="sec-topo"><div><span class="rotulo"><span class="num-sec">02</span>Fácil acesso!</span><div style="height:16px"></div>' + linhas(['Localização', '<span class="it">privilegiada</span>'], 'h2', 't-l') + '</div>' +
       '<p class="lead reveal">' + esc(T.local) + '</p></div>' +
-      '<div class="obra-fotos"><figure class="cortina">' + img('oficial/oficial-esquina.jpg', 'Perspectiva do projeto: esquina com fachada em ripas e jardim') + '</figure><figure class="cortina">' + img('oficial/oficial-terraco.jpg', 'Perspectiva do projeto: terraço com mesas') + '</figure></div>' +
+      '<div class="obra-fotos"><figure class="cortina">' + img('oficial/oficial-esquina.webp', 'Perspectiva do projeto: esquina com fachada em ripas e jardim') + '</figure><figure class="cortina">' + img('oficial/oficial-terraco.webp', 'Perspectiva do projeto: terraço com mesas') + '</figure></div>' +
       '<div class="mapa-embed reveal" style="aspect-ratio:21/9;margin-top:18px"><iframe title="Localização da obra" loading="lazy" src="https://maps.google.com/maps?q=' + encodeURIComponent('Av. Rei Pelé, 1117, Três Corações, MG') + '&z=14&output=embed"></iframe></div></div></section>' + blocoTour() + blocoCtas();
   };
 

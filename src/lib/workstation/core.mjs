@@ -64,29 +64,43 @@ export function parseChaveData(chave) {
   return { ano, mes, dia };
 }
 
-/** Extrai componentes de data/hora de um Date ou ISO no fuso especificado. */
+const fmtPartesCache = new Map();
+const partesCache = new Map();
+
+function obterFmtPartes(fuso) {
+  if (fuso === FUSO) return fmtPartesPadrao;
+  let fmt = fmtPartesCache.get(fuso);
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: fuso,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    });
+    fmtPartesCache.set(fuso, fmt);
+  }
+  return fmt;
+}
+
+/** Extrai componentes de data/hora de um Date ou ISO no fuso especificado (com cache). */
 export function partesNoFuso(data, fuso = FUSO) {
   const d = data instanceof Date ? data : new Date(data);
-  if (Number.isNaN(d.getTime())) return null;
-  const fmt =
-    fuso === FUSO
-      ? fmtPartesPadrao
-      : new Intl.DateTimeFormat('en-CA', {
-          timeZone: fuso,
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hourCycle: 'h23',
-        });
+  const ts = d.getTime();
+  if (Number.isNaN(ts)) return null;
+  const cacheKey = `${fuso}|${ts}`;
+  const hit = partesCache.get(cacheKey);
+  if (hit) return hit;
+  const fmt = obterFmtPartes(fuso);
   const map = {};
   for (const parte of fmt.formatToParts(d)) {
     if (parte.type !== 'literal') map[parte.type] = Number(parte.value);
   }
   const hora = map.hour === 24 ? 0 : map.hour;
-  return {
+  const res = {
     ano: map.year,
     mes: map.month,
     dia: map.day,
@@ -95,6 +109,9 @@ export function partesNoFuso(data, fuso = FUSO) {
     segundo: map.second,
     chave: chaveData(map.year, map.month, map.day),
   };
+  if (partesCache.size > 800) partesCache.clear();
+  partesCache.set(cacheKey, res);
+  return res;
 }
 
 /** Retorna a chave YYYY-MM-DD correspondente a "agora" no fuso de São Paulo. */

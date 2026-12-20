@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Menu de Mesa">
@@ -15,7 +16,8 @@
 <meta name="claude:search" content="Menu digital de casamento para celular, com os nomes do casal, data e o cardápio da festa, no estilo escolhido no catálogo do buffet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE  o próprio menu do casamento, sem interface em volta
    IDEA   o menu de papel da mesa, aberto na tela do convidado
@@ -358,7 +360,7 @@ function monoHTML(s){return `${esc(ini(s.a))}<i>&amp;</i>${esc(ini(s.b))}`;}
 
 /* Jardim: folhagem em arco sobre o painel */
 function garland(cls){
-  return `<div class="ramo g1 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-a-natural.webp" alt=""></div><div class="ramo g2 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-b-natural.webp" alt=""></div>`;
+  return `<div class="ramo g1 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-a-natural.webp" alt="" width="760" height="427" decoding="async"></div><div class="ramo g2 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-b-natural.webp" alt="" width="760" height="446" decoding="async"></div>`;
 }
 /* Minimalista: ramo em traço contínuo, só contorno */
 function lineArt(color, cls){
