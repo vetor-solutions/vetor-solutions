@@ -26,7 +26,7 @@ function renderFeatured() {
       </div>
       <div class="p-5 flex items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] text-cinzaQuente block">250 g</span>
+          <span class="text-[11px] text-cinzaQuente block">${cafe.peso || '250 g'}</span>
           <span class="font-display text-xl font-semibold text-espresso">${formatBRL(cafe.preco)}</span>
         </div>
         <span class="flex items-center gap-2">

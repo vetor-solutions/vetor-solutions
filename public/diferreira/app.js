@@ -20,7 +20,7 @@ const CONFIG = {
       youtubePlaylistUrl: 'https://music.youtube.com/search?q=cafe+calm+instrumental',
     };
 
-    // Catálogo real da loja (Vinha Lab, 12/2026). Preços por pacote de 250 g.
+    // Catálogo real da loja (Vinha Lab, 12/2026). Preço e peso por pacote (campo peso; padrão 250 g).
     const PRODUTOS = [
       {
         id: 'frescor-abacaxi',
@@ -102,6 +102,7 @@ const CONFIG = {
       },
       {
         id: 'premium-gourmet',
+        peso: '500 g',
         nome: 'Café Premium Gourmet',
         categoria: 'Gourmet',
         preco: 44.9,
@@ -115,6 +116,7 @@ const CONFIG = {
       },
       {
         id: 'tradicional',
+        peso: '500 g',
         nome: 'Café Tradicional',
         categoria: 'Tradicional',
         preco: 34.9,
@@ -148,6 +150,7 @@ const CONFIG = {
         perfil: p.perfil || { docura: 3, acidez: 3, corpo: 3 },
         descricao: txt(p.descricao),
         permiteMoagem: p.permiteMoagem !== false,
+        peso: /^\d{1,4}(,\d{1,2})? (g|kg)$/.test(String(p.peso || '')) ? String(p.peso) : '250 g',
       };
     }
     function aplicaProdutos(lista) {
@@ -156,6 +159,7 @@ const CONFIG = {
       PRODUTOS.splice(0, PRODUTOS.length, ...ok);
       return true;
     }
+    function pesoDeItem(item) { const c = PRODUTOS.find((p) => p.id === item.cafeId); return (c && c.peso) || item.peso || '250 g'; }
     aplicaProdutos(PRODUTOS.slice());
     try {
       const guardado = JSON.parse(localStorage.getItem(CACHE_PRODUTOS) || 'null');
@@ -376,7 +380,7 @@ function renderCatalogFilters() {
 
               <div class="flex items-center justify-between gap-3 pt-1">
                 <div>
-                  <span class="text-[11px] text-cinzaQuente block">250 g</span>
+                  <span class="text-[11px] text-cinzaQuente block">${cafe.peso || '250 g'}</span>
                   <span class="font-display text-xl font-semibold text-espresso">${formatBRL(cafe.preco)}</span>
                 </div>
                 <button type="button" data-add="${cafe.id}" class="add-cart-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-caramelo hover:bg-carameloEscuro btnv btnv--caramelo text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] shadow-xs">
@@ -454,7 +458,7 @@ function renderCatalogFilters() {
           key,
           cafeId: cafe.id,
           nome: cafe.nome,
-          peso: '250 g',
+          peso: cafe.peso || '250 g',
           moagem: sel.moagem,
           preco: cafe.preco,
           qty: 1,
@@ -730,7 +734,7 @@ function renderCatalogFilters() {
             <div class="cart-item__topo">
               <div class="min-w-0">
                 <p class="cart-item__nome">${item.nome}</p>
-                <p class="cart-item__peso">${item.peso} · <b>${formatBRL(item.preco * item.qty)}</b></p>
+                <p class="cart-item__peso">${pesoDeItem(item)} · <b>${formatBRL(item.preco * item.qty)}</b></p>
               </div>
               <div class="cart-item__qtd">
                 <button type="button" data-dec="${idx}" class="cart-dec" aria-label="Diminuir">−</button>
@@ -787,7 +791,7 @@ function renderCatalogFilters() {
       const linhas = [
         `Olá! Vim pelo site do *${CONFIG.marca}* e gostaria de fazer um pedido:`,
         '',
-        ...state.cart.map((i) => `• ${i.qty}x ${i.nome} (${i.peso} | ${i.moagem === 'Grãos inteiros' ? '*GRÃOS INTEIROS, sem moer*' : 'Moagem: ' + i.moagem.replace('Moído · ', 'moído para ')}) — ${formatBRL(i.preco * i.qty)}`),
+        ...state.cart.map((i) => `• ${i.qty}x ${i.nome} (${pesoDeItem(i)} | ${i.moagem === 'Grãos inteiros' ? '*GRÃOS INTEIROS, sem moer*' : 'Moagem: ' + i.moagem.replace('Moído · ', 'moído para ')}) — ${formatBRL(i.preco * i.qty)}`),
         '',
       ];
       if (state.cupom) {
@@ -1059,7 +1063,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v4.2';
+    const VERSAO = 'v4.3';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)

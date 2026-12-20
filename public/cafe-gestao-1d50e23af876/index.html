@@ -265,6 +265,9 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     <input id="fNome" type="text" maxlength="80" required />
     <label for="fPreco">Valor (R$)</label>
     <input id="fPreco" type="text" inputmode="decimal" placeholder="44,90" required />
+    <label for="fPeso">Peso do pacote</label>
+    <input id="fPeso" type="text" list="pesos" maxlength="10" placeholder="250 g" />
+    <datalist id="pesos"><option value="250 g"></option><option value="500 g"></option><option value="1 kg"></option></datalist>
     <label for="fCat">Categoria</label>
     <input id="fCat" type="text" list="cats" maxlength="40" placeholder="Especiais" />
     <datalist id="cats"></datalist>
@@ -392,7 +395,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.6</span>
+<span class="versao" aria-hidden="true">painel 1.7</span>
 
 <script>
 (function () {
@@ -426,7 +429,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   function erroTxt(j) {
     var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
-      preco: 'Digite um valor válido, como 44,90.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
+      preco: 'Digite um valor válido, como 44,90.', peso: 'Digite o peso do pacote, como 250 g, 500 g ou 1 kg.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
       ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.',
       titulo: 'Digite o título.', data: 'Data inválida. Escolha pelo calendário.', link: 'Link inválido. Comece com https://', desconto: 'Desconto inválido. Use de 0 a 50.', qtdmax: 'Máximo de pacotes inválido. Use de 1 a 20.', codigo: 'Código inválido. Use de 3 a 20 letras ou números, sem espaço nem acento.', pct: 'Desconto inválido. Digite um número de 1 a 99.', existe: 'Já existe um cupom com esse código. Edite o que já existe.', nao_achou: 'Não achei esse cupom. Atualize a página.' };
     return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
@@ -501,7 +504,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     $('lista').innerHTML = produtos.map(function (p, i) {
       return '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
         '<img loading="lazy" decoding="async" src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
-        '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + '</div></div>' +
+        '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + ' · ' + esc(p.peso || '250 g') + '</div></div>' +
         '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (p.ativo ? ' checked' : '') + ' /> <span>' + (p.ativo ? 'No site' : 'Desligado') + '</span></label>' +
         '<button class="mini" type="button" data-a="editar">Editar</button>' +
         '<div class="ordem"><button type="button" data-a="sobe" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" data-a="desce" aria-label="Descer"' + (i === produtos.length - 1 ? ' disabled' : '') + '>▼</button></div></div></li>';
@@ -536,7 +539,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   function abre(p) {
     editando = p || null; fotoNova = null;
     $('tProd').textContent = p ? 'Editar produto' : 'Novo produto';
-    $('fNome').value = p ? p.nome : ''; $('fPreco').value = p ? String(p.preco).replace('.', ',') : '';
+    $('fNome').value = p ? p.nome : ''; $('fPreco').value = p ? String(p.preco).replace('.', ',') : ''; $('fPeso').value = p ? (p.peso || '250 g') : '250 g';
     $('fCat').value = p ? p.categoria : 'Especiais'; $('fDesc').value = p ? p.descricao : ''; $('fAtivo').checked = p ? p.ativo : true;
     $('prevFoto').src = p ? srcFoto(p.foto) : ''; $('arqFoto').value = ''; msg('msgProd', '');
     $('btSalva').disabled = false; $('dlgProd').showModal();
@@ -581,13 +584,15 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     var nome = $('fNome').value.trim(), preco = $('fPreco').value.trim().replace(/[^\d,.]/g, '').replace(',', '.');
     if (!nome) return msg('msgProd', erroTxt({ erro: 'nome' }), 'erro');
     if (!(parseFloat(preco) > 0)) return msg('msgProd', erroTxt({ erro: 'preco' }), 'erro');
+    var peso = $('fPeso').value.trim();
+    if (peso && !/^\d{1,4}([.,]\d{1,2})?\s*(g|kg)?$/i.test(peso)) return msg('msgProd', erroTxt({ erro: 'peso' }), 'erro');
     $('btSalva').disabled = true; msg('msgProd', 'Salvando…');
     var enviaFoto = fotoNova
       ? autenticada({ acao: 'df.foto', nome: nome, tipo: 'image/jpeg', base64: fotoNova.base64 })
       : Promise.resolve({ ok: true, url: editando ? editando.foto : '' });
     enviaFoto.then(function (f) {
       if (!f.ok) { $('btSalva').disabled = false; return msg('msgProd', erroTxt(f), 'erro'); }
-      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked } })
+      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), peso: peso, descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked } })
         .then(function (j) {
           $('btSalva').disabled = false;
           if (!j.ok) return msg('msgProd', erroTxt(j), 'erro');

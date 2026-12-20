@@ -26,7 +26,7 @@
         '<h3 class="shw__nm">' + c.nome + '</h3>' +
         '<div class="shw__nt">' + c.notas.map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</div>' +
         '<p class="shw__ds">' + c.descricao + '</p>' +
-        '<p class="shw__pr"><small>250 g</small>' + formatBRL(c.preco) + '</p>' +
+        '<p class="shw__pr"><small>' + (c.peso || '250 g') + '</small>' + formatBRL(c.preco) + '</p>' +
         '<div class="shw__ac"><button type="button" class="bt2 bt2--sol" data-add="' + c.id + '">Adicionar ao pedido</button>' +
         '<a class="bt2" href="catalogo/#cafe-' + c.id + '">Ver ficha</a></div></div>';
       var add = stage.querySelector('[data-add]');

@@ -74,7 +74,7 @@
           <p class="clb-cafe__cat">${c.categoria}</p>
           <h3>${c.nome}</h3>
           <p class="clb-cafe__n">${c.notas.slice(0, 3).join(' · ')}</p>
-          <p class="clb-cafe__p">${formatBRL(c.preco)} <small>/ 250 g</small></p>
+          <p class="clb-cafe__p">${formatBRL(c.preco)} <small>/ ${c.peso || '250 g'}</small></p>
         </div>
         <button type="button" class="clb-add" data-add="${c.id}">${n ? `+ Mais um <b>(${n})</b>` : '+ Adicionar'}</button>
       </article>`;
@@ -103,7 +103,7 @@
         </div>` : '<p class="clb-sache">Sachês individuais</p>';
       return `<div class="clb-linha" data-lin="${l.k}">
         <div class="clb-linha__top">
-          <div><b>${c.nome}</b><small>250 g · ${formatBRL(c.preco)} cada</small></div>
+          <div><b>${c.nome}</b><small>${c.peso || '250 g'} · ${formatBRL(c.preco)} cada</small></div>
           <div class="clb-qtd"><button type="button" data-a="menos" data-k="${l.k}" aria-label="Diminuir">−</button><span>${l.qty}</span><button type="button" data-a="mais" data-k="${l.k}" aria-label="Aumentar">+</button></div>
         </div>
         ${moagem}
@@ -218,7 +218,7 @@
     const L = [`Olá! Quero entrar no *Clube ${CONFIG.marca.split(' · ')[0]}*. Montei meu pacote mensal:`, ''];
     st.linhas.forEach((l) => {
       const c = cafe(l.cafeId), m = moagemDe(l);
-      L.push(`• ${l.qty}x ${c.nome} (250 g | ${m === 'Grãos inteiros' ? '*GRÃOS INTEIROS, sem moer*' : 'Moagem: ' + m.replace('Moído · ', 'moído para ')})`);
+      L.push(`• ${l.qty}x ${c.nome} (${c.peso || '250 g'} | ${m === 'Grãos inteiros' ? '*GRÃOS INTEIROS, sem moer*' : 'Moagem: ' + m.replace('Moído · ', 'moído para ')})`);
     });
     L.push('', `*Pacotes por mês:* ${totalPacotes()}`, `*Prazo:* ${st.prazo === 1 ? 'mês a mês' : st.prazo + ' meses'}`);
     if (t.pct > 0) L.push(`*Subtotal por mês:* ${formatBRL(t.sub)}`, `*Desconto de assinante:* ${pctTxt(t.pct)} (− ${formatBRL(t.desc)})`);
