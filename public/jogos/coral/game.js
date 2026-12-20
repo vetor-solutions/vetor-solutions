@@ -318,8 +318,8 @@ function resize(w, h) {
 
 vj = VJ.create({
   title: 'Coral', tagline: 'Conduza a cobra-coral. Colha os ovos e não deixe o ratinho escapar.', accent: ACC, unit: ['ponto', 'pontos'],
-  rank: { url: 'https://script.google.com/macros/s/AKfycbwt3vHhHNXw-QENhINZwur2GnmpcLSSYLxUJ2U4cj8dDar7cq7BlskBKsBCce4ktAyt8g/exec', jogo: 'cobrinha', prefix: 'cobrinha_', uidKey: 'jogos_uid' },
-  modes: [{ id: 'facil', label: 'Fácil', note: 'Atravessa as paredes', rank: { url: 'https://script.google.com/macros/s/AKfycbwt3vHhHNXw-QENhINZwur2GnmpcLSSYLxUJ2U4cj8dDar7cq7BlskBKsBCce4ktAyt8g/exec', jogo: 'cobrinha_facil' } }, { id: 'dificil', label: 'Difícil', note: 'Parede encerra o jogo', ranked: true }],
+  rank: { url: 'https://script.google.com/macros/s/AKfycbx25YgTNI-Mj7ebnarKoDWJ_owTt1yZ649fAijEglE_TBDXTJLt13lYi1Or7KL1eCtXRg/exec', jogo: 'cobrinha', prefix: 'cobrinha_', uidKey: 'jogos_uid' },
+  modes: [{ id: 'facil', label: 'Fácil', note: 'Atravessa as paredes', rank: { url: 'https://script.google.com/macros/s/AKfycbx25YgTNI-Mj7ebnarKoDWJ_owTt1yZ649fAijEglE_TBDXTJLt13lYi1Or7KL1eCtXRg/exec', jogo: 'cobrinha_facil' } }, { id: 'dificil', label: 'Difícil', note: 'Parede encerra o jogo', ranked: true }],
   onMode(m) { easy = m === 'facil'; },
   resize, update, draw, resumeTap: true,
   onStart() { resetGame(); vj.hint(matchMedia('(pointer:coarse)').matches ? 'Deslize para qualquer lado' : 'Use as setas do teclado'); },

@@ -508,7 +508,7 @@ function resize(w, h) {
 vj = VJ.create({
   title: 'Abdução', tagline: 'Sobrevoe São Thomé das Letras. Um toque dá impulso ao disco.', accent: ACC, unit: ['vão', 'vãos'],
   rank: { url: 'https://script.google.com/macros/s/AKfycbwXY6gvJncRIiYlsgszN8psqeo8umm5JoTmxw02-0ntXYEYvadANJ5KDtruppyebdwn/exec', prefix: 'vdl_', uidKey: 'vdl_uid' },
-  modes: [{ id: 'facil', label: 'Fácil', note: 'Vãos largos · disco plana mais', rank: { url: 'https://script.google.com/macros/s/AKfycbwt3vHhHNXw-QENhINZwur2GnmpcLSSYLxUJ2U4cj8dDar7cq7BlskBKsBCce4ktAyt8g/exec', jogo: 'abducao_facil' } }, { id: 'dificil', label: 'Difícil', note: 'Vãos justos · disco mais pesado', ranked: true }],
+  modes: [{ id: 'facil', label: 'Fácil', note: 'Vãos largos · disco plana mais', rank: { url: 'https://script.google.com/macros/s/AKfycbx25YgTNI-Mj7ebnarKoDWJ_owTt1yZ649fAijEglE_TBDXTJLt13lYi1Or7KL1eCtXRg/exec', jogo: 'abducao_facil' } }, { id: 'dificil', label: 'Difícil', note: 'Vãos justos · disco mais pesado', ranked: true }],
   onMode: setMode,
   resize, update, draw, resumeTap: true,
   onStart() { startGame(); if (vj.rank.best === 0) vj.hint(matchMedia('(pointer:coarse)').matches ? 'Toque para subir' : 'Clique ou aperte espaço para subir'); },

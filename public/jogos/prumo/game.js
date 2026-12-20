@@ -328,8 +328,8 @@ function resize(w, h) {
 let vj = null;
 vj = VJ.create({
   title: 'Prumo', tagline: 'Erga o prédio andar por andar. Solte cada laje no prumo.', accent: ACC, unit: ['andar', 'andares'],
-  rank: { url: 'https://script.google.com/macros/s/AKfycbwt3vHhHNXw-QENhINZwur2GnmpcLSSYLxUJ2U4cj8dDar7cq7BlskBKsBCce4ktAyt8g/exec', jogo: 'empilhar', prefix: 'empilhar_', uidKey: 'jogos_uid' },
-  modes: [{ id: 'facil', label: 'Fácil', note: 'Laje lenta · encaixe folgado', rank: { url: 'https://script.google.com/macros/s/AKfycbwt3vHhHNXw-QENhINZwur2GnmpcLSSYLxUJ2U4cj8dDar7cq7BlskBKsBCce4ktAyt8g/exec', jogo: 'empilhar_facil' } }, { id: 'dificil', label: 'Difícil', note: 'Laje rápida · encaixe justo', ranked: true }],
+  rank: { url: 'https://script.google.com/macros/s/AKfycbx25YgTNI-Mj7ebnarKoDWJ_owTt1yZ649fAijEglE_TBDXTJLt13lYi1Or7KL1eCtXRg/exec', jogo: 'empilhar', prefix: 'empilhar_', uidKey: 'jogos_uid' },
+  modes: [{ id: 'facil', label: 'Fácil', note: 'Laje lenta · encaixe folgado', rank: { url: 'https://script.google.com/macros/s/AKfycbx25YgTNI-Mj7ebnarKoDWJ_owTt1yZ649fAijEglE_TBDXTJLt13lYi1Or7KL1eCtXRg/exec', jogo: 'empilhar_facil' } }, { id: 'dificil', label: 'Difícil', note: 'Laje rápida · encaixe justo', ranked: true }],
   onMode(m) { easy = m === 'facil'; },
   resize, update, draw,
   onStart() { newTower(); G.flash = 0; if (vj.rank.best === 0) vj.hint('Toque para soltar a laje'); },
