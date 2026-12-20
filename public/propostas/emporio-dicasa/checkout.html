@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Finalizar compra | Empório DiCasa (demonstração)</title>
   <meta name="description" content="Checkout simulado da proposta de loja do Empório DiCasa. Nenhuma cobrança real.">
@@ -35,7 +35,7 @@
       </a>
       <span class="selo-seguro">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        Compra segura
+        Compra simulada
       </span>
     </div>
   </header>
@@ -141,6 +141,7 @@
             </div>
             <p id="info-frete" class="nota-pequena" aria-live="polite"></p>
           </div>
+          <p class="nota-pequena">Valores de frete, prazos e parcelas desta demonstração são exemplos. A loja define os seus antes de publicar.</p>
           <p id="p2-erro" class="msg-erro" role="alert" hidden></p>
           <div class="passo__acoes">
             <button type="button" class="btn btn--secundario" data-voltar="1">Voltar</button>
@@ -195,7 +196,7 @@
               <input id="pix-copia" type="text" readonly>
             </div>
             <button type="button" id="btn-copiar-pix" class="btn btn--secundario btn--cheio">Copiar código</button>
-            <p class="nota-pequena">O código expira em 30 minutos. Na demonstração ele não tem valor nenhum.</p>
+            <p class="nota-pequena">Na loja oficial, o código Pix vale por tempo limitado e o pedido é confirmado sozinho quando o banco aprova. Aqui ele não tem valor nenhum.</p>
             <button type="button" id="btn-simular-pix" class="btn btn--wa btn--cheio">Simular pagamento confirmado</button>
           </div>
 
@@ -223,8 +224,9 @@
               <button type="button" id="btn-simular-recusa" class="btn btn--secundario">Simular cartão recusado</button>
               <button type="button" id="btn-simular-cartao" class="btn btn--vinho">Simular pagamento aprovado</button>
             </div>
-            <p id="msg-recusa" class="msg-erro" role="alert" hidden>Pagamento recusado pelo banco (simulação). Nenhum valor foi cobrado. Tente outro cartão ou escolha Pix.</p>
+            <p id="msg-recusa" class="msg-erro" role="alert" hidden>Pagamento recusado pelo banco (simulação). Nenhum valor foi cobrado. Tente outro cartão ou volte e escolha Pix.</p>
           </div>
+          <button type="button" id="btn-trocar-pagamento" class="btn btn--secundario btn--cheio">Voltar e trocar a forma de pagamento</button>
         </section>
 
         <!-- 4. Pronto -->
@@ -238,10 +240,6 @@
           <p class="aviso-demo">Pedido de demonstração: nenhum valor foi cobrado e nada foi enviado para a loja.</p>
           <div class="passo__acoes passo__acoes--coluna">
             <a id="ok-conta" href="conta.html" class="btn btn--vinho btn--cheio">Acompanhar em Minha conta</a>
-            <a id="ok-wa" href="#" class="btn btn--wa btn--cheio" target="_blank" rel="noopener noreferrer">
-              <img src="img/icones/whatsapp-glyph-branco.svg" alt="" width="18" height="18" class="icone-btn">
-              Falar com a loja sobre o pedido
-            </a>
             <a href="index.html" class="btn btn--secundario btn--cheio">Voltar à loja</a>
           </div>
         </section>

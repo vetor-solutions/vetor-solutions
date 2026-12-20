@@ -284,11 +284,13 @@
   }
 
   async function carregarCatalogo(prefixo) {
-    const local = ler(CHAVE_CATALOGO, null);
-    if (local && Array.isArray(local.produtos)) return local;
     const resp = await fetch((prefixo || '') + 'dados/produtos.json', { cache: 'no-store' });
     if (!resp.ok) throw new Error('Falha ao carregar o catálogo.');
-    return await resp.json();
+    const base = await resp.json();
+    const local = ler(CHAVE_CATALOGO, null);
+    // Edições do painel valem só para a mesma versão do catálogo publicado.
+    if (local && Array.isArray(local.produtos) && local.versao === base.versao) return local;
+    return base;
   }
 
   global.DiCasaDemo = {

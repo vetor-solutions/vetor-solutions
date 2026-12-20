@@ -1,5 +1,5 @@
 {
-  "versao": "proposta v0.1 · 20/12/2026",
+  "versao": "proposta v0.2 · 20/12/2026",
   "coletadoEm": "2026-12-20",
   "config": {
     "nomeLoja": "Empório DiCasa",
@@ -15,8 +15,9 @@
     "instagram": "https://www.instagram.com/emp.dicasaoficial/",
     "instagramHandle": "@emp.dicasaoficial",
     "notaGoogle": "5,0",
-    "avaliacoesGoogle": 17,
-    "email": ""
+    "avaliacoesGoogle": 19,
+    "email": "",
+    "ocultarEsgotados": true
   },
   "destaques": [
     "bananada-na-caixa-de-madeira",
@@ -110,7 +111,7 @@
     {
       "id": "queijo-alagoa-montanhes",
       "slug": "queijo-alagoa-montanhes",
-      "nome": "Queijo Alagoa Montanhes Inteiro",
+      "nome": "Queijo Alagoa Montanhês Inteiro",
       "nomeOriginal": "QUEIJO ALAGOA MONTANHES INTEIRO",
       "preco": 88.0,
       "grupo": "queijos",
@@ -230,7 +231,7 @@
       "descricao": "Queijo produzido artesanalmente com leite cru, nas terras altas da mantiqueira em Alagoa sul de minas. Maturado por no mínimo 30 dias no vinho.Harmoniza com vinhos, cervejas artesanais, ou de sua preferência.",
       "disponivel": false,
       "quantidade": null,
-      "alcoolica": true,
+      "alcoolica": false,
       "urlOrigem": "https://www.emporiodicasaoficial.com/erp-gerenciazul/queijo-alagoa-maturado-no-vinho-inteiro"
     },
     {
@@ -248,7 +249,7 @@
       "descricao": "Queijo produzido artesanalmente com leite cru, nas terras altas da mantiqueira em Alagoa sul de minas. Maturado por no mínimo 30 dias no vinho.Harmoniza com vinhos, cervejas artesanais, ou de sua preferência.",
       "disponivel": false,
       "quantidade": null,
-      "alcoolica": true,
+      "alcoolica": false,
       "urlOrigem": "https://www.emporiodicasaoficial.com/erp-gerenciazul/queijo-alagoa-maturado-no-vinho-meia-lua"
     },
     {
@@ -398,7 +399,7 @@
     {
       "id": "cachaca-tres-madeiras-prosa-mineira-700ml",
       "slug": "cachaca-tres-madeiras-prosa-mineira-700ml",
-      "nome": "Cachaca Tres Madeiras Prosa Mineira 700ml",
+      "nome": "Cachaça Três Madeiras Prosa Mineira 700 ml",
       "nomeOriginal": "Cachaca Tres Madeiras Prosa Mineira 700ml",
       "preco": 210.0,
       "grupo": "bebidas",
@@ -416,7 +417,7 @@
     {
       "id": "cachaca-cabare-15-anos",
       "slug": "cachaca-cabare-15-anos",
-      "nome": "Cachaça Cabare 700 ml",
+      "nome": "Cachaça Cabaré 700 ml",
       "nomeOriginal": "CACHAÇA CABARE 700ML",
       "preco": 460.0,
       "grupo": "bebidas",
@@ -560,7 +561,7 @@
     {
       "id": "duqueza-jequitiba-2-anos-700ml",
       "slug": "duqueza-jequitiba-2-anos-700ml",
-      "nome": "Cachaça Duqueza Jequitiba 700 ml",
+      "nome": "Cachaça Duqueza Jequitibá 700 ml",
       "nomeOriginal": "CACHAÇA DUQUEZA JEQUITIBA 700ML",
       "preco": 89.0,
       "grupo": "bebidas",
@@ -614,7 +615,7 @@
     {
       "id": "licor-de-cachaca-cafe-275ml",
       "slug": "licor-de-cachaca-cafe-275ml",
-      "nome": "Cachaça Encomenda Real Cafe 275 ml",
+      "nome": "Cachaça Encomenda Real Café 275 ml",
       "nomeOriginal": "CACHAÇA ENCOMENDA REAL CAFE 275ML",
       "preco": 40.0,
       "grupo": "bebidas",
@@ -632,7 +633,7 @@
     {
       "id": "licor-de-cachaca-cafe-500ml",
       "slug": "licor-de-cachaca-cafe-500ml",
-      "nome": "Cachaça Encomenda Real Cafe 500 ml",
+      "nome": "Cachaça Encomenda Real Café 500 ml",
       "nomeOriginal": "CACHAÇA ENCOMENDA REAL CAFE 500ML",
       "preco": 60.0,
       "grupo": "bebidas",
@@ -740,7 +741,7 @@
     {
       "id": "licor-de-cachaca-doce-de-leite-com-cafe-275ml",
       "slug": "licor-de-cachaca-doce-de-leite-com-cafe-275ml",
-      "nome": "Cachaça Encomenda Real Doce de Leite com Cafe 275 ml",
+      "nome": "Cachaça Encomenda Real Doce de Leite com Café 275 ml",
       "nomeOriginal": "CACHAÇA ENCOMENDA REAL DOCE DE LEITE COM CAFE 275ML",
       "preco": 40.0,
       "grupo": "bebidas",
@@ -758,7 +759,7 @@
     {
       "id": "licor-de-cachaca-doce-de-leite-com-cafe-500ml",
       "slug": "licor-de-cachaca-doce-de-leite-com-cafe-500ml",
-      "nome": "Cachaça Encomenda Real Doce de Leite com Cafe 500 ml",
+      "nome": "Cachaça Encomenda Real Doce de Leite com Café 500 ml",
       "nomeOriginal": "CACHAÇA ENCOMENDA REAL DOCE DE LEITE COM CAFE 500ML",
       "preco": 60.0,
       "grupo": "bebidas",
@@ -920,7 +921,7 @@
     {
       "id": "cachaca-extra-premium-carvalho-estacao-da-cana-750ml",
       "slug": "cachaca-extra-premium-carvalho-estacao-da-cana-750ml",
-      "nome": "Cachaça Estaçao da Cana 750 ml",
+      "nome": "Cachaça Estação da Cana 750 ml",
       "nomeOriginal": "CACHAÇA ESTAÇAO DA CANA 750ML",
       "preco": 199.0,
       "grupo": "bebidas",
@@ -938,7 +939,7 @@
     {
       "id": "minas-d-ouro-blend-670ml",
       "slug": "minas-d-ouro-blend-670ml",
-      "nome": "Cachaça Minas Douro Blend 670 ml",
+      "nome": "Cachaça Minas D'Ouro Blend 670 ml",
       "nomeOriginal": "CACHAÇA MINAS DOURO BLEND 670ML",
       "preco": 85.0,
       "grupo": "bebidas",
@@ -956,7 +957,7 @@
     {
       "id": "cachaca-salinas-minas-d-ouro-blend-6-madeiras-750ml",
       "slug": "cachaca-salinas-minas-d-ouro-blend-6-madeiras-750ml",
-      "nome": "Cachaça Minas Douro Blend 750 ml",
+      "nome": "Cachaça Minas D'Ouro Blend 750 ml",
       "nomeOriginal": "CACHAÇA MINAS DOURO BLEND 750ML",
       "preco": 280.0,
       "grupo": "bebidas",
@@ -974,7 +975,7 @@
     {
       "id": "cachaca-salinas-minas-d-ouro-carvalho-670ml",
       "slug": "cachaca-salinas-minas-d-ouro-carvalho-670ml",
-      "nome": "Cachaça Minas Douro Carvalho 670 ml",
+      "nome": "Cachaça Minas D'Ouro Carvalho 670 ml",
       "nomeOriginal": "CACHAÇA MINAS DOURO CARVALHO 670ML",
       "preco": 85.0,
       "grupo": "bebidas",
@@ -1064,7 +1065,7 @@
     {
       "id": "cachaca-rozendo-carvalho-porcelana-redonda-700ml",
       "slug": "cachaca-rozendo-carvalho-porcelana-redonda-700ml",
-      "nome": "Cachaça Rozendo Carvalho Porcelana Redonda 700ml",
+      "nome": "Cachaça Rozendo Carvalho Porcelana Redonda 700 ml",
       "nomeOriginal": "Cachaça Rozendo Carvalho Porcelana Redonda 700ml",
       "preco": 115.0,
       "grupo": "bebidas",
@@ -1154,7 +1155,7 @@
     {
       "id": "cachaca-tie-jequitiba-700ml",
       "slug": "cachaca-tie-jequitiba-700ml",
-      "nome": "Cachaça Tie Jequitiba 700 ml",
+      "nome": "Cachaça Tiê Jequitibá 700 ml",
       "nomeOriginal": "CACHAÇA TIE JEQUITIBA 700ML",
       "preco": 60.0,
       "grupo": "bebidas",
@@ -1280,7 +1281,7 @@
     {
       "id": "rozendo-carvalho-700ml",
       "slug": "rozendo-carvalho-700ml",
-      "nome": "Rozendo Carvalho 700ml",
+      "nome": "Rozendo Carvalho 700 ml",
       "nomeOriginal": "Rozendo Carvalho 700ml",
       "preco": 57.0,
       "grupo": "bebidas",
@@ -1316,7 +1317,7 @@
     {
       "id": "cachaca-catuy-corpo",
       "slug": "cachaca-catuy-corpo",
-      "nome": "Cachaca Catuy Corpo",
+      "nome": "Cachaça Catuy Corpo",
       "nomeOriginal": "Cachaca Catuy Corpo",
       "preco": 195.0,
       "grupo": "bebidas",
@@ -1370,7 +1371,7 @@
     {
       "id": "bananada-na-caixa-de-madeira",
       "slug": "bananada-na-caixa-de-madeira",
-      "nome": "Bananada Sao Gonçalo 400 g",
+      "nome": "Bananada São Gonçalo 400 g",
       "nomeOriginal": "BANANADA SAO GONÇALO 400G",
       "preco": 38.0,
       "grupo": "doces",
@@ -1388,7 +1389,7 @@
     {
       "id": "marmelada-na-caixa-de-madeira",
       "slug": "marmelada-na-caixa-de-madeira",
-      "nome": "Marmelada Sao Gonçalo 400 g",
+      "nome": "Marmelada São Gonçalo 400 g",
       "nomeOriginal": "MARMELADA SAO GONÇALO 400G",
       "preco": 40.0,
       "grupo": "doces",
@@ -1424,7 +1425,7 @@
     {
       "id": "goiabada-em-barra-na-caixa-de-madeira",
       "slug": "goiabada-em-barra-na-caixa-de-madeira",
-      "nome": "Goiabada Sao Gonçalo 400 g",
+      "nome": "Goiabada São Gonçalo 400 g",
       "nomeOriginal": "GOIABADA SAO GONÇALO 400G",
       "preco": 38.0,
       "grupo": "doces",
@@ -1442,7 +1443,7 @@
     {
       "id": "laranjada-cascao",
       "slug": "laranjada-cascao",
-      "nome": "Laranjada Cascao Sao Gonçalo 400 g",
+      "nome": "Laranjada Cascão São Gonçalo 400 g",
       "nomeOriginal": "LARANJADA CASCAO SAO GONÇALO 400G",
       "preco": 40.0,
       "grupo": "doces",
@@ -1478,7 +1479,7 @@
     {
       "id": "carne-na-lata-900g",
       "slug": "carne-na-lata-900g",
-      "nome": "Carne Suina na Lata",
+      "nome": "Carne Suína na Lata",
       "nomeOriginal": "CARNE SUINA NA LATA",
       "preco": 81.0,
       "grupo": "charcutaria-molhos",
@@ -1604,7 +1605,7 @@
     {
       "id": "picanha-suina-defumada",
       "slug": "picanha-suina-defumada",
-      "nome": "Picanha Suina Defumada O Melhor de Minas",
+      "nome": "Picanha Suína Defumada O Melhor de Minas",
       "nomeOriginal": "PICANHA SUINA DEFUMADA O MELHOR DE MINAS",
       "preco": 85.0,
       "grupo": "charcutaria-molhos",
@@ -1694,7 +1695,7 @@
     {
       "id": "kit-vale-da-canastra-desce-macio-e-nao-queima",
       "slug": "kit-vale-da-canastra-desce-macio-e-nao-queima",
-      "nome": "Kit Vale da Canastra Desce Macio e Nao Queima",
+      "nome": "Kit Vale da Canastra Desce Macio e Não Queima",
       "nomeOriginal": "KIT VALE DA CANASTRA DESCE MACIO E NAO QUEIMA",
       "preco": 115.0,
       "grupo": "kits-presentes",
@@ -1712,7 +1713,7 @@
     {
       "id": "kit-vale-da-canastra-meia-roda-duas-cachacas-ouro-e-prata",
       "slug": "kit-vale-da-canastra-meia-roda-duas-cachacas-ouro-e-prata",
-      "nome": "Kit Vale da Canastra Roda de Boi 2 Cachacas",
+      "nome": "Kit Vale da Canastra Roda de Boi 2 Cachaças",
       "nomeOriginal": "KIT VALE DA CANASTRA RODA DE BOI 2 CACHACAS",
       "preco": 145.0,
       "grupo": "kits-presentes",
@@ -1748,7 +1749,7 @@
     {
       "id": "copo-de-bambu-para-cachaca-tamanho-g",
       "slug": "copo-de-bambu-para-cachaca-tamanho-g",
-      "nome": "Copo de Bambu Cachaca G",
+      "nome": "Copo de Bambu Cachaça G",
       "nomeOriginal": "COPO DE BAMBU CACHACA G",
       "preco": 7.0,
       "grupo": "emporio",

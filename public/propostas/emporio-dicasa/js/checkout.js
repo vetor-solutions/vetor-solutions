@@ -46,10 +46,6 @@
 
   function pctTexto(p) { return `${String(p).replace('.', ',')}%`; }
 
-  function telefoneWA() {
-    return String(catalogo?.config?.whatsapp || '5535992494334').replace(/\D/g, '') || '5535992494334';
-  }
-
   function temAlcool() {
     return itens.some((i) => i.prod.alcoolica);
   }
@@ -171,6 +167,7 @@
     if (temAlcool()) {
       const idade = D.idadeEmAnos($('cv-nascimento').value);
       if (idade === null) return 'Informe sua data de nascimento (o carrinho tem bebida alcoólica).';
+      if (idade < 0 || idade > 120) return 'Confira a data de nascimento.';
       if (idade < 18) return 'Bebidas alcoólicas são vendidas só para maiores de 18 anos. Remova esses itens do carrinho para continuar.';
     }
     estado.cliente = { nome, email, telefone: $('cv-telefone').value.trim(), conta: false };
@@ -216,7 +213,9 @@
         estado.freteCorreios = freteCorreiosDemo(cep);
         estado.frete = estado.freteCorreios;
         $('preco-correios').textContent = brl(estado.frete);
-        $('info-frete').textContent = `Frete calculado para o CEP ${cep.slice(0, 5)}-${cep.slice(5)}: ${brl(estado.frete)} (valor de demonstração).`;
+        $('info-frete').textContent = cepTresCoracoes(cep)
+          ? `Esse CEP é de Três Corações: a “Entrega em Três Corações” sai por ${brl(FRETE_LOCAL)}.`
+          : `Frete calculado para o CEP ${cep.slice(0, 5)}-${cep.slice(5)}: ${brl(estado.frete)} (valor de exemplo).`;
       } else {
         estado.freteCorreios = null;
         estado.frete = 0;
@@ -321,8 +320,6 @@
       ? ' O pagamento é feito no balcão, na retirada.'
       : ` Pagamento: ${D.PAGAMENTO[pedidoAtual.pagamento]}${pedidoAtual.parcelas ? ` em ${pedidoAtual.parcelas}x` : ''}, total ${brl(pedidoAtual.total)}.`;
     $('ok-texto').textContent = textos[pedidoAtual.entrega.tipo] + pag;
-    const msg = `Olá! Fiz o pedido ${pedidoAtual.numero} na loja de demonstração do Empório DiCasa (total ${brl(pedidoAtual.total)}).`;
-    $('ok-wa').href = `https://wa.me/${telefoneWA()}?text=${encodeURIComponent(msg)}`;
     $('ok-conta').hidden = !pedidoAtual.contaCliente;
     irPara(4);
   }
@@ -384,7 +381,14 @@
     $('end-cep').addEventListener('input', () => {
       const c = cepLimpo().slice(0, 8);
       $('end-cep').value = c.length > 5 ? `${c.slice(0, 5)}-${c.slice(5)}` : c;
-      if (c.length === 8 && cepTresCoracoes(c) && !$('end-cidade').value) $('end-cidade').value = 'Três Corações/MG';
+      const cidade = $('end-cidade');
+      if (c.length === 8 && cepTresCoracoes(c) && !cidade.value) {
+        cidade.value = 'Três Corações/MG';
+        cidade.dataset.auto = '1';
+      } else if (c.length === 8 && !cepTresCoracoes(c) && cidade.dataset.auto === '1') {
+        cidade.value = '';
+        cidade.dataset.auto = '';
+      }
       atualizarEntrega();
     });
     $('p2-continuar').addEventListener('click', () => {
@@ -416,6 +420,11 @@
     $('btn-simular-pix').addEventListener('click', () => concluir('pago'));
     $('btn-simular-cartao').addEventListener('click', () => concluir('pago'));
     $('btn-simular-recusa').addEventListener('click', () => { $('msg-recusa').hidden = false; });
+    $('btn-trocar-pagamento').addEventListener('click', () => {
+      pedidoAtual = null; // o pedido só é gravado quando o pagamento é aprovado
+      irPara(3);
+    });
+    $('end-cidade').addEventListener('input', () => { $('end-cidade').dataset.auto = ''; });
   }
 
   document.addEventListener('DOMContentLoaded', init);

@@ -330,6 +330,7 @@
     $('cfg-nota').value = cfg.notaGoogle || '';
     $('cfg-horario').value = cfg.horario || '';
     $('cfg-whatsapp').value = cfg.whatsapp || '';
+    $('cfg-ocultar').checked = cfg.ocultarEsgotados !== false;
   }
 
   function renderDestaques() {
@@ -412,6 +413,7 @@
       notaGoogle: $('cfg-nota').value.trim(),
       horario: $('cfg-horario').value.trim(),
       whatsapp: $('cfg-whatsapp').value.replace(/\D/g, ''),
+      ocultarEsgotados: $('cfg-ocultar').checked,
     };
     try {
       const res = await window.ConectorPlanilha.salvarConfig(novoConfig, estado.destaques);
@@ -506,7 +508,7 @@
     try {
       await window.DiCasaDemo.garantirSemente();
       estado = await window.ConectorPlanilha.listar();
-      sessionStorage.setItem(CHAVE_SESSAO_ADMIN, '1');
+      sessionStorage.setItem(CHAVE_SESSAO_ADMIN, HASH_ACESSO_DEMO);
       $('tela-login').hidden = true;
       $('area-painel').hidden = false;
       window.scrollTo(0, 0);
@@ -581,7 +583,7 @@
       mostrarToast('Dados originais restaurados.');
     });
 
-    if (sessionStorage.getItem(CHAVE_SESSAO_ADMIN) === '1') {
+    if (sessionStorage.getItem(CHAVE_SESSAO_ADMIN) === HASH_ACESSO_DEMO) {
       entrarDemo();
     }
   }

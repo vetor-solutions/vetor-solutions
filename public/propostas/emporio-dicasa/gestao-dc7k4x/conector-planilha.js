@@ -66,14 +66,15 @@
       return await resp.json();
     }
 
-    const local = lerLocal();
-    if (local && Array.isArray(local.produtos)) {
-      return local;
-    }
-
     const resp = await fetch(CAMINHO_JSON_BASE, { cache: 'no-store' });
     if (!resp.ok) throw new Error('Falha ao carregar o catálogo base.');
     const base = await resp.json();
+
+    // Usa as edições deste aparelho só se forem da mesma versão do catálogo publicado.
+    const local = lerLocal();
+    if (local && Array.isArray(local.produtos) && local.versao === base.versao) {
+      return local;
+    }
     gravarLocal(base);
     return base;
   }

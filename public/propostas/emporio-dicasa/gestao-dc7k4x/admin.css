@@ -742,3 +742,6 @@ dialog::backdrop {
 .item-pedido__itens { margin: 0; font-size: 0.92rem; }
 .item-pedido__status { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem; }
 .item-pedido__status select { flex: 1; min-height: 48px; border-radius: 10px; border: 1.5px solid var(--borda); padding: 8px 12px; font-size: 1rem; background: #fff; color: var(--cacau); }
+
+.check-ajuste { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; cursor: pointer; font-size: 0.95rem; }
+.check-ajuste input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--vinho); flex-shrink: 0; }

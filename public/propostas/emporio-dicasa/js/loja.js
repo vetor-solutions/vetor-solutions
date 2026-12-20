@@ -129,25 +129,36 @@
 
   /* ---- Dados (respeita edições feitas no admin em localStorage) ---- */
   async function carregarDados() {
+    const resp = await fetch('dados/produtos.json', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('Falha ao carregar produtos.');
+    const base = await resp.json();
     try {
       const local = localStorage.getItem(CHAVE_DEMO);
       if (local) {
         const parsed = JSON.parse(local);
-        if (parsed && Array.isArray(parsed.produtos)) {
+        // Edições do painel valem só para a mesma versão do catálogo publicado.
+        if (parsed && Array.isArray(parsed.produtos) && parsed.versao === base.versao) {
           return parsed;
         }
       }
     } catch (_err) {
-      // ignora e carrega do JSON
+      // ignora e usa o JSON publicado
     }
-    const resp = await fetch('dados/produtos.json', { cache: 'no-store' });
-    if (!resp.ok) throw new Error('Falha ao carregar produtos.');
-    return await resp.json();
+    return base;
   }
 
   function nomeGrupo(gid) {
     const cat = (dados.categorias || []).find((c) => c.id === gid);
     return cat ? cat.nome : gid;
+  }
+
+  /* Painel: "Esconder esgotados da vitrine" (padrão ligado). A busca continua achando, com "Avise-me". */
+  function ocultarEsgotados() {
+    return dados?.config?.ocultarEsgotados !== false;
+  }
+
+  function visivelNaVitrine(p) {
+    return !ocultarEsgotados() || p.disponivel !== false;
   }
 
   function categoriasComProdutos() {
@@ -156,7 +167,7 @@
         const itens = dados.produtos.filter((p) => p.grupo === cat.id);
         return { ...cat, total: itens.length, disponiveis: itens.filter((p) => p.disponivel !== false).length };
       })
-      .filter((cat) => cat.total > 0)
+      .filter((cat) => (ocultarEsgotados() ? cat.disponiveis > 0 : cat.total > 0))
       .slice(0, 6);
   }
 
@@ -194,8 +205,8 @@
       ? cfg.horario.trim()
       : 'Horário a confirmar';
     $('loja-nota-google').textContent = cfg.notaGoogle && String(cfg.notaGoogle).trim()
-      ? `Nota ${cfg.notaGoogle} no Google (a confirmar)`
-      : 'Nota no Google a confirmar';
+      ? `Nota ${cfg.notaGoogle} no Google${cfg.avaliacoesGoogle ? ` · ${cfg.avaliacoesGoogle} avaliações` : ''}`
+      : 'Avaliações no Google';
 
     const msgGeral = 'Olá! Vi a proposta de site do Empório DiCasa e gostaria de saber mais.';
     const waUrl = linkWA(msgGeral);
@@ -444,14 +455,14 @@
 
       lista = disponiveisPrimeiro(dados.produtos.filter((p) => {
         if (categoriaAtiva && p.grupo !== categoriaAtiva) return false;
-        if (!buscaNorm) return true;
+        if (!buscaNorm) return visivelNaVitrine(p);
         const alvo = normalizar(`${p.nome} ${p.nomeOriginal || ''} ${p.categoriaOriginal || ''} ${nomeGrupo(p.grupo)} ${p.marca || ''} ${p.descricao || ''}`);
         return alvo.includes(buscaNorm);
       }));
     } else if (mostrarTodos) {
       $('kicker-catalogo').textContent = 'Catálogo completo';
       $('titulo-catalogo').textContent = 'Todos os produtos';
-      lista = disponiveisPrimeiro([...dados.produtos]);
+      lista = disponiveisPrimeiro(dados.produtos.filter(visivelNaVitrine));
     } else {
       $('kicker-catalogo').textContent = 'Seleção da casa';
       $('titulo-catalogo').textContent = 'Destaques';
@@ -507,9 +518,10 @@
     exibidos.forEach((p) => grade.appendChild(criarCardProduto(p)));
 
     if (!buscaNorm && !categoriaAtiva && !mostrarTodos) {
-      $('status-catalogo').textContent = `Mostrando ${exibidos.length} de ${dados.produtos.length} produtos`;
-      btnVerMais.textContent = `Ver todos os ${dados.produtos.length} produtos`;
-      btnVerMais.hidden = dados.produtos.length <= exibidos.length;
+      const totalVitrine = dados.produtos.filter(visivelNaVitrine).length;
+      $('status-catalogo').textContent = `Mostrando ${exibidos.length} de ${totalVitrine} produtos`;
+      btnVerMais.textContent = `Ver todos os ${totalVitrine} produtos`;
+      btnVerMais.hidden = totalVitrine <= exibidos.length;
     } else {
       $('status-catalogo').textContent = `${lista.length} ${lista.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
       if (lista.length > limiteVisivel) {
@@ -704,6 +716,16 @@
     const corpo = $('mc-corpo');
     corpo.textContent = '';
 
+    // Item que ficou esgotado sai do carrinho (carrinho e checkout sempre com o mesmo total).
+    const todos = lerCarrinho();
+    const esgotados = todos.filter((it) => {
+      const prod = dados.produtos.find((p) => p.id === it.id);
+      return !prod || prod.disponivel === false;
+    });
+    if (esgotados.length) {
+      gravarCarrinho(todos.filter((it) => !esgotados.includes(it)));
+      mostrarToast(esgotados.length === 1 ? 'Um item esgotou e saiu do carrinho.' : `${esgotados.length} itens esgotaram e saíram do carrinho.`);
+    }
     const itens = lerCarrinho();
     const validos = itens
       .map((it) => {
@@ -817,7 +839,7 @@
     });
 
     const pct = descontoPixPct();
-    const descVal = subtotal * (pct / 100);
+    const descVal = Math.round(subtotal * pct) / 100; // mesmo arredondamento do checkout
     const totalPix = subtotal - descVal;
 
     const resumo = document.createElement('div');
