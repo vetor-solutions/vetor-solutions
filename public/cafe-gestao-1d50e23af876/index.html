@@ -92,6 +92,15 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 @media (min-width: 720px) { .abas button { flex: 1 1 0; min-width: 0; font-size: 14px; letter-spacing: .02em; } .abas button:nth-child(n+4) { border-top: 0; } .abas button:nth-child(4), .abas button:nth-child(7) { border-left: 2px solid var(--esp); } .abas button:nth-child(7) { flex: 1 1 0; } }
 .sub { font-size: 15px; font-weight: 700; margin: 18px 0 4px; }
 .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.pesoBox { display: flex; align-items: stretch; }
+.pesoBox input { border-right: 0; }
+.pesoBox span { display: flex; align-items: center; padding: 0 16px; border: 2px solid var(--esp); background: var(--areia, #F5ECD7); font-weight: 800; font-size: 17px; }
+.tagLista { display: flex; flex-wrap: wrap; gap: 8px; min-height: 8px; margin-bottom: 8px; }
+.tagLista .tg { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--esp); padding: 6px 6px 6px 10px; font-size: 15px; font-weight: 600; background: var(--claro); }
+.tagLista .tg button { border: 0; background: var(--esp); color: var(--claro); width: 26px; height: 26px; font-size: 16px; line-height: 1; cursor: pointer; border-radius: 0; }
+.tagAdd { display: flex; gap: 8px; }
+.tagAdd input { flex: 1; }
+.dica { font-size: 13px; opacity: .7; margin: 6px 0 0; }
 .chip { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--esp); padding: 1px 6px; margin-right: 6px; }
 .abas button[aria-selected=true] { background: var(--esp); color: var(--creme); }
 .item.rec { grid-template-columns: 1fr auto; }
@@ -265,9 +274,12 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     <input id="fNome" type="text" maxlength="80" required />
     <label for="fPreco">Valor (R$)</label>
     <input id="fPreco" type="text" inputmode="decimal" placeholder="44,90" required />
-    <label for="fPeso">Peso do pacote</label>
-    <input id="fPeso" type="text" list="pesos" maxlength="10" placeholder="250 g" />
-    <datalist id="pesos"><option value="250 g"></option><option value="500 g"></option><option value="1 kg"></option></datalist>
+    <label for="fPeso">Peso do pacote (em gramas)</label>
+    <div class="pesoBox"><input id="fPeso" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="250" /><span>g</span></div>
+    <label for="fTag">Tags do café (aparecem no site)</label>
+    <div id="tagLista" class="tagLista"></div>
+    <div class="tagAdd"><input id="fTag" type="text" maxlength="30" placeholder="Ex.: Chocolate" enterkeyhint="done" /><button class="mini" type="button" id="btTag">Adicionar</button></div>
+    <p class="dica" id="dicaTag">Até 6 tags. Toque no × para tirar uma.</p>
     <label for="fCat">Categoria</label>
     <input id="fCat" type="text" list="cats" maxlength="40" placeholder="Especiais" />
     <datalist id="cats"></datalist>
@@ -395,7 +407,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.7</span>
+<span class="versao" aria-hidden="true">painel 1.8</span>
 
 <script>
 (function () {
@@ -429,7 +441,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   function erroTxt(j) {
     var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
-      preco: 'Digite um valor válido, como 44,90.', peso: 'Digite o peso do pacote, como 250 g, 500 g ou 1 kg.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
+      preco: 'Digite um valor válido, como 44,90.', peso: 'Digite o peso do pacote em gramas, como 250 ou 500.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
       ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.',
       titulo: 'Digite o título.', data: 'Data inválida. Escolha pelo calendário.', link: 'Link inválido. Comece com https://', desconto: 'Desconto inválido. Use de 0 a 50.', qtdmax: 'Máximo de pacotes inválido. Use de 1 a 20.', codigo: 'Código inválido. Use de 3 a 20 letras ou números, sem espaço nem acento.', pct: 'Desconto inválido. Digite um número de 1 a 99.', existe: 'Já existe um cupom com esse código. Edite o que já existe.', nao_achou: 'Não achei esse cupom. Atualize a página.' };
     return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
@@ -536,10 +548,29 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   });
 
   /* ---------- editar / novo ---------- */
+  var tagsForm = [];
+  function desenhaTags() {
+    var box = $('tagLista');
+    if (tagsForm === null) { box.innerHTML = ''; $('dicaTag').textContent = 'Atualize a página para editar as tags deste café.'; $('fTag').disabled = true; $('btTag').disabled = true; return; }
+    $('fTag').disabled = false; $('btTag').disabled = tagsForm.length >= 6; $('dicaTag').textContent = 'Até 6 tags. Toque no × para tirar uma.';
+    box.innerHTML = tagsForm.map(function (t, i) { return '<span class="tg">' + esc(t) + '<button type="button" data-tg="' + i + '" aria-label="Tirar ' + esc(t) + '">×</button></span>'; }).join('');
+  }
+  function addTag(v) {
+    if (tagsForm === null) return;
+    v = String(v || '').replace(/[<>|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    if (!v || tagsForm.length >= 6) return;
+    if (tagsForm.some(function (t) { return t.toLowerCase() === v.toLowerCase(); })) return;
+    tagsForm.push(v); desenhaTags();
+  }
+  function juntaTagDigitada() { if ($('fTag').value.trim()) { addTag($('fTag').value); $('fTag').value = ''; } }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tg]'); if (b && tagsForm) { tagsForm.splice(parseInt(b.getAttribute('data-tg'), 10), 1); desenhaTags(); } });
+  $('btTag').addEventListener('click', function () { juntaTagDigitada(); $('fTag').focus(); });
+  $('fTag').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); juntaTagDigitada(); } });
+  $('fPeso').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
   function abre(p) {
     editando = p || null; fotoNova = null;
     $('tProd').textContent = p ? 'Editar produto' : 'Novo produto';
-    $('fNome').value = p ? p.nome : ''; $('fPreco').value = p ? String(p.preco).replace('.', ',') : ''; $('fPeso').value = p ? (p.peso || '250 g') : '250 g';
+    $('fNome').value = p ? p.nome : ''; $('fPreco').value = p ? String(p.preco).replace('.', ',') : ''; $('fPeso').value = p ? String(p.peso || '250 g').replace(/\D/g, '') : '250'; tagsForm = p ? (Array.isArray(p.notas) ? p.notas.slice() : null) : []; $('fTag').value = ''; desenhaTags();
     $('fCat').value = p ? p.categoria : 'Especiais'; $('fDesc').value = p ? p.descricao : ''; $('fAtivo').checked = p ? p.ativo : true;
     $('prevFoto').src = p ? srcFoto(p.foto) : ''; $('arqFoto').value = ''; msg('msgProd', '');
     $('btSalva').disabled = false; $('dlgProd').showModal();
@@ -584,15 +615,17 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     var nome = $('fNome').value.trim(), preco = $('fPreco').value.trim().replace(/[^\d,.]/g, '').replace(',', '.');
     if (!nome) return msg('msgProd', erroTxt({ erro: 'nome' }), 'erro');
     if (!(parseFloat(preco) > 0)) return msg('msgProd', erroTxt({ erro: 'preco' }), 'erro');
-    var peso = $('fPeso').value.trim();
-    if (peso && !/^\d{1,4}([.,]\d{1,2})?\s*(g|kg)?$/i.test(peso)) return msg('msgProd', erroTxt({ erro: 'peso' }), 'erro');
+    var peso = $('fPeso').value.replace(/\D/g, '');
+    if (!(parseInt(peso, 10) > 0)) return msg('msgProd', erroTxt({ erro: 'peso' }), 'erro');
+    peso = parseInt(peso, 10) + ' g';
+    juntaTagDigitada();
     $('btSalva').disabled = true; msg('msgProd', 'Salvando…');
     var enviaFoto = fotoNova
       ? autenticada({ acao: 'df.foto', nome: nome, tipo: 'image/jpeg', base64: fotoNova.base64 })
       : Promise.resolve({ ok: true, url: editando ? editando.foto : '' });
     enviaFoto.then(function (f) {
       if (!f.ok) { $('btSalva').disabled = false; return msg('msgProd', erroTxt(f), 'erro'); }
-      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), peso: peso, descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked } })
+      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), peso: peso, notas: tagsForm === null ? undefined : tagsForm, descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked } })
         .then(function (j) {
           $('btSalva').disabled = false;
           if (!j.ok) return msg('msgProd', erroTxt(j), 'erro');
