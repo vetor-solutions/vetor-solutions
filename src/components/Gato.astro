@@ -844,7 +844,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     inset: 0;
     pointer-events: auto;
     cursor: pointer;
-    touch-action: manipulation;
+    touch-action: none;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -989,8 +989,8 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
   function iniciar(el: HTMLElement, cena: HTMLElement) {
     const para = criaParaquedas(el);
-    const FORCA_PARA = new URLSearchParams(location.search).has('paraquedas');
     let comPara = false;
+    let suprimeClickAte = 0;
     const corpo = el.querySelector<HTMLElement>('[data-corpo]')!;
     const balao = el.querySelector<HTMLElement>('[data-balao]')!;
     const risco = el.querySelector<SVGElement>('[data-risco]')!;
@@ -1384,8 +1384,6 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       fim = Infinity;
       risco.setAttribute('hidden', '');
       ultimoSalto = agora;
-      comPara = FORCA_PARA || Math.random() < 0.7;
-      para.some();
     };
     // Escolhe um botão visível perto do gato; prefere onde há um objeto para mexer.
     const escolhePlataforma = () => {
@@ -1464,7 +1462,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     // Reação à mão (cursor ou dedo), como um gato de verdade: chegou rápido perto, ele ouriça;
     // encostou nele ouriçado, ou veio com tudo, ele dá um tapa e foge; passou devagar por cima,
     // indo e voltando, é carinho e ele ronrona. No celular, segurar o dedo nele é carinho.
-    const AGITADO = ['salta', 'mira', 'agacha', 'aterra', 'bate', 'bote', 'zoom', 'pula', 'brinca', 'miraNovelo', 'observa', 'ataca'];
+    const AGITADO = ['salta', 'mira', 'agacha', 'aterra', 'bate', 'bote', 'zoom', 'pula', 'brinca', 'miraNovelo', 'observa', 'ataca', 'arrasta', 'cai'];
     let ameacaEm = 0, tapaEm = -1e9, soltouCarinho = -1e9;
     const larga = () => {
       if (estado === 'dorme') balao.hidden = true;
@@ -1484,6 +1482,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
     corpo.addEventListener('click', () => {
       const agora = performance.now();
+      if (agora < suprimeClickAte) return;
       if (estado === 'salta' || estado === 'mira' || estado === 'agacha') return;
       if (agora - soltouCarinho < 700) return; // foi carinho de dedo, não toque
       if (estado === 'ataca') return;
@@ -1542,7 +1541,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
     let mx = 0, my = 0, mt = 0, dAnt = Infinity, rapidez = 0, carinho = 0;
     addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' || estado === 'arrasta' || estado === 'cai') return;
       const agora = performance.now();
       const voltou = agora - mt > 200; // mouse parado que voltou a mexer: sem velocidade ainda
       const dt = Math.max(8, agora - mt) / 1000;
@@ -1596,6 +1595,48 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
     corpo.addEventListener('pointerup', largaDedo);
     corpo.addEventListener('pointercancel', largaDedo);
     corpo.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Arrastar o gato com o mouse (ou o dedo) e soltar no alto: ele abre o paraquedas e desce devagar.
+    let arrasto: { id: number; sx: number; sy: number; ativo: boolean } | null = null;
+    let topoArr = 0, vyc = 0, x0c = 0, caiY = 0;
+    corpo.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (estado === 'cai' || estado === 'arrasta') return;
+      arrasto = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ativo: false };
+      try { corpo.setPointerCapture(e.pointerId); } catch { /* sem captura */ }
+    });
+    corpo.addEventListener('pointermove', (e) => {
+      if (!arrasto || e.pointerId !== arrasto.id) return;
+      if (!arrasto.ativo) {
+        if (Math.hypot(e.clientX - arrasto.sx, e.clientY - arrasto.sy) < (e.pointerType === 'touch' ? 12 : 6)) return;
+        arrasto.ativo = true;
+        largaDedo();
+        try { corpo.setPointerCapture(e.pointerId); } catch { /* sem captura */ }
+        const agora = performance.now();
+        sup = null; y = 0; alvoProp = null; olhando = null; travessura = ''; ladoFixo = null;
+        risco.setAttribute('hidden', '');
+        balao.hidden = true;
+        estado = 'arrasta'; inicio = agora; fim = Infinity; ultimoMovimento = agora;
+        para.some();
+        mostra('pula');
+      }
+      x = Math.min(innerWidth - largura(), Math.max(0, e.clientX - largura() / 2));
+      topoArr = Math.max(0, e.clientY - altura() * 0.35);
+      desenha(topoArr);
+    });
+    const fimArrasto = (e: PointerEvent) => {
+      if (!arrasto || e.pointerId !== arrasto.id) return;
+      const a = arrasto;
+      arrasto = null;
+      if (!a.ativo) return;
+      const agora = performance.now();
+      suprimeClickAte = agora + 400;
+      caiY = topoArr; vyc = 0; x0c = x;
+      estado = 'cai'; inicio = agora; fim = Infinity;
+      comPara = chaoDe(null) - topoArr > 1.5 * altura();
+      if (comPara) para.abre();
+    };
+    corpo.addEventListener('pointerup', fimArrasto);
+    corpo.addEventListener('pointercancel', fimArrasto);
     // Só para testar: abra o site com ?gato-teste e chame __gato('sobe') no console.
     if (location.search.includes('gato-teste'))
       (window as unknown as { __gato: (a: string) => void }).__gato = (a) => {
@@ -1614,6 +1655,25 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       desenhaProps(agora);
       desenhaNovelo(agora, dt);
 
+      if (estado === 'arrasta') { requestAnimationFrame(passo); return; }
+      if (estado === 'cai') {
+        const chao = chaoDe(null);
+        if (comPara) {
+          vyc = Math.min(150, vyc + 500 * dt);
+          x = Math.min(innerWidth - largura(), Math.max(0, x0c + Math.sin(t / 1000 * 2.4) * 16));
+        } else vyc += gravidade() * dt;
+        caiY += vyc * dt;
+        mostra(comPara ? 'sentaA' : 'desce');
+        if (caiY >= chao) {
+          caiY = chao;
+          para.pousa();
+          muda('aterra', agora);
+        }
+        desenha(caiY);
+        requestAnimationFrame(passo);
+        return;
+      }
+
       if (estado === 'salta') {
         // Salto balístico: sai rápido, flutua no alto e cai acelerando, na física da página.
         const T = duracao / 1000;
@@ -1631,10 +1691,8 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         const lim = 40 * u;
         olhaDireita = tx > sx;
         mostra(t < 70 ? 'agachaA' : vv < -lim ? 'sobe' : vv > lim ? 'desce' : 'pula');
-        if (comPara && vv > lim && ty - py > 1.2 * altura()) para.abre();
         x = px - scrollX;
         if (k >= 1) {
-          para.pousa();
           sup = destino;
           x = tx - scrollX;
           ox = destino ? x - destino.getBoundingClientRect().left : 0;

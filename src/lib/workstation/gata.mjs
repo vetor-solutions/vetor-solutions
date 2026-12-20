@@ -821,8 +821,8 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   const hit = raiz.querySelector('[data-alaska-hit]') || corpo;
   const balao = raiz.querySelector('[data-alaska-balao]');
   const para = criaParaquedas(raiz);
-  const FORCA_PARA = new URLSearchParams(location.search).has('paraquedas');
   let comPara = false;
+  let suprimeClickAte = 0;
   const quadros = new Map();
   raiz.querySelectorAll('[data-q]').forEach((svg) => {
     if (svg.dataset.q) quadros.set(svg.dataset.q, svg);
@@ -999,7 +999,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   let ultimoDir = null;
   let ultimoInterativo = null;
 
-  const ESTADOS_EM_TRANSITO = new Set(['salta', 'mira', 'agacha', 'aterra', 'zoom', 'persegue', 'pula']);
+  const ESTADOS_EM_TRANSITO = new Set(['salta', 'mira', 'agacha', 'aterra', 'zoom', 'persegue', 'pula', 'cai']);
   const MIADOS_CARINHO = ['♥', 'prrr ♥', 'miau ♥'];
   const MIADOS_SUAVES = ['miau', 'mrrr', 'prrr', 'nhaa'];
 
@@ -1119,8 +1119,6 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     inicio = agora;
     fim = Infinity;
     ultimoSalto = agora;
-    comPara = FORCA_PARA || Math.random() < 0.7;
-    para.some();
   };
 
   const podePerseguir = (agora) => {
@@ -1204,6 +1202,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   hit.addEventListener('click', (ev) => {
     ev.stopPropagation();
     const agora = performance.now();
+    if (agora < suprimeClickAte) return;
     ultimaAtividadeUsuario = agora;
     if (!ligada || !telaAtiva || modalAberto()) return;
 
@@ -1269,6 +1268,66 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   hit.addEventListener('pointerup', soltarDedo);
   hit.addEventListener('pointercancel', soltarDedo);
 
+  // Arrastar a gata e soltar no alto: ela abre o paraquedas e desce devagar.
+  let arrasto = null;
+  let topoArr = 0;
+  let vyc = 0;
+  let x0c = 0;
+  let caiY = 0;
+  hit.addEventListener('pointerdown', (e) => {
+    if (calmo || !ligada || !telaAtiva || modalAberto()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (ESTADOS_EM_TRANSITO.has(estado) || estado === 'arrasta') return;
+    arrasto = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ativo: false };
+    try { hit.setPointerCapture(e.pointerId); } catch { /* sem captura */ }
+  });
+  hit.addEventListener('pointermove', (e) => {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    if (!arrasto.ativo) {
+      if (Math.hypot(e.clientX - arrasto.sx, e.clientY - arrasto.sy) < (e.pointerType === 'touch' ? 12 : 6)) return;
+      arrasto.ativo = true;
+      soltarDedo();
+      try { hit.setPointerCapture(e.pointerId); } catch { /* sem captura */ }
+      const agora = performance.now();
+      pararLoop();
+      sup = null;
+      cacheSupRect = null;
+      y = 0;
+      esconderBalao();
+      estado = 'arrasta';
+      inicio = agora;
+      fim = Infinity;
+      para.some();
+      mostra('pula');
+    }
+    x = e.clientX - largura() / 2;
+    topoArr = e.clientY - altura() * 0.35;
+    desenha(topoArr);
+  });
+  const fimArrasto = (e) => {
+    if (!arrasto || e.pointerId !== arrasto.id) return;
+    const a = arrasto;
+    arrasto = null;
+    if (!a.ativo) return;
+    const agora = performance.now();
+    suprimeClickAte = agora + 400;
+    const [fa, fb] = faixaChao();
+    x = clamp(x, fa, fb);
+    caiY = clamp(topoArr, 2, Math.max(2, window.innerHeight - altura()));
+    vyc = 0;
+    x0c = x;
+    estado = 'cai';
+    inicio = agora;
+    fim = Infinity;
+    comPara = chaoDe(null) - caiY > 1.5 * altura();
+    if (comPara) para.abre();
+    antes = agora;
+    pararLoop();
+    passo(agora);
+  };
+  hit.addEventListener('pointerup', fimArrasto);
+  hit.addEventListener('pointercancel', fimArrasto);
+
   // Movimento do cursor: olhar curioso, carinho suave e leve susto se vier rápido demais
   window.addEventListener(
     'pointermove',
@@ -1277,6 +1336,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       const agora = performance.now();
       ultimaAtividadeUsuario = agora;
       ponteiroAtivo = true;
+      if (estado === 'arrasta' || estado === 'cai') return;
 
       if (!ligada || !telaAtiva || calmo || modalAberto()) {
         mx = e.clientX;
@@ -1407,6 +1467,33 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     const t = agora - inicio;
     const u = unidade();
 
+    if (estado === 'arrasta') return;
+    if (estado === 'cai') {
+      const chao = chaoDe(null);
+      const [fa, fb] = faixaChao();
+      if (comPara) {
+        vyc = Math.min(150, vyc + 500 * dt);
+        x = clamp(x0c + Math.sin((t / 1000) * 2.4) * 16, fa, fb);
+      } else {
+        vyc += gravidade() * dt;
+      }
+      caiY += vyc * dt;
+      mostra(comPara ? 'sentaA' : 'desce');
+      if (caiY >= chao) {
+        caiY = chao;
+        para.pousa();
+        sup = null;
+        y = 0;
+        muda('aterra', agora);
+        desenha(chao);
+        agendarProximo(agora);
+        return;
+      }
+      desenha(caiY);
+      rafId = window.requestAnimationFrame(passo);
+      return;
+    }
+
     // Salto parabólico até a borda de um painel ou de volta ao chão
     if (estado === 'salta') {
       const T = duracao / 1000;
@@ -1423,14 +1510,12 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       const lim = 40 * u;
       olhaDireita = tx > sx;
       mostra(t < 70 ? 'agachaA' : vv < -lim ? 'sobe' : vv > lim ? 'desce' : 'pula');
-      if (comPara && vv > lim && ty - py > 1.2 * raiz.offsetHeight) para.abre();
       x = px;
       if (k >= 1) {
         sup = destino;
         atualizarCacheSup();
         x = tx;
         ox = destino && cacheSupRect ? x - cacheSupRect.left : 0;
-        para.pousa();
         muda('aterra', agora);
         desenha(chaoDe(sup));
       } else {

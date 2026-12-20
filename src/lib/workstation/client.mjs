@@ -1,4 +1,4 @@
-// Controlador de interface da Workstation pessoal v0.8.0 (somente leitura na agenda)
+// Controlador de interface da Workstation pessoal v0.8.1 (somente leitura na agenda)
 import { GRUPOS } from './meus-sites.mjs';
 import {
   AGENDAS,
