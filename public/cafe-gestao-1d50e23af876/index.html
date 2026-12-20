@@ -88,8 +88,30 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .abas button + button { border-left: 2px solid var(--esp); }
 .abas button:nth-child(n+4) { border-top: 2px solid var(--esp); }
 .abas button:nth-child(4) { border-left: 0; }
-.abas button:nth-child(7) { flex: 1 1 100%; border-left: 0; }
+.abas button:nth-child(7) { flex: 1 1 50%; border-left: 0; }
 @media (min-width: 720px) { .abas button { flex: 1 1 0; min-width: 0; font-size: 14px; letter-spacing: .02em; } .abas button:nth-child(n+4) { border-top: 0; } .abas button:nth-child(4), .abas button:nth-child(7) { border-left: 2px solid var(--esp); } .abas button:nth-child(7) { flex: 1 1 0; } }
+.vFiltros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.vFiltros select { padding: 12px 10px; font-size: 16px; }
+.vKpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.vKpi { background: #fff; border: 2px solid var(--esp); padding: 12px; }
+.vKpi b { display: block; font-size: 22px; line-height: 1.15; }
+.vKpi span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cinza); }
+.vBloco { background: #fff; border: 2px solid var(--esp); padding: 14px; margin-top: 14px; }
+.vBloco h3 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+.vLinha { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--areia); font-size: 15px; }
+.vLinha:first-of-type { border-top: 0; }
+.vLinha small { color: var(--cinza); grid-column: 1 / 3; }
+.vBarra { grid-column: 1 / 3; height: 8px; background: var(--areia); }
+.vBarra i { display: block; height: 100%; background: var(--cara); }
+.vPed { border-top: 2px solid var(--esp); padding: 12px 0; font-size: 15px; }
+.vPed:first-of-type { border-top: 0; }
+.vPed .vt { display: flex; justify-content: space-between; gap: 10px; font-weight: 800; }
+.vPed .vs { font-size: 13px; color: var(--cinza); margin: 3px 0; }
+.vPed .vb { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.vPed .vb button { min-height: 40px; padding: 6px 12px; font-size: 13px; }
+.vTag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border: 2px solid var(--esp); margin-left: 6px; }
+.vTag.confirmado { background: var(--ok); color: #fff; border-color: var(--ok); }
+.vTag.cancelado { background: var(--erro); color: #fff; border-color: var(--erro); }
 .sub { font-size: 15px; font-weight: 700; margin: 18px 0 4px; }
 .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .pesoBox { display: flex; align-items: stretch; }
@@ -176,6 +198,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   <section id="telaPainel" hidden>
     <div class="abas" role="tablist">
       <button type="button" role="tab" id="abProd" aria-selected="true">Produtos</button>
+      <button type="button" role="tab" id="abVen" aria-selected="false">Vendas</button>
       <button type="button" role="tab" id="abRec" aria-selected="false">Receitas</button>
       <button type="button" role="tab" id="abCup" aria-selected="false">Cupons</button>
       <button type="button" role="tab" id="abClu" aria-selected="false">Clube</button>
@@ -243,6 +266,17 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       <ul class="lista" id="listaNot"></ul>
       <p class="msg" id="msgNot" role="status"></p>
       <p class="rod">Suas notícias aparecem no topo da página Notícias, antes das notícias automáticas do café. Use para avisar de workshop, novidade ou promoção.</p>
+    </div>
+
+    <div id="abaVendas" hidden>
+      <div class="vFiltros">
+        <select id="vPer" aria-label="Período"><option value="hoje">Hoje</option><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="mes">Este mês</option><option value="tudo">Tudo</option></select>
+        <select id="vCont" aria-label="Contar"><option value="todos">Sem cancelados</option><option value="conf">Só confirmados</option></select>
+      </div>
+      <div class="acoes" style="margin-top:12px"><button class="bt bt--claro" id="btVenAtu" type="button">Atualizar</button><button class="bt bt--claro" id="btVenCsv" type="button">Baixar planilha</button></div>
+      <p class="msg" id="msgVen" role="status"></p>
+      <div id="vResumo"></div>
+      <p class="rod">Cada pedido entra aqui quando o cliente toca em "Enviar pedido" ou "Copiar". Os valores são recalculados com os preços da planilha. Depois de combinar o Pix no WhatsApp, toque em Confirmar (ou Cancelar) no pedido; com "Só confirmados" as contas ficam exatas.</p>
     </div>
 
     <div id="abaAcessos" hidden>
@@ -407,7 +441,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.8</span>
+<span class="versao" aria-hidden="true">painel 1.9</span>
 
 <script>
 (function () {
@@ -467,7 +501,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   }
   function sair(expirou) {
     if (token && !expirou) chama({ acao: 'df.sair', token: token });
-    token = ''; usuario = ''; sessionStorage.clear(); try { localStorage.removeItem(CK); } catch (e) {} receitas = []; recCarregada = false; cupons = []; cupCarregada = false; cursos = []; curCarregada = false; noticias = []; notCarregada = false; cluCarregada = false; clearTimeout(acTimer); acDados = null; acUltima = 0; acErro = ''; acPend = false; try { localStorage.removeItem(AC_CK); } catch (e) {} aba('prod');
+    token = ''; usuario = ''; sessionStorage.clear(); try { localStorage.removeItem(CK); } catch (e) {} receitas = []; recCarregada = false; cupons = []; cupCarregada = false; cursos = []; curCarregada = false; noticias = []; notCarregada = false; cluCarregada = false; peds = []; venCarregada = false; clearTimeout(acTimer); acDados = null; acUltima = 0; acErro = ''; acPend = false; try { localStorage.removeItem(AC_CK); } catch (e) {} aba('prod');
     $('ls').value = ''; $('lu').value = ''; msg('msgLogin', expirou ? 'Sua sessão terminou. Entre de novo.' : '', expirou ? 'erro' : '');
     tela('telaLogin'); $('lu').focus();
   }
@@ -636,11 +670,90 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 
 
   /* ---------- abas ---------- */
+  /* ---------- vendas (v1.9): pedidos registrados pelo site ---------- */
+  var peds = [], venCarregada = false, vAberto = {};
+  function vNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+  function vData(p) { var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(p.data || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null; }
+  function vDataBr(p) { var d = vData(p); return d ? ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : ''; }
+  function carregaVen() {
+    msg('msgVen', 'Carregando os pedidos…');
+    autenticada({ acao: 'df.pedidos' }).then(function (j) {
+      if (!token) return;
+      if (!j.ok) return msg('msgVen', erroTxt(j), 'erro');
+      peds = j.pedidos || []; venCarregada = true; msg('msgVen', ''); desenhaVen();
+    });
+  }
+  function vFiltrados() {
+    var per = $('vPer').value, cont = $('vCont').value, agora = new Date(), ini = null;
+    if (per === 'hoje') ini = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    else if (per === '7' || per === '30') ini = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - (per === '7' ? 6 : 29));
+    else if (per === 'mes') ini = new Date(agora.getFullYear(), agora.getMonth(), 1);
+    return peds.filter(function (p) {
+      if (p.status === 'cancelado') return false;
+      if (cont === 'conf' && p.status !== 'confirmado') return false;
+      var d = vData(p); return !ini || (d && d >= ini);
+    });
+  }
+  function vRank(lista, chave, valor) {
+    var m = {}; lista.forEach(function (p) { chave(p).forEach(function (k) { if (!k[0]) return; var kk = vNorm(k[0]), o = m[kk] || (m[kk] = { nome: k[0], v: 0, n: 0, q: 0 }); o.v += k[1]; o.n += 1; o.q += (k[2] || 0); }); });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.v - a.v; });
+  }
+  function vBloco(titulo, linhas, fmt) {
+    if (!linhas.length) return '';
+    var max = Math.max.apply(null, linhas.map(function (l) { return l.v; })) || 1;
+    return '<div class="vBloco"><h3>' + esc(titulo) + '</h3>' + linhas.map(function (l) {
+      return '<div class="vLinha"><span>' + esc(l.nome) + '</span><b>' + esc(fmt(l)) + '</b><div class="vBarra"><i style="width:' + Math.max(3, Math.round(l.v / max * 100)) + '%"></i></div></div>';
+    }).join('') + '</div>';
+  }
+  function desenhaVen() {
+    var L = vFiltrados(), tot = 0, pac = 0, desc = 0, cupN = 0;
+    L.forEach(function (p) { tot += p.total; pac += (p.pacotes || 0); desc += p.desconto; if (p.cupom) cupN++; });
+    var h = '<div class="vKpis"><div class="vKpi"><span>Vendido</span><b>' + brl(tot) + '</b></div><div class="vKpi"><span>Pedidos</span><b>' + L.length + '</b></div><div class="vKpi"><span>Ticket médio</span><b>' + brl(L.length ? tot / L.length : 0) + '</b></div><div class="vKpi"><span>Pacotes</span><b>' + pac + '</b></div></div>';
+    if (!L.length) { h += '<div class="vBloco">Nenhum pedido neste período.</div>'; }
+    else {
+      h += vBloco('Mais vendidos', vRank(L, function (p) { return (p.itens || []).map(function (i) { return [i.nome + ' (' + i.peso + ')', i.preco * i.qty * (1 - (p.pct || 0) / 100), i.qty]; }); }).slice(0, 10), function (l) { return l.q + ' pac. · ' + brl(l.v); });
+      h += vBloco('Quem mais comprou', vRank(L, function (p) { return [[vNorm(p.nome) ? p.nome.trim() : 'Sem nome', p.total]]; }).slice(0, 10), function (l) { return l.n + ' ped. · ' + brl(l.v); });
+      var dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'], faixas = ['Madrugada (0h–6h)', 'Manhã (6h–12h)', 'Tarde (12h–18h)', 'Noite (18h–24h)'];
+      h += vBloco('Dia da semana', vRank(L, function (p) { var d = vData(p); return d ? [[dias[d.getDay()], p.total]] : []; }), function (l) { return l.n + ' ped. · ' + brl(l.v); });
+      h += vBloco('Horário', vRank(L, function (p) { var d = vData(p); return d ? [[faixas[Math.floor(d.getHours() / 6)], p.total]] : []; }), function (l) { return l.n + ' ped. · ' + brl(l.v); });
+      h += vBloco('Por dia', vRank(L, function (p) { return [[(p.data || '').slice(0, 10).split('-').reverse().join('/'), p.total]]; }).sort(function (a, b) { return a.nome.split('/').reverse().join('') < b.nome.split('/').reverse().join('') ? 1 : -1; }).slice(0, 31), function (l) { return l.n + ' ped. · ' + brl(l.v); });
+      h += vBloco('Onde moram', vRank(L, function (p) { var c = [p.bairro, p.cidade].filter(Boolean).join(' · '); return [[c || 'Não informado', p.total]]; }).slice(0, 10), function (l) { return l.n + ' ped. · ' + brl(l.v); });
+      h += vBloco('Loja e Clube', vRank(L, function (p) { return [[p.origem === 'clube' ? 'Clube' : 'Loja', p.total]]; }), function (l) { return l.n + ' ped. · ' + brl(l.v); });
+      h += vBloco('Cupons', vRank(L, function (p) { return p.cupom ? [[p.cupom, p.desconto]] : []; }), function (l) { return l.n + 'x · − ' + brl(l.v); });
+    }
+    h += '<div class="vBloco"><h3>Pedidos (mais novos primeiro)</h3>' + (peds.length ? peds.slice(0, 60).map(function (p, i) {
+      var it = (p.itens || []).map(function (x) { return x.qty + 'x ' + x.nome + ' (' + x.peso + ', ' + x.moagem + ')'; }).join('; ');
+      var rua = [p.endereco, p.numero].filter(Boolean).join(', ') + (p.complemento ? ' (' + p.complemento + ')' : '');
+      var det = [rua, [p.bairro, p.cidade].filter(Boolean).join(' - '), p.cep && 'CEP ' + p.cep, p.referencia && 'Ref.: ' + p.referencia, p.janela && 'Horário: ' + p.janela, p.obs && 'Obs.: ' + p.obs, p.origem === 'clube' && ('Clube: ' + (p.prazo === 1 ? 'mês a mês' : p.prazo + ' meses') + (p.inicio ? ', começa ' + p.inicio : ''))].filter(function (x) { return x && String(x).trim(); }).join(' · ');
+      return '<div class="vPed" data-id="' + esc(p.id) + '"><div class="vt"><span>' + esc(p.nome || 'Sem nome') + '<span class="vTag ' + esc(p.status) + '">' + esc(p.status) + '</span></span><span>' + brl(p.total) + '</span></div><div class="vs">' + esc(vDataBr(p)) + (p.origem === 'clube' ? ' · Clube' : '') + (p.cupom ? ' · cupom ' + esc(p.cupom) : '') + '</div><div>' + esc(it) + '</div>' + (det ? '<div class="vs">' + esc(det) + '</div>' : '') +
+        '<div class="vb">' + (p.status !== 'confirmado' ? '<button class="mini" type="button" data-vs="confirmado">Confirmar</button>' : '') + (p.status !== 'cancelado' ? '<button class="mini" type="button" data-vs="cancelado">Cancelar</button>' : '') + (p.status !== 'novo' ? '<button class="mini" type="button" data-vs="novo">Voltar a novo</button>' : '') + '</div></div>';
+    }).join('') : 'Ainda não chegou nenhum pedido.') + '</div>';
+    $('vResumo').innerHTML = h;
+  }
+  $('vResumo').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vs]'); if (!b) return;
+    var id = b.closest('.vPed').getAttribute('data-id'), st = b.getAttribute('data-vs');
+    if (st === 'cancelado' && !window.confirm('Cancelar este pedido? Ele deixa de entrar nas contas (continua guardado).')) return;
+    b.disabled = true;
+    autenticada({ acao: 'df.pedidoStatus', id: id, status: st }).then(function (j) {
+      if (!j.ok) { b.disabled = false; return msg('msgVen', erroTxt(j), 'erro'); }
+      peds.forEach(function (p) { if (p.id === id) p.status = st; }); desenhaVen();
+    });
+  });
+  $('vPer').addEventListener('change', desenhaVen); $('vCont').addEventListener('change', desenhaVen);
+  $('btVenAtu').addEventListener('click', carregaVen);
+  $('btVenCsv').addEventListener('click', function () {
+    var cab = ['Data', 'Origem', 'Status', 'Nome', 'CEP', 'Endereço', 'Número', 'Complemento', 'Bairro', 'Cidade', 'Referência', 'Horário', 'Obs', 'Itens', 'Pacotes', 'Subtotal', 'Cupom', 'Desconto', 'Total', 'Prazo (meses)', 'Início'];
+    var lin = [cab].concat(peds.map(function (p) { return [p.data, p.origem, p.status, p.nome, p.cep, p.endereco, p.numero, p.complemento, p.bairro, p.cidade, p.referencia, p.janela, p.obs, (p.itens || []).map(function (x) { return x.qty + 'x ' + x.nome + ' ' + x.peso + ' ' + x.moagem; }).join(' | '), p.pacotes, String(p.subtotal).replace('.', ','), p.cupom, String(p.desconto).replace('.', ','), String(p.total).replace('.', ','), p.prazo || '', p.inicio]; }));
+    var csv = '\ufeff' + lin.map(function (l) { return l.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'pedidos-di-ferreira.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
   function aba(qual) {
-    var m = { prod: ['abProd', 'abaProdutos'], rec: ['abRec', 'abaReceitas'], cup: ['abCup', 'abaCupons'], clu: ['abClu', 'abaClube'], cur: ['abCur', 'abaCursos'], not: ['abNot', 'abaNoticias'], ace: ['abAce', 'abaAcessos'] };
+    var m = { prod: ['abProd', 'abaProdutos'], ven: ['abVen', 'abaVendas'], rec: ['abRec', 'abaReceitas'], cup: ['abCup', 'abaCupons'], clu: ['abClu', 'abaClube'], cur: ['abCur', 'abaCursos'], not: ['abNot', 'abaNoticias'], ace: ['abAce', 'abaAcessos'] };
     Object.keys(m).forEach(function (k) {
       $(m[k][0]).setAttribute('aria-selected', String(k === qual)); $(m[k][1]).hidden = (k !== qual);
     });
+    if (qual === 'ven' && !venCarregada) carregaVen();
     if (qual === 'rec' && !recCarregada) carregaRec();
     if (qual === 'cup' && !cupCarregada) carregaCup();
     if (qual === 'clu' && !cluCarregada) carregaClu();
@@ -650,6 +763,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   }
   $('abProd').addEventListener('click', function () { aba('prod'); });
   $('abRec').addEventListener('click', function () { aba('rec'); });
+  $('abVen').addEventListener('click', function () { aba('ven'); });
   $('abCup').addEventListener('click', function () { aba('cup'); });
   $('abClu').addEventListener('click', function () { aba('clu'); });
   $('abCur').addEventListener('click', function () { aba('cur'); });

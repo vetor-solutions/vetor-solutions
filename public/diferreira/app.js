@@ -784,6 +784,23 @@ function renderCatalogFilters() {
       if (window.lucide) lucide.createIcons();
     }
 
+    // v4.4: registra o pedido na planilha (Aba "Pedidos") quando o cliente envia ou copia. Silencioso: nunca atrapalha o envio.
+    function registraPedido(msg) {
+      try {
+        if (!state.cart.length) return;
+        let h = 0;
+        for (let i = 0; i < msg.length; i++) h = (h * 31 + msg.charCodeAt(i)) | 0;
+        const id = 'p' + Math.floor(Date.now() / 600000).toString(36) + (h >>> 0).toString(36);
+        const pedido = {
+          id, origem: 'loja',
+          nome: (document.getElementById('customerName')?.value || '').trim(),
+          cupom: state.cupom ? state.cupom.codigo : '',
+          entrega: lerEntrega(),
+          itens: state.cart.map((i) => ({ id: i.cafeId, qty: i.qty, moagem: i.moagem })),
+        };
+        fetch(API_PRODUTOS.split('?')[0], { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: 'pedido', pedido }) }).catch(() => {});
+      } catch (e) {}
+    }
     function buildOrderMessage() {
       if (state.cart.length === 0) return '';
       const nome = (document.getElementById('customerName')?.value || '').trim();
@@ -1023,6 +1040,7 @@ function bindGlobais() {
       return;
     }
     if (!confirmaInteiros()) return;
+    registraPedido(msg);
     window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   });
 
@@ -1033,6 +1051,7 @@ function bindGlobais() {
       return;
     }
     if (!confirmaInteiros()) return;
+    registraPedido(msg);
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(msg)
         .then(() => showToast('Resumo do pedido copiado!'))
@@ -1063,7 +1082,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v4.3';
+    const VERSAO = 'v4.4';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)

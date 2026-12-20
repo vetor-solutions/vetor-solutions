@@ -252,7 +252,20 @@
     }
     const inteiros = st.linhas.filter((l) => moagemDe(l) === 'Grãos inteiros').map((l) => cafe(l.cafeId).nome);
     if (inteiros.length && !window.confirm('ATENÇÃO: este pacote tem café em GRÃOS INTEIROS (não vem moído):\n\n' + inteiros.join('\n') + '\n\nSem moedor em casa, não dá para preparar. Está certo assim?\n\nOK = enviar assim.\nCancelar = voltar e trocar a moagem.')) return;
-    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(montaMensagem())}`, '_blank', 'noopener,noreferrer');
+    const msg = montaMensagem();
+    try {
+      let h = 0;
+      for (let i = 0; i < msg.length; i++) h = (h * 31 + msg.charCodeAt(i)) | 0;
+      const t = totais(), ent = {};
+      CAMPOS.forEach((k) => { if (k !== 'nome') ent[k] = (($('clb_' + k) || {}).value || '').trim(); });
+      const pedido = {
+        id: 'c' + Math.floor(Date.now() / 600000).toString(36) + (h >>> 0).toString(36), origem: 'clube',
+        nome: (($('clb_nome') || {}).value || '').trim(), prazo: st.prazo, pct: t.pct, inicio: (($('clb_inicio') || {}).value || '').trim(), entrega: ent,
+        itens: st.linhas.map((l) => ({ id: l.cafeId, qty: l.qty, moagem: moagemDe(l) })),
+      };
+      fetch(API_CLUBE.split('?')[0], { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: 'pedido', pedido }) }).catch(() => {});
+    } catch (e) {}
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   }
 
   /* ---------- clube ligado/desligado + configuração do painel ---------- */
