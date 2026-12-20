@@ -1516,3 +1516,8 @@ body.sem-barra .toast { bottom: 24px; }
 }
 .mp-mock { border: 1.5px dashed var(--caramelo); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: #FDFAF6; }
 .mp-mock__topo { margin: 0; font-weight: 800; color: var(--cacau-suave); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Esqueletos: reservam o espaço da grade até o catálogo carregar (evita salto de layout) */
+.esqueleto .cat-card, .esqueleto.card-prod { pointer-events: none; }
+.esqueleto .cat-card__img-wrap, .esqueleto .card-prod__media { background: #EFE4D6; }
+.esqueleto__corpo { min-height: 196px; }
