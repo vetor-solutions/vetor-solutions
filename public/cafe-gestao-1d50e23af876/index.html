@@ -24,6 +24,7 @@
 <link rel="icon" href="favicon.svg?v=20261218" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
+<link rel="preload" href="/diferreira/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
 <style>
 @font-face { font-family: 'Fraunces'; src: url('/diferreira/fonts/fraunces-latin-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/diferreira/fonts/inter-latin-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
@@ -305,7 +306,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     <h2 id="tProd">Produto</h2>
     <label>Foto</label>
     <div class="foto">
-      <img id="prevFoto" alt="Foto do produto" />
+      <img id="prevFoto" width="96" height="120" decoding="async" alt="Foto do produto" />
       <div>
         <label class="bt bt--claro" for="arqFoto" style="margin:0">Escolher foto</label>
         <input id="arqFoto" type="file" accept="image/*" />
@@ -579,7 +580,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   function desenha() {
     $('lista').innerHTML = produtos.map(function (p, i) {
       return '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
-        '<img loading="lazy" decoding="async" src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
+        '<img loading="lazy" decoding="async" width="76" height="95" src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
         '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + ' · ' + esc(p.peso || '250 g') + (p.estoque == null ? '' : ' · ' + (p.estoque === 0 ? 'esgotado' : 'estoque ' + p.estoque)) + (p.tag ? ' · tag “' + esc(p.tag) + '”' : '') + '</div></div>' +
         '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (p.ativo ? ' checked' : '') + ' /> <span>' + (p.ativo ? 'No site' : 'Desligado') + '</span></label>' +
         '<button class="mini" type="button" data-a="editar">Editar</button>' +
@@ -1214,21 +1215,33 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 </script>
 
 <script>
-/* Vetor: contador leve de acessos ao site (Cloudflare Web Analytics via Worker vetor-acessos) */
+/* Vetor: contador leve de acessos ao site (carrega só após login, com timeout) */
 (function(){
+  var carregou=false;
   function card(){
-    var tela=document.getElementById('telaPainel'); if(!tela||document.getElementById('vetorAcessos'))return;
+    var tela=document.getElementById('telaPainel'); if(!tela||tela.hidden||carregou)return;
+    carregou=true;
     var d=document.createElement('div'); d.id='vetorAcessos';
     d.style.cssText='margin:12px 0;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px;font:14px system-ui';
     d.innerHTML='<b>Acessos ao site</b> <span style="opacity:.65">(últimas 24 horas)</span><div id="vetorAcessosNum" style="margin-top:4px">Carregando…</div>';
     tela.insertBefore(d, tela.firstChild);
-    fetch('https://vetor-acessos.vetorsolutions.workers.dev/').then(function(r){return r.json()}).then(function(j){
+    var ctrl=typeof AbortController==='function'?new AbortController():null;
+    var tid=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+    fetch('https://vetor-acessos.vetorsolutions.workers.dev/',ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(!r.ok)throw new Error('HTTP');return r.json()}).then(function(j){
       var p=(j.paths||[]).filter(function(x){return x.path.indexOf('/diferreira/')===0});
       var v=p.reduce(function(a,x){return a+x.visits},0), w=p.reduce(function(a,x){return a+x.views},0);
       document.getElementById('vetorAcessosNum').textContent=v+' visitas · '+w+' visualizações · atualizado '+(j.readAtLabel||'');
-    }).catch(function(){document.getElementById('vetorAcessosNum').textContent='Não consegui ler os acessos agora.'});
+    }).catch(function(){document.getElementById('vetorAcessosNum').textContent='Não consegui ler os acessos agora.'}).finally(function(){if(tid)clearTimeout(tid);});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',card);else card();
+  function vigiar(){
+    var tela=document.getElementById('telaPainel'); if(!tela)return;
+    card();
+    if(!carregou&&typeof MutationObserver==='function'){
+      var obs=new MutationObserver(function(){if(!tela.hidden){obs.disconnect();card();}});
+      obs.observe(tela,{attributes:true,attributeFilter:['hidden']});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vigiar);else vigiar();
 })();
 </script>
 </body>
