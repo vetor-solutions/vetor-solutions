@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b4a2c">
 <link rel="icon" href="esa.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <meta property="og:type" content="website">
 <meta property="og:title" content="OS SMAP · Pedidos à SMAP">
 <meta property="og:image" content="https://vetorsolutions.dev.br/og-v2.png">
@@ -170,7 +172,7 @@ footer .tri{display:inline-flex;gap:3px;margin-bottom:6px}footer .tri i{width:18
 <header>
   <div class="faixa"><i></i><i></i></div>
   <div class="top">
-    <img class="selo" src="esa.svg" alt="Brasão da Escola de Sargentos das Armas">
+    <img class="selo" src="esa.svg" alt="Brasão da Escola de Sargentos das Armas" width="48" height="48" decoding="async">
     <h1>SMAP <span>·</span> Pedidos<small>Seção de Meios Auxiliares e Publicações<br><b>Divisão de Ensino · Escola de Sargentos das Armas</b></small></h1>
   </div>
   <nav>
@@ -235,7 +237,7 @@ footer .tri{display:inline-flex;gap:3px;margin-bottom:6px}footer .tri i{width:18
   </form>
 
   <div class="card ok-box" id="okBox" hidden>
-    <img src="esa.svg" alt="">
+    <img src="esa.svg" alt="" width="48" height="48" decoding="async">
     <div class="hint">Pedido registrado na SMAP</div>
     <div class="num" id="okNum"></div>
     <p>Guarde o link abaixo: é por ele que você acompanha o pedido e conversa com a SMAP.</p>
@@ -261,7 +263,7 @@ footer .tri{display:inline-flex;gap:3px;margin-bottom:6px}footer .tri i{width:18
 <!-- ================= PAINEL ================= -->
 <section id="v-painel" hidden>
   <div class="card" id="login" style="max-width:380px;margin:30px auto;text-align:center">
-    <img src="esa.svg" alt="" style="width:64px;margin:4px auto 10px;display:block">
+    <img src="esa.svg" alt="" style="width:64px;margin:4px auto 10px;display:block" width="48" height="48" decoding="async">
     <h2 style="justify-content:center">Painel da SMAP</h2>
     <form id="fLogin" style="text-align:left"><label for="senha">Senha da seção</label><input id="senha" type="password" autocomplete="current-password" required>
     <div class="row" style="margin-top:12px"><button class="btn">Entrar</button></div></form>
