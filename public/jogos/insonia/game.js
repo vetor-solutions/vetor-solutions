@@ -851,7 +851,7 @@
   // Botão Voltar fixo no alto das telas compridas: faz o mesmo que o Voltar do fim da tela.
   for (const b of document.querySelectorAll('[data-volta]')) b.addEventListener('click', () => $('#' + b.dataset.volta).click());
   // Sugestões e feedback: formulário anônimo (servido pelo Apps Script) dentro do próprio jogo.
-  const FORM_OPINIAO = 'https://script.google.com/macros/s/AKfycbyw5t9DogO93QWFygdNZ9bk7ZOrWlCxe3xj6n1Q2r6ct8flJNktzb_viDOqWiN1e3tFGA/exec?p=insonia-feedback&de=';
+  const FORM_OPINIAO = 'https://script.google.com/macros/s/AKfycbx25YgTNI-Mj7ebnarKoDWJ_owTt1yZ649fAijEglE_TBDXTJLt13lYi1Or7KL1eCtXRg/exec?p=insonia-feedback&de=';
   const NOMES = { inicio: 'menu', noticias: 'notícias', sons: 'sons', cenarios: 'cenários', apagar: 'apagar a cidade', respirar: 'respirar com o mar', corpo: 'soltar o corpo', imagens: 'imagens soltas', completo: 'caminho completo' };
   let voltaOpiniao = 'inicio';
   for (const b of document.querySelectorAll('[data-feedback]')) b.addEventListener('click', () => {
