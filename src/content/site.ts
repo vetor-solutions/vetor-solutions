@@ -127,7 +127,7 @@ export const portfolio: {
     descricao: 'Convite de casamento digital que vira página, com música',
     categoria: 'design',
     arte: 'convite',
-    imagem: '/portfolio/convite-interativo.jpg',
+    imagem: '/portfolio/convite-interativo.webp',
     alt: 'Demonstração de convite de casamento digital no celular, em estilo pixel: o envelope com lacre e a página de abertura com os nomes e a data',
     sobre: [
       'Um convite de casamento que abre como um livro no celular. O convidado toca no lacre, o envelope se abre e as páginas viram com o dedo, com música de fundo.',
@@ -152,7 +152,7 @@ export const portfolio: {
     descricao: 'Cardápio do evento no celular do convidado, aberto por QR code',
     categoria: 'design',
     arte: 'convite',
-    imagem: '/portfolio/cardapio-digital.jpg',
+    imagem: '/portfolio/cardapio-digital.webp',
     alt: 'Exemplo de menu de mesa digital aberto no celular, em dois estilos: verde com ramos de oliveira e preto com dourado',
     sobre: [
       'O cardápio da festa aberto no celular do convidado: ele aponta a câmera para o QR code da mesa e vê a entrada, o prato principal, a sobremesa e as bebidas, com o nome dos noivos e a data.',
@@ -176,7 +176,7 @@ export const portfolio: {
     descricao: 'Logo, manual de marca e redes sociais da própria Vetor',
     categoria: 'design',
     arte: 'manual',
-    imagem: '/portfolio/identidade-visual.jpg',
+    imagem: '/portfolio/identidade-visual.webp',
     alt: 'Identidade visual da Vetor Solutions: a logomarca, a grade de construção e a paleta de cores',
     sobre: [
       'A identidade visual da própria Vetor, do primeiro traço ao Instagram. A logo foi desenhada numa grade exata, com letras de largura igual e só três direções: horizontal, vertical e 45°.',
@@ -232,7 +232,7 @@ export const portfolio: {
     descricao: 'Pacote de figurinhas com a cara da sua marca para conversar com clientes',
     categoria: 'design',
     arte: 'redes',
-    imagem: '/portfolio/figurinhas-whatsapp.jpg',
+    imagem: '/portfolio/figurinhas-whatsapp.webp',
     alt: 'Conversa de WhatsApp com figurinhas da Vetor: Recebido!, Aprovado!, Obrigado!, Arte pronta! e Boa noite!, com o gatinho pixelado e o cursor da marca',
     sobre: [
       'As mensagens que você manda para todo cliente, como bom dia, recebido, um minutinho, aprovado e obrigado, viram figurinhas com o seu logo, as suas cores, a sua fonte e o seu mascote. A conversa fica mais leve e o cliente reconhece a sua marca até no WhatsApp.',
@@ -247,8 +247,8 @@ export const portfolio: {
       'Passo a passo para instalar no celular',
     ],
     telas: [
-      { src: '/portfolio/figurinhas-whatsapp/pacote.jpg', alt: 'As 20 figurinhas do pacote da Vetor lado a lado, de Bom dia! a Bom fim de semana!', legenda: 'As 20 figurinhas do pacote da Vetor.' },
-      { src: '/portfolio/figurinhas-whatsapp/conversa.jpg', alt: 'Duas conversas com as figurinhas Um minutinho e Arquivo enviado respondendo a cliente', legenda: 'Na conversa: uma figurinha responde no lugar de uma frase pronta.' },
+      { src: '/portfolio/figurinhas-whatsapp/pacote.webp', alt: 'As 20 figurinhas do pacote da Vetor lado a lado, de Bom dia! a Bom fim de semana!', legenda: 'As 20 figurinhas do pacote da Vetor.' },
+      { src: '/portfolio/figurinhas-whatsapp/conversa.webp', alt: 'Duas conversas com as figurinhas Um minutinho e Arquivo enviado respondendo a cliente', legenda: 'Na conversa: uma figurinha responde no lugar de uma frase pronta.' },
     ],
     mensagem: 'Olá! Vi as figurinhas de WhatsApp no site da Vetor e quero um pacote com a cara do meu negócio.',
   },
@@ -280,7 +280,7 @@ export const portfolio: {
     titulo: 'Abdução',
     descricao: 'Jogo de voo com disco voador sobre São Thomé das Letras, com ranking online',
     categoria: 'jogos',
-    imagem: '/portfolio/abducao.jpg',
+    imagem: '/portfolio/abducao.webp',
     alt: 'Tela inicial do jogo Abdução no celular, com o disco voador e a escolha do piloto',
     arte: 'abducao',
     sobre: [
@@ -297,7 +297,7 @@ export const portfolio: {
     titulo: 'Prumo',
     descricao: 'Jogo de empilhar andares, com ranking online',
     categoria: 'jogos',
-    imagem: '/portfolio/prumo.jpg',
+    imagem: '/portfolio/prumo.webp',
     alt: 'Tela inicial do jogo Prumo no celular, com o prédio sendo erguido à noite',
     arte: 'torre',
     sobre: [
@@ -314,7 +314,7 @@ export const portfolio: {
     titulo: 'Coral',
     descricao: 'Jogo da cobrinha com uma cobra-coral, com ranking online',
     categoria: 'jogos',
-    imagem: '/portfolio/coral.jpg',
+    imagem: '/portfolio/coral.webp',
     alt: 'Tela inicial do jogo Coral no celular, com a cobra-coral e um ovo',
     arte: 'cobra',
     sobre: [
@@ -331,7 +331,7 @@ export const portfolio: {
     titulo: 'Zero Grau',
     descricao: 'Jogo de restaurante com pinguins, que cresce sem parar de estação em estação',
     categoria: 'jogos',
-    imagem: '/portfolio/zero-grau.jpg',
+    imagem: '/portfolio/zero-grau.webp',
     alt: 'Tela inicial do jogo Zero Grau no celular, com as instruções e o botão Jogar',
     arte: 'trem',
     sobre: [
@@ -348,7 +348,7 @@ export const portfolio: {
     titulo: 'Insônia',
     descricao: 'Jogo calmo para a hora de dormir, feito sobre a ciência do sono',
     categoria: 'jogos',
-    imagem: '/portfolio/insonia.jpg',
+    imagem: '/portfolio/insonia.webp',
     alt: 'Tela inicial do jogo Insônia no celular: uma cidade à noite à beira-mar, com a lua, as janelas acesas e o botão Começar',
     arte: 'noite',
     sobre: [
@@ -367,7 +367,7 @@ export const portfolio: {
     descricao: 'App que afina o violão pelo microfone do celular, sem instalar nada',
     categoria: 'solucoes',
     arte: 'site',
-    imagem: '/portfolio/afinador.jpg',
+    imagem: '/portfolio/afinador.webp',
     alt: 'Afinador da Vetor no celular: o botão Começar e o aviso de que o áudio fica no aparelho',
     sobre: [
       'Um afinador de violão que abre no navegador do celular. A pessoa toca a corda, o app escuta pelo microfone e mostra se está afinada, alta ou baixa. O áudio é processado só no aparelho e não é enviado a lugar nenhum.',
@@ -385,7 +385,7 @@ export const portfolio: {
     descricao: 'Régua na tela, calibrada por modelo, em centímetros e polegadas',
     categoria: 'solucoes',
     arte: 'site',
-    imagem: '/portfolio/regua.jpg',
+    imagem: '/portfolio/regua.webp',
     alt: 'Régua da Vetor: a palavra Régua em letras de pixel ao lado de uma régua em centímetros',
     sobre: [
       'Uma régua que mede de verdade na tela do celular. O navegador não diz qual é o modelo do aparelho, então o app o reconhece pela tela e usa a medida exata dela, em centímetros, milímetros e polegadas. Tem modo noturno e avisa quando a medida não é confiável.',
@@ -403,7 +403,7 @@ export const portfolio: {
     descricao: 'Site e loja de cafés especiais de Minas, com pedido pelo WhatsApp',
     categoria: 'solucoes',
     arte: 'site',
-    imagem: '/portfolio/diferreira.jpg',
+    imagem: '/portfolio/diferreira.webp',
     alt: 'Site da Di Ferreira Especial Coffee Uai: a logo, o título Café especial de Minas e três embalagens de café',
     sobre: [
       'O site da Di Ferreira, torrefação de cafés especiais de Três Corações, MG, feito para o celular de quem escolhe o café e fecha o pedido direto no WhatsApp.',
@@ -439,7 +439,7 @@ export const portfolio: {
     descricao: 'Painel de vinhetas para o locutor de provas hípicas e eventos',
     categoria: 'solucoes',
     arte: 'cabine',
-    imagem: '/portfolio/mesa-de-vinhetas.jpg',
+    imagem: '/portfolio/mesa-de-vinhetas.webp',
     alt: 'Mesa de Vinhetas no computador: o painel de vinhetas com duas tocando, o microfone no ar e a música abaixada',
     sobre: [
       'A Mesa de Vinhetas é um programa para Windows feito para quem anuncia uma prova hípica ou um evento: locutor, cronometragem, júri. Cada vinheta vira um botão grande na tela, com nome, cor e tempo. Um clique ou uma tecla e ela toca na hora, sem procurar arquivo.',
@@ -458,7 +458,7 @@ export const portfolio: {
       'Funciona sem internet, no notebook da cabine',
     ],
     telas: [
-      { src: '/portfolio/mesa-de-vinhetas/ao-vivo.jpg', alt: 'Painel no ar: duas vinhetas tocando com a contagem regressiva, microfone aberto e música abaixada', legenda: 'No ar: duas vinhetas tocando, microfone aberto e música abaixada.' },
+      { src: '/portfolio/mesa-de-vinhetas/ao-vivo.webp', alt: 'Painel no ar: duas vinhetas tocando com a contagem regressiva, microfone aberto e música abaixada', legenda: 'No ar: duas vinhetas tocando, microfone aberto e música abaixada.' },
     ],
     autoria: 'Maurício Pereira do Amaral Veiga',
     rotuloContato: 'Quero a Mesa de Vinhetas',

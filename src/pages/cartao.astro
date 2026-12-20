@@ -33,7 +33,7 @@ const ano = new Date().getFullYear();
     <Trail n={7} />
     <div class="cc__col">
       <div class="cc__card">
-        <a class="cc__logo" href="/?o=cartao" aria-label={`${empresa.nome}: ir para o site`}><Logo label="" /></a>
+        <h1 class="cc__h1"><a class="cc__logo" href="/?o=cartao" aria-label={`${empresa.nome}: ir para o site`}><Logo label="" /></a></h1>
         <p class="cc__slogan">{empresa.slogan}</p>
         <p class="cc__txt">Estúdio de design e tecnologia em {empresa.cidade}, {empresa.uf}. Você fala direto com quem faz.</p>
       </div>
@@ -139,6 +139,10 @@ const ano = new Date().getFullYear();
     box-shadow: 8px 8px 0 var(--red);
     padding: 28px 24px 26px;
     margin-right: 8px;
+  }
+  .cc__h1 {
+    margin: 0;
+    line-height: 0;
   }
   .cc__logo {
     display: block;
