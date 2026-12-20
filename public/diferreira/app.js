@@ -1086,7 +1086,7 @@ function bindGlobais() {
       .then((r) => r.json())
       .then((j) => { if (j && j.ok && j.ativo) btn.hidden = false; })
       .catch(() => {});
-    const rotulo = btn.querySelector('span');
+    const rotulo = document.getElementById('payOnlineLabel');
     const textoOriginal = rotulo ? rotulo.textContent : '';
     const libera = () => { btn.disabled = false; if (rotulo) rotulo.textContent = textoOriginal; };
     btn.addEventListener('click', async () => {
@@ -1170,7 +1170,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v5.0';
+    const VERSAO = 'v5.1';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
