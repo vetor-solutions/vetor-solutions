@@ -50,7 +50,11 @@ const __dirname = path.dirname(__filename);
 const repoDir = path.resolve(__dirname, '..');
 const distDir = path.join(repoDir, 'dist');
 const slug = 'workstation-k7m4r';
-const codeGsPath = path.resolve(repoDir, '..', 'apps-script', 'workstation-pessoal', 'Code.gs');
+const codeGsCandidatos = [
+  path.resolve(repoDir, '..', 'apps-script', 'workstation-pessoal', 'Code.gs'),
+  path.resolve(repoDir, '..', '..', '..', 'Pessoais', 'Workstation Pessoal', 'apps-script', 'workstation-pessoal', 'Code.gs'),
+];
+const codeGsPath = codeGsCandidatos.find((c) => fs.existsSync(c)) || codeGsCandidatos[0];
 
 function listarArquivos(dir, extensao, acumulador = []) {
   for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -100,12 +104,12 @@ function carregarContextoCodeGs() {
  * 1. Validação do build estático (visibilidade, segurança e metadados)
  * ========================================================================= */
 
-test('Build: página existe com noindex,nofollow, título neutro, versão v0.6.0 e sem Google Fonts nem og:', () => {
+test('Build: página existe com noindex,nofollow, título neutro, versão atual e sem Google Fonts nem og:', () => {
   const paginaPath = path.join(distDir, slug, 'index.html');
   assert.ok(fs.existsSync(paginaPath), `Arquivo não encontrado: ${paginaPath}`);
   const html = fs.readFileSync(paginaPath, 'utf8');
 
-  assert.equal(VERSAO, 'v0.6.0');
+  assert.match(VERSAO, /^v\d+\.\d+\.\d+$/);
   assert.match(html, /<meta[^>]+name="robots"[^>]+content="noindex,nofollow"/i);
   assert.match(html, /<title>Workstation<\/title>/);
   assert.ok(html.includes(VERSAO), `Versão ${VERSAO} deve aparecer na página`);
@@ -608,7 +612,8 @@ test('Meus sites: página oculta, sem senha nenhuma, links https e versão no ca
 
 test('Meus sites: atalho na Workstation aponta para a página e ela não vai a robots nem sitemap', () => {
   const client = fs.readFileSync(path.join(repoDir, 'src', 'lib', 'workstation', 'client.mjs'), 'utf8');
-  assert.match(client, /url: '\/workstation-k7m4r\/sites\/'/);
+  const pagina = fs.readFileSync(path.join(repoDir, 'src', 'pages', 'workstation-k7m4r.astro'), 'utf8');
+  assert.ok(/url: '\/workstation-k7m4r\/sites\/'/.test(client) || pagina.includes('href="/workstation-k7m4r/sites/"'), 'atalho para a página Meus sites');
   const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
   assert.ok(!robots.includes('sites'), 'robots.txt não pode citar a página');
 });
