@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Workstation CCav</title>
 <meta name="description" content="Painel de trabalho da 1ª e 4ª Seções do Curso de Cavalaria da ESA: links, Quadro de Demandas e agenda.">
 <meta name="theme-color" content="#E81E25">
@@ -22,7 +23,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Roboto+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Roboto+Mono:wght@400;500&display=swap"></noscript>
 <style>
 /* VOICE: formal, de quartel; painel de trabalho do S1/S4 do CCav, sóbrio e rápido.
    IDEA: a capa do Manual de Identidade Visual do curso virada painel: campo claro com o brasão, campo vermelho com a hora.
@@ -306,7 +309,7 @@ body.fora{overflow:auto!important;height:auto!important;display:block!important}
 </div>
 <header>
   <div class="lt">
-    <img class="crest" alt="Brasão do Curso de Cavalaria da ESA" src="brasao.webp" width="520" height="442">
+    <img class="crest" alt="Brasão do Curso de Cavalaria da ESA" src="brasao.webp" width="520" height="442" fetchpriority="high" decoding="async">
     <div>
       <p class="lbl">Workstation · 1ª e 4ª Seções</p>
       <div class="rule"></div>
@@ -355,7 +358,7 @@ body.fora{overflow:auto!important;height:auto!important;display:block!important}
     </div>
   </section>
 
-  <section class="cbox hoje"><h3><span id="hojeTit">Agenda de hoje</span><a href="https://calendar.google.com/calendar/u/0/r/day" target="_blank" rel="noopener">Abrir agenda</a></h3><iframe id="calHoje" title="Atividades de hoje"></iframe></section>
+  <section class="cbox hoje"><h3><span id="hojeTit">Agenda de hoje</span><a href="https://calendar.google.com/calendar/u/0/r/day" target="_blank" rel="noopener">Abrir agenda</a></h3><iframe id="calHoje" title="Atividades de hoje" loading="lazy"></iframe></section>
   <section class="cbox mes"><h3><span>Agenda do mês · Avisos, S1, S4, Afastamentos e QTQ</span><a href="https://calendar.google.com/calendar/u/0/r/month" target="_blank" rel="noopener">Abrir agenda</a></h3><iframe id="calMes" title="Atividades do mês" loading="lazy"></iframe></section>
 </div>
 
