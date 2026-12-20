@@ -76,7 +76,7 @@
           <p class="clb-cafe__n">${c.notas.slice(0, 3).join(' · ')}</p>
           <p class="clb-cafe__p">${formatBRL(c.preco)} <small>/ ${c.peso || '250 g'}</small></p>
         </div>
-        <button type="button" class="clb-add" data-add="${c.id}">${n ? `+ Mais um <b>(${n})</b>` : '+ Adicionar'}</button>
+        ${esgotado(c) ? '<button type="button" class="clb-add" disabled>Esgotado</button>' : `<button type="button" class="clb-add" data-add="${c.id}">${n ? `+ Mais um <b>(${n})</b>` : '+ Adicionar'}</button>`}
       </article>`;
     }).join('');
   }
@@ -155,6 +155,7 @@
 
   /* ---------- ações ---------- */
   function adiciona(id) {
+    if (esgotado(cafe(id))) { showToast('Este café está esgotado no momento'); return; }
     if (totalPacotes() >= cfg.qtdMax) { showToast(`Limite de ${cfg.qtdMax} pacotes por mês`); return; }
     const ult = [...st.linhas].reverse().find((l) => l.cafeId === id);
     if (ult) ult.qty += 1; else st.linhas.push({ k: uid++, cafeId: id, qty: 1, tipo: '', metodo: MOAGENS[1] });

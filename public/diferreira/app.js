@@ -151,7 +151,25 @@ const CONFIG = {
         descricao: txt(p.descricao),
         permiteMoagem: p.permiteMoagem !== false,
         peso: /^\d{1,4}(,\d{1,2})? (g|kg)$/.test(String(p.peso || '')) ? String(p.peso) : '250 g',
+        estoque: Number.isInteger(p.estoque) && p.estoque >= 0 ? p.estoque : null,
+        estoqueAviso: p.estoqueAviso === 'numero' ? 'numero' : 'poucas',
+        tag: txt(String(p.tag || '').slice(0, 24)),
+        tagCor: /^#[0-9a-fA-F]{6}$/.test(String(p.tagCor || '')) ? String(p.tagCor) : '#8C5A3C',
       };
+    }
+    // v4.4: estoque opcional (aviso com 5 ou menos; 0 = esgotado) e tag livre escolhida pelo Diego no painel.
+    const ESTOQUE_POUCO = 5;
+    function esgotado(cafe) { return !!cafe && cafe.estoque === 0; }
+    function corTextoTag(h) { const n = parseInt(h.slice(1), 16); return (((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000) > 150 ? '#1E1512' : '#FFFFFF'; }
+    function tagsExtras(cafe) {
+      let h = '';
+      if (cafe.tag) h += `<span class="df-tag" style="background:${cafe.tagCor};color:${corTextoTag(cafe.tagCor)}">${cafe.tag}</span>`;
+      if (cafe.estoque === 0) h += '<span class="df-tag df-tag--esgotado">Esgotado</span>';
+      else if (cafe.estoque != null && cafe.estoque <= ESTOQUE_POUCO) {
+        const t = cafe.estoqueAviso === 'numero' ? (cafe.estoque === 1 ? 'Resta 1 unidade' : `Restam ${cafe.estoque} unidades`) : 'Restam poucas unidades';
+        h += `<span class="df-tag df-tag--estoque">${t}</span>`;
+      }
+      return h;
     }
     function aplicaProdutos(lista) {
       const ok = (Array.isArray(lista) ? lista : []).map(normalizaProduto).filter(Boolean);
@@ -340,6 +358,7 @@ function renderCatalogFilters() {
               <div class="relative aspect-[4/5] overflow-hidden bg-creme">
                 <img src="${srcImg(cafe.img)}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
                 <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
+                  ${tagsExtras(cafe)}
                   ${cafe.badge ? `<span class="inline-flex items-center px-2.5 py-1 rounded-none bg-white/95 backdrop-blur text-[11px] font-semibold text-torra shadow-sm">${cafe.badge}</span>` : ''}
                   ${cafe.pontos ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-none bg-espresso/90 text-creme text-[11px] font-semibold shadow-sm"><i data-lucide="award" class="w-3 h-3 text-carameloClaro"></i>${cafe.pontos} pontos SCA</span>` : ''}
                 </div>
@@ -383,9 +402,8 @@ function renderCatalogFilters() {
                   <span class="text-[11px] text-cinzaQuente block">${cafe.peso || '250 g'}</span>
                   <span class="font-display text-xl font-semibold text-espresso">${formatBRL(cafe.preco)}</span>
                 </div>
-                <button type="button" data-add="${cafe.id}" class="add-cart-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-caramelo hover:bg-carameloEscuro btnv btnv--caramelo text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] shadow-xs">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Adicionar</span>
+                <button type="button" data-add="${cafe.id}" ${esgotado(cafe) ? 'disabled aria-disabled="true"' : ''} class="add-cart-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-caramelo hover:bg-carameloEscuro btnv btnv--caramelo text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] shadow-xs">
+                  ${esgotado(cafe) ? '<span>Esgotado</span>' : '<i data-lucide="plus" class="w-4 h-4"></i><span>Adicionar</span>'}
                 </button>
               </div>
             </div>
@@ -437,6 +455,7 @@ function renderCatalogFilters() {
     function addToCart(cafeId) {
       const cafe = PRODUTOS.find((c) => c.id === cafeId);
       if (!cafe) return;
+      if (esgotado(cafe)) { showToast('Este café está esgotado no momento'); return; }
       const sel = state.cardSelections[cafeId];
       if (cafe.permiteMoagem && !sel.moagem) {
         const box = document.querySelector(`[data-box="${cafe.id}"]`);
@@ -1082,7 +1101,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v4.4';
+    const VERSAO = 'v4.5';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)

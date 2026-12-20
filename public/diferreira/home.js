@@ -9,6 +9,7 @@ function renderFeatured() {
         <div class="relative aspect-[4/5] overflow-hidden">
           <img src="${srcImg(cafe.img)}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
           <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
+            ${tagsExtras(cafe)}
             ${cafe.badge ? `<span class="inline-flex items-center px-2.5 py-1 bg-white/95 text-[11px] font-semibold uppercase tracking-[0.08em] text-torra">${cafe.badge}</span>` : ''}
             ${cafe.pontos ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 bg-espresso/90 text-creme text-[11px] font-semibold"><i data-lucide="award" class="w-3 h-3 text-carameloClaro"></i>${cafe.pontos} pontos SCA</span>` : ''}
           </div>
@@ -31,7 +32,7 @@ function renderFeatured() {
         </div>
         <span class="flex items-center gap-2">
           <a href="catalogo/#cafe-${cafe.id}" class="btnv inline-flex items-center whitespace-nowrap px-3.5 py-2.5 bg-white text-espresso text-xs min-h-[44px]">Ver café</a>
-          <button type="button" data-add="${cafe.id}" class="btnv btnv--caramelo add-cart-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 bg-caramelo hover:bg-carameloEscuro text-white text-xs min-h-[44px]">
+          <button type="button" data-add="${cafe.id}" ${esgotado(cafe) ? 'disabled aria-disabled="true"' : ''} class="btnv btnv--caramelo add-cart-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 bg-caramelo hover:bg-carameloEscuro text-white text-xs min-h-[44px]">
             <i data-lucide="plus" class="w-4 h-4"></i><span>Adicionar</span>
           </button>
         </span>

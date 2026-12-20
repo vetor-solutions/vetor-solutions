@@ -154,6 +154,14 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .ac-lista .nm small { display: block; font-weight: 400; font-size: 12px; color: var(--cinza); }
 .ac-lista .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ac-vazio { color: var(--cinza); font-size: 14px; margin: 6px 0 10px; }
+.extra { margin-top: 20px; padding: 14px 14px 4px; border: 2px dashed var(--areia); background: #fff; }
+.extra > b { display: block; font-size: 15px; margin-bottom: 2px; }
+.extra .dica { margin-top: 4px; }
+.cores { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.cores button { width: 44px; height: 44px; border: 2px solid var(--esp); border-radius: 0; cursor: pointer; }
+.cores button[aria-pressed=true] { outline: 3px solid var(--cara); outline-offset: 2px; }
+.cores input[type=color] { width: 54px; height: 44px; padding: 2px; border: 2px solid var(--esp); background: #fff; cursor: pointer; }
+.previaTag { display: inline-block; margin-top: 12px; padding: 5px 10px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
 .versao { position: fixed; left: 6px; bottom: 4px; font-size: 9px; opacity: .3; pointer-events: none; }
 @media (max-width: 460px) { .item.rec, .item.cup { grid-template-columns: 1fr; } .item { grid-template-columns: 64px 1fr; } .item img { width: 64px; height: 80px; } .lado { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; align-items: center; } }
 </style>
@@ -310,6 +318,26 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     <input id="fPreco" type="text" inputmode="decimal" placeholder="44,90" required />
     <label for="fPeso">Peso do pacote (em gramas)</label>
     <div class="pesoBox"><input id="fPeso" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="250" /><span>g</span></div>
+    <div class="extra">
+      <b>Estoque (opcional)</b>
+      <label for="fEst" style="margin-top:6px">Unidades disponíveis</label>
+      <input id="fEst" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Deixe vazio para não controlar" />
+      <label for="fEstAviso">Quando restarem 5 ou menos, o site mostra</label>
+      <select id="fEstAviso">
+        <option value="poucas">“Restam poucas unidades”</option>
+        <option value="numero">“Restam 3 unidades” (o número exato)</option>
+      </select>
+      <p class="dica">Com 0, o site mostra “Esgotado” e não deixa adicionar ao carrinho. Os pedidos chegam pelo WhatsApp, então o número não baixa sozinho: atualize aqui quando vender.</p>
+    </div>
+    <div class="extra">
+      <b>Tag especial (opcional)</b>
+      <label for="fTagTxt" style="margin-top:6px">Texto da tag</label>
+      <input id="fTagTxt" type="text" maxlength="24" placeholder="Ex.: Edição limitada" />
+      <label>Cor da tag</label>
+      <div class="cores" id="cores"></div>
+      <span class="previaTag" id="previaTag" hidden></span>
+      <p class="dica">Aparece em cima da foto do café no site. Deixe o texto vazio para não mostrar.</p>
+    </div>
     <label for="fTag">Tags do café (aparecem no site)</label>
     <div id="tagLista" class="tagLista"></div>
     <div class="tagAdd"><input id="fTag" type="text" maxlength="30" placeholder="Ex.: Chocolate" enterkeyhint="done" /><button class="mini" type="button" id="btTag">Adicionar</button></div>
@@ -441,7 +469,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 1.9</span>
+<span class="versao" aria-hidden="true">painel 2.0</span>
 
 <script>
 (function () {
@@ -476,7 +504,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
       preco: 'Digite um valor válido, como 44,90.', peso: 'Digite o peso do pacote em gramas, como 250 ou 500.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
-      ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.',
+      estoque: 'Estoque inválido. Use só números inteiros, como 0, 3 ou 20.', ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.',
       titulo: 'Digite o título.', data: 'Data inválida. Escolha pelo calendário.', link: 'Link inválido. Comece com https://', desconto: 'Desconto inválido. Use de 0 a 50.', qtdmax: 'Máximo de pacotes inválido. Use de 1 a 20.', codigo: 'Código inválido. Use de 3 a 20 letras ou números, sem espaço nem acento.', pct: 'Desconto inválido. Digite um número de 1 a 99.', existe: 'Já existe um cupom com esse código. Edite o que já existe.', nao_achou: 'Não achei esse cupom. Atualize a página.' };
     return (j && m[j.erro]) || 'Algo deu errado. Tente de novo.';
   }
@@ -550,7 +578,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     $('lista').innerHTML = produtos.map(function (p, i) {
       return '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
         '<img loading="lazy" decoding="async" src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
-        '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + ' · ' + esc(p.peso || '250 g') + '</div></div>' +
+        '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + ' · ' + esc(p.peso || '250 g') + (p.estoque == null ? '' : ' · ' + (p.estoque === 0 ? 'esgotado' : 'estoque ' + p.estoque)) + (p.tag ? ' · tag “' + esc(p.tag) + '”' : '') + '</div></div>' +
         '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (p.ativo ? ' checked' : '') + ' /> <span>' + (p.ativo ? 'No site' : 'Desligado') + '</span></label>' +
         '<button class="mini" type="button" data-a="editar">Editar</button>' +
         '<div class="ordem"><button type="button" data-a="sobe" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" data-a="desce" aria-label="Descer"' + (i === produtos.length - 1 ? ' disabled' : '') + '>▼</button></div></div></li>';
@@ -601,11 +629,26 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   $('btTag').addEventListener('click', function () { juntaTagDigitada(); $('fTag').focus(); });
   $('fTag').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); juntaTagDigitada(); } });
   $('fPeso').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+  /* estoque e tag especial (painel 1.9) */
+  var CORES = ['#8C5A3C', '#1E1512', '#A52A2A', '#2F5D50', '#2B4C7E', '#C9A227'], corTag = CORES[0];
+  function corTexto(h) { var n = parseInt(h.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#1E1512' : '#FFFFFF'; }
+  function pintaPrevia() { var t = $('fTagTxt').value.trim(), pv = $('previaTag'); pv.hidden = !t; pv.textContent = t; pv.style.background = corTag; pv.style.color = corTexto(corTag); }
+  function desenhaCores() {
+    $('cores').innerHTML = CORES.map(function (c) { return '<button type="button" data-cor="' + c + '" aria-label="Cor ' + c + '" aria-pressed="' + (c === corTag) + '" style="background:' + c + '"></button>'; }).join('') +
+      '<input type="color" id="fTagCor" aria-label="Outra cor" value="' + corTag.toLowerCase() + '" />';
+    pintaPrevia();
+  }
+  $('cores').addEventListener('click', function (e) { var b = e.target.closest('[data-cor]'); if (b) { corTag = b.getAttribute('data-cor'); desenhaCores(); } });
+  $('cores').addEventListener('input', function (e) { if (e.target.id === 'fTagCor') { corTag = e.target.value.toUpperCase(); pintaPrevia(); $('cores').querySelectorAll('[data-cor]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cor') === corTag)); }); } });
+  $('fTagTxt').addEventListener('input', pintaPrevia);
+  $('fEst').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
   function abre(p) {
     editando = p || null; fotoNova = null;
     $('tProd').textContent = p ? 'Editar produto' : 'Novo produto';
     $('fNome').value = p ? p.nome : ''; $('fPreco').value = p ? String(p.preco).replace('.', ',') : ''; $('fPeso').value = p ? String(p.peso || '250 g').replace(/\D/g, '') : '250'; tagsForm = p ? (Array.isArray(p.notas) ? p.notas.slice() : null) : []; $('fTag').value = ''; desenhaTags();
     $('fCat').value = p ? p.categoria : 'Especiais'; $('fDesc').value = p ? p.descricao : ''; $('fAtivo').checked = p ? p.ativo : true;
+    $('fEst').value = p && p.estoque != null ? String(p.estoque) : ''; $('fEstAviso').value = p && p.estoqueAviso === 'numero' ? 'numero' : 'poucas';
+    $('fTagTxt').value = p && p.tag ? p.tag : ''; corTag = p && /^#[0-9A-Fa-f]{6}$/.test(p.tagCor || '') ? p.tagCor.toUpperCase() : CORES[0]; desenhaCores();
     $('prevFoto').src = p ? srcFoto(p.foto) : ''; $('arqFoto').value = ''; msg('msgProd', '');
     $('btSalva').disabled = false; $('dlgProd').showModal();
   }
@@ -659,7 +702,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       : Promise.resolve({ ok: true, url: editando ? editando.foto : '' });
     enviaFoto.then(function (f) {
       if (!f.ok) { $('btSalva').disabled = false; return msg('msgProd', erroTxt(f), 'erro'); }
-      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), peso: peso, notas: tagsForm === null ? undefined : tagsForm, descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked } })
+      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), peso: peso, notas: tagsForm === null ? undefined : tagsForm, descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked, estoque: $('fEst').value.replace(/\D/g, ''), estoqueAviso: $('fEstAviso').value, tag: $('fTagTxt').value.trim(), tagCor: corTag } })
         .then(function (j) {
           $('btSalva').disabled = false;
           if (!j.ok) return msg('msgProd', erroTxt(j), 'erro');
