@@ -1,5 +1,4 @@
 // Controlador de interface da Workstation pessoal v0.6.0 (somente leitura na agenda)
-import { iniciarGataAlaska } from './gata.mjs';
 import {
   AGENDAS,
   DIAS_SEMANA_CURTO,
@@ -200,17 +199,24 @@ function formatarHoraMinuto(data) {
   return `${String(p.hora).padStart(2, '0')}:${String(p.minuto).padStart(2, '0')}`;
 }
 
-function formatarDataCabecalho(data) {
+const fmtDataCabecalho = (() => {
   try {
     return new Intl.DateTimeFormat('pt-BR', {
       timeZone: FUSO,
       weekday: 'short',
       day: 'numeric',
       month: 'short',
-    }).format(data).replace(/\.$/, '');
+    });
   } catch {
-    return hojeNoFuso(data, FUSO);
+    return null;
   }
+})();
+
+function formatarDataCabecalho(data) {
+  try {
+    if (fmtDataCabecalho) return fmtDataCabecalho.format(data).replace(/\.$/, '');
+  } catch {}
+  return hojeNoFuso(data, FUSO);
 }
 
 export function iniciarWorkstation({ api = '' } = {}) {
@@ -306,12 +312,42 @@ export function iniciarWorkstation({ api = '' } = {}) {
   const detLocal = $('detLocal');
   const btnFecharDet = $('btnFecharDet');
 
-  // Mascote Alaska (discreta, ligada por padrão e salva em localStorage)
-  const alaska = iniciarGataAlaska({
-    raiz: elGataAlaska,
-    btnToggle: btnAlaska,
-    modalDetalhe,
-  });
+  // Mascote Alaska carregada sob demanda somente após abrir o painel principal
+  let alaska = null;
+  let alaskaCarregando = false;
+  let telaAppAtiva = false;
+  function garantirAlaska(forcar = false) {
+    if (alaska) {
+      alaska.definirTelaAtiva(telaAppAtiva);
+      return;
+    }
+    if (alaskaCarregando) return;
+    if (!forcar && lerStorage('ws_alaska_ligada_v1', '1') === '0') return;
+    alaskaCarregando = true;
+    import('./gata.mjs')
+      .then(({ iniciarGataAlaska }) => {
+        alaska = iniciarGataAlaska({
+          raiz: elGataAlaska,
+          btnToggle: btnAlaska,
+          modalDetalhe,
+        });
+        alaska.definirTelaAtiva(telaAppAtiva);
+      })
+      .catch(() => {
+        alaskaCarregando = false;
+      });
+  }
+  if (btnAlaska) {
+    const prefInicial = lerStorage('ws_alaska_ligada_v1', '1') !== '0';
+    btnAlaska.setAttribute('aria-pressed', prefInicial ? 'true' : 'false');
+    btnAlaska.title = prefInicial ? 'Esconder a Alaska' : 'Mostrar a Alaska';
+    btnAlaska.addEventListener('click', () => {
+      if (!alaska) {
+        gravarStorage('ws_alaska_ligada_v1', '1');
+        garantirAlaska(true);
+      }
+    });
+  }
 
   // Estado principal
   const hojeInicial = hojeNoFuso(new Date(), FUSO);
@@ -471,12 +507,14 @@ export function iniciarWorkstation({ api = '' } = {}) {
   // =========================================================================
   // Relógio e status
   // =========================================================================
-  function atualizarRelogio() {
+  function atualizarRelogio({ atualizarResumo = true } = {}) {
     const agora = new Date();
     if (elHora) elHora.textContent = formatarHoraMinuto(agora);
     if (elData) elData.textContent = formatarDataCabecalho(agora);
-    atualizarLinhaAgora();
-    renderizarResumo();
+    if (atualizarResumo) {
+      atualizarLinhaAgora();
+      renderizarResumo();
+    }
   }
 
   function atualizarStatusTexto() {
@@ -495,18 +533,25 @@ export function iniciarWorkstation({ api = '' } = {}) {
   // =========================================================================
   // Comunicação com o Apps Script (inalterada em relação à v0.2.0)
   // =========================================================================
-  async function chamarApi(payload) {
-    const resp = await fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
-    });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const texto = await resp.text();
+  async function chamarApi(payload, timeoutMs = 15000) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
     try {
-      return JSON.parse(texto);
-    } catch {
-      throw new Error('Resposta inválida do servidor');
+      const resp = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const texto = await resp.text();
+      try {
+        return JSON.parse(texto);
+      } catch {
+        throw new Error('Resposta inválida do servidor');
+      }
+    } finally {
+      if (tid) clearTimeout(tid);
     }
   }
 
@@ -533,8 +578,10 @@ export function iniciarWorkstation({ api = '' } = {}) {
   function mostrarLogin(mensagem = '') {
     pararTimers();
     verificarPrimeiroAcesso();
+    telaAppAtiva = false;
     if (appPrincipal) appPrincipal.hidden = true;
-    alaska.definirTelaAtiva(false);
+    if (alaska) alaska.definirTelaAtiva(false);
+    else if (elGataAlaska) elGataAlaska.hidden = true;
     if (telaLogin) telaLogin.hidden = false;
     if (erroLogin) erroLogin.textContent = mensagem;
     if (inputSenha) {
@@ -544,9 +591,9 @@ export function iniciarWorkstation({ api = '' } = {}) {
   }
 
   function mostrarApp() {
+    telaAppAtiva = true;
     if (telaLogin) telaLogin.hidden = true;
     if (appPrincipal) appPrincipal.hidden = false;
-    alaska.definirTelaAtiva(true);
     if (faixaDemo) faixaDemo.hidden = !modoDemo;
     if (btnSair) btnSair.hidden = modoDemo;
 
@@ -565,16 +612,21 @@ export function iniciarWorkstation({ api = '' } = {}) {
     renderizarContagens();
     renderizarFoco();
     inicializarClima();
-    renderizarTudo();
-    atualizarRelogio();
+    atualizarRelogio({ atualizarResumo: false });
     iniciarTimers();
     carregarAgenda({ forcar: true });
 
-    // Reajusta linha do tempo e densidade mensal após o primeiro layout real
-    requestAnimationFrame(() => {
-      renderizarMes();
-      renderizarDia();
-    });
+    // Renderiza mês e dia apenas uma vez no boot após o primeiro layout real
+    if (!modoDemo) {
+      requestAnimationFrame(() => renderizarTudo());
+    }
+
+    // Carrega a gata Alaska em tempo ocioso (fora do caminho crítico de boot)
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(() => { if (telaAppAtiva) garantirAlaska(false); }, { timeout: 1200 });
+    } else {
+      setTimeout(() => { if (telaAppAtiva) garantirAlaska(false); }, 600);
+    }
   }
 
   function encerrarSessaoLocal(mensagem = '') {
@@ -768,7 +820,7 @@ export function iniciarWorkstation({ api = '' } = {}) {
     }, INTERVALO_ATUALIZAR_MS);
 
     estado.timerRelogio = window.setInterval(() => {
-      atualizarRelogio();
+      if (document.visibilityState === 'visible') atualizarRelogio();
     }, 15 * 1000);
 
     estado.timerClima = window.setInterval(() => {

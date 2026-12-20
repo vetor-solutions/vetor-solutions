@@ -2234,13 +2234,13 @@ import { VERSAO } from '../lib/workstation/core.mjs';
   <GataAlaska />
 
   <!-- Detalhe de evento (somente leitura) -->
-  <dialog id="dlgSenha" style="border:1px solid var(--borda, #ccc);border-radius:14px;padding:20px;max-width:340px;width:calc(100% - 32px);background:var(--superficie, #fff);color:inherit">
+  <dialog id="dlgSenha" aria-labelledby="dlgSenhaTit" style="border:1px solid var(--line-strong);border-radius:14px;padding:20px;max-width:340px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:var(--shadow)">
     <form id="formSenha" method="dialog" style="display:grid;gap:10px">
-      <strong>Trocar senha</strong>
-      <input id="senhaAtual" type="password" autocomplete="current-password" placeholder="Senha atual" required style="padding:10px;border-radius:8px;border:1px solid #bbb">
-      <input id="senhaNova" type="password" autocomplete="new-password" placeholder="Nova senha (8 ou mais)" minlength="8" required style="padding:10px;border-radius:8px;border:1px solid #bbb">
-      <input id="senhaNova2" type="password" autocomplete="new-password" placeholder="Repita a nova senha" minlength="8" required style="padding:10px;border-radius:8px;border:1px solid #bbb">
-      <p id="msgSenha" role="status" style="margin:0;min-height:1.2em;font-size:.9em"></p>
+      <strong id="dlgSenhaTit">Trocar senha</strong>
+      <input id="senhaAtual" type="password" autocomplete="current-password" placeholder="Senha atual" aria-label="Senha atual" required style="padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line-strong);background:var(--soft);color:var(--ink)">
+      <input id="senhaNova" type="password" autocomplete="new-password" placeholder="Nova senha (8 ou mais)" aria-label="Nova senha (8 ou mais caracteres)" minlength="8" required style="padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line-strong);background:var(--soft);color:var(--ink)">
+      <input id="senhaNova2" type="password" autocomplete="new-password" placeholder="Repita a nova senha" aria-label="Repita a nova senha" minlength="8" required style="padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line-strong);background:var(--soft);color:var(--ink)">
+      <p id="msgSenha" role="status" aria-live="polite" style="margin:0;min-height:1.2em;font-size:.9em"></p>
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button id="btnSenhaCancelar" class="btn-ghost" type="button">Cancelar</button>
         <button class="btn-primario" type="submit">Trocar</button>
