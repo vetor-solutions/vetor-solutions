@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Empório DiCasa — Uma nova vitrine (Proposta Vetor Solutions)</title>
+  <meta name="description" content="Proposta de loja online feita pela Vetor Solutions para o Empório DiCasa em Três Corações/MG. Demonstração interativa, sem vendas.">
+
+  <meta property="og:title" content="Empório DiCasa — Uma nova vitrine (Proposta Vetor Solutions)">
+  <meta property="og:description" content="Proposta de loja online feita pela Vetor Solutions para o Empório DiCasa em Três Corações/MG. Demonstração interativa, sem vendas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vetorsolutions.dev.br/propostas/emporio-dicasa/">
+  <meta property="og:image" content="https://vetorsolutions.dev.br/propostas/emporio-dicasa/img/og-proposta-v1.jpg">
+  <meta property="og:image:secure_url" content="https://vetorsolutions.dev.br/propostas/emporio-dicasa/img/og-proposta-v1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo negativa do Empório DiCasa sobre fundo vinho com a frase Uma nova vitrine para o Empório DiCasa">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Empório DiCasa — Uma nova vitrine">
+  <meta name="twitter:description" content="Demonstração de loja online feita pela Vetor Solutions para o Empório DiCasa em Três Corações/MG.">
+  <meta name="twitter:image" content="https://vetorsolutions.dev.br/propostas/emporio-dicasa/img/og-proposta-v1.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero-loja.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a href="#conteudo" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+
+  <div class="faixa-proposta" role="note">
+    <span>Proposta de site feita pela Vetor Solutions para o Empório DiCasa. Demonstração, sem vendas.</span>
+    <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">vetorsolutions.dev.br</a>
+  </div>
+
+  <header class="topo">
+    <div class="wrap">
+      <div class="topo__linha">
+        <a href="#topo" id="link-logo" class="brand-link" aria-label="Empório DiCasa — voltar ao início">
+          <img src="img/emporio-dicasa-logo.svg" alt="Empório DiCasa" width="184" height="52" class="logo-img">
+        </a>
+        <div class="topo__acoes">
+          <a href="admin/index.html" class="btn-topo-link">Painel da loja</a>
+          <button type="button" id="btn-carrinho-topo" class="btn-topo-link btn-topo-carrinho" aria-label="Abrir carrinho de demonstração">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>Carrinho</span>
+            <span id="contador-topo" class="contador-badge" hidden>0</span>
+          </button>
+        </div>
+      </div>
+
+      <form role="search" id="form-busca" class="busca-form">
+        <label for="campo-busca" class="visually-hidden">Buscar produtos</label>
+        <div class="busca-box">
+          <span class="busca-icone" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="campo-busca"
+            class="busca-input"
+            type="search"
+            placeholder="Buscar queijo, cachaça…"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+          <button type="button" id="btn-limpar-busca" class="busca-limpar" aria-label="Limpar busca" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="topo" class="hero" aria-labelledby="hero-titulo">
+      <div class="wrap hero__grid">
+        <div>
+          <p id="hero-kicker" class="hero__kicker">Loja nova · Três Corações/MG</p>
+          <h1 id="hero-titulo" class="hero__titulo">Sabores artesanais de Minas</h1>
+          <p class="hero__script" aria-hidden="true">Seleção da casa</p>
+          <p id="hero-sub" class="hero__sub">Queijos selecionados, cachaças de alambique, doces e kits para presentear.</p>
+          <div class="hero__selos">
+            <span class="selo-pix">
+              <img src="img/icones/pix-simbolo-branco.svg" alt="" width="16" height="16">
+              <span id="hero-pix-texto">2% de desconto no Pix (a confirmar)</span>
+            </span>
+          </div>
+          <div class="hero__acoes">
+            <a href="#catalogo" class="btn btn--claro">Explorar produtos</a>
+            <a href="#loja-fisica" class="btn btn--secundario" style="background:transparent;color:#F6EFE6;border-color:rgba(217,180,143,0.6);">Ver loja física</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <img
+            src="img/hero-loja.webp"
+            alt="Seleção de produtos artesanais do Empório DiCasa"
+            width="960"
+            height="440"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="categorias" class="secao" aria-labelledby="titulo-categorias">
+      <div class="wrap">
+        <div class="secao__topo">
+          <div>
+            <p class="secao__kicker">Navegação simples</p>
+            <h2 id="titulo-categorias" class="secao__titulo">Categorias</h2>
+          </div>
+          <p class="secao__status">Só grupos com produtos disponíveis no catálogo</p>
+        </div>
+        <ul id="grade-categorias" class="grade-categorias"></ul>
+      </div>
+    </section>
+
+    <section id="catalogo" class="secao" style="padding-top:8px;" aria-labelledby="titulo-catalogo">
+      <div class="wrap">
+        <div class="secao__topo">
+          <div>
+            <p id="kicker-catalogo" class="secao__kicker">Seleção da casa</p>
+            <h2 id="titulo-catalogo" class="secao__titulo">Destaques</h2>
+          </div>
+          <p id="status-catalogo" class="secao__status" aria-live="polite"></p>
+        </div>
+
+        <div id="filtros-ativos" class="filtros-ativos" hidden></div>
+
+        <ul id="grade-produtos" class="grade-produtos"></ul>
+
+        <div id="estado-vazio" class="estado-vazio" hidden>
+          <h3>Nenhum produto encontrado</h3>
+          <p>Tente buscar por outro nome ou volte para ver todos os produtos.</p>
+          <button type="button" id="btn-limpar-tudo" class="btn btn--vinho">Ver destaques</button>
+        </div>
+
+        <div class="bloco-paginacao">
+          <button type="button" id="btn-ver-mais" class="btn btn--secundario" hidden>Ver todos os produtos</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="loja-fisica" class="secao loja-fisica" aria-labelledby="titulo-loja">
+      <div class="wrap loja-fisica__grid">
+        <div>
+          <p class="secao__kicker">Venha conhecer</p>
+          <h2 id="titulo-loja" class="secao__titulo" style="margin-bottom:10px;">Nossa loja em Três Corações</h2>
+          <p style="margin:0 0 18px;color:var(--cacau-suave);max-width:54ch;">
+            Um espaço feito para escolher queijos, doces, cachaças e presentes mineiros com calma, direto no Jardim das Hortênsias.
+          </p>
+          <div class="loja-card">
+            <div class="info-linha">
+              <svg class="info-linha__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <p id="loja-endereco">Av. Desembargador José Alberto Weiss de Andrade, 664 · Jardim das Hortênsias · Três Corações/MG</p>
+                <small id="loja-cep">CEP 37410-782</small>
+              </div>
+            </div>
+
+            <div class="info-linha">
+              <svg class="info-linha__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <p id="loja-horario">Horário a confirmar</p>
+                <small>Campo editável no painel da loja</small>
+              </div>
+            </div>
+
+            <div class="info-linha">
+              <svg class="info-linha__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <div>
+                <p id="loja-nota-google">Nota 5,0 no Google (a confirmar)</p>
+                <small>Valor editável para confirmação dos donos</small>
+              </div>
+            </div>
+
+            <div class="loja-acoes">
+              <a
+                id="btn-como-chegar"
+                class="btn btn--vinho"
+                href="https://www.google.com/maps/search/?api=1&query=Av.+Desembargador+Jos%C3%A9+Alberto+Weiss+de+Andrade%2C+664+-+Jardim+das+Hort%C3%AAsias+-+Tr%C3%AAs+Cora%C3%A7%C3%B5es%2C+MG"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Como chegar</a>
+              <a id="btn-wa-loja" class="btn btn--wa" href="#" target="_blank" rel="noopener noreferrer">
+                <img src="img/icones/whatsapp-glyph-branco.svg" alt="" width="18" height="18" class="icone-btn">
+                WhatsApp
+              </a>
+              <a id="btn-ig-loja" class="btn btn--secundario" href="https://www.instagram.com/emp.dicasaoficial/" target="_blank" rel="noopener noreferrer">
+                <img src="img/icones/instagram-glyph-preto.svg" alt="" width="18" height="18" class="icone-btn">
+                @emp.dicasaoficial
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="loja-card" aria-label="Sobre o Pix e demonstração">
+          <h3 style="font-family:Cinzel,serif;color:var(--vinho);font-size:1.15rem;">Sobre esta demonstração</h3>
+          <p style="margin:0;font-size:0.94rem;color:var(--cacau-suave);">
+            Esta página foi feita pela Vetor Solutions para mostrar como a vitrine pode ficar no celular e no computador. Não há vendas reais nem pagamento online aqui.
+          </p>
+          <p style="margin:0;font-size:0.92rem;">
+            <strong>Desconto no Pix:</strong> exibido como campo editável no painel (padrão <span id="nota-pix-pct">2%</span>, aguardando confirmação dos donos).
+          </p>
+          <a href="admin/index.html" class="btn btn--secundario btn--cheio">Testar painel do lojista</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__inner">
+      <div class="rodape__links">
+        <a href="privacidade.html">Política de privacidade (modelo para revisão)</a>
+        <a href="admin/index.html">Painel do lojista (demonstração)</a>
+        <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">Vetor Solutions</a>
+      </div>
+      <p class="rodape__nota">
+        Proposta de site feita pela Vetor Solutions para o Empório DiCasa em Três Corações/MG. Demonstração sem vendas, sem cookies de rastreamento e sem scripts de terceiros.
+      </p>
+      <p class="versao-tag">proposta v0.1 · 20/12/2026</p>
+    </div>
+  </footer>
+
+  <!-- Barra fixa inferior (somente celular) -->
+  <nav aria-label="Atalhos principais" class="barra-mobile">
+    <button type="button" id="nav-inicio" class="barra-mobile__item" aria-current="page">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Início</span>
+    </button>
+    <button type="button" id="nav-busca" class="barra-mobile__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span>Busca</span>
+    </button>
+    <button type="button" id="nav-carrinho" class="barra-mobile__item" aria-label="Abrir carrinho">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span id="contador-mobile" class="barra-mobile__badge" hidden>0</span>
+      <span>Carrinho</span>
+    </button>
+    <a id="nav-wa" class="barra-mobile__item barra-mobile__item--wa" href="#" target="_blank" rel="noopener noreferrer">
+      <img src="img/icones/whatsapp-glyph-verde.svg" alt="" width="22" height="22">
+      <span>WhatsApp</span>
+    </a>
+    <button type="button" id="nav-conta" class="barra-mobile__item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Conta</span>
+    </button>
+  </nav>
+
+  <!-- Modal de Produto -->
+  <dialog id="modal-produto" aria-labelledby="mp-titulo" closedby="any">
+    <div class="modal__topo">
+      <h1 id="mp-titulo" class="modal__titulo">Detalhes do produto</h1>
+      <button type="button" class="modal__fechar" data-fechar="modal-produto" aria-label="Fechar detalhes do produto">Fechar</button>
+    </div>
+    <div id="mp-corpo" class="modal__corpo"></div>
+  </dialog>
+
+  <!-- Modal de Carrinho (demonstração) -->
+  <dialog id="modal-carrinho" aria-labelledby="mc-titulo" closedby="any">
+    <div class="modal__topo">
+      <h1 id="mc-titulo" class="modal__titulo">Carrinho (demonstração)</h1>
+      <button type="button" class="modal__fechar" data-fechar="modal-carrinho" aria-label="Fechar carrinho">Fechar</button>
+    </div>
+    <div id="mc-corpo" class="modal__corpo"></div>
+  </dialog>
+
+  <!-- Modal de Aviso de Idade (+18) para Bebidas Alcoólicas -->
+  <dialog id="modal-idade" aria-labelledby="mi-titulo" closedby="none">
+    <div class="modal__topo">
+      <h1 id="mi-titulo" class="modal__titulo">Bebidas alcoólicas (+18)</h1>
+    </div>
+    <div class="modal__corpo">
+      <p style="margin:0;font-size:1rem;">
+        Você está acessando a seção de bebidas alcoólicas, destinadas apenas a maiores de 18 anos.
+      </p>
+      <p class="aviso-demo">
+        <strong>Demonstração:</strong> este aviso serve apenas para ilustrar o cuidado na proposta. O método definitivo de verificação de idade na loja oficial precisa de orientação jurídica (Lei nº 15.211/2025 — ECA Digital).
+      </p>
+      <div class="card-prod__acoes">
+        <button type="button" id="btn-idade-nao" class="btn btn--secundario">Voltar</button>
+        <button type="button" id="btn-idade-sim" class="btn btn--vinho" autofocus>Tenho 18 anos ou mais</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal de Conta (demonstração) -->
+  <dialog id="modal-conta" aria-labelledby="ma-titulo" closedby="any">
+    <div class="modal__topo">
+      <h1 id="ma-titulo" class="modal__titulo">Área da conta</h1>
+      <button type="button" class="modal__fechar" data-fechar="modal-conta" aria-label="Fechar área da conta">Fechar</button>
+    </div>
+    <div class="modal__corpo">
+      <p style="margin:0;">
+        Nesta demonstração não existe login de cliente nem coleta de CPF, endereço ou senha.
+      </p>
+      <p style="margin:0;color:var(--cacau-suave);font-size:0.94rem;">
+        Se quiser ver como os donos podem cuidar dos produtos, estoque e banner pelo celular, abra o painel de demonstração.
+      </p>
+      <a href="admin/index.html" class="btn btn--vinho btn--cheio">Abrir painel da loja</a>
+      <a href="privacidade.html" class="btn btn--secundario btn--cheio">Política de privacidade (modelo)</a>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/loja.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel da Loja (Demonstração) | Empório DiCasa</title>
+  <meta name="description" content="Demonstração de painel administrativo simples para o Empório DiCasa, feita pela Vetor Solutions.">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="faixa-proposta" role="note">
+    <span>Proposta de site feita pela Vetor Solutions para o Empório DiCasa. Demonstração, sem vendas.</span>
+    <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">vetorsolutions.dev.br</a>
+  </div>
+
+  <div class="faixa-demo" role="status">
+    Demonstração: as alterações ficam só neste aparelho
+  </div>
+
+  <!-- Tela inicial de acesso (modo demonstração, sem senha padrão) -->
+  <main id="tela-login" class="tela-login">
+    <div class="login-card">
+      <img src="../img/emporio-dicasa-logo.svg" alt="Empório DiCasa" width="210" height="60" class="login-card__logo">
+      <h1>Painel da Loja</h1>
+      <p>Edite produtos, marque o que tem ou acabou e escolha os destaques da vitrine em poucos toques.</p>
+      <button type="button" id="btn-entrar-demo" class="btn btn--vinho btn--grande btn--cheio">
+        Entrar na demonstração
+      </button>
+      <a href="../index.html" class="btn btn--secundario btn--cheio">Voltar para a loja</a>
+      <p class="login-card__nota">
+        <strong>Na versão oficial:</strong> o acesso usa login individual com troca de senha no primeiro acesso e grava direto numa planilha Google pelo conector pronto (<code>conector-planilha.js</code>).
+      </p>
+    </div>
+  </main>
+
+  <!-- Área autenticada da demonstração -->
+  <div id="area-painel" hidden>
+    <header class="painel-topo">
+      <div class="wrap painel-topo__inner">
+        <a href="../index.html" class="painel-marca" aria-label="Voltar para a vitrine do Empório DiCasa">
+          <img src="../img/emporio-dicasa-logo.svg" alt="Empório DiCasa" width="132" height="38">
+          <span>Painel</span>
+        </a>
+        <div class="painel-topo__acoes">
+          <button type="button" id="btn-restaurar" class="btn btn--secundario">Restaurar dados originais</button>
+          <a href="../index.html" class="btn btn--vinho">Ver loja</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Exatamente 3 abas grandes -->
+      <div role="tablist" aria-label="Seções do painel" class="abas">
+        <button type="button" role="tab" id="tab-produtos" aria-controls="painel-produtos" aria-selected="true" class="aba-btn">
+          Produtos
+        </button>
+        <button type="button" role="tab" id="tab-estoque" aria-controls="painel-estoque" aria-selected="false" class="aba-btn">
+          Estoque
+        </button>
+        <button type="button" role="tab" id="tab-destaques" aria-controls="painel-destaques" aria-selected="false" class="aba-btn">
+          Destaques
+        </button>
+      </div>
+
+      <!-- Tela 1: Produtos -->
+      <section id="painel-produtos" role="tabpanel" aria-labelledby="tab-produtos">
+        <div class="barra-ferramentas">
+          <label for="busca-produtos" class="visually-hidden">Buscar produto por nome</label>
+          <input id="busca-produtos" type="search" class="campo-busca" placeholder="Buscar produto por nome…">
+          <button type="button" id="btn-novo-produto" class="btn btn--vinho">+ Novo produto</button>
+        </div>
+        <p id="resumo-produtos" class="resumo-lista" aria-live="polite"></p>
+        <ul id="lista-produtos" class="lista-admin"></ul>
+      </section>
+
+      <!-- Tela 2: Estoque -->
+      <section id="painel-estoque" role="tabpanel" aria-labelledby="tab-estoque" hidden>
+        <p class="dica-bloco">
+          Marcou <strong>Acabou</strong>? Na loja o botão muda sozinho para <strong>“Avise-me quando chegar”</strong>, mantendo o preço visível. A quantidade é opcional.
+        </p>
+        <div class="barra-ferramentas">
+          <label for="busca-estoque" class="visually-hidden">Buscar produto no estoque</label>
+          <input id="busca-estoque" type="search" class="campo-busca" placeholder="Buscar produto no estoque…">
+        </div>
+        <div class="filtros-estoque" role="group" aria-label="Filtrar por situação de estoque">
+          <button type="button" class="filtro-btn" data-filtro-estoque="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filtro-btn" data-filtro-estoque="tem" aria-pressed="false">Tem</button>
+          <button type="button" class="filtro-btn" data-filtro-estoque="acabou" aria-pressed="false">Acabou</button>
+        </div>
+        <p id="resumo-estoque" class="resumo-lista" aria-live="polite"></p>
+        <ul id="lista-estoque" class="lista-admin"></ul>
+      </section>
+
+      <!-- Tela 3: Destaques e Banner -->
+      <section id="painel-destaques" role="tabpanel" aria-labelledby="tab-destaques" hidden>
+        <form id="form-banner" class="bloco-form">
+          <h2>Texto do banner e Pix</h2>
+          <div class="campo">
+            <label for="cfg-titulo">Título principal do banner</label>
+            <input id="cfg-titulo" type="text" required>
+          </div>
+          <div class="campo">
+            <label for="cfg-subtitulo">Subtítulo do banner</label>
+            <input id="cfg-subtitulo" type="text">
+          </div>
+          <div class="grade-2">
+            <div class="campo">
+              <label for="cfg-pix">Desconto no Pix (%)</label>
+              <input id="cfg-pix" type="number" min="0" max="50" step="0.5" required>
+              <small>Padrão 2% (confirmar com os donos antes de publicar).</small>
+            </div>
+            <div class="campo">
+              <label for="cfg-nota">Nota no Google (a confirmar)</label>
+              <input id="cfg-nota" type="text" placeholder="Ex.: 5,0">
+            </div>
+          </div>
+          <div class="grade-2">
+            <div class="campo">
+              <label for="cfg-horario">Horário da loja</label>
+              <input id="cfg-horario" type="text" placeholder="Ex.: Seg a sáb, 9h às 19h">
+            </div>
+            <div class="campo">
+              <label for="cfg-whatsapp">WhatsApp (só números com 55)</label>
+              <input id="cfg-whatsapp" type="tel" inputmode="numeric" placeholder="5535992494334">
+            </div>
+          </div>
+          <button type="submit" class="btn btn--vinho btn--grande btn--cheio">
+            Salvar banner e ajustes
+          </button>
+        </form>
+
+        <div class="bloco-form">
+          <div class="contador-destaques">
+            <h2>Vitrine de destaques</h2>
+            <span id="contador-destaques" class="pill-contador" aria-live="polite">0 de 6</span>
+          </div>
+          <p class="resumo-lista" style="margin:0;">Escolha até 6 produtos para aparecerem primeiro na página inicial.</p>
+          <label for="busca-destaques" class="visually-hidden">Filtrar produtos para destaque</label>
+          <input id="busca-destaques" type="search" class="campo-busca" placeholder="Filtrar produtos para destacar…">
+          <ul id="lista-destaques" class="lista-admin"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de edição / criação de produto -->
+  <dialog id="modal-editor" aria-labelledby="editor-titulo" closedby="any">
+    <div class="modal__topo">
+      <h1 id="editor-titulo" class="modal__titulo" style="font-family:Cinzel,serif;font-size:1.2rem;margin:0;">Editar produto</h1>
+      <button type="button" id="btn-fechar-editor" class="modal__fechar" aria-label="Fechar janela">Fechar</button>
+    </div>
+    <form id="form-produto" class="modal__form">
+      <input type="hidden" id="prod-id">
+      <div class="campo">
+        <label for="prod-nome">Nome do produto</label>
+        <input id="prod-nome" type="text" required autofocus>
+      </div>
+      <div class="grade-2">
+        <div class="campo">
+          <label for="prod-preco">Preço (R$)</label>
+          <input id="prod-preco" type="number" step="0.01" min="0" placeholder="Deixe vazio se a consultar">
+        </div>
+        <div class="campo">
+          <label for="prod-grupo">Categoria</label>
+          <select id="prod-grupo" required></select>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="prod-foto">Foto (caminho ou endereço da imagem)</label>
+        <input id="prod-foto" type="text" placeholder="img/produtos/nome.webp">
+        <img id="prod-foto-previa" alt="Prévia da foto do produto" width="96" height="96" class="previa-foto" hidden>
+      </div>
+      <div class="campo">
+        <label for="prod-descricao">Descrição curta</label>
+        <textarea id="prod-descricao" placeholder="Conte em poucas palavras sobre o produto"></textarea>
+      </div>
+      <button type="submit" class="btn btn--vinho btn--grande btn--cheio">Salvar alterações</button>
+    </form>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="wrap rodape__inner">
+      <div>
+        <a href="../index.html">Vitrine</a> ·
+        <a href="../privacidade.html">Política de privacidade (modelo para revisão)</a> ·
+        <a href="https://vetorsolutions.dev.br" target="_blank" rel="noopener noreferrer">Vetor Solutions</a>
+      </div>
+      <p style="margin:0;color:#D7C6B4;">Modo demonstração: nenhuma senha ou chave real está neste código. As alterações ficam salvas apenas neste aparelho.</p>
+      <p class="versao-tag">proposta v0.1 · 20/12/2026</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="conector-planilha.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
