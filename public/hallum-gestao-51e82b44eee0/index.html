@@ -27,7 +27,8 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 <style>
 :root { --verde:#1E4634; --verdeE:#143327; --creme:#F5EEDD; --claro:#FBF6E9; --ouro:#C9A227; --ouroE:#77600F; --texto:#22301F; --suave:#4C5B4A; --linha:rgba(34,48,31,.22); --ok:#2F6B45; --erro:#9B2C1F; }
 * { box-sizing: border-box; }
@@ -154,7 +155,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     <h2 id="tProd">Item</h2>
     <label>Foto</label>
     <div class="foto">
-      <img id="prevFoto" alt="Foto do item" />
+      <img id="prevFoto" width="144" height="108" decoding="async" alt="Foto do item" />
       <div>
         <label class="bt bt--claro" for="arqFoto" style="margin:0">Escolher foto</label>
         <input id="arqFoto" type="file" accept="image/*" />
@@ -339,7 +340,7 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
         var k = todos.indexOf(p);
         var pr = brl(p.preco) + (p.preco2 !== '' && p.preco2 != null ? ' · ' + brl(p.preco2) : '');
         html += '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
-          (p.foto ? '<img class="mini-foto" loading="lazy" src="' + esc(srcFoto(p.foto)) + '" alt="" />' : '<div class="sem-foto">sem foto</div>') +
+          (p.foto ? '<img class="mini-foto" loading="lazy" decoding="async" width="88" height="66" src="' + esc(srcFoto(p.foto)) + '" alt="" />' : '<div class="sem-foto">sem foto</div>') +
           '<div><h2>' + esc(p.nome) + '</h2><div class="pr">' + pr + '</div><div class="ds">' + esc(p.descricao) + '</div></div>' +
           '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (p.ativo ? ' checked' : '') + ' /> <span>' + (p.ativo ? 'No cardápio' : 'Desligado') + '</span></label>' +
           '<button class="mini" type="button" data-a="editar">Editar</button>' +
@@ -490,20 +491,32 @@ Antes de entregar, confira se o prato da imagem nova é idêntico ao da foto que
 </script>
 
 <script>
-/* Vetor: contador leve de acessos ao cardápio (Cloudflare Web Analytics via Worker vetor-acessos) */
+/* Vetor: contador leve de acessos ao cardápio (carrega só após login, com timeout) */
 (function(){
+  var carregou=false;
   function card(){
-    var tela=document.getElementById('telaPainel'); if(!tela||document.getElementById('vetorAcessos'))return;
+    var tela=document.getElementById('telaPainel'); if(!tela||tela.hidden||carregou)return;
+    carregou=true;
     var d=document.createElement('div'); d.id='vetorAcessos';
     d.style.cssText='margin:12px 0;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px;font:14px system-ui';
     d.innerHTML='<b>Acessos ao cardápio</b> <span style="opacity:.65">(últimas 24 horas)</span><div id="vetorAcessosNum" style="margin-top:4px">Carregando…</div>';
     tela.insertBefore(d, tela.firstChild);
-    fetch('https://vetor-acessos.vetorsolutions.workers.dev/').then(function(r){return r.json()}).then(function(j){
+    var ctrl=typeof AbortController==='function'?new AbortController():null;
+    var tid=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+    fetch('https://vetor-acessos.vetorsolutions.workers.dev/',ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(!r.ok)throw new Error('HTTP');return r.json()}).then(function(j){
       var p=(j.paths||[]).filter(function(x){return x.path==='/hallum/'})[0]||{visits:0,views:0};
       document.getElementById('vetorAcessosNum').textContent=p.visits+' visitas · '+p.views+' visualizações · atualizado '+(j.readAtLabel||'');
-    }).catch(function(){document.getElementById('vetorAcessosNum').textContent='Não consegui ler os acessos agora.'});
+    }).catch(function(){document.getElementById('vetorAcessosNum').textContent='Não consegui ler os acessos agora.'}).finally(function(){if(tid)clearTimeout(tid);});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',card);else card();
+  function vigiar(){
+    var tela=document.getElementById('telaPainel'); if(!tela)return;
+    card();
+    if(!carregou&&typeof MutationObserver==='function'){
+      var obs=new MutationObserver(function(){if(!tela.hidden){obs.disconnect();card();}});
+      obs.observe(tela,{attributes:true,attributeFilter:['hidden']});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vigiar);else vigiar();
 })();
 </script>
 </body>
