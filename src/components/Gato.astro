@@ -141,6 +141,28 @@ const quadros: Record<string, string[]> = {
     '..............KKKKKDD...........',
     '...............KKKDD............',
   ],
+  pendurado: [
+    '...........KK......KK...........',
+    '...........KKK....KKK...........',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK...........',
+    '...........KKLLKKLLKK...........',
+    '...........KKYYKKYYKK...........',
+    '.........LLKKKKKKKKKKLL.........',
+    '.......LL...KKKKKKKK...LL.......',
+    '..............KKKK..............',
+    '.............KKKKKK.............',
+    '...........KKKKKKKKKD...........',
+    '...........KKKKKKKKKD...........',
+    '..........KKKKKKKKKKDD..........',
+    '..........KKKKKKKKKKDD..........',
+    '.............KKKKKKKK...........',
+    '.............KK..KK.KK..........',
+    '.............KK..DD..KK.........',
+    '.............KK..DD...KK........',
+    '............KKK..DDD.KKK........',
+    '................................',
+  ],
   sentaA: [
     '................................',
     '................................',
@@ -1617,7 +1639,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         balao.hidden = true;
         estado = 'arrasta'; inicio = agora; fim = Infinity; ultimoMovimento = agora;
         para.some();
-        mostra('pula');
+        mostra('pendurado');
       }
       x = Math.min(innerWidth - largura(), Math.max(0, e.clientX - largura() / 2));
       topoArr = Math.max(0, e.clientY - altura() * 0.35);
@@ -1663,7 +1685,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
           x = Math.min(innerWidth - largura(), Math.max(0, x0c + Math.sin(t / 1000 * 2.4) * 16));
         } else vyc += gravidade() * dt;
         caiY += vyc * dt;
-        mostra(comPara ? 'sentaA' : 'desce');
+        mostra(comPara ? 'pendurado' : 'desce');
         if (caiY >= chao) {
           caiY = chao;
           para.pousa();

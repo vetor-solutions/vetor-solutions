@@ -417,7 +417,7 @@ export const portfolio: {
       'Painel para o dono mudar preços, fotos e textos sem programar',
       'Link próprio, com miniatura grande para o WhatsApp',
     ],
-    link: 'https://diferreira.vetorsolutions.dev.br/',
+    link: 'https://vetorsolutions.dev.br/diferreira/',
     rotuloLink: 'Abrir o site',
     og: '/diferreira/og-v2.jpg',
     ogAlt: 'Di Ferreira Especial Coffee Uai: café especial de Minas, com três embalagens de café',

@@ -32,7 +32,7 @@ export const GRUPOS = [
         nome: 'Di.Ferreira · site e painel',
         cliente: 'Di.Ferreira Especial Coffee Uai (Diego)',
         estado: 'ok',
-        site: 'https://diferreira.vetorsolutions.dev.br/',
+        site: 'https://vetorsolutions.dev.br/diferreira/',
         admin: `${V}/cafe-gestao-1d50e23af876/`,
         versao: 'Site v4.5 · painel 2.1',
         pendente: [

@@ -153,6 +153,28 @@ export const QUADROS_ALASKA = /*#__PURE__*/ Object.freeze({
     '..............KKKKKDD...........',
     '...............KKKDD............',
   ],
+  pendurado: [
+    '...........KK......KK...........',
+    '...........KKK....KKK...........',
+    '...........KKKKKKKKKK...........',
+    '...........KKKKKKKKKK...........',
+    '...........KKLLKKLLKK...........',
+    '...........KKYYKKYYKK...........',
+    '.........LLKKKKKKKKKKLL.........',
+    '.......LL...KKKKKKKK...LL.......',
+    '..............KKKK..............',
+    '.............KKKKKK.............',
+    '...........KKKKKKKKKD...........',
+    '...........KKKKKKKKKD...........',
+    '..........KKKKKKKKKKDD..........',
+    '..........KKKKKKKKKKDD..........',
+    '.............KKKKKKKK...........',
+    '.............KK..KK.KK..........',
+    '.............KK..DD..KK.........',
+    '.............KK..DD...KK........',
+    '............KKK..DDD.KKK........',
+    '................................',
+  ],
   sentaA: [
     '................................',
     '................................',
@@ -1298,7 +1320,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       inicio = agora;
       fim = Infinity;
       para.some();
-      mostra('pula');
+      mostra('pendurado');
     }
     x = e.clientX - largura() / 2;
     topoArr = e.clientY - altura() * 0.35;
@@ -1478,7 +1500,7 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
         vyc += gravidade() * dt;
       }
       caiY += vyc * dt;
-      mostra(comPara ? 'sentaA' : 'desce');
+      mostra(comPara ? 'pendurado' : 'desce');
       if (caiY >= chao) {
         caiY = chao;
         para.pousa();
