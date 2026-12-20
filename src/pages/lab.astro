@@ -1,4 +1,5 @@
 ---
+import { portfolioImg } from '../lib/img';
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import Trail from '../components/Trail.astro';
@@ -33,7 +34,7 @@ const lab = portfolio.filter((p) => p.categoria === 'jogos');
               <span class="work__frame">
                 <span class="work__in">
                   {p.imagem ? (
-                    <img src={p.imagem} alt={p.alt || p.titulo} loading="lazy" decoding="async" width="1200" height="1500" />
+                    <img src={portfolioImg(p.imagem).src} srcset={portfolioImg(p.imagem).srcset} sizes="(max-width: 760px) 92vw, 33vw" alt={p.alt || p.titulo} loading="lazy" decoding="async" width="1200" height="1500" />
                   ) : (
                     <PixelArt nome={p.arte} />
                   )}

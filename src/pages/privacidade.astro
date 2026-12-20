@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Trail from '../components/Trail.astro';
+import { empresa, mensagens, wa } from '../content/site';
+---
+<Base
+  title={`Privacidade · ${empresa.nome}`}
+  description="O que o site da Vetor Solutions coleta e o que não coleta: sem cookies, visitas contadas de forma anônima e contato só pelo WhatsApp."
+>
+  <section class="page-head">
+    <Trail n={7} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Privacidade</span>
+      </nav>
+      <p class="eyebrow">Privacidade</p>
+      <h1 class="h1">O que este site guarda sobre você</h1>
+      <p class="lead">Quase nada, e de propósito. Atualizado em 20/12/2026.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap" style="max-width:46em">
+      <h2 class="h2">Sem cookies e sem cadastro</h2>
+      <p>O site não usa cookies, não tem login para visitantes e não pede seu nome, e-mail ou telefone.</p>
+
+      <h2 class="h2" style="margin-top:40px">Contagem de visitas</h2>
+      <p>As visitas são contadas pelo Cloudflare Web Analytics, que mostra números agregados (páginas mais vistas, país, tipo de aparelho) sem identificar quem acessa e sem cookies.</p>
+
+      <h2 class="h2" style="margin-top:40px">Orçamento e contato</h2>
+      <p>Os botões de orçamento só abrem o WhatsApp com uma mensagem pronta. O que você escreve vai na sua conversa com a Vetor e não fica salvo no site.</p>
+
+      <h2 class="h2" style="margin-top:40px">No seu próprio navegador</h2>
+      <p>O site guarda no seu navegador, e só nele, detalhes de uso: se a abertura animada já foi vista, de onde você chegou ao site e, nos jogos do Lab, o seu recorde. Nos jogos com ranking online, vão para o ranking só o apelido que você escolher e a pontuação.</p>
+
+      <h2 class="h2" style="margin-top:40px">Seus direitos</h2>
+      <p>Pela LGPD, você pode perguntar o que a Vetor tem sobre você e pedir para apagar. Fale pelo <a href={wa(mensagens.geral)} target="_blank" rel="noopener">WhatsApp {empresa.whatsappExibicao}</a>.</p>
+    </div>
+  </section>
+</Base>

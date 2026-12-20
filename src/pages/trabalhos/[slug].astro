@@ -1,4 +1,5 @@
 ---
+import { portfolioImg } from '../../lib/img';
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import Trail from '../../components/Trail.astro';
@@ -61,7 +62,7 @@ const schema = [
           <span class="work__in">
             {p.video ? (
               <video class="case__video" src={p.video} poster={p.video.replace('.mp4', '-poster.jpg')} autoplay muted loop playsinline preload="metadata" width="600" height="750" aria-label={`Demonstração: ${p.alt || p.titulo}`} />
-            ) : p.imagem ? <img src={p.imagem} alt={p.alt || p.titulo} width="1200" height="1500" /> : <PixelArt nome={p.arte} />}
+            ) : p.imagem ? <img src={portfolioImg(p.imagem).src} srcset={portfolioImg(p.imagem).srcset} sizes="(max-width: 760px) 92vw, 50vw" alt={p.alt || p.titulo} width="1200" height="1500" /> : <PixelArt nome={p.arte} />}
           </span>
           {ehDemo && <p class="work__demo">Demonstração · Vetor</p>}
         </div>

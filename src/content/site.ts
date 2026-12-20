@@ -980,6 +980,7 @@ export const rodapeMais = [
   { rotulo: 'Aluguel de Starlink Mini', href: '/starlink/' },
   { rotulo: 'Lab: jogos e experimentos', href: '/lab/' },
   { rotulo: 'Cartão de contato', href: '/cartao/' },
+  { rotulo: 'Privacidade', href: '/privacidade/' },
 ];
 
 /** Manifesto logo abaixo do topo da home. */
