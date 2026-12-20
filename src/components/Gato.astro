@@ -949,6 +949,7 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
 
 <script>
   import { CONTORNO, CORES_GATO, PELAGENS, svgPintado, type Pelagem } from './gatoPelagem';
+  import { criaParaquedas } from '../lib/paraquedas.mjs';
 
   const raiz = document.querySelector<HTMLElement>('[data-gato]');
   const cena = document.querySelector<HTMLElement>('[data-cena]');
@@ -987,6 +988,9 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
   }
 
   function iniciar(el: HTMLElement, cena: HTMLElement) {
+    const para = criaParaquedas(el);
+    const FORCA_PARA = new URLSearchParams(location.search).has('paraquedas');
+    let comPara = false;
     const corpo = el.querySelector<HTMLElement>('[data-corpo]')!;
     const balao = el.querySelector<HTMLElement>('[data-balao]')!;
     const risco = el.querySelector<SVGElement>('[data-risco]')!;
@@ -1380,6 +1384,8 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
       fim = Infinity;
       risco.setAttribute('hidden', '');
       ultimoSalto = agora;
+      comPara = FORCA_PARA || Math.random() < 0.7;
+      para.some();
     };
     // Escolhe um botão visível perto do gato; prefere onde há um objeto para mexer.
     const escolhePlataforma = () => {
@@ -1625,8 +1631,10 @@ const tam = (rows: string[]) => ({ w: rows[0].length, h: rows.length });
         const lim = 40 * u;
         olhaDireita = tx > sx;
         mostra(t < 70 ? 'agachaA' : vv < -lim ? 'sobe' : vv > lim ? 'desce' : 'pula');
+        if (comPara && vv > lim && ty - py > 1.2 * altura()) para.abre();
         x = px - scrollX;
         if (k >= 1) {
+          para.pousa();
           sup = destino;
           x = tx - scrollX;
           ox = destino ? x - destino.getBoundingClientRect().left : 0;

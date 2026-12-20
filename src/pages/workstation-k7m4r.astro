@@ -1636,6 +1636,11 @@ import { VERSAO } from '../lib/workstation/core.mjs';
 
     .sites-card .card-head, .acessos-card .card-head { min-height: 34px; padding-top: 5px; padding-bottom: 5px; }
     .acessos-corpo { padding: 7px 12px 9px; min-height: 0; }
+    .acessos-card .card-tit span { white-space: nowrap; }
+    .ac-botoes { display: inline-flex; gap: 2px; margin-left: auto; margin-right: 8px; }
+    .ac-btn { white-space: nowrap; font: inherit; font-size: 10.5px; font-weight: 600; line-height: 1; padding: 4px 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 6px; cursor: pointer; }
+    .ac-btn:hover { color: var(--ink); }
+    .ac-btn[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
     .ac-total { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
     .ac-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
     .ac-item { display: grid; grid-template-columns: minmax(0, 1fr) 56px auto; gap: 8px; align-items: center; font-size: 11.5px; }
@@ -2274,8 +2279,9 @@ import { VERSAO } from '../lib/workstation/core.mjs';
                 <rect x="10.5" y="5" width="3" height="15" rx="1" />
                 <rect x="16" y="9" width="3" height="11" rx="1" />
               </svg>
-              <span>Acessos · 24 h</span>
+              <span>Acessos</span>
             </h2>
+            <div id="acBotoes" class="ac-botoes" role="group" aria-label="Período"></div>
             <span id="acStatus" class="card-meta ac-total">carregando…</span>
           </div>
           <div class="acessos-corpo">

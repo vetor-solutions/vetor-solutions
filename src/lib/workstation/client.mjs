@@ -1,4 +1,4 @@
-// Controlador de interface da Workstation pessoal v0.7.0 (somente leitura na agenda)
+// Controlador de interface da Workstation pessoal v0.8.0 (somente leitura na agenda)
 import { GRUPOS } from './meus-sites.mjs';
 import {
   AGENDAS,
@@ -37,7 +37,8 @@ const CHAVE_CLIMA_CACHE = 'ws_pessoal_clima_cache_v1';
 const CHAVE_CACHE_EVENTOS = 'ws_pessoal_cache_ev_v1';
 const CHAVE_SITES_ABA = 'ws_pessoal_sites_aba_v1';
 // Worker somente leitura (Cloudflare Web Analytics, só tráfego humano do site da Vetor, últimas 24 h).
-const URL_ACESSOS = 'https://vetor-acessos.vetorsolutions.workers.dev/';
+const URL_ACESSOS = 'https://vetor-acessos.vetorsolutions.workers.dev/periodos';
+const CHAVE_ACESSOS_PER = 'ws_pessoal_acessos_per_v1';
 const INTERVALO_ACESSOS_MS = 5 * 60 * 1000;
 
 const INTERVALO_ATUALIZAR_MS = 5 * 60 * 1000;
@@ -2098,7 +2099,15 @@ export function iniciarWorkstation({ api = '' } = {}) {
 
   const fmtNum = (n) => Number(n || 0).toLocaleString('pt-BR');
 
-  function desenharAcessos(j) {
+  const PERIODOS_AC = [['1h', '1h'], ['24h', '24h'], ['7d', '7d'], ['all', 'Tudo']];
+  let acDados = null;
+  let acPeriodo = '24h';
+  try { const g = localStorage.getItem(CHAVE_ACESSOS_PER); if (PERIODOS_AC.some(([k]) => k === g)) acPeriodo = g; } catch { /* sem armazenamento */ }
+
+  function desenharAcessos() {
+    const j = acDados && acDados.periods && acDados.periods[acPeriodo];
+    if (!j) return;
+    document.querySelectorAll('#acBotoes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.per === acPeriodo)));
     // Soma as páginas com o mesmo nome (ex.: /cartao e /cartao/).
     const juntas = new Map();
     for (const p of j.paths || []) {
@@ -2122,19 +2131,35 @@ export function iniciarWorkstation({ api = '' } = {}) {
     $('acLista').replaceChildren(frag);
     if (!lista.length) $('acLista').appendChild(el('li', { className: 'ac-vazio', text: 'Sem páginas no período.' }));
     const st = $('acStatus');
-    st.textContent = fmtNum(j.visits) + ' visitas · ' + fmtNum(j.views) + ' págs';
-    st.title = 'Cloudflare Web Analytics, só pessoas (sem robôs), lido às ' + (j.readAtLabel ? String(j.readAtLabel).split(' ').pop() : formatarHoraMinuto(new Date()));
+    st.textContent = fmtNum(j.visits) + ' vis · ' + fmtNum(j.views) + ' págs';
+    st.title = (j.label || '') + ' · Cloudflare Web Analytics, só pessoas (sem robôs), lido às ' + (acDados.readAtLabel ? String(acDados.readAtLabel).split(' ').pop() : formatarHoraMinuto(new Date()));
     st.dataset.erro = '';
+  }
+
+  function iniciarBotoesAcessos() {
+    const caixa = $('acBotoes');
+    if (!caixa || caixa.childElementCount) return;
+    for (const [k, rot] of PERIODOS_AC) {
+      const b = el('button', { type: 'button', className: 'ac-btn', text: rot });
+      b.dataset.per = k;
+      b.addEventListener('click', () => {
+        acPeriodo = k;
+        try { localStorage.setItem(CHAVE_ACESSOS_PER, k); } catch { /* ok */ }
+        desenharAcessos();
+      });
+      caixa.appendChild(b);
+    }
   }
 
   async function carregarAcessos() {
     const status = $('acStatus');
     if (!status) return;
+    iniciarBotoesAcessos();
     if (modoDemo) {
-      desenharAcessos({
-        visits: 41, views: 96, readAtLabel: '— 10:00',
-        paths: [{ path: '/', views: 38 }, { path: '/portfolio/', views: 21 }, { path: '/diferreira/', views: 17 }, { path: '/orcamento/', views: 12 }, { path: '/hallum/', views: 8 }],
-      });
+      const cam = [{ path: '/', views: 38 }, { path: '/portfolio/', views: 21 }, { path: '/diferreira/', views: 17 }, { path: '/orcamento/', views: 12 }, { path: '/hallum/', views: 8 }];
+      const per = (f, v) => ({ label: 'demo', visits: Math.round(41 * f), views: Math.round(96 * f), paths: cam.map((c) => ({ ...c, views: Math.round(c.views * f) })) , v });
+      acDados = { readAtLabel: '— 10:00', periods: { '1h': per(0.1), '24h': per(1), '7d': per(4.5), all: per(7) } };
+      desenharAcessos();
       return;
     }
     try {
@@ -2143,8 +2168,9 @@ export function iniciarWorkstation({ api = '' } = {}) {
       const r = await fetch(URL_ACESSOS, { signal: ctl.signal, cache: 'no-store' });
       window.clearTimeout(t);
       const j = await r.json();
-      if (!j || !j.ok) throw new Error('resposta');
-      desenharAcessos(j);
+      if (!j || !j.ok || !j.periods) throw new Error('resposta');
+      acDados = j;
+      desenharAcessos();
     } catch {
       status.textContent = 'sem leitura agora';
       status.dataset.erro = '1';

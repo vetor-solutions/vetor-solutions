@@ -1,3 +1,4 @@
+import { criaParaquedas } from '../paraquedas.mjs';
 // Gata Alaska da Workstation pessoal — arte exclusiva (branca tigrada de cinza, olhos azuis)
 // e motor de comportamento discreto adaptado à grade Bento de tela única.
 
@@ -806,6 +807,8 @@ function gravarPreferenciaLigada(ligada) {
  * - Pausa totalmente com aba oculta, tela de login ou interruptor desligado.
  * - Respeita prefers-reduced-motion (fica sentada e quase parada).
  */
+
+
 export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   if (!raiz) {
     return {
@@ -817,6 +820,9 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
   const corpo = raiz.querySelector('[data-alaska-corpo]');
   const hit = raiz.querySelector('[data-alaska-hit]') || corpo;
   const balao = raiz.querySelector('[data-alaska-balao]');
+  const para = criaParaquedas(raiz);
+  const FORCA_PARA = new URLSearchParams(location.search).has('paraquedas');
+  let comPara = false;
   const quadros = new Map();
   raiz.querySelectorAll('[data-q]').forEach((svg) => {
     if (svg.dataset.q) quadros.set(svg.dataset.q, svg);
@@ -1113,6 +1119,8 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
     inicio = agora;
     fim = Infinity;
     ultimoSalto = agora;
+    comPara = FORCA_PARA || Math.random() < 0.7;
+    para.some();
   };
 
   const podePerseguir = (agora) => {
@@ -1415,12 +1423,14 @@ export function iniciarGataAlaska({ raiz, btnToggle, modalDetalhe } = {}) {
       const lim = 40 * u;
       olhaDireita = tx > sx;
       mostra(t < 70 ? 'agachaA' : vv < -lim ? 'sobe' : vv > lim ? 'desce' : 'pula');
+      if (comPara && vv > lim && ty - py > 1.2 * raiz.offsetHeight) para.abre();
       x = px;
       if (k >= 1) {
         sup = destino;
         atualizarCacheSup();
         x = tx;
         ox = destino && cacheSupRect ? x - cacheSupRect.left : 0;
+        para.pousa();
         muda('aterra', agora);
         desenha(chaoDe(sup));
       } else {
