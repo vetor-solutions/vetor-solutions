@@ -92,8 +92,8 @@
         <div class="moagem-box" data-box="${l.k}">
           <p class="moagem-tit">Escolha a moagem <span>obrigatório</span></p>
           <div class="moagem-opcoes" role="group" aria-label="Moagem de ${esc(c.nome)}">
-            <button type="button" class="moagem-op" data-k="${l.k}" data-tipo="inteiro" aria-pressed="${l.tipo === 'inteiro'}"><b>Grãos inteiros</b><small>precisa de moedor em casa</small></button>
-            <button type="button" class="moagem-op" data-k="${l.k}" data-tipo="moido" aria-pressed="${l.tipo === 'moido'}"><b>Moído</b><small>pronto para coar</small></button>
+            <button type="button" class="moagem-op" data-k="${l.k}" data-tipo="inteiro" aria-pressed="${l.tipo === 'inteiro'}" ${esgotadoTipo(c, 'inteiro') ? 'disabled aria-disabled="true"' : ''}><b>Grãos inteiros</b><small>${esgotadoTipo(c, 'inteiro') ? 'esgotado' : 'precisa de moedor em casa'}</small></button>
+            <button type="button" class="moagem-op" data-k="${l.k}" data-tipo="moido" aria-pressed="${l.tipo === 'moido'}" ${esgotadoTipo(c, 'moido') ? 'disabled aria-disabled="true"' : ''}><b>Moído</b><small>${esgotadoTipo(c, 'moido') ? 'esgotado' : 'pronto para coar'}</small></button>
           </div>
           <div class="moagem-metodo" ${l.tipo === 'moido' ? '' : 'hidden'}>
             <label for="clb_m${l.k}">Moído para qual método?</label>

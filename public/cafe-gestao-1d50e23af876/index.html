@@ -155,6 +155,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 .ac-lista .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ac-vazio { color: var(--cinza); font-size: 14px; margin: 6px 0 10px; }
 .extra { margin-top: 20px; padding: 14px 14px 4px; border: 2px dashed var(--areia); background: #fff; }
+.dois { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .extra > b { display: block; font-size: 15px; margin-bottom: 2px; }
 .extra .dica { margin-top: 4px; }
 .cores { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
@@ -320,8 +321,15 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     <div class="pesoBox"><input id="fPeso" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="250" /><span>g</span></div>
     <div class="extra">
       <b>Estoque (opcional)</b>
-      <label for="fEst" style="margin-top:6px">Unidades disponíveis</label>
-      <input id="fEst" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Deixe vazio para não controlar" />
+      <p class="dica" style="margin-top:4px">Grãos inteiros e moído do mesmo café contam separado, sem precisar criar dois produtos.</p>
+      <div class="dois" id="boxEstoqueDuplo">
+        <div><label for="fEstGraos" style="margin-top:6px">Grãos inteiros</label>
+          <input id="fEstGraos" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Vazio = não controla" /></div>
+        <div><label for="fEstMoido" style="margin-top:6px">Moído</label>
+          <input id="fEstMoido" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Vazio = não controla" /></div>
+      </div>
+      <label for="fEst" id="lblEstUnico" hidden style="margin-top:6px">Unidades disponíveis</label>
+      <input id="fEst" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Deixe vazio para não controlar" hidden />
       <label for="fEstAviso">Quando restarem 5 ou menos, o site mostra</label>
       <select id="fEstAviso">
         <option value="poucas">“Restam poucas unidades”</option>
@@ -580,7 +588,13 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     $('lista').innerHTML = produtos.map(function (p, i) {
       return '<li class="item' + (p.ativo ? '' : ' off') + '" data-id="' + esc(p.id) + '">' +
         '<img loading="lazy" decoding="async" src="' + esc(srcFoto(p.foto)) + '" alt="" />' +
-        '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + ' · ' + esc(p.peso || '250 g') + (p.estoque == null ? '' : ' · ' + (p.estoque === 0 ? 'esgotado' : 'estoque ' + p.estoque)) + (p.tag ? ' · tag “' + esc(p.tag) + '”' : '') + '</div></div>' +
+        '<div><div class="cat">' + esc(p.categoria) + '</div><h2>' + esc(p.nome) + '</h2><div class="pr">' + brl(p.preco) + ' · ' + esc(p.peso || '250 g') + (function () {
+          if (p.permiteMoagem === false) return p.estoqueGraos == null ? '' : ' · ' + (p.estoqueGraos === 0 ? 'esgotado' : 'estoque ' + p.estoqueGraos);
+          var partes = [];
+          if (p.estoqueGraos != null) partes.push('grãos ' + (p.estoqueGraos === 0 ? 'esgotado' : p.estoqueGraos));
+          if (p.estoqueMoido != null) partes.push('moído ' + (p.estoqueMoido === 0 ? 'esgotado' : p.estoqueMoido));
+          return partes.length ? ' · ' + partes.join(' / ') : '';
+        })() + (p.tag ? ' · tag “' + esc(p.tag) + '”' : '') + '</div></div>' +
         '<div class="lado"><label class="chave"><input type="checkbox" data-a="ativo"' + (p.ativo ? ' checked' : '') + ' /> <span>' + (p.ativo ? 'No site' : 'Desligado') + '</span></label>' +
         '<button class="mini" type="button" data-a="editar">Editar</button>' +
         '<div class="ordem"><button type="button" data-a="sobe" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>▲</button><button type="button" data-a="desce" aria-label="Descer"' + (i === produtos.length - 1 ? ' disabled' : '') + '>▼</button></div></div></li>';
@@ -643,13 +657,18 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   $('cores').addEventListener('click', function (e) { var b = e.target.closest('[data-cor]'); if (b) { corTag = b.getAttribute('data-cor'); desenhaCores(); } });
   $('cores').addEventListener('input', function (e) { if (e.target.id === 'fTagCor') { corTag = e.target.value.toUpperCase(); pintaPrevia(); $('cores').querySelectorAll('[data-cor]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cor') === corTag)); }); } });
   $('fTagTxt').addEventListener('input', pintaPrevia);
-  $('fEst').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+  ['fEst', 'fEstGraos', 'fEstMoido'].forEach(function (id) { $(id).addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); }); });
   function abre(p) {
     editando = p || null; fotoNova = null;
     $('tProd').textContent = p ? 'Editar produto' : 'Novo produto';
     $('fNome').value = p ? p.nome : ''; $('fPreco').value = p ? String(p.preco).replace('.', ',') : ''; $('fPeso').value = p ? String(p.peso || '250 g').replace(/\D/g, '') : '250'; tagsForm = p ? (Array.isArray(p.notas) ? p.notas.slice() : null) : []; $('fTag').value = ''; desenhaTags();
     $('fCat').value = p ? p.categoria : 'Especiais'; $('fDesc').value = p ? p.descricao : ''; $('fAtivo').checked = p ? p.ativo : true;
-    $('fEst').value = p && p.estoque != null ? String(p.estoque) : ''; $('fEstAviso').value = p && p.estoqueAviso === 'numero' ? 'numero' : 'poucas';
+    var semMoagem = p && p.permiteMoagem === false;
+    $('boxEstoqueDuplo').hidden = !!semMoagem; $('fEst').hidden = !semMoagem; $('lblEstUnico').hidden = !semMoagem;
+    $('fEstGraos').value = p && p.estoqueGraos != null ? String(p.estoqueGraos) : '';
+    $('fEstMoido').value = p && p.estoqueMoido != null ? String(p.estoqueMoido) : '';
+    $('fEst').value = p && semMoagem && p.estoqueGraos != null ? String(p.estoqueGraos) : '';
+    $('fEstAviso').value = p && p.estoqueAviso === 'numero' ? 'numero' : 'poucas';
     $('fTagTxt').value = p && p.tag ? p.tag : ''; corTag = p && /^#[0-9A-Fa-f]{6}$/.test(p.tagCor || '') ? p.tagCor.toUpperCase() : CORES[0]; desenhaCores();
     $('prevFoto').src = p ? srcFoto(p.foto) : ''; $('arqFoto').value = ''; msg('msgProd', '');
     $('btSalva').disabled = false; $('dlgProd').showModal();
@@ -704,7 +723,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
       : Promise.resolve({ ok: true, url: editando ? editando.foto : '' });
     enviaFoto.then(function (f) {
       if (!f.ok) { $('btSalva').disabled = false; return msg('msgProd', erroTxt(f), 'erro'); }
-      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), peso: peso, notas: tagsForm === null ? undefined : tagsForm, descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked, estoque: $('fEst').value.replace(/\D/g, ''), estoqueAviso: $('fEstAviso').value, tag: $('fTagTxt').value.trim(), tagCor: corTag } })
+      return autenticada({ acao: 'df.salvar', produto: { id: editando ? editando.id : '', nome: nome, preco: preco, foto: f.url, categoria: $('fCat').value.trim(), peso: peso, notas: tagsForm === null ? undefined : tagsForm, descricao: $('fDesc').value.trim(), ativo: $('fAtivo').checked, estoqueGraos: ($('boxEstoqueDuplo').hidden ? $('fEst').value : $('fEstGraos').value).replace(/\D/g, ''), estoqueMoido: $('boxEstoqueDuplo').hidden ? '' : $('fEstMoido').value.replace(/\D/g, ''), estoqueAviso: $('fEstAviso').value, tag: $('fTagTxt').value.trim(), tagCor: corTag } })
         .then(function (j) {
           $('btSalva').disabled = false;
           if (!j.ok) return msg('msgProd', erroTxt(j), 'erro');

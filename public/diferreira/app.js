@@ -151,23 +151,44 @@ const CONFIG = {
         descricao: txt(p.descricao),
         permiteMoagem: p.permiteMoagem !== false,
         peso: /^\d{1,4}(,\d{1,2})? (g|kg)$/.test(String(p.peso || '')) ? String(p.peso) : '250 g',
-        estoque: Number.isInteger(p.estoque) && p.estoque >= 0 ? p.estoque : null,
+        estoqueGraos: Number.isInteger(p.estoqueGraos) && p.estoqueGraos >= 0 ? p.estoqueGraos : null,
+        estoqueMoido: Number.isInteger(p.estoqueMoido) && p.estoqueMoido >= 0 ? p.estoqueMoido : null,
         estoqueAviso: p.estoqueAviso === 'numero' ? 'numero' : 'poucas',
         tag: txt(String(p.tag || '').slice(0, 24)),
         tagCor: /^#[0-9a-fA-F]{6}$/.test(String(p.tagCor || '')) ? String(p.tagCor) : '#8C5A3C',
       };
     }
     // v4.4: estoque opcional (aviso com 5 ou menos; 0 = esgotado) e tag livre escolhida pelo Diego no painel.
+    // v4.6: grãos inteiros e moído contam separado, no mesmo produto (pedido do Diego, sem duplicar produto).
     const ESTOQUE_POUCO = 5;
-    function esgotado(cafe) { return !!cafe && cafe.estoque === 0; }
+    function esgotadoTipo(cafe, tipo) {
+      if (!cafe) return false;
+      if (!cafe.permiteMoagem) return cafe.estoqueGraos === 0; // sem moagem: so existe um estoque (fica em estoqueGraos)
+      const v = tipo === 'inteiro' ? cafe.estoqueGraos : cafe.estoqueMoido;
+      return v === 0;
+    }
+    function esgotado(cafe) {
+      if (!cafe) return false;
+      if (!cafe.permiteMoagem) return cafe.estoqueGraos === 0;
+      // só trava o botão "Adicionar" inteiro quando as DUAS formas (grãos e moído) estiverem zeradas.
+      return cafe.estoqueGraos === 0 && cafe.estoqueMoido === 0;
+    }
     function corTextoTag(h) { const n = parseInt(h.slice(1), 16); return (((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000) > 150 ? '#1E1512' : '#FFFFFF'; }
     function tagsExtras(cafe) {
       let h = '';
       if (cafe.tag) h += `<span class="df-tag" style="background:${cafe.tagCor};color:${corTextoTag(cafe.tagCor)}">${cafe.tag}</span>`;
-      if (cafe.estoque === 0) h += '<span class="df-tag df-tag--esgotado">Esgotado</span>';
-      else if (cafe.estoque != null && cafe.estoque <= ESTOQUE_POUCO) {
-        const t = cafe.estoqueAviso === 'numero' ? (cafe.estoque === 1 ? 'Resta 1 unidade' : `Restam ${cafe.estoque} unidades`) : 'Restam poucas unidades';
-        h += `<span class="df-tag df-tag--estoque">${t}</span>`;
+      const avisoDe = (n, rotulo) => {
+        if (n === 0) return `<span class="df-tag df-tag--esgotado">${rotulo}esgotado</span>`;
+        if (n != null && n <= ESTOQUE_POUCO) {
+          const t = cafe.estoqueAviso === 'numero' ? (n === 1 ? `resta 1 unidade` : `restam ${n} unidades`) : 'restam poucas unidades';
+          return `<span class="df-tag df-tag--estoque">${rotulo}${t}</span>`;
+        }
+        return '';
+      };
+      if (!cafe.permiteMoagem) { h += avisoDe(cafe.estoqueGraos, ''); }
+      else {
+        h += avisoDe(cafe.estoqueGraos, 'Grãos: ');
+        h += avisoDe(cafe.estoqueMoido, 'Moído: ');
       }
       return h;
     }
@@ -384,8 +405,8 @@ function renderCatalogFilters() {
                 <div class="moagem-box" data-box="${cafe.id}">
                   <p class="moagem-tit">Escolha a moagem <span>obrigatório</span></p>
                   <div class="moagem-opcoes" role="group" aria-label="Moagem do café">
-                    <button type="button" class="moagem-op" data-cafe="${cafe.id}" data-tipo="inteiro" aria-pressed="${sel.tipo === 'inteiro'}"><b>Grãos inteiros</b><small>precisa de moedor em casa</small></button>
-                    <button type="button" class="moagem-op" data-cafe="${cafe.id}" data-tipo="moido" aria-pressed="${sel.tipo === 'moido'}"><b>Moído</b><small>pronto para coar</small></button>
+                    <button type="button" class="moagem-op" data-cafe="${cafe.id}" data-tipo="inteiro" aria-pressed="${sel.tipo === 'inteiro'}" ${esgotadoTipo(cafe, 'inteiro') ? 'disabled aria-disabled="true"' : ''}><b>Grãos inteiros</b><small>${esgotadoTipo(cafe, 'inteiro') ? 'esgotado' : 'precisa de moedor em casa'}</small></button>
+                    <button type="button" class="moagem-op" data-cafe="${cafe.id}" data-tipo="moido" aria-pressed="${sel.tipo === 'moido'}" ${esgotadoTipo(cafe, 'moido') ? 'disabled aria-disabled="true"' : ''}><b>Moído</b><small>${esgotadoTipo(cafe, 'moido') ? 'esgotado' : 'pronto para coar'}</small></button>
                   </div>
                   <div class="moagem-metodo" ${sel.tipo === 'moido' ? '' : 'hidden'}>
                     <label for="moagem-${cafe.id}">Moído para qual método?</label>
@@ -457,6 +478,10 @@ function renderCatalogFilters() {
       if (!cafe) return;
       if (esgotado(cafe)) { showToast('Este café está esgotado no momento'); return; }
       const sel = state.cardSelections[cafeId];
+      if (cafe.permiteMoagem && sel.tipo && esgotadoTipo(cafe, sel.tipo)) {
+        showToast('Essa forma (grãos ou moído) acabou de esgotar. Escolha a outra.');
+        return;
+      }
       if (cafe.permiteMoagem && !sel.moagem) {
         const box = document.querySelector(`[data-box="${cafe.id}"]`);
         if (box) {
