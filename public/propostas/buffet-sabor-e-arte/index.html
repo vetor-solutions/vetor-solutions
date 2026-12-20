@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Menus de Mesa para o Buffet Sabor e Arte</title>
 <meta name="claude:search" content="Proposta de papelaria de casamento feita pela Vetor Solutions para um buffet de Três Corações: cinco estilos de menu de mesa (vermelho clássico, verde jardim, azul marinho, branco minimalista, preto luxo) em linguagens diferentes (clássico com lacre, arco botânico, editorial, minimalista em traço e art déco), cartões de identificação dos pratos, número de mesa e menu digital com QR Code. A página deixa trocar o estilo, os nomes do casal e a data e ver tudo na hora.">
@@ -21,7 +22,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23DB3833'/%3E%3Cpath d='M0 0 4 0 4 8 8 12 12 8 12 0 16 0 16 10 8 18 0 10Z' fill='%23fff' transform='translate(9 8.6)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE  convite gentil e seguro: uma papelaria fina apresentando o trabalho a uma dona de buffet
    IDEA   a mesa posta do buffet: o menu em cima do prato, e o catálogo como um mostruário de papéis
@@ -690,7 +692,7 @@ function monoHTML(s){return `${esc(ini(s.a))}<i>&amp;</i>${esc(ini(s.b))}`;}
 
 /* Jardim: folhagem em arco sobre o painel */
 function garland(cls){
-  return `<div class="ramo g1 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-a-natural.webp" alt=""></div><div class="ramo g2 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-b-natural.webp" alt=""></div>`;
+  return `<div class="ramo g1 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-a-natural.webp" alt="" width="760" height="427" decoding="async"></div><div class="ramo g2 ${cls||''}" aria-hidden="true"><img src="${ASSET}assets/ramo-b-natural.webp" alt="" width="760" height="446" decoding="async"></div>`;
 }
 /* Minimalista: ramo em traço contínuo, só contorno */
 function lineArt(color, cls){

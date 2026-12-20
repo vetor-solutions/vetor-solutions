@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Exemplo de convite em livro com a página do buffet. Casal fictício.">
 <meta name="claude:search" content="Convite de casamento digital em forma de livro, com envelope e lacre, páginas que viram, música, calendário, contagem regressiva, confirmação de presença e uma página com o menu da festa assinada pelo buffet. Casal fictício de exemplo.">
@@ -14,7 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Ana e Pedro · Convite em livro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE occasion, hushed and elegant: a wedding invitation the guests open on their phones
    IDEA a small hardbound invitation book inside a sage envelope sealed with gold wax, matching the couple's olive-branch favours
@@ -307,7 +309,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
     <button type="button" class="virar" id="virar" aria-label="Próxima página"><span>vire aqui</span></button>
   </div></div>
   <div class="barra"><div class="pontos" id="pontos"></div><button type="button" class="musica" id="musica" aria-label="Pausar música" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2v11.5a2.5 2.5 0 1 1-1.5-2.3V7.3L10.5 8.7v9.8A2.5 2.5 0 1 1 9 17.5z"/><path class="corte" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
-  <audio id="audio" src="musica.mp3" loop preload="auto"></audio></div>
+  <audio id="audio" src="musica.mp3" loop preload="none"></audio></div>
 </div>
 
 <img class="cena-ramo cr1" src="ramo-a.webp" alt="">
@@ -391,7 +393,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <div class="toast" id="toast" role="status"></div>
 <p class="previa">Exemplo · casal e dados fictícios, itens sublinhados mudam por casal</p>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
