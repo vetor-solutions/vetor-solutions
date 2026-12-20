@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seu pedido · Di.Ferreira</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1E1512" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../tailwind.css" />
+  <style>
+    body { background:#F5ECD7; color:#1E1512; font-family:'Inter',system-ui,sans-serif; margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .caixa { max-width:440px; width:100%; background:#fff8e8; border:1px solid #e3d5b4; padding:32px 24px; text-align:center; }
+    h1 { font-family:'Fraunces',Georgia,serif; font-size:26px; margin:0 0 10px; }
+    p { margin:0 0 18px; line-height:1.5; color:#5a4a40; }
+    a.bt { display:inline-block; background:#1E1512; color:#fff; padding:13px 22px; text-decoration:none; font-weight:600; font-size:14px; }
+    a.bt.sec { background:transparent; color:#1E1512; border:1px solid #1E1512; margin-top:10px; }
+    .selo { font-size:34px; margin-bottom:8px; }
+    .versaov { position:fixed; right:6px; bottom:4px; font-size:9px; opacity:.25; }
+  </style>
+</head>
+<body>
+  <main class="caixa" id="caixa" aria-live="polite">
+    <div class="selo" id="selo">☕</div>
+    <h1 id="titulo">Conferindo seu pagamento...</h1>
+    <p id="texto">Só um instante.</p>
+    <div id="acoes"></div>
+  </main>
+  <span class="versaov" aria-hidden="true">v1.0</span>
+  <script>
+  (function () {
+    var API = 'https://script.google.com/macros/s/AKfycbwMrRAp_BGKkjj1Iq-dFpicBvu6sAdJSEcFr376pn6GG1pvT5BLZ8__mRuwWm5Pmk_q/exec';
+    var WHATS = '5535991598535';
+    var q = new URLSearchParams(location.search);
+    var id = q.get('external_reference') || '';
+    try { if (!id) id = localStorage.getItem('di_ferreira_ultimo_pedido') || ''; } catch (e) {}
+    var pagamento = q.get('payment_id') || q.get('collection_id') || '';
+    var $ = function (x) { return document.getElementById(x); };
+    function tela(selo, titulo, texto, acoes) {
+      $('selo').textContent = selo; $('titulo').textContent = titulo; $('texto').textContent = texto; $('acoes').innerHTML = acoes || '';
+    }
+    var voltar = '<a class="bt" href="../">Voltar à loja</a>';
+    var zap = '<br><a class="bt sec" target="_blank" rel="noopener" href="https://wa.me/' + WHATS + '">Falar com a loja no WhatsApp</a>';
+    if (!/^mp[a-f0-9]{12}$/.test(id)) { tela('☕', 'Pedido não encontrado', 'Abra esta página pelo link do pagamento ou fale com a loja.', voltar + zap); return; }
+    var tentativas = 0;
+    function checa() {
+      tentativas++;
+      var url = API + '?acao=pedido_status&id=' + encodeURIComponent(id) + (pagamento ? '&pagamento=' + encodeURIComponent(pagamento) : '');
+      fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        var s = j && j.ok ? j.status : '';
+        if (s === 'pago') { tela('✅', 'Pagamento confirmado!', 'Obrigado! A Di.Ferreira já recebeu seu pedido e vai combinar a entrega com você.', voltar); return; }
+        if (s === 'recusado') { tela('⚠️', 'Pagamento não aprovado', 'O pagamento foi recusado. Você pode tentar de novo na loja ou falar com a gente.', voltar + zap); return; }
+        if (s === 'estornado') { tela('↩️', 'Pagamento estornado', 'Este pagamento foi estornado. Fale com a loja se precisar de ajuda.', voltar + zap); return; }
+        if (tentativas < 12) { tela('⏳', 'Aguardando a confirmação', 'Pix e boleto podem levar alguns instantes. Pode manter esta página aberta.', ''); setTimeout(checa, 5000); return; }
+        tela('⏳', 'Ainda aguardando', 'O pagamento ainda não foi confirmado. Se você já pagou, a loja confirma em breve. Qualquer dúvida, chame no WhatsApp.', voltar + zap);
+      }).catch(function () {
+        if (tentativas < 12) setTimeout(checa, 5000);
+        else tela('⚠️', 'Não consegui conferir', 'Tente atualizar a página ou fale com a loja.', voltar + zap);
+      });
+    }
+    checa();
+  })();
+  </script>
+</body>
+</html>

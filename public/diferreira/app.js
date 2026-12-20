@@ -1052,6 +1052,50 @@ function bindGlobais() {
     }
   });
 
+  // v5.0: pagamento online (Mercado Pago, Checkout Pro). O botão só aparece quando o servidor tem o token configurado.
+  (function pagamentoOnline() {
+    const btn = document.getElementById('payOnlineBtn');
+    if (!btn) return;
+    const API = 'https://script.google.com/macros/s/AKfycbwMrRAp_BGKkjj1Iq-dFpicBvu6sAdJSEcFr376pn6GG1pvT5BLZ8__mRuwWm5Pmk_q/exec';
+    fetch(API + '?acao=pagamento', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => { if (j && j.ok && j.ativo) btn.hidden = false; })
+      .catch(() => {});
+    const rotulo = btn.querySelector('span');
+    const textoOriginal = rotulo ? rotulo.textContent : '';
+    const libera = () => { btn.disabled = false; if (rotulo) rotulo.textContent = textoOriginal; };
+    btn.addEventListener('click', async () => {
+      if (!state.cart.length) { showToast('Adicione pelo menos um café primeiro'); return; }
+      if (!confirmaInteiros()) return;
+      btn.disabled = true;
+      if (rotulo) rotulo.textContent = 'Abrindo o pagamento...';
+      try {
+        const pedido = {
+          nome: (document.getElementById('customerName')?.value || '').trim(),
+          cupom: state.cupom ? state.cupom.codigo : '',
+          entrega: lerEntrega(),
+          itens: state.cart.map((i) => ({ id: i.cafeId, qty: i.qty, moagem: i.moagem })),
+        };
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: 'pagar', pedido }) });
+        const j = await r.json();
+        if (j && j.ok && /^https:\/\/www\.mercadopago\.com/.test(j.url || '')) {
+          try { localStorage.setItem('di_ferreira_ultimo_pedido', j.id); } catch (e) {}
+          window.location.href = j.url;
+          return;
+        }
+        const msgs = {
+          estoque: 'Esse café acabou de ficar com estoque menor que o pedido. Ajuste a quantidade.',
+          cupom: 'Cupom inválido. Confira o código.',
+          indisponivel: 'Pagamento online indisponível agora. Envie pelo WhatsApp.',
+        };
+        showToast(msgs[j && j.erro] || 'Não deu para abrir o pagamento. Envie pelo WhatsApp.');
+      } catch (e) {
+        showToast('Não deu para abrir o pagamento. Envie pelo WhatsApp.');
+      }
+      libera();
+    });
+  })();
+
   document.getElementById('sendWhatsappBtn')?.addEventListener('click', () => {
     const msg = buildOrderMessage();
     if (!msg) {
@@ -1101,7 +1145,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v4.6';
+    const VERSAO = 'v5.0';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
