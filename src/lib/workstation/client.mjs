@@ -1,5 +1,6 @@
-// Controlador de interface da Workstation pessoal v0.6.0 (somente leitura na agenda)
+// Controlador de interface da Workstation pessoal v0.7.0 (somente leitura na agenda)
 import { iniciarGataAlaska } from './gata.mjs';
+import { GRUPOS } from './meus-sites.mjs';
 import {
   AGENDAS,
   DIAS_SEMANA_CURTO,
@@ -35,6 +36,10 @@ const CHAVE_FOCO = 'ws_pessoal_foco_v1';
 const CHAVE_CLIMA_CIDADE = 'ws_pessoal_clima_cidade_v1';
 const CHAVE_CLIMA_CACHE = 'ws_pessoal_clima_cache_v1';
 const CHAVE_CACHE_EVENTOS = 'ws_pessoal_cache_ev_v1';
+const CHAVE_SITES_ABA = 'ws_pessoal_sites_aba_v1';
+// Worker somente leitura (Cloudflare Web Analytics, só tráfego humano do site da Vetor, últimas 24 h).
+const URL_ACESSOS = 'https://vetor-acessos.vetorsolutions.workers.dev/';
+const INTERVALO_ACESSOS_MS = 5 * 60 * 1000;
 
 const INTERVALO_ATUALIZAR_MS = 5 * 60 * 1000;
 const DEBOUNCE_FOCO_MS = 30 * 1000;
@@ -49,7 +54,6 @@ const ATALHOS_PADRAO = [
   { nome: 'Google Drive', url: 'https://drive.google.com/', icone: 'drive' },
   { nome: 'Notion', url: 'https://www.notion.so/', icone: 'notion' },
   { nome: 'Vetor Solutions', url: 'https://vetorsolutions.dev.br/', icone: 'vetor' },
-  { nome: 'Meus sites', url: '/workstation-k7m4r/sites/', icone: 'vetor', interno: true },
 ];
 
 /** Helper seguro de criação de elementos DOM (nunca usa innerHTML). */
@@ -141,6 +145,23 @@ function criarIcone(nome, classe = 'ico') {
       break;
     case 'vetor':
       add('polyline', { points: '5 6 12 19 19 6' });
+      break;
+    case 'grafico':
+      add('line', { x1: 4, y1: 20, x2: 20, y2: 20 });
+      add('rect', { x: 5, y: 12, width: 3, height: 8, rx: 1 });
+      add('rect', { x: 10.5, y: 5, width: 3, height: 15, rx: 1 });
+      add('rect', { x: 16, y: 9, width: 3, height: 11, rx: 1 });
+      break;
+    case 'globo':
+      add('circle', { cx: 12, cy: 12, r: 9 });
+      add('path', { d: 'M3 12h18' });
+      add('path', { d: 'M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z' });
+      break;
+    case 'painel':
+      add('line', { x1: 4, y1: 7, x2: 20, y2: 7 });
+      add('line', { x1: 4, y1: 17, x2: 20, y2: 17 });
+      add('circle', { cx: 9, cy: 7, r: 2.2 });
+      add('circle', { cx: 15, cy: 17, r: 2.2 });
       break;
     case 'pin':
       add('path', { d: 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z' });
@@ -353,6 +374,7 @@ export function iniciarWorkstation({ api = '' } = {}) {
     timerSync: null,
     timerRelogio: null,
     timerClima: null,
+    timerAcessos: null,
     confirmandoLimparNotas: false,
     timerLimparNotas: null,
   };
@@ -560,6 +582,8 @@ export function iniciarWorkstation({ api = '' } = {}) {
 
     renderizarLegenda();
     renderizarAtalhos();
+    renderizarSites();
+    carregarAcessos();
     inicializarNotas();
     renderizarTarefas();
     renderizarContagens();
@@ -776,12 +800,17 @@ export function iniciarWorkstation({ api = '' } = {}) {
         atualizarClima({ forcar: false });
       }
     }, CACHE_CLIMA_MS);
+
+    estado.timerAcessos = window.setInterval(() => {
+      if (document.visibilityState === 'visible') carregarAcessos();
+    }, INTERVALO_ACESSOS_MS);
   }
 
   function pararTimers() {
     if (estado.timerSync) { clearInterval(estado.timerSync); estado.timerSync = null; }
     if (estado.timerRelogio) { clearInterval(estado.timerRelogio); estado.timerRelogio = null; }
     if (estado.timerClima) { clearInterval(estado.timerClima); estado.timerClima = null; }
+    if (estado.timerAcessos) { clearInterval(estado.timerAcessos); estado.timerAcessos = null; }
     if (estado.foco.timer) { clearInterval(estado.foco.timer); estado.foco.timer = null; }
   }
 
@@ -789,6 +818,7 @@ export function iniciarWorkstation({ api = '' } = {}) {
     if (document.visibilityState === 'visible' && appPrincipal && !appPrincipal.hidden) {
       atualizarRelogio();
       carregarAgenda({ forcar: false });
+      carregarAcessos();
       if (estado.climaCidade) atualizarClima({ forcar: false });
     }
   });
@@ -1906,6 +1936,167 @@ export function iniciarWorkstation({ api = '' } = {}) {
       );
     }
     elAtalhos.replaceChildren(frag);
+  }
+
+  // =========================================================================
+  // Sites (atalhos para tudo que é meu) e Acessos (Cloudflare)
+  // =========================================================================
+  const nomeCurto = (nome) => String(nome).split(' · ')[0];
+
+  function renderizarSites() {
+    const raiz = $('modSites');
+    const abas = $('sitesAbas');
+    if (!raiz || !abas || raiz.dataset.pronto) return;
+    raiz.dataset.pronto = '1';
+    const metaTotal = $('sitesTotal');
+    if (metaTotal) metaTotal.textContent = String(GRUPOS.reduce((n, g) => n + g.itens.length, 0));
+
+    const rotulos = { 'Clientes da Vetor': 'Clientes', 'Vetor Solutions': 'Vetor', 'Jogos e projetos de fã': 'Jogos' };
+    let ativa = lerStorage(CHAVE_SITES_ABA, GRUPOS[0].titulo);
+    if (!GRUPOS.some((g) => g.titulo === ativa)) ativa = GRUPOS[0].titulo;
+
+    function desenhar() {
+      for (const b of abas.children) b.setAttribute('aria-pressed', String(b.dataset.grupo === ativa));
+      const g = GRUPOS.find((x) => x.titulo === ativa) || GRUPOS[0];
+      const frag = document.createDocumentFragment();
+      for (const i of g.itens) {
+        const fora = i.estado === 'fora';
+        const chip = el('span', { className: 'site-chip', dataset: { estado: i.estado } });
+        chip.appendChild(
+          el(
+            'a',
+            {
+              className: 'site-link',
+              href: fora ? null : i.site,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              title: i.nome + (fora ? ' (fora do ar)' : ''),
+              'aria-disabled': fora ? 'true' : null,
+            },
+            el('i', { className: 'site-ponto', 'aria-hidden': 'true' }),
+            el('span', { text: nomeCurto(i.nome) })
+          )
+        );
+        if (i.admin && /^https:\/\//.test(i.admin)) {
+          chip.appendChild(
+            el(
+              'a',
+              {
+                className: 'site-adm',
+                href: i.admin,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                title: 'Painel: ' + (i.adminRotulo || nomeCurto(i.nome)),
+                'aria-label': 'Abrir o painel de ' + nomeCurto(i.nome),
+              },
+              criarIcone('painel', 'ico ico-xs')
+            )
+          );
+        }
+        frag.appendChild(chip);
+      }
+      $('sitesGrade').replaceChildren(frag);
+    }
+
+    const fragAbas = document.createDocumentFragment();
+    for (const g of GRUPOS) {
+      fragAbas.appendChild(
+        el('button', {
+          className: 'sites-aba',
+          type: 'button',
+          text: rotulos[g.titulo] || g.titulo,
+          dataset: { grupo: g.titulo },
+          'aria-pressed': 'false',
+          onclick: () => {
+            ativa = g.titulo;
+            gravarStorage(CHAVE_SITES_ABA, ativa);
+            desenhar();
+          },
+        })
+      );
+    }
+    abas.replaceChildren(fragAbas);
+    desenhar();
+  }
+
+  // Caminho do site -> nome curto (a partir da própria lista de Meus sites).
+  const MAPA_CAMINHOS = (() => {
+    const m = [];
+    for (const g of GRUPOS) {
+      for (const i of g.itens) {
+        for (const u of [i.site, i.admin]) {
+          try {
+            const url = new URL(u);
+            if (url.hostname === 'vetorsolutions.dev.br') m.push([url.pathname, nomeCurto(i.nome)]);
+          } catch { /* sem endereço */ }
+        }
+      }
+    }
+    return m.sort((a, b) => b[0].length - a[0].length);
+  })();
+
+  function nomeDoCaminho(path) {
+    const p = String(path || '/');
+    const norm = p.endsWith('/') ? p : p + '/';
+    for (const [pref, nome] of MAPA_CAMINHOS) {
+      if (pref === '/' ? norm === '/' : norm.startsWith(pref)) return nome;
+    }
+    return p;
+  }
+
+  const fmtNum = (n) => Number(n || 0).toLocaleString('pt-BR');
+
+  function desenharAcessos(j) {
+    // Soma as páginas com o mesmo nome (ex.: /cartao e /cartao/).
+    const juntas = new Map();
+    for (const p of j.paths || []) {
+      const nome = nomeDoCaminho(p.path);
+      juntas.set(nome, (juntas.get(nome) || 0) + (p.views || 0));
+    }
+    const lista = [...juntas.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const maior = lista.length ? lista[0][1] : 1;
+    const frag = document.createDocumentFragment();
+    for (const [nome, views] of lista) {
+      frag.appendChild(
+        el(
+          'li',
+          { className: 'ac-item' },
+          el('span', { className: 'ac-nome', text: nome, title: nome }),
+          el('span', { className: 'ac-barra', 'aria-hidden': 'true' }, el('i', { style: { width: Math.max(6, Math.round((views / maior) * 100)) + '%' } })),
+          el('b', { className: 'ac-n', text: fmtNum(views) })
+        )
+      );
+    }
+    $('acLista').replaceChildren(frag);
+    if (!lista.length) $('acLista').appendChild(el('li', { className: 'ac-vazio', text: 'Sem páginas no período.' }));
+    const st = $('acStatus');
+    st.textContent = fmtNum(j.visits) + ' visitas · ' + fmtNum(j.views) + ' págs';
+    st.title = 'Cloudflare Web Analytics, só pessoas (sem robôs), lido às ' + (j.readAtLabel ? String(j.readAtLabel).split(' ').pop() : formatarHoraMinuto(new Date()));
+    st.dataset.erro = '';
+  }
+
+  async function carregarAcessos() {
+    const status = $('acStatus');
+    if (!status) return;
+    if (modoDemo) {
+      desenharAcessos({
+        visits: 41, views: 96, readAtLabel: '— 10:00',
+        paths: [{ path: '/', views: 38 }, { path: '/portfolio/', views: 21 }, { path: '/diferreira/', views: 17 }, { path: '/orcamento/', views: 12 }, { path: '/hallum/', views: 8 }],
+      });
+      return;
+    }
+    try {
+      const ctl = new AbortController();
+      const t = window.setTimeout(() => ctl.abort(), 12000);
+      const r = await fetch(URL_ACESSOS, { signal: ctl.signal, cache: 'no-store' });
+      window.clearTimeout(t);
+      const j = await r.json();
+      if (!j || !j.ok) throw new Error('resposta');
+      desenharAcessos(j);
+    } catch {
+      status.textContent = 'sem leitura agora';
+      status.dataset.erro = '1';
+    }
   }
 
   function renderizarTudo() {
