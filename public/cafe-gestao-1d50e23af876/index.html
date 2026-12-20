@@ -469,7 +469,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 2.0</span>
+<span class="versao" aria-hidden="true">painel 2.1</span>
 
 <script>
 (function () {
@@ -501,7 +501,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   function adia(chave, fn, ms) { clearTimeout(timers[chave]); timers[chave] = setTimeout(fn, ms || 700); }
   chama({ acao: 'df.ping' });
   function erroTxt(j) {
-    var m = { rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
+    var m = { trocar_senha: 'Troque a senha inicial antes de continuar.', convite: 'Peça a senha inicial ao Maurício.', rede: 'Sem conexão com o servidor. Confira a internet e tente de novo.', senha: 'Usuário ou senha incorretos.', bloqueado: 'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',
       usuario: 'Usuário ou senha incorretos.', senha_curta: 'A senha precisa ter pelo menos 8 caracteres.', ja_configurada: 'A senha já foi criada. Entre com ela.', nome: 'Digite o título do produto.',
       preco: 'Digite um valor válido, como 44,90.', peso: 'Digite o peso do pacote em gramas, como 250 ou 500.', foto: 'Não foi possível usar essa foto.', sessao: 'Sua sessão terminou. Entre de novo.', tamanho: 'A foto ficou grande demais. Escolha outra.',
       estoque: 'Estoque inválido. Use só números inteiros, como 0, 3 ou 20.', ingredientes: 'Escreva pelo menos um ingrediente.', preparo: 'Escreva pelo menos um passo do preparo.', cafe: 'Café inválido. Escolha outro da lista.',
@@ -549,9 +549,11 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     msg('msgLogin', 'Entrando…');
     usuario = $('lu').value.trim().toLowerCase();
     chama({ acao: 'df.login', usuario: usuario, senha: $('ls').value }).then(function (j) {
-      if (j.erro === 'sem_senha') { $('ls').value = ''; msg('msgLogin', ''); tela('telaPrimeiro'); $('p1').focus(); return; }
+      if (j.erro === 'sem_senha') { $('ls').value = ''; return msg('msgLogin', 'Esta conta ainda não tem senha. Peça a senha inicial ao Maurício.', 'erro'); }
       if (!j.ok) return msg('msgLogin', erroTxt(j), 'erro');
-      $('ls').value = ''; msg('msgLogin', ''); entrou(j);
+      var usada = $('ls').value; $('ls').value = ''; msg('msgLogin', '');
+      if (j.trocar) { primeiraTroca(j, usada); return; }
+      entrou(j);
     });
   });
   $('btSair').addEventListener('click', function () { sair(false); });
@@ -1185,6 +1187,15 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
 
   /* ---------- trocar senha ---------- */
   $('btTrocar').addEventListener('click', function () { $('fSenha').reset(); msg('msgSenha', ''); $('dlgSenha').showModal(); });
+  /* Senha inicial: no primeiro login a pessoa troca pela dela antes de usar o painel. */
+  var trocaObrigatoria = null;
+  function primeiraTroca(j, usada) {
+    trocaObrigatoria = j; token = j.token;
+    $('fSenha').reset(); $('sAtual').value = usada;
+    msg('msgSenha', 'Primeiro acesso: crie agora a sua senha, que só você vai saber.', 'ok');
+    $('dlgSenha').showModal(); $('sNova').focus();
+  }
+  $('dlgSenha').addEventListener('close', function () { if (trocaObrigatoria) { trocaObrigatoria = null; sair(false); } });
   $('btSenhaCancela').addEventListener('click', function () { $('dlgSenha').close(); });
   $('fSenha').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -1193,6 +1204,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     msg('msgSenha', 'Trocando…');
     autenticada({ acao: 'df.trocarSenha', atual: $('sAtual').value, nova: $('sNova').value }).then(function (j) {
       if (!j.ok) return msg('msgSenha', erroTxt(j), 'erro');
+      if (trocaObrigatoria) { var base = trocaObrigatoria; trocaObrigatoria = null; $('dlgSenha').close(); base.token = j.token; entrou(base); return; }
       token = j.token; sessionStorage.setItem('df_tk', token); $('dlgSenha').close(); msg('msgPainel', 'Senha trocada.', 'ok');
     });
   });

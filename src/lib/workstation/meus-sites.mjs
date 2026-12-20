@@ -4,7 +4,7 @@
 // REGRA: só entra o que é do Mau. Plataformas de terceiros (ex.: EquiScore) ficam de fora.
 // O widget "Vetor no ar" (iPhone) tem lista própria: ao acrescentar um site aqui, acrescentar lá também.
 
-export const VERSAO_SITES = 'Meus sites v1.3';
+export const VERSAO_SITES = 'Meus sites v1.4';
 export const CONFERIDO_EM = '19/12/2026';
 
 const V = 'https://vetorsolutions.dev.br';
@@ -21,7 +21,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: 'https://hallum.vetorsolutions.dev.br/',
         admin: `${V}/hallum-gestao-51e82b44eee0/`,
-        versao: 'Cardápio v2.1 · painel 1.3',
+        versao: 'Cardápio v2.1 · painel 1.5',
         pendente: [
           'Confirmar se a mensagem ao dono (Charbel) já foi enviada e esperar a resposta.',
           'Itens incertos do cardápio impresso: Salada Dúble Crème (R$ 28), dois preços de pizza sem rótulo de tamanho.',
@@ -34,7 +34,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: 'https://diferreira.vetorsolutions.dev.br/',
         admin: `${V}/cafe-gestao-1d50e23af876/`,
-        versao: 'Site v4.5 · painel 2.0',
+        versao: 'Site v4.5 · painel 2.1',
         pendente: [
           'Conferir se o Diego já criou a própria senha no primeiro acesso do painel.',
         ],
