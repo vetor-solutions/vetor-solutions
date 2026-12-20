@@ -1,0 +1,5 @@
+# Achou um problema de segurança num site da Vetor Solutions? Avise pelo WhatsApp comercial.
+Contact: https://wa.me/5535984323278
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://vetorsolutions.dev.br/.well-known/security.txt

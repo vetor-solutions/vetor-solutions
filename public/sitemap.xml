@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Endereço padrão que robôs e auditores tentam primeiro. O sitemap de verdade é gerado pelo Astro (sitemap-index.xml); o do Di Ferreira fica na pasta dele. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://vetorsolutions.dev.br/sitemap-0.xml</loc></sitemap>
+  <sitemap><loc>https://vetorsolutions.dev.br/diferreira/sitemap.xml</loc></sitemap>
+</sitemapindex>
