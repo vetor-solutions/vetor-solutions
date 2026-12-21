@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trem: demo do redesign</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo do novo visual do Trem, sistema para restaurantes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trem: demo do novo visual">
+<meta property="og:description" content="Sistema para restaurantes. Toque para ver como fica.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/trem/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/trem/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/loco.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--k:#17181A;--r:#B3262B;--g:#B8903A;--cr:#F1EBDD;--inox:#B9BFC5;--az:#1F3E6B;--bg:#F1EBDD;--card:#FBF8F1;--tile:#F6F1E6;--ink:#17181A;--mut:#57534C;--line:#D9CFBB;--gl:#7D5F22;--side:#17181A;--sink:#F1EBDD;color-scheme:light}
+:root[data-modo=noite]{--bg:#17181A;--card:#1F2023;--tile:#26272A;--ink:#F1EBDD;--mut:#B9BFC5;--line:#4A4030;--gl:#B8903A;--side:#0E0F10;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Josefin Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Limelight,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.mut{color:var(--mut)}
+.deco{display:flex;align-items:center;gap:12px;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gl);margin:0}
+.deco::before,.deco::after{content:"";width:30px;height:1px;background:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.btn{border:1px solid var(--g);background:var(--r);color:#fff;border-radius:6px;padding:12px 18px;font-weight:700;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topo{height:6px;background:var(--g)}
+.faixa{background:var(--k);color:var(--cr);font-size:13px;display:flex;gap:12px;align-items:center;justify-content:center;padding:6px 12px;flex-wrap:wrap}
+.faixa b{color:var(--g)}
+.modo{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--g);border-radius:999px}
+.modo button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;opacity:.7;min-height:32px}
+.modo button[aria-pressed=true]{opacity:1;background:var(--r);color:#fff}
+:root[data-modo=noite] .modo button[aria-pressed=true]{background:var(--g);color:var(--k)}
+.ver{position:fixed;right:8px;bottom:6px;font-size:11px;opacity:.45;z-index:5}
+</style>
+<div class="topo"></div>
+<div class="faixa"><span><b>Demonstração do redesign</b> · só a parte visual, com dados de exemplo</span><div class="modo" role="group" aria-label="Modo de cor"><button id="m-dia" aria-pressed="true">Dia</button><button id="m-noite" aria-pressed="false">Noite</button></div></div>
+
+<style>
+.tela{display:none}.tela.on{display:block}
+.centro{min-height:calc(100vh - 50px);display:grid;place-items:center;padding:32px 16px}
+.entrada{width:min(720px,100%);display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center}
+.entrada .logo{width:min(300px,70vw)}
+.grade4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+@media(max-width:520px){.grade4{grid-template-columns:minmax(0,1fr)}}
+.peca{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;border:1px solid var(--g);border-radius:10px;background:var(--tile);padding:16px 10px 14px;text-align:center;min-height:44px;transition:transform .15s}
+.peca:hover{transform:translateY(-2px)}
+.peca img{width:100%;max-width:120px;height:96px;object-fit:contain}
+.peca b{font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.peca small{font-size:13px;color:var(--mut);margin-top:-6px}
+.assina{font-size:13px;color:var(--mut)}
+</style>
+<section class="tela" id="t-inicio">
+<div class="centro"><div class="entrada">
+<img class="logo" src="img/logo.svg" alt="Trem">
+<div><h1 style="font-size:34px">Cantina Mineira</h1><p class="mut" style="margin:6px 0 0">Restaurante de exemplo · Powered by Trem</p></div>
+<div class="grade4">
+<button class="peca" data-ir="cliente"><img src="img/i_cliente.svg" alt=""><b>Sou cliente</b><small>Pedir para entrega ou retirada</small></button>
+<button class="peca" data-ir="perfis"><img src="img/i_equipe_cracha.svg" alt=""><b>Sou da equipe</b><small>Painel, caixa, salão e cozinha</small></button>
+<button class="peca" data-ir="motoboy"><img src="img/i_motoboy.svg" alt=""><b>Sou motoboy</b><small>Minhas entregas</small></button>
+</div>
+<p class="assina">Vetor Solutions + Orion Belt</p>
+</div></div>
+</section>
+
+<section class="tela" id="t-perfis">
+<div class="centro"><div class="entrada">
+<img src="img/i_equipe.svg" alt="" style="width:130px">
+<div><h1 style="font-size:32px">Quem está entrando?</h1><p class="mut" style="margin:6px 0 0">Na demo, é só escolher. No sistema, cada um entra com o seu PIN.</p></div>
+<div id="lista-perfis" style="display:flex;flex-direction:column;gap:10px;width:100%"></div>
+<button class="btn alt" data-ir="inicio">Voltar</button>
+</div></div>
+</section>
+
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 50px)}
+.lado{background:var(--side);color:var(--cr);padding:18px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:calc(100vh - 50px);overflow-y:auto}
+.lado .marca{display:flex;align-items:center;gap:10px;padding:4px 6px}
+.lado .marca img{width:70px}
+.lado h4{margin:8px 8px 2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--cr);padding:6px 8px;border-radius:6px;text-align:left;font-size:15px;min-height:44px}
+.nav img{width:34px;height:30px;object-fit:contain;flex:none}
+.nav[aria-current=true]{background:#2A2B2E;box-shadow:inset 3px 0 0 var(--g)}
+.nav.off{opacity:.42}
+.miolo{padding:28px clamp(16px,3vw,40px) 60px;display:flex;flex-direction:column;gap:24px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cab h2{font-size:clamp(30px,4vw,44px)}
+.menu-m{display:none}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.lado{position:fixed;inset:50px auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .2s;height:auto}.lado.aberto{transform:none}.menu-m{display:inline-flex}}
+</style>
+<section class="tela" id="t-app">
+<div class="app">
+<nav class="lado" id="lado" aria-label="Menu do sistema">
+<div class="marca"><img src="img/loco.svg" alt=""><div><b style="font-family:Limelight;font-size:20px">Trem</b><br><small style="color:var(--inox)" id="quem">Dono</small></div></div>
+<div id="navs"></div>
+<button class="nav" data-ir="inicio" style="margin-top:auto"><img src="img/i_equipe_cracha.svg" alt="">Sair da equipe</button>
+</nav>
+<main class="miolo" id="miolo"></main>
+</div>
+</section>
+
+<style>
+.loja{width:min(980px,100%);margin:0 auto;padding:24px 16px 120px;display:flex;flex-direction:column;gap:22px}
+.itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:20px}
+.item .pr{font-weight:700;color:var(--r);font-size:18px}
+:root[data-modo=noite] .item .pr{color:var(--g)}
+.sacola{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--k);color:var(--cr);border:1px solid var(--g);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:12px;z-index:10}
+.sacola img{width:46px;height:40px;object-fit:contain}
+.trilho{display:flex;justify-content:space-between;position:relative;margin:10px 0}
+.trilho::before{content:"";position:absolute;left:30px;right:30px;top:9px;height:4px;background:var(--line)}
+.est{display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;position:relative;font-size:13px;text-align:center}
+.est i{width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.est.ok i{background:var(--r);border-color:var(--g)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--g);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--r);color:#fff}
+</style>
+<section class="tela" id="t-cliente"><div class="loja" id="loja"></div></section>
+<section class="tela" id="t-clube"><div class="loja" id="clube"></div></section>
+<section class="tela" id="t-motoboy"><div class="loja" id="moto"></div></section>
+
+<style>
+.aviso{position:fixed;top:60px;left:50%;transform:translate(-50%,-20px);opacity:0;background:var(--k);color:var(--cr);border:1px solid var(--g);border-radius:8px;padding:12px 18px;z-index:50;transition:.2s;pointer-events:none;max-width:90vw}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:var(--k);color:var(--cr);border:1px solid var(--g);border-radius:6px;padding:16px 18px}
+.kpi small{color:var(--inox)}
+.kpi b{display:block;font-family:Limelight;font-size:30px;font-weight:400;margin-top:4px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.vag{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.vag img{height:46px}
+.placas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.placa{position:relative;border:0;background:transparent;padding:0;text-align:center}
+.placa img{width:100%;display:block}
+.placa span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#17181A;font-weight:700;letter-spacing:.08em}
+.placa small{font-weight:600;letter-spacing:0;font-size:13px}
+.placa.livre{opacity:.55}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:200px}
+.col h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.col h3 i{width:14px;height:14px;border-radius:50%;background:var(--r);border:2px solid var(--g)}
+.bil{position:relative;border:0;background:transparent;padding:0;width:100%;text-align:center;color:#17181A}
+.bil img{width:100%;display:block}
+.bil span{position:absolute;inset:8% 14%;display:flex;flex-direction:column;justify-content:center;font-size:13px;line-height:1.25}
+.bil b{font-size:15px}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.barras div{display:flex;align-items:center;gap:10px;margin:8px 0}
+.barras span{width:90px;flex:none}
+.barras em{height:22px;background:var(--r);border-right:4px solid var(--g);border-radius:3px}
+.relogio{display:flex;align-items:center;gap:12px}
+.relogio img{width:150px}
+.doisc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.doisc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="aviso" id="aviso" role="status"></div>
+<p class="ver">v0.2</p>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+const I=n=>`img/${n}.svg`;
+const MOD=[
+ ['Operação',[['painel','Painel','i_painel'],['novo','Novo pedido','b_pedido'],['comandas','Comandas','b_comandas'],['caixa','Caixa','b_caixa'],['cozinha','Cozinha','i_cozinha'],['salao','Salão','i_salao'],['balcao','Balcão','i_balcao_pdv'],['entregas','Entregas','i_entregas'],['reservas','Reservas','i_reservas'],['totem','Autoatendimento','i_autoatendimento'],['impressao','Impressão por setor','i_impressao'],['marketplaces','Marketplaces','i_marketplaces']]],
+ ['Gestão',[['cardapio','Cardápio','b_cardapio'],['financeiro','Financeiro','i_financeiro'],['clientes','Clientes','i_clientes'],['cupons','Cupons','i_cupons'],['estoque','Estoque','i_estoque'],['fichas','Fichas técnicas','i_fichas_tecnicas'],['compras','Compras','i_compras'],['contas','Contas','i_contas'],['dre','DRE','i_dre'],['analise','Análise','i_analise'],['fidelidade','Fidelidade','i_fidelidade'],['pesquisa','Pesquisa','i_pesquisa'],['campanhas','Campanhas','i_campanhas'],['lojas','Lojas','i_lojas'],['clubeg','Clube','i_clube']]],
+ ['Sistema',[['config','Configurações','i_configuracoes'],['equipe','Equipe','i_equipe'],['auditoria','Auditoria','i_auditoria']]]];
+const ALL=Object.fromEntries(MOD.flatMap(g=>g[1].map(m=>[m[0],{t:m[1],i:m[2],g:g[0]}])));
+const VERS={'Maria Fumaça':['painel','novo','comandas','caixa','cardapio','balcao'],'Expresso':['painel','novo','comandas','caixa','cardapio','balcao','cozinha','salao','entregas','financeiro','clientes','cupons','config','equipe'],'Vera Cruz':Object.keys(ALL)};
+const PERFIS=[['Dono','Vê tudo'],['Marina','Gerente'],['Paulo','Caixa'],['Lucas','Garçom'],['Cozinha','Tela da cozinha']];
+const CARD=[{c:'Pratos',n:'Frango com quiabo',d:'Com angu e arroz',p:38.9},{c:'Pratos',n:'Tutu à mineira',d:'Couve, torresmo e ovo',p:42},{c:'Pratos',n:'Feijão tropeiro',d:'Com linguiça e couve',p:36.5},{c:'Lanches',n:'Pão de queijo recheado',d:'Pernil desfiado',p:18},{c:'Lanches',n:'Pastel de angu',d:'Porção com 6',p:24},{c:'Bebidas',n:'Suco de laranja',d:'500 ml',p:9.5},{c:'Bebidas',n:'Café coado',d:'Xícara',p:5},{c:'Doces',n:'Doce de leite com queijo',d:'Porção',p:14}];
+const ETAPAS=['Recebido','Em preparo','Pronto','Entregue'];
+let S={modo:'dia',ver:'Expresso',quem:'Dono',tela:'painel',canal:'Salão',ped:[],cart:{},cat:'Pratos',mesa:null,acomp:null,
+ ords:[{id:101,orig:'Mesa 07',itens:'2 Tutu, 1 Suco',t:91,e:0,min:3},{id:102,orig:'Delivery',itens:'1 Tropeiro, 2 Café',t:46.5,e:1,min:9},{id:103,orig:'Balcão',itens:'4 Pão de queijo',t:72,e:1,min:12},{id:104,orig:'Mesa 12',itens:'1 Frango, 1 Doce',t:52.9,e:2,min:18},{id:105,orig:'Delivery',itens:'2 Pastel de angu',t:48,e:3,min:31}],
+ mesas:{'01':0,'02':54,'03':0,'05':128.4,'07':91,'08':0,'10':36.5,'12':52.9},seq:106};
+const save=()=>window.claude?.hot?.snapshot?.(()=>S);
+const aviso=t=>{const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),2200)};
+const tem=k=>VERS[S.ver].includes(k);
+const peca=(k,lab,sub,ir)=>`<button class="peca" data-ir="${ir||k}"><img src="${I(ALL[k]?.i||k)}" alt=""><b>${lab||ALL[k].t}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+const bil=o=>`<button class="bil" data-av="${o.id}"><img src="img/bilhete.svg" alt=""><span><b>Nº ${o.id} · ${o.orig}</b>${o.itens}<br>${o.e<3?o.min+' min · avançar':'entregue'}</span></button>`;
+function modo(m){S.modo=m;document.documentElement.dataset.modo=m;$('#m-dia').setAttribute('aria-pressed',m==='dia');$('#m-noite').setAttribute('aria-pressed',m==='noite');save()}
+function navs(){ $('#navs').innerHTML=MOD.map(([g,ms])=>`<h4>${g}</h4>`+ms.map(([k,t,i])=>`<button class="nav${tem(k)?'':' off'}" data-ir="${k}" ${S.tela===k?'aria-current="true"':''}><img src="${I(i)}" alt="">${t}</button>`).join('')).join('')}
+const V={};
+V.painel=()=>{const hoje=S.ords.reduce((a,o)=>a+o.t,0)+1180;const eng=Object.keys(ALL).filter(k=>tem(k)&&!['painel','novo','comandas','caixa','cardapio'].includes(k));const dis=Object.keys(ALL).filter(k=>!tem(k));
+return `<div class="cab"><div><p class="deco">Locomotiva · versão ${S.ver}</p><h2>Bom dia, ${S.quem}</h2></div><div class="relogio"><img src="img/b_relogio.svg" alt="Relógio de estação"><p class="mut" style="margin:0">Abertos desde 11h</p></div></div>
+<div class="kpis"><div class="kpi"><small>Vendido hoje</small><b>${brl(hoje)}</b></div><div class="kpi"><small>Pedidos na cozinha</small><b>${S.ords.filter(o=>o.e<2).length}</b></div><div class="kpi"><small>Mesas ocupadas</small><b>${Object.values(S.mesas).filter(v=>v>0).length} de ${Object.keys(S.mesas).length}</b></div><div class="kpi"><small>Ticket médio</small><b>${brl(58.4)}</b></div></div>
+<div><p class="deco" style="margin-bottom:12px">As quatro peças da locomotiva</p><div class="grade">${peca('novo','Novo pedido')}${peca('comandas')}${peca('caixa')}${peca('cardapio')}</div></div>
+<div><p class="deco" style="margin-bottom:12px">Vagões engatados</p><div class="grade">${eng.map(k=>peca(k)).join('')}</div></div>
+${dis.length?`<div class="card" style="display:flex;flex-direction:column;gap:12px"><p class="deco">Para engatar quando o negócio pedir</p><div class="vag">${dis.map((k,j)=>`<button class="chip" data-ir="${k}" style="display:flex;align-items:center;gap:8px"><img src="${I(ALL[k].i)}" alt="" style="height:26px">${ALL[k].t}</button>`).join('')}</div></div>`:''}
+<div class="card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><p class="deco">Versão da demo</p><p class="mut" style="margin:6px 0 0">Troque para ver o que cada porte de restaurante recebe.</p></div><div class="chips">${Object.keys(VERS).map(v=>`<button class="chip" data-ver="${v}" aria-pressed="${S.ver===v}">${v}</button>`).join('')}</div></div>`};
+V.novo=()=>{const cats=[...new Set(CARD.map(i=>i.c))];const tot=S.ped.reduce((a,i)=>a+i.p,0);
+return `<div class="cab"><div><p class="deco">Operação</p><h2>Novo pedido</h2></div><div class="chips">${['Salão','Balcão','Delivery'].map(c=>`<button class="chip" data-canal="${c}" aria-pressed="${S.canal===c}">${c}</button>`).join('')}</div></div>
+<div class="doisc"><div style="display:flex;flex-direction:column;gap:14px"><div class="chips">${cats.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${S.cat===c}">${c}</button>`).join('')}</div>
+<div class="itens">${CARD.filter(i=>i.c===S.cat).map(i=>`<button class="card item" data-add="${i.n}" style="text-align:left"><h3>${i.n}</h3><span class="mut">${i.d}</span><span class="pr">${brl(i.p)}</span><span class="mut">Toque para adicionar</span></button>`).join('')}</div></div>
+<div><div class="bil" style="cursor:default"><img src="img/bilhete.svg" alt=""><span><b>Pedido Nº ${S.seq} · ${S.canal}${S.canal==='Salão'?' · Mesa '+(S.mesa||'07'):''}</b>${S.ped.length?S.ped.map(i=>i.n).join(', '):'Nenhum item ainda'}<br><b>${brl(tot)}</b></span></div>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="enviar" ${S.ped.length?'':'disabled style="opacity:.5"'}>Enviar para a cozinha</button><button class="btn alt" id="limpar">Limpar</button></div></div></div>`};
+V.comandas=()=>`<div class="cab"><div><p class="deco">Operação · salão</p><h2>Comandas</h2></div><p class="mut" style="margin:0">Toque numa mesa para abrir a comanda</p></div>
+<div class="placas">${Object.entries(S.mesas).map(([m,v])=>`<button class="placa${v?'':' livre'}" data-mesa="${m}"><img src="img/placa.svg" alt=""><span>MESA ${m}<small>${v?brl(v):'livre'}</small></span></button>`).join('')}</div>`;
+V.salao=V.comandas;
+V.caixa=()=>{const ab=Object.entries(S.mesas).filter(([,v])=>v>0);
+return `<div class="cab"><div><p class="deco">Operação</p><h2>Caixa</h2></div><img src="img/b_caixa.svg" alt="" style="width:110px"></div>
+<div class="doisc"><div class="card"><p class="deco">Contas abertas</p>${ab.map(([m,v])=>`<div class="linha"><span>Mesa ${m}</span><span style="display:flex;gap:10px;align-items:center"><b>${brl(v)}</b><button class="chip" data-pagar="${m}">Receber</button></span></div>`).join('')||'<p class="mut">Nenhuma conta aberta.</p>'}</div>
+<div class="card"><p class="deco">Formas de pagamento</p><div class="chips" style="margin-top:12px">${['Pix','Cartão','Dinheiro'].map(f=>`<button class="chip" aria-pressed="${f==='Pix'}">${f}</button>`).join('')}</div><p class="mut">Hoje no caixa: <b>${brl(1834.6)}</b></p></div></div>`};
+V.cozinha=()=>`<div class="cab"><div><p class="deco">Operação · tela da cozinha</p><h2>O trilho dos pedidos</h2></div><p class="mut" style="margin:0">Toque no bilhete para mandar para a próxima estação</p></div>
+<div class="cols">${ETAPAS.map((e,j)=>`<div class="col"><h3><i></i>${e}</h3>${S.ords.filter(o=>o.e===j).map(bil).join('')||'<p class="mut">Vazio</p>'}</div>`).join('')}</div>`;
+V.cardapio=()=>`<div class="cab"><div><p class="deco">Gestão</p><h2>Cardápio</h2></div><button class="btn" data-av-msg="Item novo: tela de cadastro">Adicionar item</button></div>
+<div class="card">${CARD.map(i=>`<div class="linha"><span><b>${i.n}</b><br><span class="mut">${i.c} · ${i.d}</span></span><span style="display:flex;gap:10px;align-items:center"><b>${brl(i.p)}</b><button class="chip" aria-pressed="true" data-toggle>Disponível</button></span></div>`).join('')}</div>`;
+V.entregas=()=>`<div class="cab"><div><p class="deco">Operação</p><h2>Entregas</h2></div><img src="img/i_motoboy.svg" alt="" style="width:120px"></div>
+<div class="card">${S.ords.filter(o=>o.orig==='Delivery').map(o=>`<div class="linha"><span><b>Nº ${o.id}</b> · ${o.itens}<br><span class="mut">Rua Venezuela, 120 · Jardim América</span></span><span><b>${ETAPAS[o.e]}</b><br><span class="mut">Motoboy: Tiago</span></span></div>`).join('')}</div>`;
+V.financeiro=()=>{const c=[['Salão',1240],['Balcão',620],['Delivery',890]],mx=1240;
+return `<div class="cab"><div><p class="deco">Gestão</p><h2>Salão vende mais que o delivery</h2></div></div>
+<div class="kpis"><div class="kpi"><small>Faturamento do mês</small><b>${brl(48230)}</b></div><div class="kpi"><small>Ticket médio</small><b>${brl(58.4)}</b></div><div class="kpi"><small>Custo dos pratos</small><b>31%</b></div></div>
+<div class="card barras"><p class="deco">Hoje, por canal</p>${c.map(([n,v])=>`<div><span>${n}</span><em style="width:${v/mx*70}%"></em><b>${brl(v)}</b></div>`).join('')}</div>`};
+V.gen=k=>`<div class="cab"><div><p class="deco">${ALL[k].g}</p><h2>${ALL[k].t}</h2></div></div>
+<div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="${I(ALL[k].i)}" alt="" style="width:180px"><div style="flex:1 1 260px"><h3 style="font-size:26px">${tem(k)?'Vagão engatado':'Vagão disponível para engatar'}</h3><p class="mut">${tem(k)?'Esta tela segue o mesmo padrão: ícone ilustrado, placas e bilhetes. O conteúdo entra quando juntarmos com o sistema.':'Este vagão vem na versão Vera Cruz. Na demo, mostramos que ele existe; o restaurante só leva o que usa.'}</p>${tem(k)?'':'<button class="btn" data-ver="Vera Cruz">Ver na Vera Cruz</button>'}</div></div>`;
+function app(){navs();$('#quem').textContent=S.quem;const k=S.tela;$('#miolo').innerHTML=`<button class="btn alt menu-m" id="abrir" style="align-self:flex-start">Menu</button>`+(V[k]?V[k]():V.gen(k));$('#lado').classList.remove('aberto');window.scrollTo(0,0)}
+function loja(){const cats=[...new Set(CARD.map(i=>i.c))];const n=Object.values(S.cart).reduce((a,b)=>a+b,0);const tot=CARD.reduce((a,i)=>a+(S.cart[i.n]||0)*i.p,0);
+if(S.acomp){const o=S.ords.find(x=>x.id===S.acomp);$('#loja').innerHTML=`<button class="btn alt" data-ir="inicio" style="align-self:flex-start">Início</button><img src="img/loco.svg" alt="" style="width:200px;align-self:center"><h1 style="font-size:34px;text-align:center">Pedido Nº ${o.id} a caminho</h1><div class="card"><div class="trilho">${ETAPAS.map((e,j)=>`<div class="est${j<=o.e?' ok':''}"><i></i>${e}</div>`).join('')}</div><p class="mut" style="text-align:center">Na demo, avance o pedido pela tela da cozinha da equipe.</p></div><button class="btn" id="novoped">Fazer outro pedido</button>`;return}
+$('#loja').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><button class="btn alt" data-ir="inicio">Início</button><img src="img/i_cliente.svg" alt="" style="width:60px"></div>
+<div><p class="deco">Cantina Mineira · entrega e retirada</p><h1 style="font-size:clamp(32px,5vw,48px);margin-top:8px">O que vai ser hoje?</h1></div>
+<div class="chips">${cats.map(c=>`<button class="chip" data-ccat="${c}" aria-pressed="${S.cat===c}">${c}</button>`).join('')}</div>
+<div class="itens">${CARD.filter(i=>i.c===S.cat).map(i=>`<div class="card item"><h3>${i.n}</h3><span class="mut">${i.d}</span><span class="pr">${brl(i.p)}</span><div style="display:flex;gap:8px;align-items:center"><button class="chip" data-menos="${i.n}" aria-label="Tirar um">−</button><b>${S.cart[i.n]||0}</b><button class="chip" data-mais="${i.n}" aria-label="Pôr mais um">+</button></div></div>`).join('')}</div>
+${n?`<div class="sacola"><img src="img/i_cliente.svg" alt=""><span style="flex:1">${n} ${n>1?'itens':'item'} · <b>${brl(tot)}</b></span><button class="btn" id="fechar">Fazer pedido</button></div>`:''}`}
+function clube(){$('#clube').innerHTML=`<button class="btn alt" data-ir="inicio" style="align-self:flex-start">Início</button><img src="img/i_clube_assinatura.svg" alt="" style="width:160px;align-self:center"><h1 style="font-size:40px;text-align:center">Clube da Cantina</h1><p class="mut" style="text-align:center;margin:0">Receba todo mês, com desconto. Planos de exemplo.</p>
+<div class="itens">${[['Marmita da semana','5 almoços por semana',179],['Café da manhã','Pão de queijo e café, todo dia',89],['Família','4 refeições aos domingos',249]].map(([n,d,p])=>`<div class="card item"><img src="img/i_clube.svg" alt="" style="height:80px;object-fit:contain"><h3>${n}</h3><span class="mut">${d}</span><span class="pr">${brl(p)}/mês</span><button class="btn" data-av-msg="Assinatura de exemplo: aqui entra o pagamento">Assinar</button></div>`).join('')}</div>`}
+function moto(){const ds=S.ords.filter(o=>o.orig==='Delivery');$('#moto').innerHTML=`<button class="btn alt" data-ir="inicio" style="align-self:flex-start">Início</button><img src="img/i_motoboy.svg" alt="" style="width:180px;align-self:center"><h1 style="font-size:40px;text-align:center">Minhas entregas</h1>
+${ds.map(o=>`<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/i_entregas.svg" alt="" style="width:80px"><div style="flex:1 1 200px"><b>Nº ${o.id} · ${ETAPAS[o.e]}</b><br><span class="mut">${o.itens} · Rua Venezuela, 120</span></div>${o.e<3?`<button class="btn" data-av="${o.id}">${o.e<2?'Avançar':'Entreguei'}</button>`:''}</div>`).join('')}`}
+function perfis(){$('#lista-perfis').innerHTML=PERFIS.map(([n,p])=>`<button class="card" data-quem="${n}" style="display:flex;align-items:center;gap:14px;text-align:left;min-height:44px"><span style="width:40px;height:40px;border-radius:50%;background:var(--g);color:#17181A;display:grid;place-items:center;font-weight:700">${n[0]}</span><span><b>${n}</b><br><span class="mut">${p}</span></span></button>`).join('')}
+const TELAS={inicio:1,perfis:1,cliente:1,clube:1,motoboy:1};
+function ir(h){h=h||'inicio';if(ALL[h]){S.tela=h;h='app'}document.querySelectorAll('.tela').forEach(t=>t.classList.toggle('on',t.id==='t-'+h));
+if(h==='app')app();if(h==='cliente')loja();if(h==='clube')clube();if(h==='motoboy')moto();if(h==='perfis')perfis();save()}
+function rota(){const h=location.hash.slice(1);ir(TELAS[h]||ALL[h]?h:'inicio')}
+function go(h){if(location.hash.slice(1)===h)rota();else location.hash=h}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id==='m-dia')return modo('dia');if(b.id==='m-noite')return modo('noite');
+if(b.id==='abrir')return $('#lado').classList.toggle('aberto');
+if(d.quem){S.quem=d.quem;return go(d.quem==='Cozinha'?'cozinha':'painel')}
+if(d.ir){if(d.ir==='cliente')S.acomp=null;return go(d.ir)}
+if(d.ver){S.ver=d.ver;aviso('Versão '+d.ver);return app()}
+if(d.canal){S.canal=d.canal;return app()}
+if(d.cat){S.cat=d.cat;return app()}
+if(d.add){S.ped.push(CARD.find(i=>i.n===d.add));return app()}
+if(b.id==='limpar'){S.ped=[];return app()}
+if(b.id==='enviar'){const t=S.ped.reduce((a,i)=>a+i.p,0);const orig=S.canal==='Salão'?'Mesa '+(S.mesa||'07'):S.canal;S.ords.unshift({id:S.seq++,orig,itens:S.ped.map(i=>i.n).join(', '),t,e:0,min:0});if(S.canal==='Salão'){const m=S.mesa||'07';S.mesas[m]=(S.mesas[m]||0)+t}S.ped=[];aviso('Pedido enviado para a cozinha');return go('cozinha')}
+if(d.mesa){S.mesa=d.mesa;S.canal='Salão';aviso('Mesa '+d.mesa+': lançar pedido');return go('novo')}
+if(d.pagar){S.mesas[d.pagar]=0;aviso('Mesa '+d.pagar+' recebida');return app()}
+if(d.av){const o=S.ords.find(x=>x.id==d.av);if(o&&o.e<3){o.e++;aviso('Nº '+o.id+': '+ETAPAS[o.e])}const h=location.hash.slice(1);return h==='motoboy'?moto():app()}
+if('toggle' in d){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Disponível':'Esgotado';return}
+if(d.avMsg)return aviso(d.avMsg);
+if(d.ccat){S.cat=d.ccat;return loja()}
+if(d.mais){S.cart[d.mais]=(S.cart[d.mais]||0)+1;return loja()}
+if(d.menos){S.cart[d.menos]=Math.max(0,(S.cart[d.menos]||0)-1);return loja()}
+if(b.id==='fechar'){const it=CARD.filter(i=>S.cart[i.n]);const o={id:S.seq++,orig:'Delivery',itens:it.map(i=>S.cart[i.n]+' '+i.n).join(', '),t:it.reduce((a,i)=>a+S.cart[i.n]*i.p,0),e:0,min:0};S.ords.unshift(o);S.cart={};S.acomp=o.id;aviso('Pedido recebido');return loja()}
+if(b.id==='novoped'){S.acomp=null;return loja()}
+});
+addEventListener('hashchange',rota);
+function start(d){if(d&&d.ords)S=Object.assign(S,d);modo(S.modo);rota()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

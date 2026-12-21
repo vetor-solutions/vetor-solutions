@@ -1,0 +1,854 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1638.5 3030.2 1081.0 1059.7"><defs>
+	<linearGradient id="Gradient1" gradientUnits="userSpaceOnUse" x1="2433.6" y1="551.078" x2="2447.59" y2="574.227">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(47,68,15)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(75,95,40)"/>
+	</linearGradient>
+	<linearGradient id="Gradient2" gradientUnits="userSpaceOnUse" x1="2447.17" y1="611.138" x2="2448.93" y2="557.865">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(123,143,86)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(151,167,108)"/>
+	</linearGradient>
+	<linearGradient id="Gradient3" gradientUnits="userSpaceOnUse" x1="2542.86" y1="557.296" x2="2510.72" y2="516.917">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(108,127,70)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(141,160,79)"/>
+	</linearGradient>
+	<linearGradient id="Gradient4" gradientUnits="userSpaceOnUse" x1="2469.22" y1="506.863" x2="2412.94" y2="498.411">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(129,149,76)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(169,184,101)"/>
+	</linearGradient>
+	<linearGradient id="Gradient5" gradientUnits="userSpaceOnUse" x1="2568.93" y1="543.183" x2="2593.68" y2="555.652">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(57,62,41)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(95,102,58)"/>
+	</linearGradient>
+	<linearGradient id="Gradient6" gradientUnits="userSpaceOnUse" x1="2478.76" y1="615.209" x2="2467.05" y2="606.771">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(101,119,61)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(123,139,93)"/>
+	</linearGradient>
+	<linearGradient id="Gradient7" gradientUnits="userSpaceOnUse" x1="2485.54" y1="586" x2="2506.38" y2="617.739">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(22,41,14)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(57,66,31)"/>
+	</linearGradient>
+	<linearGradient id="Gradient8" gradientUnits="userSpaceOnUse" x1="2543.03" y1="638.677" x2="2522.77" y2="564.768">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(99,120,60)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(131,146,84)"/>
+	</linearGradient>
+	<linearGradient id="Gradient9" gradientUnits="userSpaceOnUse" x1="2513.66" y1="556.116" x2="2467.05" y2="524.024">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(131,149,79)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(166,185,102)"/>
+	</linearGradient>
+	<linearGradient id="Gradient10" gradientUnits="userSpaceOnUse" x1="3827.47" y1="1168.32" x2="3751.09" y2="1233.62">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(80,60,55)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(130,72,70)"/>
+	</linearGradient>
+	<linearGradient id="Gradient11" gradientUnits="userSpaceOnUse" x1="3910.16" y1="1247.92" x2="3766.92" y2="1126.99">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(147,98,49)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(209,165,92)"/>
+	</linearGradient>
+	<linearGradient id="Gradient12" gradientUnits="userSpaceOnUse" x1="3858.07" y1="932.697" x2="3926.16" y2="989.481">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(130,75,42)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(161,103,64)"/>
+	</linearGradient>
+	<linearGradient id="Gradient13" gradientUnits="userSpaceOnUse" x1="2048.22" y1="3674.36" x2="2033.41" y2="3717.59">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(163,119,66)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(184,142,79)"/>
+	</linearGradient>
+	<linearGradient id="Gradient14" gradientUnits="userSpaceOnUse" x1="2074.78" y1="3767.42" x2="2101.32" y2="3757.39">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(177,132,84)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(213,171,106)"/>
+	</linearGradient>
+	<linearGradient id="Gradient15" gradientUnits="userSpaceOnUse" x1="1922.82" y1="3723.53" x2="1877.63" y2="3714.98">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(156,109,58)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(194,157,87)"/>
+	</linearGradient>
+	<linearGradient id="Gradient16" gradientUnits="userSpaceOnUse" x1="1805.11" y1="3729.78" x2="1819.53" y2="3567.83">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(120,38,37)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(175,69,64)"/>
+	</linearGradient>
+	<linearGradient id="Gradient17" gradientUnits="userSpaceOnUse" x1="1937.03" y1="3648.47" x2="1952.28" y2="3643.95">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(49,16,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(73,38,5)"/>
+	</linearGradient>
+	<linearGradient id="Gradient18" gradientUnits="userSpaceOnUse" x1="2023.55" y1="3695.86" x2="2013.06" y2="3410.36">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(145,102,55)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(182,136,84)"/>
+	</linearGradient>
+	<linearGradient id="Gradient19" gradientUnits="userSpaceOnUse" x1="1928.14" y1="3641.59" x2="1885.78" y2="3526.21">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(184,135,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(216,179,104)"/>
+	</linearGradient>
+	<linearGradient id="Gradient20" gradientUnits="userSpaceOnUse" x1="2272.11" y1="3688.74" x2="2125.2" y2="3274.74">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(132,37,36)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(206,68,66)"/>
+	</linearGradient>
+	<linearGradient id="Gradient21" gradientUnits="userSpaceOnUse" x1="2392.7" y1="3368.54" x2="2425.3" y2="3393.9">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(217,181,121)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(234,215,144)"/>
+	</linearGradient>
+	<linearGradient id="Gradient22" gradientUnits="userSpaceOnUse" x1="2392.3" y1="3507.74" x2="2428.57" y2="3346.75">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(137,93,50)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(173,132,74)"/>
+	</linearGradient>
+	<linearGradient id="Gradient23" gradientUnits="userSpaceOnUse" x1="2346.88" y1="3232.19" x2="2534.74" y2="3281.36">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(121,78,44)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(169,124,66)"/>
+	</linearGradient>
+	<linearGradient id="Gradient24" gradientUnits="userSpaceOnUse" x1="2425.58" y1="3423.41" x2="2650.98" y2="3506.73">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(179,135,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(221,180,107)"/>
+	</linearGradient>
+	<linearGradient id="Gradient25" gradientUnits="userSpaceOnUse" x1="2063.62" y1="3799.12" x2="2055.02" y2="3805.96">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(197,90,90)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(237,104,103)"/>
+	</linearGradient>
+	<linearGradient id="Gradient26" gradientUnits="userSpaceOnUse" x1="3257.78" y1="837.383" x2="3271.71" y2="821.037">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(180,177,157)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(208,207,203)"/>
+	</linearGradient>
+	<linearGradient id="Gradient27" gradientUnits="userSpaceOnUse" x1="3411.66" y1="911.264" x2="3447.64" y2="856.278">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(187,186,181)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(241,237,243)"/>
+	</linearGradient>
+	<linearGradient id="Gradient28" gradientUnits="userSpaceOnUse" x1="3536.16" y1="920.754" x2="3508.85" y2="839.198">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(207,203,200)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(250,250,250)"/>
+	</linearGradient>
+	<linearGradient id="Gradient29" gradientUnits="userSpaceOnUse" x1="3770.43" y1="749.459" x2="3729.16" y2="724.918">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(168,167,166)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(198,197,195)"/>
+	</linearGradient>
+	<linearGradient id="Gradient30" gradientUnits="userSpaceOnUse" x1="3179.41" y1="801.661" x2="3183.68" y2="791.234">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(43,28,5)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(57,41,39)"/>
+	</linearGradient>
+	<linearGradient id="Gradient31" gradientUnits="userSpaceOnUse" x1="3566.22" y1="1084.34" x2="3562.46" y2="1101.06">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(207,196,200)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(239,237,228)"/>
+	</linearGradient>
+	<linearGradient id="Gradient32" gradientUnits="userSpaceOnUse" x1="3640.4" y1="1071.28" x2="3658.99" y2="1078.66">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(0,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(48,47,46)"/>
+	</linearGradient>
+	<linearGradient id="Gradient33" gradientUnits="userSpaceOnUse" x1="3391.89" y1="1008.63" x2="3420.12" y2="1227.69">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(45,35,21)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(87,64,41)"/>
+	</linearGradient>
+	<linearGradient id="Gradient34" gradientUnits="userSpaceOnUse" x1="3786.2" y1="1964.45" x2="3909.31" y2="1899.2">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(149,113,63)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(167,137,85)"/>
+	</linearGradient>
+	<linearGradient id="Gradient35" gradientUnits="userSpaceOnUse" x1="3831.15" y1="2409.12" x2="3821.14" y2="2377.56">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(145,108,67)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(166,141,97)"/>
+	</linearGradient>
+	<linearGradient id="Gradient36" gradientUnits="userSpaceOnUse" x1="3275.28" y1="1969.74" x2="3307.85" y2="1883.93">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(0,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(32,31,21)"/>
+	</linearGradient>
+	<linearGradient id="Gradient37" gradientUnits="userSpaceOnUse" x1="3776.81" y1="2114.98" x2="4012.52" y2="2072.48">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(25,18,11)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(88,64,39)"/>
+	</linearGradient>
+	<linearGradient id="Gradient38" gradientUnits="userSpaceOnUse" x1="3679.16" y1="2106.87" x2="3087.73" y2="2380.94">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(36,27,17)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(84,63,40)"/>
+	</linearGradient>
+	<linearGradient id="Gradient39" gradientUnits="userSpaceOnUse" x1="1025.63" y1="508.878" x2="1042.07" y2="470.444">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(132,98,70)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(172,140,91)"/>
+	</linearGradient>
+	<linearGradient id="Gradient40" gradientUnits="userSpaceOnUse" x1="939.234" y1="606.249" x2="869.358" y2="539.404">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(127,98,60)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(177,146,94)"/>
+	</linearGradient>
+	<linearGradient id="Gradient41" gradientUnits="userSpaceOnUse" x1="726.976" y1="389.628" x2="880.624" y2="663.316">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(6,4,5)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(101,79,49)"/>
+	</linearGradient>
+	<linearGradient id="Gradient42" gradientUnits="userSpaceOnUse" x1="1169.05" y1="534.703" x2="1202.9" y2="562.066">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(108,66,30)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(158,100,59)"/>
+	</linearGradient>
+	<linearGradient id="Gradient43" gradientUnits="userSpaceOnUse" x1="1097.27" y1="593.416" x2="1298.74" y2="541.329">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(92,47,17)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(154,100,60)"/>
+	</linearGradient>
+	<linearGradient id="Gradient44" gradientUnits="userSpaceOnUse" x1="1181.78" y1="551.226" x2="1243.37" y2="637.167">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(164,109,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(191,141,86)"/>
+	</linearGradient>
+	<linearGradient id="Gradient45" gradientUnits="userSpaceOnUse" x1="1128.36" y1="575.711" x2="1230.26" y2="620.651">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(129,79,46)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(170,114,71)"/>
+	</linearGradient>
+	<linearGradient id="Gradient46" gradientUnits="userSpaceOnUse" x1="1157.34" y1="899.753" x2="976.049" y2="786.192">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(164,116,75)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(215,166,116)"/>
+	</linearGradient>
+	<linearGradient id="Gradient47" gradientUnits="userSpaceOnUse" x1="804.298" y1="3162.05" x2="806.765" y2="3140.14">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(147,95,34)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(161,123,58)"/>
+	</linearGradient>
+	<linearGradient id="Gradient48" gradientUnits="userSpaceOnUse" x1="791.57" y1="3155.68" x2="827.211" y2="3114.48">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(177,138,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(203,168,103)"/>
+	</linearGradient>
+	<linearGradient id="Gradient49" gradientUnits="userSpaceOnUse" x1="849.497" y1="3142.49" x2="872.992" y2="3119.02">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(163,117,55)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(191,153,95)"/>
+	</linearGradient>
+	<linearGradient id="Gradient50" gradientUnits="userSpaceOnUse" x1="810.58" y1="3273.78" x2="809.371" y2="3299.27">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(139,83,34)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(153,106,50)"/>
+	</linearGradient>
+	<linearGradient id="Gradient51" gradientUnits="userSpaceOnUse" x1="860.443" y1="3365.51" x2="742.967" y2="3161.41">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(199,154,85)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(219,182,104)"/>
+	</linearGradient>
+	<linearGradient id="Gradient52" gradientUnits="userSpaceOnUse" x1="1038.26" y1="3207.34" x2="1033.82" y2="3152.66">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(160,107,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(201,152,111)"/>
+	</linearGradient>
+	<linearGradient id="Gradient53" gradientUnits="userSpaceOnUse" x1="413.365" y1="3831.01" x2="1256.42" y2="3552.94">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(100,62,38)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(160,104,64)"/>
+	</linearGradient>
+	<linearGradient id="Gradient54" gradientUnits="userSpaceOnUse" x1="749.989" y1="3637.94" x2="750.016" y2="3633.12">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(110,107,110)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(133,133,133)"/>
+	</linearGradient>
+	<linearGradient id="Gradient55" gradientUnits="userSpaceOnUse" x1="807.977" y1="3733.67" x2="808.022" y2="3727.41">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(105,102,105)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(139,139,136)"/>
+	</linearGradient>
+	<linearGradient id="Gradient56" gradientUnits="userSpaceOnUse" x1="2512.63" y1="2067.68" x2="2494.99" y2="2070.09">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(41,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(0,6,1)"/>
+	</linearGradient>
+	<linearGradient id="Gradient57" gradientUnits="userSpaceOnUse" x1="2416.47" y1="1884.91" x2="2392.82" y2="1914.05">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(51,8,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(84,28,12)"/>
+	</linearGradient>
+	<linearGradient id="Gradient58" gradientUnits="userSpaceOnUse" x1="2147.29" y1="2556.99" x2="2145.16" y2="2482.7">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(6,4,4)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(62,45,28)"/>
+	</linearGradient>
+	<linearGradient id="Gradient59" gradientUnits="userSpaceOnUse" x1="2313.38" y1="2016.62" x2="2305.8" y2="1975.35">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(2,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(43,0,0)"/>
+	</linearGradient>
+	<linearGradient id="Gradient60" gradientUnits="userSpaceOnUse" x1="2145.9" y1="2322.3" x2="2209.89" y2="2225.35">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(85,108,131)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(131,157,170)"/>
+	</linearGradient>
+	<linearGradient id="Gradient61" gradientUnits="userSpaceOnUse" x1="2299.1" y1="2176.67" x2="2295.14" y2="2148.02">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(50,36,44)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(82,84,80)"/>
+	</linearGradient>
+	<linearGradient id="Gradient62" gradientUnits="userSpaceOnUse" x1="2252.75" y1="2054.74" x2="2290.7" y2="2004.67">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(0,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(43,14,3)"/>
+	</linearGradient>
+	<linearGradient id="Gradient63" gradientUnits="userSpaceOnUse" x1="2382.52" y1="2120.38" x2="2135.04" y2="2089.85">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(187,103,102)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(196,157,155)"/>
+	</linearGradient>
+	<linearGradient id="Gradient64" gradientUnits="userSpaceOnUse" x1="2117.45" y1="2138" x2="2097.13" y2="2148.25">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(184,167,169)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(197,198,198)"/>
+	</linearGradient>
+	<linearGradient id="Gradient65" gradientUnits="userSpaceOnUse" x1="2367.14" y1="2031.89" x2="2369.91" y2="2028.92">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(26,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(57,1,0)"/>
+	</linearGradient>
+	<linearGradient id="Gradient66" gradientUnits="userSpaceOnUse" x1="2095.17" y1="2064.82" x2="2078.26" y2="2050.16">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(24,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(72,41,15)"/>
+	</linearGradient>
+	<linearGradient id="Gradient67" gradientUnits="userSpaceOnUse" x1="2293.74" y1="2249.26" x2="2112.81" y2="2025.77">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(210,161,99)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(244,206,156)"/>
+	</linearGradient>
+	<linearGradient id="Gradient68" gradientUnits="userSpaceOnUse" x1="2164.45" y1="2011.41" x2="2306.18" y2="2362.14">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(148,111,61)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(175,133,78)"/>
+	</linearGradient>
+	<linearGradient id="Gradient69" gradientUnits="userSpaceOnUse" x1="2308.86" y1="2555.43" x2="1948.26" y2="1777.63">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(185,141,83)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(211,171,105)"/>
+	</linearGradient>
+	<linearGradient id="Gradient70" gradientUnits="userSpaceOnUse" x1="317.629" y1="2076.35" x2="428.125" y2="2032.75">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(64,36,10)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(57,45,29)"/>
+	</linearGradient>
+	<linearGradient id="Gradient71" gradientUnits="userSpaceOnUse" x1="650.467" y1="2537.09" x2="643.861" y2="2502.91">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(168,141,109)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(199,170,141)"/>
+	</linearGradient>
+	<linearGradient id="Gradient72" gradientUnits="userSpaceOnUse" x1="1254.77" y1="2218.11" x2="1232.98" y2="2223.95">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(165,141,123)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(231,207,175)"/>
+	</linearGradient>
+	<linearGradient id="Gradient73" gradientUnits="userSpaceOnUse" x1="1250.69" y1="2219.8" x2="1214.43" y2="2233.53">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(191,170,150)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(211,196,164)"/>
+	</linearGradient>
+	<linearGradient id="Gradient74" gradientUnits="userSpaceOnUse" x1="714.947" y1="2517.5" x2="705.429" y2="2477.47">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(153,123,83)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(190,166,143)"/>
+	</linearGradient>
+	<linearGradient id="Gradient75" gradientUnits="userSpaceOnUse" x1="1080.86" y1="2447.85" x2="1073.79" y2="2397.64">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(170,135,111)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(197,177,148)"/>
+	</linearGradient>
+	<linearGradient id="Gradient76" gradientUnits="userSpaceOnUse" x1="833.655" y1="2309.07" x2="872.329" y2="2479.38">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(46,30,6)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(78,52,30)"/>
+	</linearGradient>
+	<linearGradient id="Gradient77" gradientUnits="userSpaceOnUse" x1="1069.43" y1="2531.19" x2="1204.75" y2="2078.74">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(179,151,119)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(216,195,181)"/>
+	</linearGradient>
+	<linearGradient id="Gradient78" gradientUnits="userSpaceOnUse" x1="427.175" y1="2286.57" x2="408.357" y2="2289.22">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(22,13,2)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(62,36,14)"/>
+	</linearGradient>
+	<linearGradient id="Gradient79" gradientUnits="userSpaceOnUse" x1="283.761" y1="2065.52" x2="316.231" y2="2063.11">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(5,3,5)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(44,44,45)"/>
+	</linearGradient>
+	<linearGradient id="Gradient80" gradientUnits="userSpaceOnUse" x1="375.187" y1="2269.62" x2="347.336" y2="2275.5">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(56,58,62)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(72,84,103)"/>
+	</linearGradient>
+	<linearGradient id="Gradient81" gradientUnits="userSpaceOnUse" x1="514.364" y1="2233.32" x2="380.13" y2="2253.28">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(186,159,141)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(231,216,194)"/>
+	</linearGradient>
+	<linearGradient id="Gradient82" gradientUnits="userSpaceOnUse" x1="969.654" y1="2274.9" x2="973.254" y2="2277.83">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(74,62,31)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(106,78,49)"/>
+	</linearGradient>
+	<linearGradient id="Gradient83" gradientUnits="userSpaceOnUse" x1="1266.86" y1="1997.38" x2="1246.32" y2="1982.64">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(54,40,33)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(61,64,66)"/>
+	</linearGradient>
+	<linearGradient id="Gradient84" gradientUnits="userSpaceOnUse" x1="773.509" y1="2204.95" x2="1205.62" y2="2034.95">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(223,209,183)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(249,243,227)"/>
+	</linearGradient>
+	<linearGradient id="Gradient85" gradientUnits="userSpaceOnUse" x1="832.862" y1="2167.08" x2="382.776" y2="2218.48">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(218,205,178)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(251,245,230)"/>
+	</linearGradient>
+	<linearGradient id="Gradient86" gradientUnits="userSpaceOnUse" x1="1989.04" y1="881.779" x2="1952.15" y2="887.416">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(144,94,53)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(167,122,76)"/>
+	</linearGradient>
+	<linearGradient id="Gradient87" gradientUnits="userSpaceOnUse" x1="1985.12" y1="981.908" x2="1960.56" y2="951.15">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(113,68,40)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(144,91,50)"/>
+	</linearGradient>
+	<linearGradient id="Gradient88" gradientUnits="userSpaceOnUse" x1="2370.42" y1="933.666" x2="2368.66" y2="916.13">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(205,156,107)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(238,192,145)"/>
+	</linearGradient>
+	<linearGradient id="Gradient89" gradientUnits="userSpaceOnUse" x1="1982.76" y1="916.01" x2="1938.86" y2="937.207">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(151,104,73)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(194,141,91)"/>
+	</linearGradient>
+	<linearGradient id="Gradient90" gradientUnits="userSpaceOnUse" x1="1954.87" y1="944.08" x2="1944.26" y2="937.606">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(162,116,73)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(197,146,98)"/>
+	</linearGradient>
+	<linearGradient id="Gradient91" gradientUnits="userSpaceOnUse" x1="2592.88" y1="876.278" x2="2573.77" y2="846.525">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(130,82,54)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(190,134,89)"/>
+	</linearGradient>
+	<linearGradient id="Gradient92" gradientUnits="userSpaceOnUse" x1="1969.12" y1="791.304" x2="1950.81" y2="785.557">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(148,99,60)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(192,143,95)"/>
+	</linearGradient>
+	<linearGradient id="Gradient93" gradientUnits="userSpaceOnUse" x1="2437.74" y1="958.734" x2="2426.94" y2="924.246">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(141,93,58)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(188,126,80)"/>
+	</linearGradient>
+	<linearGradient id="Gradient94" gradientUnits="userSpaceOnUse" x1="2319.18" y1="452.434" x2="2359.7" y2="430.084">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(137,83,53)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(179,130,85)"/>
+	</linearGradient>
+	<linearGradient id="Gradient95" gradientUnits="userSpaceOnUse" x1="2114.59" y1="367.827" x2="2105.78" y2="339.478">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(148,100,61)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(234,182,124)"/>
+	</linearGradient>
+	<linearGradient id="Gradient96" gradientUnits="userSpaceOnUse" x1="2332.75" y1="494.785" x2="2379.43" y2="476.145">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(132,86,53)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(173,122,80)"/>
+	</linearGradient>
+	<linearGradient id="Gradient97" gradientUnits="userSpaceOnUse" x1="2048.23" y1="432.388" x2="2017.52" y2="411.443">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(197,141,96)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(240,200,141)"/>
+	</linearGradient>
+	<linearGradient id="Gradient98" gradientUnits="userSpaceOnUse" x1="2051.87" y1="431.036" x2="2036.18" y2="413.923">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(171,119,67)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(197,149,99)"/>
+	</linearGradient>
+	<linearGradient id="Gradient99" gradientUnits="userSpaceOnUse" x1="2528.46" y1="889.269" x2="2527.71" y2="876.662">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(179,126,79)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(207,149,109)"/>
+	</linearGradient>
+	<linearGradient id="Gradient100" gradientUnits="userSpaceOnUse" x1="1901.41" y1="961.405" x2="1905.78" y2="942.41">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(152,102,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(178,129,88)"/>
+	</linearGradient>
+	<linearGradient id="Gradient101" gradientUnits="userSpaceOnUse" x1="1940.6" y1="929.603" x2="1930.1" y2="924.09">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(169,121,70)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(202,158,106)"/>
+	</linearGradient>
+	<linearGradient id="Gradient102" gradientUnits="userSpaceOnUse" x1="2375.59" y1="966.547" x2="2370.36" y2="939.208">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(161,103,65)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(192,138,89)"/>
+	</linearGradient>
+	<linearGradient id="Gradient103" gradientUnits="userSpaceOnUse" x1="2534.44" y1="923.417" x2="2521.94" y2="888.447">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(153,96,52)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(193,132,88)"/>
+	</linearGradient>
+	<linearGradient id="Gradient104" gradientUnits="userSpaceOnUse" x1="2071.97" y1="973.924" x2="2075.38" y2="947.353">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(160,106,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(208,157,101)"/>
+	</linearGradient>
+	<linearGradient id="Gradient105" gradientUnits="userSpaceOnUse" x1="2308.39" y1="982.404" x2="2291.8" y2="925.25">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(152,100,62)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(209,157,97)"/>
+	</linearGradient>
+	<linearGradient id="Gradient106" gradientUnits="userSpaceOnUse" x1="2446.71" y1="926.936" x2="2436.44" y2="898.736">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(190,141,96)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(225,173,120)"/>
+	</linearGradient>
+	<linearGradient id="Gradient107" gradientUnits="userSpaceOnUse" x1="2472.42" y1="945.653" x2="2461.29" y2="901.166">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(151,95,61)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(190,141,86)"/>
+	</linearGradient>
+	<linearGradient id="Gradient108" gradientUnits="userSpaceOnUse" x1="1979.97" y1="585.456" x2="1958.07" y2="573.209">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(161,109,57)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(231,190,134)"/>
+	</linearGradient>
+	<linearGradient id="Gradient109" gradientUnits="userSpaceOnUse" x1="1976.5" y1="874.961" x2="1952.2" y2="854.221">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(145,91,55)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(201,148,102)"/>
+	</linearGradient>
+	<linearGradient id="Gradient110" gradientUnits="userSpaceOnUse" x1="1983.28" y1="850.516" x2="1946.47" y2="845.713">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(157,104,68)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(194,138,87)"/>
+	</linearGradient>
+	<linearGradient id="Gradient111" gradientUnits="userSpaceOnUse" x1="2300.63" y1="403.616" x2="2329.1" y2="384.556">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(138,87,49)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(176,127,86)"/>
+	</linearGradient>
+	<linearGradient id="Gradient112" gradientUnits="userSpaceOnUse" x1="2275.97" y1="374.629" x2="2300.11" y2="355.874">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(135,88,48)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(190,137,86)"/>
+	</linearGradient>
+	<linearGradient id="Gradient113" gradientUnits="userSpaceOnUse" x1="2175.6" y1="359.336" x2="2157.28" y2="315.38">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(140,90,50)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(194,142,90)"/>
+	</linearGradient>
+	<linearGradient id="Gradient114" gradientUnits="userSpaceOnUse" x1="2212.4" y1="352.421" x2="2216.94" y2="320.132">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(130,94,56)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(194,135,77)"/>
+	</linearGradient>
+	<linearGradient id="Gradient115" gradientUnits="userSpaceOnUse" x1="2022.14" y1="480.676" x2="1998.1" y2="460.292">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(152,97,52)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(239,193,130)"/>
+	</linearGradient>
+	<linearGradient id="Gradient116" gradientUnits="userSpaceOnUse" x1="1986.44" y1="532.394" x2="1969.69" y2="521.473">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(173,128,80)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(245,198,144)"/>
+	</linearGradient>
+	<linearGradient id="Gradient117" gradientUnits="userSpaceOnUse" x1="1966.1" y1="751.411" x2="1941.52" y2="742.344">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(141,92,50)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(217,170,116)"/>
+	</linearGradient>
+	<linearGradient id="Gradient118" gradientUnits="userSpaceOnUse" x1="2393.74" y1="885.1" x2="2330.28" y2="839.645">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(214,164,95)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(247,205,145)"/>
+	</linearGradient>
+	<linearGradient id="Gradient119" gradientUnits="userSpaceOnUse" x1="2216.26" y1="954.751" x2="2217.74" y2="933.249">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(203,153,100)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(249,207,152)"/>
+	</linearGradient>
+	<linearGradient id="Gradient120" gradientUnits="userSpaceOnUse" x1="2217.34" y1="997.713" x2="2161.75" y2="930.391">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(158,111,75)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(210,158,100)"/>
+	</linearGradient>
+	<linearGradient id="Gradient121" gradientUnits="userSpaceOnUse" x1="2113.21" y1="968.611" x2="2120.1" y2="946.758">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(171,122,70)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(219,172,115)"/>
+	</linearGradient>
+	<linearGradient id="Gradient122" gradientUnits="userSpaceOnUse" x1="2272.17" y1="988.239" x2="2257.25" y2="948.213">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(157,105,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(190,136,88)"/>
+	</linearGradient>
+	<linearGradient id="Gradient123" gradientUnits="userSpaceOnUse" x1="2417.69" y1="813.86" x2="2405.17" y2="804.371">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(85,41,39)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(109,65,53)"/>
+	</linearGradient>
+	<linearGradient id="Gradient124" gradientUnits="userSpaceOnUse" x1="2519.8" y1="870.744" x2="2440.92" y2="763.97">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(126,62,66)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(162,89,100)"/>
+	</linearGradient>
+	<linearGradient id="Gradient125" gradientUnits="userSpaceOnUse" x1="2373.96" y1="596.846" x2="2398.22" y2="532.983">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(151,97,53)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(170,123,78)"/>
+	</linearGradient>
+	<linearGradient id="Gradient126" gradientUnits="userSpaceOnUse" x1="2337.9" y1="550.266" x2="2399.4" y2="521.526">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(142,93,57)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(175,119,78)"/>
+	</linearGradient>
+	<linearGradient id="Gradient127" gradientUnits="userSpaceOnUse" x1="2502.65" y1="744.643" x2="2518.96" y2="710.979">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(111,121,66)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(149,158,82)"/>
+	</linearGradient>
+	<linearGradient id="Gradient128" gradientUnits="userSpaceOnUse" x1="2387.83" y1="971.596" x2="2390.86" y2="993.323">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(133,81,53)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(164,110,72)"/>
+	</linearGradient>
+	<linearGradient id="Gradient129" gradientUnits="userSpaceOnUse" x1="1927.18" y1="867.104" x2="1779.16" y2="794.585">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(87,98,50)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(118,150,78)"/>
+	</linearGradient>
+	<linearGradient id="Gradient130" gradientUnits="userSpaceOnUse" x1="2412.26" y1="605.464" x2="2427.67" y2="609.26">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(47,41,8)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(68,75,46)"/>
+	</linearGradient>
+	<linearGradient id="Gradient131" gradientUnits="userSpaceOnUse" x1="1687.37" y1="773.397" x2="1682.29" y2="752.204">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(8,31,7)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(66,64,39)"/>
+	</linearGradient>
+	<linearGradient id="Gradient132" gradientUnits="userSpaceOnUse" x1="1749.33" y1="863.848" x2="1740.81" y2="757.992">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(80,104,56)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(145,163,93)"/>
+	</linearGradient>
+	<linearGradient id="Gradient133" gradientUnits="userSpaceOnUse" x1="2077.05" y1="769.075" x2="2072.46" y2="798.006">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(150,106,47)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(181,143,77)"/>
+	</linearGradient>
+	<linearGradient id="Gradient134" gradientUnits="userSpaceOnUse" x1="2601.68" y1="673.929" x2="2619.46" y2="717.422">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(12,23,6)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(53,68,12)"/>
+	</linearGradient>
+	<linearGradient id="Gradient135" gradientUnits="userSpaceOnUse" x1="2604.47" y1="682.563" x2="2539.53" y2="703.437">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(17,35,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(95,99,50)"/>
+	</linearGradient>
+	<linearGradient id="Gradient136" gradientUnits="userSpaceOnUse" x1="2672.94" y1="683.896" x2="2649.57" y2="712.708">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(6,8,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(48,62,21)"/>
+	</linearGradient>
+	<linearGradient id="Gradient137" gradientUnits="userSpaceOnUse" x1="2646.46" y1="713.021" x2="2604.25" y2="733.441">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(53,65,26)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(73,90,42)"/>
+	</linearGradient>
+	<linearGradient id="Gradient138" gradientUnits="userSpaceOnUse" x1="2620.63" y1="723.257" x2="2611.56" y2="710.613">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(131,143,89)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(158,170,108)"/>
+	</linearGradient>
+	<linearGradient id="Gradient139" gradientUnits="userSpaceOnUse" x1="2020.33" y1="867.84" x2="2042.16" y2="825.442">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(206,166,102)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(235,199,138)"/>
+	</linearGradient>
+	<linearGradient id="Gradient140" gradientUnits="userSpaceOnUse" x1="2012.33" y1="884.487" x2="2043.56" y2="785.504">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(185,139,88)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(227,194,133)"/>
+	</linearGradient>
+	<linearGradient id="Gradient141" gradientUnits="userSpaceOnUse" x1="2250.29" y1="717.175" x2="2243.93" y2="688.778">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(143,114,58)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(121,126,72)"/>
+	</linearGradient>
+	<linearGradient id="Gradient142" gradientUnits="userSpaceOnUse" x1="2167.41" y1="655.87" x2="2175.03" y2="670.209">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(79,37,9)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(44,47,10)"/>
+	</linearGradient>
+	<linearGradient id="Gradient143" gradientUnits="userSpaceOnUse" x1="2012.61" y1="628.678" x2="2028.43" y2="629.089">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(38,60,23)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(66,87,40)"/>
+	</linearGradient>
+	<linearGradient id="Gradient144" gradientUnits="userSpaceOnUse" x1="2004.3" y1="681.905" x2="2100.77" y2="613.16">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(76,92,50)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(113,138,77)"/>
+	</linearGradient>
+	<linearGradient id="Gradient145" gradientUnits="userSpaceOnUse" x1="2261.2" y1="1055.31" x2="2250.58" y2="1039.91">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(157,100,64)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(179,122,75)"/>
+	</linearGradient>
+	<linearGradient id="Gradient146" gradientUnits="userSpaceOnUse" x1="2397.13" y1="1048.3" x2="2377.5" y2="1007.93">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(150,97,59)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(186,133,85)"/>
+	</linearGradient>
+	<linearGradient id="Gradient147" gradientUnits="userSpaceOnUse" x1="2297.87" y1="1089.71" x2="2277.84" y2="1041.99">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(156,102,58)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(218,164,115)"/>
+	</linearGradient>
+	<linearGradient id="Gradient148" gradientUnits="userSpaceOnUse" x1="2350.76" y1="973.215" x2="2241.25" y2="1056.73">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(159,102,62)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(205,156,103)"/>
+	</linearGradient>
+	<linearGradient id="Gradient149" gradientUnits="userSpaceOnUse" x1="2381.49" y1="1073.61" x2="2310.55" y2="984.949">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(80,30,5)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(118,66,31)"/>
+	</linearGradient>
+	<linearGradient id="Gradient150" gradientUnits="userSpaceOnUse" x1="2386.39" y1="782.654" x2="2339.39" y2="733.448">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(227,115,46)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(236,145,58)"/>
+	</linearGradient>
+	<linearGradient id="Gradient151" gradientUnits="userSpaceOnUse" x1="2205.13" y1="759.998" x2="2171.23" y2="848.828">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(125,115,73)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(144,140,84)"/>
+	</linearGradient>
+	<linearGradient id="Gradient152" gradientUnits="userSpaceOnUse" x1="2122.01" y1="935" x2="2191.39" y2="796.203">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(194,67,50)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(215,92,61)"/>
+	</linearGradient>
+	<linearGradient id="Gradient153" gradientUnits="userSpaceOnUse" x1="1841.97" y1="657.33" x2="1878.14" y2="583.238">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(53,77,18)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(38,47,33)"/>
+	</linearGradient>
+	<linearGradient id="Gradient154" gradientUnits="userSpaceOnUse" x1="1858.3" y1="589.896" x2="1888.5" y2="524.557">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(98,124,59)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(121,151,79)"/>
+	</linearGradient>
+	<linearGradient id="Gradient155" gradientUnits="userSpaceOnUse" x1="1849.05" y1="663.222" x2="1888.93" y2="534.737">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(78,100,54)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(151,180,99)"/>
+	</linearGradient>
+	<linearGradient id="Gradient156" gradientUnits="userSpaceOnUse" x1="1857.15" y1="688.401" x2="1807.35" y2="712.477">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(100,125,56)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(130,157,83)"/>
+	</linearGradient>
+	<linearGradient id="Gradient157" gradientUnits="userSpaceOnUse" x1="1777.43" y1="685.987" x2="1748.31" y2="623.392">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(113,139,71)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(134,163,82)"/>
+	</linearGradient>
+	<linearGradient id="Gradient158" gradientUnits="userSpaceOnUse" x1="2104.02" y1="573.642" x2="2125.59" y2="512.634">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(126,151,86)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(172,183,113)"/>
+	</linearGradient>
+	<linearGradient id="Gradient159" gradientUnits="userSpaceOnUse" x1="2121.81" y1="648.296" x2="2239.72" y2="487.186">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(125,136,88)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(159,176,101)"/>
+	</linearGradient>
+	<linearGradient id="Gradient160" gradientUnits="userSpaceOnUse" x1="2233.88" y1="645.079" x2="2249.81" y2="658.794">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(99,114,60)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(144,147,83)"/>
+	</linearGradient>
+	<linearGradient id="Gradient161" gradientUnits="userSpaceOnUse" x1="2110.87" y1="1314.86" x2="2142.13" y2="1249.14">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(158,106,71)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(195,141,94)"/>
+	</linearGradient>
+	<linearGradient id="Gradient162" gradientUnits="userSpaceOnUse" x1="2190.76" y1="1302.62" x2="2193.19" y2="1263.19">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(168,117,75)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(199,145,100)"/>
+	</linearGradient>
+	<linearGradient id="Gradient163" gradientUnits="userSpaceOnUse" x1="2423.49" y1="1260.55" x2="2338.5" y2="1262.41">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(158,110,63)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(143,95,68)"/>
+	</linearGradient>
+	<linearGradient id="Gradient164" gradientUnits="userSpaceOnUse" x1="2278.8" y1="1237.85" x2="2245.2" y2="1317.15">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(155,105,68)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(187,136,88)"/>
+	</linearGradient>
+	<linearGradient id="Gradient165" gradientUnits="userSpaceOnUse" x1="1836.53" y1="935.88" x2="1827.43" y2="950.185">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(119,69,40)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(157,108,66)"/>
+	</linearGradient>
+	<linearGradient id="Gradient166" gradientUnits="userSpaceOnUse" x1="1816.97" y1="1075.95" x2="1809.47" y2="1025.98">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(152,107,69)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(210,155,98)"/>
+	</linearGradient>
+	<linearGradient id="Gradient167" gradientUnits="userSpaceOnUse" x1="1764.01" y1="910.497" x2="1725.8" y2="834.102">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(132,88,51)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(192,133,83)"/>
+	</linearGradient>
+	<linearGradient id="Gradient168" gradientUnits="userSpaceOnUse" x1="2085.03" y1="1252.27" x2="2069.41" y2="1242.99">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(157,103,68)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(184,123,90)"/>
+	</linearGradient>
+	<linearGradient id="Gradient169" gradientUnits="userSpaceOnUse" x1="2056.65" y1="1268.23" x2="2031.99" y2="1209.56">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(77,33,15)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(136,76,30)"/>
+	</linearGradient>
+	<linearGradient id="Gradient170" gradientUnits="userSpaceOnUse" x1="1787.57" y1="878.691" x2="1778.76" y2="883.176">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(80,40,10)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(122,67,17)"/>
+	</linearGradient>
+	<linearGradient id="Gradient171" gradientUnits="userSpaceOnUse" x1="1770.63" y1="901.497" x2="1787.9" y2="880.849">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(166,115,73)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(206,154,106)"/>
+	</linearGradient>
+	<linearGradient id="Gradient172" gradientUnits="userSpaceOnUse" x1="2350.63" y1="1250.43" x2="2349.36" y2="1218.29">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(132,86,58)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(162,106,66)"/>
+	</linearGradient>
+	<linearGradient id="Gradient173" gradientUnits="userSpaceOnUse" x1="2183.42" y1="1261.9" x2="2175.41" y2="1224.94">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(173,119,77)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(204,145,92)"/>
+	</linearGradient>
+	<linearGradient id="Gradient174" gradientUnits="userSpaceOnUse" x1="1790.45" y1="1008.47" x2="1795.04" y2="980.607">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(176,126,76)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(206,154,102)"/>
+	</linearGradient>
+	<linearGradient id="Gradient175" gradientUnits="userSpaceOnUse" x1="2286.65" y1="1243.83" x2="2256.27" y2="1190.78">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(149,93,51)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(188,131,89)"/>
+	</linearGradient>
+	<linearGradient id="Gradient176" gradientUnits="userSpaceOnUse" x1="1978.79" y1="957.627" x2="1943.49" y2="1017.49">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(150,97,64)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(174,126,81)"/>
+	</linearGradient>
+	<linearGradient id="Gradient177" gradientUnits="userSpaceOnUse" x1="2069.81" y1="1233.39" x2="2067.87" y2="1203.98">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(176,123,77)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(210,152,102)"/>
+	</linearGradient>
+	<linearGradient id="Gradient178" gradientUnits="userSpaceOnUse" x1="2035.79" y1="1229.32" x2="2040.71" y2="1177.21">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(94,44,14)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(124,66,24)"/>
+	</linearGradient>
+	<linearGradient id="Gradient179" gradientUnits="userSpaceOnUse" x1="2171.92" y1="1175.78" x2="2163.91" y2="1207.93">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(187,135,85)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(218,163,108)"/>
+	</linearGradient>
+	<linearGradient id="Gradient180" gradientUnits="userSpaceOnUse" x1="2113.46" y1="1168.48" x2="2111.11" y2="1141.55">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(122,66,27)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(171,111,73)"/>
+	</linearGradient>
+	<linearGradient id="Gradient181" gradientUnits="userSpaceOnUse" x1="1929.3" y1="1278.43" x2="1956.7" y2="1234.57">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(176,125,80)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(209,151,98)"/>
+	</linearGradient>
+	<linearGradient id="Gradient182" gradientUnits="userSpaceOnUse" x1="1980.64" y1="1243.36" x2="1984.24" y2="1224.03">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(161,111,68)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(205,148,97)"/>
+	</linearGradient>
+	<linearGradient id="Gradient183" gradientUnits="userSpaceOnUse" x1="2403.94" y1="1065.05" x2="2425.52" y2="1044.22">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(116,67,37)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(149,95,58)"/>
+	</linearGradient>
+	<linearGradient id="Gradient184" gradientUnits="userSpaceOnUse" x1="2392.04" y1="1152.64" x2="2356.59" y2="1104.3">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(149,99,57)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(189,133,90)"/>
+	</linearGradient>
+	<linearGradient id="Gradient185" gradientUnits="userSpaceOnUse" x1="2387.52" y1="1099.1" x2="2369.1" y2="1061.12">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(150,94,57)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(178,124,81)"/>
+	</linearGradient>
+	<linearGradient id="Gradient186" gradientUnits="userSpaceOnUse" x1="2176.22" y1="1139.58" x2="2173.54" y2="1094.34">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(92,43,14)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(138,79,42)"/>
+	</linearGradient>
+	<linearGradient id="Gradient187" gradientUnits="userSpaceOnUse" x1="2188.95" y1="1176.15" x2="2162.79" y2="1116.52">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(179,124,75)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(211,157,106)"/>
+	</linearGradient>
+	<linearGradient id="Gradient188" gradientUnits="userSpaceOnUse" x1="2373.21" y1="1155.18" x2="2271.72" y2="1034.36">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(88,41,19)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(128,70,31)"/>
+	</linearGradient>
+	<linearGradient id="Gradient189" gradientUnits="userSpaceOnUse" x1="2141.33" y1="1081.02" x2="2110.21" y2="1070.5">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(156,104,66)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(185,133,76)"/>
+	</linearGradient>
+	<linearGradient id="Gradient190" gradientUnits="userSpaceOnUse" x1="2015.18" y1="1045.98" x2="1985.99" y2="1011.88">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(116,62,24)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(162,108,63)"/>
+	</linearGradient>
+	<linearGradient id="Gradient191" gradientUnits="userSpaceOnUse" x1="1961.01" y1="1102.48" x2="1958.51" y2="1063.68">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(178,129,81)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(221,164,106)"/>
+	</linearGradient>
+	<linearGradient id="Gradient192" gradientUnits="userSpaceOnUse" x1="2254.28" y1="978.583" x2="2217.08" y2="1022.16">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(126,78,48)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(180,127,83)"/>
+	</linearGradient>
+	<linearGradient id="Gradient193" gradientUnits="userSpaceOnUse" x1="2083.73" y1="1057.91" x2="2033.54" y2="979.091">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(184,134,83)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(216,162,111)"/>
+	</linearGradient>
+	<linearGradient id="Gradient194" gradientUnits="userSpaceOnUse" x1="2125.15" y1="1043.74" x2="2120.44" y2="1029.08">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(100,52,15)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(137,86,47)"/>
+	</linearGradient>
+	<linearGradient id="Gradient195" gradientUnits="userSpaceOnUse" x1="3276.07" y1="3875.19" x2="3295.17" y2="3981.17">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(148,96,66)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(177,125,84)"/>
+	</linearGradient>
+	<linearGradient id="Gradient196" gradientUnits="userSpaceOnUse" x1="3461.41" y1="3692.67" x2="3643.16" y2="3949.26">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(138,92,64)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(164,113,73)"/>
+	</linearGradient>
+	<linearGradient id="Gradient197" gradientUnits="userSpaceOnUse" x1="4004.99" y1="3988.46" x2="4014.22" y2="3967.54">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(35,19,5)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(62,33,12)"/>
+	</linearGradient>
+	<linearGradient id="Gradient198" gradientUnits="userSpaceOnUse" x1="3230.77" y1="4005.52" x2="3230.21" y2="3989.79">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(25,5,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(46,10,3)"/>
+	</linearGradient>
+	<linearGradient id="Gradient199" gradientUnits="userSpaceOnUse" x1="3876.61" y1="4012.06" x2="3874.32" y2="3983.02">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(0,0,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(51,23,3)"/>
+	</linearGradient>
+	<linearGradient id="Gradient200" gradientUnits="userSpaceOnUse" x1="3994.96" y1="3726.99" x2="3974.04" y2="3725.1">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(51,24,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(19,0,1)"/>
+	</linearGradient>
+	<linearGradient id="Gradient201" gradientUnits="userSpaceOnUse" x1="3907.2" y1="3613.95" x2="3716.39" y2="3869.25">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(159,119,85)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(199,152,115)"/>
+	</linearGradient>
+	<linearGradient id="Gradient202" gradientUnits="userSpaceOnUse" x1="3813.76" y1="3884.18" x2="3810.67" y2="3967.06">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(147,98,66)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(181,127,86)"/>
+	</linearGradient>
+	<linearGradient id="Gradient203" gradientUnits="userSpaceOnUse" x1="3280.38" y1="3578.26" x2="3284.08" y2="3629.16">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(29,27,36)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(64,58,40)"/>
+	</linearGradient>
+	<linearGradient id="Gradient204" gradientUnits="userSpaceOnUse" x1="3388.88" y1="3830.11" x2="3273.17" y2="3725.18">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(151,167,169)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(187,199,200)"/>
+	</linearGradient>
+	<linearGradient id="Gradient205" gradientUnits="userSpaceOnUse" x1="3223.62" y1="3197.81" x2="3151.95" y2="3290.18">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(166,113,84)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(183,137,102)"/>
+	</linearGradient>
+	<linearGradient id="Gradient206" gradientUnits="userSpaceOnUse" x1="3919.03" y1="3228.35" x2="3918.97" y2="3214.27">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(180,132,85)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(213,170,135)"/>
+	</linearGradient>
+	<linearGradient id="Gradient207" gradientUnits="userSpaceOnUse" x1="3956.89" y1="3327.03" x2="3973.65" y2="3270.13">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(65,20,0)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(101,47,12)"/>
+	</linearGradient>
+	<linearGradient id="Gradient208" gradientUnits="userSpaceOnUse" x1="3547.5" y1="3361.82" x2="3547.5" y2="3349.81">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(180,133,97)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(207,159,115)"/>
+	</linearGradient>
+	<linearGradient id="Gradient209" gradientUnits="userSpaceOnUse" x1="3549.39" y1="3362.57" x2="3548.16" y2="3420.47">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(163,117,78)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(167,105,81)"/>
+	</linearGradient>
+	<linearGradient id="Gradient210" gradientUnits="userSpaceOnUse" x1="3543.02" y1="3460.51" x2="3557.89" y2="3332.45">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(54,0,4)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(71,40,14)"/>
+	</linearGradient>
+	<linearGradient id="Gradient211" gradientUnits="userSpaceOnUse" x1="3595.29" y1="3165.17" x2="3562.15" y2="3180.58">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(168,125,84)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(188,161,116)"/>
+	</linearGradient>
+	<linearGradient id="Gradient212" gradientUnits="userSpaceOnUse" x1="3785.43" y1="3240.81" x2="3798.99" y2="3239.44">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(99,60,31)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(129,92,43)"/>
+	</linearGradient>
+	<linearGradient id="Gradient213" gradientUnits="userSpaceOnUse" x1="3533.15" y1="3284.12" x2="3531.94" y2="3311.42">
+		<stop class="stop0" offset="0" stop-opacity="1" stop-color="rgb(132,95,54)"/>
+		<stop class="stop1" offset="1" stop-opacity="1" stop-color="rgb(157,114,68)"/>
+	</linearGradient>
+</defs><defs><clipPath id="s"><path transform="matrix(1.06396,0,0,1.06396,1638.51,3030.17)" d="M755,63c1,.3,1.9,.6,2.9,.9c11,3.8,20.5,8.6,30.1,15.1c.8,.5,.8,.5,5,3c8.4,6.2,16.4,12.8,24,20c.5,.5,.5,.5,2.9,2.7c7.4,7.3,13.9,15,20.1,23.3c.8,1,1.6,2.1,2.4,3.2c2.2,2.9,4.4,5.8,6.6,8.8c.7,.9,1.4,1.8,2.1,2.8c6.9,9.4,13.4,18.9,18.9,29.2c.5,.8,.5,.8,3,5c2.9,5,5.7,10,8.4,15.1c1.1,1.9,2.1,3.8,3.2,5.8c6.8,12.4,12.7,25.2,18.4,38.1c.7,1.5,1.3,2.9,2,4.4c2.1,4.9,4.1,9.7,6,14.6c.7,1.7,1.4,3.3,2.1,5c1.9,5,1.9,5,3.5,10.5C918,275,918,275,920,277c1,3.7,2,7.3,3,11c1,3.2,2.1,6.1,3.5,9.2c1.9,4.8,2.6,9.7,3.5,14.8c.7,1,1.3,2,2,3c.6,2.2,1.1,4.4,1.6,6.6c1.3,6.3,1.3,6.3,2.4,7.4c.5,3.3,1,6.5,1.4,9.8c.6,3.2,.6,3.2,2.6,7.2c.4,2.3,.7,4.6,1,6.9c.5,4.6,1.3,7.7,3,12.1c.6,4.1,1,8.1,1.4,12.2c.6,3.8,.6,3.8,2.6,8.8c.4,2.4,.8,4.7,1.1,7.1c.1,.6,.1,.6,.5,3.7c.4,3.2,.4,3.2,.4,6.2c.5,4.1,1,8,2,12c.4,5.4,.8,10.8,1.2,16.1c.6,8.7,.6,8.7,2.8,10.9c-1,4-1,4-2,5c-.1,3.8-.1,7.5-.1,11.3c0,1.2,0,2.3,0,3.5c0,3.7,0,7.3,0,11c0,2.5,0,4.9,.1,7.4c0,4.5,0,9.1,0,13.6c0,7.1-.3,14-.9,21.1c0,.5,0,.5-.2,3.2c-.4,5.3-1.1,9.9-2.9,14.9c-.6,4.1-1,8.2-1.4,12.3c-.6,3.7-.6,3.7-2.6,7.7c-.6,3.1-1,6.1-1.4,9.2c-.6,2.8-.6,2.8-2.6,5.8c-.3,1.6-.6,3.1-.9,4.8c-1,4.5-2.1,8-4.1,12.2c-.7,1.7-1.3,3.3-2,5c-2.5,5.8-5.1,11.4-8,17c-.5,.9-.9,1.8-1.4,2.7c-10.5,19.2-27.4,36-48.3,42.9C873,654,873,654,870,656c-7.4,1.4-14.9,1.2-22.4,1.2c-1.3,0-2.7,0-4.1,0c-7.2,0-13.6-.3-20.5-2.2c-.5-.1-.5-.1-3.2-.8c-7.6-2-7.6-2-9.8-4.2c-2.7-1-5.3-2-8-3c-10.5-4.9-19.9-10.8-29-18c-9.3-5.8-18.6-10.6-29-14c-6-2-6-2-8.9-3c-4.6-1.5-9.1-2.7-13.7-4c-3.4-1-3.4-1-8.4-3c-2.7-.7-5.3-1.4-8-2c-1.1-.3-2.3-.7-3.4-1c-2.8-.8-5.6-1.4-8.5-2.1c-4.1-.9-4.1-.9-5.1-1.9c-3.6-.5-7.1-1-10.7-1.4c-3.3-.6-3.3-.6-6.3-2.6c-2.8-.4-5.6-.7-8.4-1c-5.1-.5-8.8-1.1-13.6-3c-4.9-.7-9.8-1.1-14.7-1.4c-4.2-.5-7.3-1.2-11.3-2.6c-1.6,0-3.3,0-5,0c-3,0-3,0-8-1c-2.9-.2-5.7-.3-8.6-.4c-7-.4-13.5-1.2-20.4-2.6c-2,0-4,0-6,0c-.7,.7-1.3,1.3-2,2c-3.2,.2-6.4,.3-9.5,.3c-2,0-3.9,0-5.9,0c-1,0-2,0-3,0c-3.1,0-6.2,0-9.2,0c-2,0-3.9,0-5.9,0c-.9,0-.9,0-5.4,0c-4.1-.3-4.1-.3-6.1-2.3c-6.7-.3-12.7,.2-19.3,1.4c-6.8,1.1-13.7,1.6-20.6,2.1c-4.1,.4-8.1,.9-12.1,1.5c-.5,.1-.5,.1-3.2,.5c-12.2,2.2-18,9-25.8,18.5c-2.5,4.2-3.5,6.4-4.6,10.9c-.2,1.1-.5,2.1-.7,3.2c-.2,1-.5,1.9-.7,2.9c-1.3,5.2-3.1,7.4-7,11c-2.9,2.7-2.9,2.7-5,6c0,13.1,7.5,27.2,15.4,37.4c1.2,1.2,2.4,2.4,3.6,3.6c1.6,1.6,3.1,3.1,4.7,4.7c.7,.7,1.5,1.5,2.3,2.3c4.3,4.3,7.2,7.7,8,14c-2.3,7.6-5.6,10.7-12,15c-2.7,2.2-5.4,4.6-8,7c0,1,0,2,0,3c-.3,1.3-.7,2.6-1,4c1.9,3,3.9,6,6,9c2.6,5.5,3.5,8,2,14c.7,1,1.3,2,2,3c1.1,4.5,2,8.4,2,13c.7,1.3,1.3,2.6,2,4c.4,1.1,.8,2.1,1.3,3.3c3.8,8.2,10.2,14.7,16.2,21.5c2.6,3.3,4,6.3,5.5,10.2c.7,1.4,1.5,2.8,2.3,4.2c1.7,3.8,1.7,3.8,.7,7.8c.4,.5,.4,.5,2.5,3c.4,.5,.4,.5,2.5,3c-.3,1.3-.7,2.6-1,4c7.2,9.6,16.4,18.2,27,24c3.2,3.2,4.3,5.8,6,10c.3,.3,.7,.7,1,1c.1,3.7,.1,7.3,0,11c-.7,.7-1.3,1.3-2,2c-.3,1.1-.6,2.2-.9,3.3c-6.3,14.3-20,24.8-33.1,32.7c-.7,.5-.7,.5-4.5,3.1C475,921,475,921,470,923c-4.3,2-7.7,3.7-11.2,6.8c-1,.7-1.9,1.5-2.8,2.2c-1.3-.3-2.6-.7-4-1c-3.1,1.6-6.1,3.2-9,5c-.7-.7-1.3-1.3-2-2c-4,1-4,1-6,2c-2.1,.1-4.3,.1-6.4,.1c-1.1,0-2.3-.1-3.4-.1c-1.1,0-2.1,0-3.2,0c-1.3,0-2.6,0-4,0c-15.4-7.7-21.6-23.2-29-38c-1.3-2.5-2.7-5-4-7.5c-3.4-6.4-6.8-12.9-9.9-19.5c-2.1-4-2.1-4-4.7-8.1c-2.2-3.6-3.8-7-5.4-10.9c-1.3-2.7-2.7-5.3-4-8c-1.3-2.7-2.7-5.3-4-8c-.7-1.3-1.3-2.6-2-3.9c-2.1-4.3-4.1-8.7-6-13.1c-.7-1.5-1.3-2.9-2-4.4c-2.1-4.9-4-9.7-6-14.6c-.7-1.5-1.3-3-2-4.5c-2.9-6.4-5.4-13-8-19.6c-1.3-3.1-2.6-6.3-4-9.4c-1.4-3.2-2.7-6.3-4-9.6c-7.1-17.4-7.1-17.4-14-21.9c-5.2-1.2-10.2-1.8-15.4-2.3c-5.9-.9-8.1-2.8-11.7-7.3c-2.4-4.3-3.6-8.7-4.9-13.4c-.7-2-1.3-4-2-6c-.4-1.1-.7-2.2-1.1-3.3c-.9-2.7-.9-2.7-1.9-3.7c-.1-1.1-.1-2.1-.2-3.2c-1-4.8-2.9-6.1-6.8-8.8c-3.5,3.5-4.8,5.3-6.7,9.6c-5,10.2-10.8,17.9-20.3,24.4c-1.2,.8-2.4,1.6-3.6,2.4c-6.6,2.4-13.4,2.6-20.4,1.6c-5.3-2.9-7.2-5.2-9-11c0-10.1,4.2-15.9,11-23c3.6-3.5,7.1-7,10.7-10.4c5.2-5.6,8.6-11.1,10.3-18.6c-1.3-1.3-2.6-2.6-4-4c-1.5,.5-2.9,.9-4.4,1.4c-4.9,1.4-9.7,2.5-14.6,3.6c-2,.5-4.1,1-6.1,1.6c-4.3,1-8.5,1.9-12.9,2.4c-.5,.1-.5,.1-2.9,.3c-5.6,.6-8.8,.8-14.1-1.3c-1.6-.3-3.1-.5-4.7-.8c-5.7-1.3-9.4-3.2-14.3-6.2c-1-.6-1.9-1.1-2.9-1.7c-4.8-2.7-9.1-5.3-13.4-8.8c-3.7-2.5-3.7-2.5-6.9-2.4c-1.3,.3-2.5,.6-3.8,.9c-14.7,.6-24.6-2.6-35.7-12.4C86.3,623.3,78.9,610.9,73,597c-.7-1.5-1.3-3.1-2-4.7c-2.4-6.3-4.3-12.7-6-19.3c-.3-1-.6-2.1-.9-3.1c-3.8-14.4-3.4-29.2-2.1-43.9c0-1,0-2,0-3c1.7-8.7,1.7-8.7,4-11c.4-1.3,.7-2.6,1.1-3.9c3.2-8.6,8.5-15.7,15.9-21.1c10.7-8,10.7-8,12.9-14.8c1.4-4,3.1-7.5,5.1-11.2c.2-.5,.2-.5,1.5-2.9c5.9-10.9,13.4-17.5,24.5-23.1c1.3-.7,2.6-1.4,3.9-2.1c4.1-1.9,4.1-1.9,9.3-3.8c7.6-3.3,7.6-3.3,9.8-7.1c-.5-3-1-6-1.6-8.9c-.6-5,.9-8,3.6-12.1c3.6-2.3,3.6-2.3,8-4c1.7-.7,3.4-1.4,5.1-2.1c3.6-1.4,7.2-2.7,10.9-3.9c.5-.2,.5-.2,3.3-1.5c4.5-1.8,9-2.6,13.7-3.5c1-.7,2-1.3,3-2c3.7-1,7.3-2,11-3c1-.4,2.1-.7,3.1-1.1c11-3.6,22-4.3,32.9,.1c1.2,1.2,2.4,2.5,3.6,3.8c3.4,3.2,3.4,3.2,8.7,3.3C260,386,260,386,262,384c3-.7,6-1.3,9-2c.7-.7,1.3-1.3,2-2c3-.7,6-1.3,9-2c2.4-.9,4.7-1.9,7-3c5.6-2.5,11.1-4.3,17-6c5.5-1.8,10.7-3.7,16-6c7.1-3.2,14.3-5.6,21.9-7.6C349,354,349,354,352,352c11-2.2,19.9-2.4,31,0c.7,.7,1.3,1.3,2,2c13-3.2,25.3-10.1,36-18c2-1,4-2,6-3c2-1.1,4.1-2.3,6.1-3.5c1-.6,2-1.2,3-1.8c5.1-3,10.1-6.1,15-9.4c7.7-5.1,7.7-5.1,11.2-7.5c6.7-4.4,13.2-9,19.7-13.8c1.9-1.4,3.8-2.8,5.7-4.1c7.9-5.8,15.7-11.7,23.3-17.9c.9-.7,1.8-1.4,2.7-2.1c7-5.7,13.7-11.7,20.3-17.9c.6-.5,.6-.5,3.4-3.1c7.7-7.1,15.2-14.4,22.6-21.8c.9-.9,1.8-1.7,2.7-2.6c5-5,9.7-10.2,14.3-15.5c1.6-1.6,3.2-3.2,4.9-4.8c4.2-4.2,8-8.6,11.8-13.3c2.5-3.1,5.1-6.2,7.7-9.3c.4-.5,.4-.5,2.8-3.3c1.9-2.2,3.7-4.4,5.6-6.6c11-12.8,22-26.3,29.2-41.7c.7-1.4,1.4-2.8,2.1-4.2C643,125,643,125,645,120c1.3-2.7,2.7-5.3,4-8c.3-.6,.3-.6,1.8-3.7C661.7,87.5,678.2,70.1,701,63c1.3-.5,2.5-1,3.8-1.6c15-5.1,35.5-3.9,50.2,1.6Z"/></clipPath></defs><g clip-path="url(#s)"><path transform="translate(0,0)" fill="rgb(242,237,219)" d="M 0 0 L 4358 0 L 4358 4358 L 0 4358 L 0 0 z"/><path transform="translate(0,0)" fill="rgb(79,42,16)" d="M 2049.84 3404.9 C 2066.61 3398.71 2082.92 3388.83 2098.1 3379.53 C 2158.89 3342.27 2207.34 3304.96 2254.97 3251.48 C 2264.01 3241.34 2272.85 3231.02 2281.61 3220.64 C 2292.31 3207.98 2306.5 3191.05 2313.99 3176.48 C 2318.83 3167.04 2322.8 3157.18 2327.62 3147.73 C 2342.36 3118.85 2368.01 3094.34 2401.5 3090.94 C 2495.99 3081.32 2569.93 3208.4 2601.36 3280.81 C 2614.9 3312 2626.45 3344.1 2635.01 3377 C 2651.91 3441.89 2660.38 3507.02 2654.85 3574 C 2651.76 3611.51 2640.05 3660.45 2617.28 3691.22 C 2576.92 3745.77 2516.17 3742.76 2465.29 3704.65 C 2446.1 3690.28 2438.21 3689.26 2415 3681.67 C 2333.58 3655.06 2234.45 3643.32 2149.5 3655.98 C 2140.1 3657.38 2133.3 3657.25 2126.47 3663.9 C 2121.77 3668.47 2117.1 3673.07 2112.84 3678.05 C 2109.61 3697.42 2110.92 3698.74 2095.49 3711.62 C 2099.85 3726.02 2104.64 3740.54 2114.22 3752.39 C 2119.68 3759.14 2127.75 3764.76 2132.23 3771.98 C 2139.58 3783.8 2113.09 3798.53 2106.32 3803.65 C 2123.52 3820.91 2116.72 3834.85 2124.65 3855.1 C 2128.17 3864.06 2135.71 3870.67 2141.91 3878.03 C 2156.81 3895.69 2149.24 3913.4 2168.59 3927.8 C 2172.34 3930.59 2176.34 3933.04 2180.13 3935.78 C 2196.08 3947.29 2197.08 3959.99 2186.3 3976.21 C 2178.24 3988.35 2159.33 4001.86 2146.94 4008.87 C 2136.92 4014.4 2126.92 4020.25 2115.91 4023.36 C 2107.9 4026.01 2099.97 4027.7 2091.5 4027.25 C 2082.57 4026.78 2072.13 4023.03 2067.53 4014.8 C 2062.74 4009.86 2059.54 4003.42 2056.44 3997.34 C 2039.52 3964.09 2021.19 3931.57 2005.84 3897.53 C 1996.42 3876.63 1988.7 3855.01 1979.5 3834.02 C 1976.54 3827.27 1973.22 3820.66 1969.16 3814.51 C 1967.1 3814.24 1965.08 3814 1963 3813.98 C 1939.41 3813.84 1935.01 3801.94 1928.67 3780.57 C 1926.61 3773.6 1924.19 3766.89 1921.92 3760.01 C 1916.8 3769.41 1912.11 3778.93 1905.36 3787.3 C 1895.07 3800.06 1872.7 3814.24 1858.76 3798.19 C 1849.48 3787.49 1855.5 3775.13 1864.45 3766.83 C 1879.95 3752.45 1884.37 3750.84 1890.01 3731.68 C 1835.05 3745.22 1831.1 3751.31 1786.19 3719.73 C 1778.39 3720.76 1770.24 3722.27 1762.5 3720.03 C 1726.26 3709.52 1704.35 3651.52 1701.81 3618 C 1699.67 3589.76 1703.89 3559.99 1730.01 3544.18 C 1731.54 3543.25 1733.14 3542.43 1734.7 3541.53 C 1749.28 3504.16 1758.91 3494.35 1795.77 3481.62 C 1795.52 3479.74 1795.16 3477.88 1794.93 3476 C 1793.31 3462.92 1793.7 3457.24 1806.05 3451.52 C 1819.32 3445.36 1835.61 3440.84 1849.54 3436.27 C 1861.4 3432.38 1871.94 3427.63 1884.5 3428.98 C 1895.89 3430.22 1898.56 3433.18 1904.88 3441.75 C 1938.53 3430.33 1971.6 3417.27 2005.14 3405.52 C 2010.03 3403.8 2014.97 3402.21 2020 3400.96 C 2033.92 3397.49 2037.35 3400.1 2049.84 3404.9 z"/><path transform="translate(0,0)" fill="rgb(148,49,47)" d="M 2054.76 3724.77 C 2057.37 3739.73 2059.72 3757.02 2065.19 3771.44 C 2069.57 3782.98 2076.58 3803.18 2088.59 3808.8 C 2093.15 3810.93 2095.14 3811.37 2099.77 3810.08 C 2101.13 3807.28 2103.62 3805.2 2106.32 3803.65 C 2123.52 3820.91 2116.72 3834.85 2124.65 3855.1 C 2128.17 3864.06 2135.71 3870.67 2141.91 3878.03 C 2156.81 3895.69 2149.24 3913.4 2168.59 3927.8 C 2172.34 3930.59 2176.34 3933.04 2180.13 3935.78 C 2196.08 3947.29 2197.08 3959.99 2186.3 3976.21 C 2178.24 3988.35 2159.33 4001.86 2146.94 4008.87 C 2136.92 4014.4 2126.92 4020.25 2115.91 4023.36 C 2107.9 4026.01 2099.97 4027.7 2091.5 4027.25 C 2082.57 4026.78 2072.13 4023.03 2067.53 4014.8 C 2067.53 4014.8 2067.66 4014.15 2067.67 4014.15 C 2068.56 4009.37 2069.74 4017.92 2071.73 4016.37 C 2074.25 4014.41 2067.93 4012.19 2072.24 4011.82 C 2072.24 4011.81 2071.41 4009.93 2071.4 4009.92 C 2067.43 4001.68 2064.06 3993.18 2059.99 3985 C 2037.83 3940.42 2019.7 3910.32 2000.82 3867.01 C 1993.95 3851.25 1988.42 3831.88 1978.48 3818 C 1976.57 3815.33 1974.49 3812.77 1972.55 3810.11 C 1976.62 3803.33 1981.89 3797.41 1987.25 3791.59 C 1995.67 3782.45 2003.06 3772.56 2011.29 3763.29 C 2025.66 3747.11 2038.87 3736.96 2054.76 3724.77 z"/><path transform="translate(0,0)" fill="rgb(72,34,17)" d="M 2099.77 3810.08 C 2101.13 3807.28 2103.62 3805.2 2106.32 3803.65 C 2123.52 3820.91 2116.72 3834.85 2124.65 3855.1 C 2128.17 3864.06 2135.71 3870.67 2141.91 3878.03 C 2156.81 3895.69 2149.24 3913.4 2168.59 3927.8 C 2172.34 3930.59 2176.34 3933.04 2180.13 3935.78 C 2196.08 3947.29 2197.08 3959.99 2186.3 3976.21 C 2178.24 3988.35 2159.33 4001.86 2146.94 4008.87 C 2146.59 4006.24 2146.28 4003.61 2145.65 4001.03 C 2146.4 4000.1 2146.47 4000.03 2147.73 3999.39 C 2158.99 3993.67 2180.74 3978.19 2183.77 3964 C 2184.16 3962.16 2184.61 3960.33 2185.01 3958.49 C 2187.68 3946.31 2172.57 3940.18 2164.16 3935.42 C 2159.4 3932.74 2155.3 3928.32 2152.31 3923.79 C 2146.31 3914.71 2147.1 3909.36 2144.88 3899.52 C 2141.47 3884.46 2139.6 3884.52 2128.42 3875.09 C 2122.26 3869.9 2118.01 3858.65 2116.23 3850.99 C 2114.18 3842.18 2112.03 3826.2 2108.57 3818.63 C 2106.74 3814.62 2104.28 3810.96 2099.77 3810.08 z"/><path transform="translate(0,0)" fill="rgb(4,3,3)" d="M 2067.53 4014.8 C 2067.53 4014.8 2067.66 4014.15 2067.67 4014.15 C 2068.56 4009.37 2069.74 4017.92 2071.73 4016.37 C 2074.25 4014.41 2067.93 4012.19 2072.24 4011.82 C 2076.13 4017.66 2081.4 4019.39 2088.16 4020.55 C 2094.91 4021.69 2102.43 4020.76 2108.85 4018.53 C 2110.42 4019.65 2111.69 4020.39 2113.48 4021.16 C 2114.82 4021.74 2115.04 4022.16 2115.91 4023.36 C 2107.9 4026.01 2099.97 4027.7 2091.5 4027.25 C 2082.57 4026.78 2072.13 4023.03 2067.53 4014.8 z"/><path transform="translate(0,0)" fill="rgb(53,13,4)" d="M 2108.85 4018.53 C 2121.61 4014.83 2134.54 4007.89 2145.65 4001.03 C 2146.28 4003.61 2146.59 4006.24 2146.94 4008.87 C 2136.92 4014.4 2126.92 4020.25 2115.91 4023.36 C 2115.04 4022.16 2114.82 4021.74 2113.48 4021.16 C 2111.69 4020.39 2110.42 4019.65 2108.85 4018.53 z"/><path transform="translate(0,0)" fill="rgb(179,56,54)" d="M 2043.81 3753.74 C 2045.29 3758.47 2049.06 3768.18 2049.67 3774.81 C 2054.04 3786.64 2057.58 3799.55 2063.59 3810.62 C 2066.11 3815.25 2069.54 3818.79 2073.6 3822.12 C 2075.75 3824.14 2077.81 3826.26 2079.95 3828.29 C 2083.25 3826.71 2084.22 3822.85 2088.5 3824.9 C 2095.45 3828.22 2089.86 3849.68 2093.94 3859 C 2098.08 3868.43 2108.9 3880.67 2117.61 3888.65 C 2118.35 3889.33 2127 3895.98 2125.36 3898.65 C 2124.63 3899.85 2121.26 3901.45 2121.25 3901.47 C 2121.21 3901.64 2122.54 3902.73 2122.64 3904 C 2123.53 3915.02 2127.45 3927.46 2136.36 3934.64 C 2141.68 3938.93 2146.85 3943.2 2152.69 3946.81 C 2153.87 3947.54 2153.64 3947.23 2154.37 3948.4 C 2157.64 3950.86 2159.2 3951.92 2160.14 3955.94 C 2160.89 3959.16 2162.82 3962.38 2164.32 3965.31 C 2156.73 3972.79 2148.83 3980.17 2139.41 3985.15 C 2137.83 3985.99 2136.14 3986.74 2134.61 3987.68 C 2132.36 3989.06 2131.32 3989.75 2128.96 3990.93 C 2127.46 3991.68 2126 3992.39 2124.61 3993.35 C 2122.52 3994.79 2113.57 3999.38 2110.91 4000.28 C 2107.1 4001.57 2103.28 4002.88 2099.45 4004.12 C 2098.84 4004.32 2095.28 4005.25 2094.8 4004.8 C 2094.79 4004.8 2093.87 4003.86 2093.86 4003.85 C 2093.07 4002.47 2092.42 4001.02 2091.65 3999.62 C 2088.34 3993.62 2083.12 3988.94 2078.92 3983.53 C 2069.8 3971.77 2061.6 3955.52 2054.7 3942.15 C 2046.47 3926.19 2037.26 3910.85 2028.77 3895.04 C 2022.57 3883.49 2012.1 3858.59 2007.64 3846.03 C 2003.41 3834.09 1998.83 3822.25 1995.68 3809.98 C 1997.31 3807.39 1999.01 3804.85 2000.96 3802.5 C 2010.86 3790.57 2021.07 3778.93 2030.82 3766.88 C 2034.71 3762.09 2039.17 3757.81 2043.81 3753.74 z"/><path transform="translate(0,0)" fill="rgb(120,44,43)" d="M 2079.95 3828.29 C 2083.25 3826.71 2084.22 3822.85 2088.5 3824.9 C 2095.45 3828.22 2089.86 3849.68 2093.94 3859 C 2098.08 3868.43 2108.9 3880.67 2117.61 3888.65 C 2118.35 3889.33 2127 3895.98 2125.36 3898.65 C 2124.63 3899.85 2121.26 3901.45 2121.25 3901.47 C 2121.21 3901.64 2122.54 3902.73 2122.64 3904 C 2123.53 3915.02 2127.45 3927.46 2136.36 3934.64 C 2141.68 3938.93 2146.85 3943.2 2152.69 3946.81 C 2153.87 3947.54 2153.64 3947.23 2154.37 3948.4 C 2154.55 3951.53 2155.85 3950.95 2157.65 3953.31 C 2157.77 3953.47 2160.06 3957.28 2158.27 3956.77 C 2156.31 3956.22 2157.16 3953.27 2154.77 3955.7 C 2148.85 3951.71 2138.77 3944.69 2134 3940.97 C 2117.54 3928.14 2120.23 3914.26 2109.25 3898.84 C 2097.89 3882.88 2085.09 3871.9 2082.83 3851 C 2082.83 3850.99 2082.26 3846 2082.26 3846 C 2081.63 3839.72 2082.3 3834.14 2079.95 3828.29 z"/><path transform="translate(0,0)" fill="rgb(216,117,111)" d="M 2073.6 3822.12 C 2075.75 3824.14 2077.81 3826.26 2079.95 3828.29 C 2082.3 3834.14 2081.63 3839.72 2082.26 3846 C 2082.26 3846 2082.83 3850.99 2082.83 3851 C 2085.09 3871.9 2097.89 3882.88 2109.25 3898.84 C 2120.23 3914.26 2117.54 3928.14 2134 3940.97 C 2138.77 3944.69 2148.85 3951.71 2154.77 3955.7 C 2156.86 3958.66 2158.31 3957.53 2157.79 3961.28 C 2152.57 3961.24 2148.17 3960.84 2143.96 3964.15 C 2143.96 3964.15 2142.72 3965.03 2142.72 3965.03 C 2142.06 3964.34 2141.57 3963.87 2141.26 3962.98 C 2139.67 3958.4 2137.87 3956.02 2134.19 3952.77 C 2117.56 3938.08 2117.82 3935.34 2109.84 3916.53 C 2104.23 3903.31 2094.89 3896.39 2087.75 3884.62 C 2078.49 3869.36 2078.28 3851.09 2078.1 3833.83 C 2075.69 3831.06 2073.28 3828.29 2070.56 3825.83 C 2071.58 3824.59 2072.59 3823.36 2073.6 3822.12 z"/><path transform="translate(0,0)" fill="rgb(106,25,23)" d="M 2154.37 3948.4 C 2157.64 3950.86 2159.2 3951.92 2160.14 3955.94 C 2160.89 3959.16 2162.82 3962.38 2164.32 3965.31 C 2156.73 3972.79 2148.83 3980.17 2139.41 3985.15 C 2137.83 3985.99 2136.14 3986.74 2134.61 3987.68 C 2132.36 3989.06 2131.32 3989.75 2128.96 3990.93 C 2127.46 3991.68 2126 3992.39 2124.61 3993.35 C 2122.52 3994.79 2113.57 3999.38 2110.91 4000.28 C 2107.1 4001.57 2103.28 4002.88 2099.45 4004.12 C 2098.84 4004.32 2095.28 4005.25 2094.8 4004.8 C 2094.79 4004.8 2093.87 4003.86 2093.86 4003.85 C 2093.87 4003.85 2094.23 4003.66 2094.24 4003.66 C 2098.48 4001.46 2101.97 4000.62 2106.57 3999.07 C 2108.61 3998.39 2110.51 3997.45 2112.52 3996.71 C 2116.57 3995.21 2120.35 3992.97 2124.02 3990.75 C 2131.82 3986.04 2139.98 3981.58 2146.29 3974.88 C 2146.19 3974.67 2145.62 3973.51 2145.5 3973.17 C 2144.05 3969.17 2146.3 3968.88 2142.72 3965.03 C 2142.72 3965.03 2143.96 3964.15 2143.96 3964.15 C 2148.17 3960.84 2152.57 3961.24 2157.79 3961.28 C 2158.31 3957.53 2156.86 3958.66 2154.77 3955.7 C 2157.16 3953.27 2156.31 3956.22 2158.27 3956.77 C 2160.06 3957.28 2157.77 3953.47 2157.65 3953.31 C 2155.85 3950.95 2154.55 3951.53 2154.37 3948.4 z"/><path transform="translate(0,0)" fill="rgb(179,90,87)" d="M 2142.72 3965.03 C 2142.72 3965.03 2143.96 3964.15 2143.96 3964.15 C 2148.17 3960.84 2152.57 3961.24 2157.79 3961.28 C 2152.57 3967.6 2152.27 3969.34 2146.29 3974.88 C 2146.19 3974.67 2145.62 3973.51 2145.5 3973.17 C 2144.05 3969.17 2146.3 3968.88 2142.72 3965.03 z"/><path transform="translate(0,0)" fill="url(#Gradient25)" d="M 2070.56 3825.83 C 2066.27 3821.9 2062.61 3818.38 2059.56 3813.42 C 2055.48 3806.78 2050 3793.37 2048.95 3786 C 2048.11 3780.11 2047.22 3779.03 2049.67 3774.81 C 2054.04 3786.64 2057.58 3799.55 2063.59 3810.62 C 2066.11 3815.25 2069.54 3818.79 2073.6 3822.12 C 2072.59 3823.36 2071.58 3824.59 2070.56 3825.83 z"/><path transform="translate(0,0)" fill="rgb(193,151,92)" d="M 2383.84 3104.69 C 2393.99 3097.82 2418.2 3098.1 2429.8 3100.53 C 2491.08 3113.37 2540.1 3181.92 2568.95 3233 C 2600.74 3289.28 2624.13 3354.99 2636.75 3418.51 C 2640.06 3435.2 2642.33 3452.08 2644.17 3469 C 2644.18 3469 2644.52 3471.61 2644.53 3471.61 C 2646.35 3484.33 2646.9 3497.18 2647.76 3510 C 2650.22 3547.14 2645.91 3592.58 2635.36 3628.57 C 2628.33 3652.54 2625.26 3665.57 2610.02 3686.55 C 2595.94 3705.94 2577.89 3719.3 2554.3 3723.45 C 2543.64 3725.33 2532.7 3723.47 2521.99 3721.83 C 2495.53 3717.78 2468.44 3695.39 2448.96 3678.09 C 2434.56 3665.3 2420.95 3647.28 2409.68 3631.61 C 2398.77 3616.44 2389.71 3600.04 2380.28 3583.89 C 2355.86 3542.06 2338.33 3491.5 2326.14 3445.48 C 2325.64 3443.63 2325.35 3441.99 2325.29 3440.08 C 2321.35 3426.99 2318.94 3411.46 2316.39 3398.42 C 2316.39 3398.42 2316.13 3397 2316.13 3397 C 2313.76 3381.86 2311.46 3366.72 2309.68 3351.5 C 2302.02 3285.99 2304.81 3207.71 2337.13 3148.56 C 2347.34 3129.87 2363.67 3112.48 2383.84 3104.69 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 2383.84 3104.69 C 2384.79 3106.62 2383.58 3106.65 2381.8 3107.28 C 2379.49 3108.09 2377.68 3109.81 2375.44 3110.84 C 2372.46 3112.21 2372.71 3112.35 2370.22 3114.24 C 2369.11 3115.08 2368 3115.73 2366.95 3116.67 C 2366.41 3117.16 2361.24 3120 2362.56 3120.77 C 2363.21 3121.14 2364.36 3121.48 2364.78 3122.06 C 2366.14 3123.94 2367.12 3120.49 2369.35 3119.77 C 2372.2 3118.85 2377.06 3113.84 2379.47 3114.08 C 2381.77 3114.3 2376.42 3117.05 2376.17 3117.22 C 2373.59 3118.94 2367.43 3122.79 2366.05 3125.61 C 2364.38 3129.02 2363.54 3128.36 2360.96 3130.96 C 2359.63 3132.3 2358.8 3133.9 2357.47 3135.24 C 2355.61 3137.13 2353.4 3138.76 2354.78 3141.58 C 2354.82 3141.68 2355.59 3143.48 2355.74 3143.49 C 2356.52 3143.55 2357.86 3140.4 2358.59 3139.7 C 2360.17 3138.18 2360.28 3138.05 2361.43 3136.15 C 2361.88 3135.42 2367.17 3129.9 2367.49 3129.91 C 2368.24 3129.94 2367.46 3131.38 2367.34 3131.55 C 2365.97 3133.45 2364.17 3135.03 2362.75 3136.91 C 2358.85 3142.1 2355.32 3146.85 2352.07 3152.52 C 2323.62 3202.03 2317.73 3279.26 2322.74 3334.99 C 2324.74 3357.23 2327.93 3379.29 2330.22 3401.5 C 2330.47 3404 2330.9 3406.48 2331.17 3409 C 2331.77 3414.7 2333.06 3420.32 2333.77 3426 C 2333.78 3426.07 2334.44 3430.02 2333.63 3429.96 C 2333.01 3429.92 2332.84 3426.33 2332.67 3425.67 C 2331.93 3422.96 2331.14 3420.31 2331 3417.5 C 2330.92 3415.76 2330.08 3414.24 2330 3412.5 C 2329.89 3410.14 2329.91 3409.65 2329.3 3407.4 C 2328.85 3405.76 2329.2 3400.72 2328.88 3400.33 C 2328.22 3399.57 2327.79 3403.03 2326.49 3402.93 C 2321.04 3402.53 2318.97 3406.44 2320.57 3411.24 C 2321.13 3412.92 2320.83 3414.69 2321.3 3416.39 C 2321.71 3417.86 2321.86 3418.97 2322.1 3420.48 C 2322.31 3421.76 2322.88 3423.64 2323.2 3424.95 C 2323.57 3426.45 2324.08 3427.85 2324.4 3429.37 C 2325.69 3435.43 2326.4 3434.73 2325.29 3440.08 C 2321.35 3426.99 2318.94 3411.46 2316.39 3398.42 C 2316.39 3398.42 2316.13 3397 2316.13 3397 C 2313.76 3381.86 2311.46 3366.72 2309.68 3351.5 C 2302.02 3285.99 2304.81 3207.71 2337.13 3148.56 C 2347.34 3129.87 2363.67 3112.48 2383.84 3104.69 z"/><path transform="translate(0,0)" fill="rgb(79,42,16)" d="M 2367.32 3156.83 C 2368.87 3151.43 2369.87 3149.78 2373.5 3145.32 C 2376.37 3141.78 2379.38 3138.06 2382.99 3135.24 C 2388.17 3131.2 2393.18 3127.33 2399.58 3125.2 C 2401.58 3124.54 2403.59 3123.88 2405.61 3123.25 C 2407.35 3122.7 2407.68 3122.87 2409.4 3122.67 C 2410.6 3122.53 2413.13 3121.87 2413.65 3120.61 C 2414.43 3118.7 2414.17 3117.72 2416.04 3116.79 C 2417.46 3116.08 2415.47 3115.97 2414.97 3116.01 C 2414.96 3116.01 2410.52 3116 2410.51 3116 C 2409.88 3115.99 2401.7 3115.54 2399.32 3116.33 C 2397.3 3117.01 2395.62 3117.73 2393.72 3118.69 C 2392.55 3119.29 2389.2 3118.56 2392.06 3117.85 C 2392.07 3117.84 2393.55 3117.18 2393.56 3117.18 C 2397.62 3115.43 2401.03 3114.01 2405.5 3114.16 C 2409.19 3114.28 2412.8 3114.58 2416.5 3114.6 C 2421.17 3114.63 2425.84 3114.61 2430.51 3114.78 C 2444.58 3115.28 2475.44 3131.81 2487.2 3141.76 C 2489.64 3143.83 2492.15 3145.76 2494.57 3147.85 C 2494.58 3147.86 2496.63 3149.59 2496.64 3149.6 C 2499.88 3152.31 2502.93 3155.46 2505.3 3158.98 C 2506.8 3161.21 2504.82 3160.41 2503.59 3159.32 C 2502.12 3158.02 2501.95 3156.66 2500.72 3155.28 C 2499.18 3153.54 2497.65 3151.99 2495.64 3150.85 C 2493.11 3149.41 2491.89 3146.68 2488.73 3145.02 C 2487.15 3144.19 2486.12 3142.45 2484.63 3141.4 C 2483.07 3140.31 2481.21 3139.47 2479.77 3138.22 C 2477.73 3136.45 2477.35 3136.32 2475.01 3134.98 C 2473.09 3133.87 2472.14 3133.09 2470.08 3132.13 C 2468.95 3131.6 2468.07 3130.64 2466.99 3130.01 C 2466.11 3129.49 2461.75 3126.96 2460.72 3127.25 C 2458.94 3127.74 2457.76 3129.96 2455.97 3130.44 C 2454.81 3130.76 2456.01 3130.55 2456.49 3130.7 C 2457.08 3130.89 2462.48 3134.01 2463.59 3134.69 C 2466.05 3136.22 2467.32 3136.75 2469.68 3138.49 C 2472.5 3140.56 2475.64 3142.12 2478.33 3144.41 C 2479.56 3145.46 2480.58 3146.24 2481.88 3147.15 C 2483.77 3148.46 2485.17 3150.35 2486.99 3151.76 C 2489.02 3153.33 2490.56 3154.52 2492.37 3156.37 C 2496.47 3160.58 2499.91 3163.86 2503.68 3167.95 C 2506.84 3171.39 2510.3 3173.91 2512.33 3178.31 C 2513.48 3180.78 2514.55 3180.27 2514.43 3183.04 C 2520.18 3190.76 2526.17 3198.29 2531.81 3206.08 C 2547.85 3228.23 2561.68 3253.6 2572.73 3278.57 C 2584.96 3306.2 2596.83 3334.39 2605.1 3363.49 C 2612.78 3390.48 2619.53 3418.26 2623.83 3446 C 2625.64 3457.72 2628.15 3469.66 2628.94 3481.5 C 2629.54 3490.51 2630.82 3499.47 2630.99 3508.5 C 2631.25 3522.84 2631.62 3537.19 2630.8 3551.5 C 2629.29 3577.96 2624.41 3607.93 2614.68 3632.42 C 2608.33 3648.4 2600.81 3664.58 2588 3676.05 C 2571.38 3690.93 2558.52 3695.33 2536.5 3694.09 C 2492.15 3691.57 2442.86 3631.2 2421.46 3596.18 C 2400.73 3562.26 2380.85 3518.66 2368.29 3480.99 C 2350.11 3426.4 2341.2 3382.08 2336.6 3322 C 2335.57 3308.47 2335.09 3288.01 2336.47 3273.61 C 2336.47 3273.6 2336.73 3270.51 2336.73 3270.5 C 2337.33 3261.29 2337.97 3252.18 2338.96 3243 C 2341.47 3219.59 2349.21 3190.65 2359.89 3170.01 C 2362.21 3165.52 2365.06 3161.32 2367.32 3156.83 z"/><path transform="translate(0,0)" fill="rgb(162,118,70)" d="M 2367.32 3156.83 C 2368.87 3151.43 2369.87 3149.78 2373.5 3145.32 C 2376.37 3141.78 2379.38 3138.06 2382.99 3135.24 C 2388.17 3131.2 2393.18 3127.33 2399.58 3125.2 C 2401.58 3124.54 2403.59 3123.88 2405.61 3123.25 C 2407.35 3122.7 2407.68 3122.87 2409.4 3122.67 C 2410.6 3122.53 2413.13 3121.87 2413.65 3120.61 C 2414.43 3118.7 2414.17 3117.72 2416.04 3116.79 C 2417.46 3116.08 2415.47 3115.97 2414.97 3116.01 C 2414.96 3116.01 2410.52 3116 2410.51 3116 C 2409.88 3115.99 2401.7 3115.54 2399.32 3116.33 C 2397.3 3117.01 2395.62 3117.73 2393.72 3118.69 C 2392.55 3119.29 2389.2 3118.56 2392.06 3117.85 C 2392.07 3117.84 2393.55 3117.18 2393.56 3117.18 C 2397.62 3115.43 2401.03 3114.01 2405.5 3114.16 C 2409.19 3114.28 2412.8 3114.58 2416.5 3114.6 C 2421.17 3114.63 2425.84 3114.61 2430.51 3114.78 C 2444.58 3115.28 2475.44 3131.81 2487.2 3141.76 C 2489.64 3143.83 2492.15 3145.76 2494.57 3147.85 C 2494.58 3147.86 2496.63 3149.59 2496.64 3149.6 C 2499.88 3152.31 2502.93 3155.46 2505.3 3158.98 C 2506.8 3161.21 2504.82 3160.41 2503.59 3159.32 C 2502.12 3158.02 2501.95 3156.66 2500.72 3155.28 C 2499.18 3153.54 2497.65 3151.99 2495.64 3150.85 C 2493.11 3149.41 2491.89 3146.68 2488.73 3145.02 C 2487.15 3144.19 2486.12 3142.45 2484.63 3141.4 C 2483.07 3140.31 2481.21 3139.47 2479.77 3138.22 C 2477.73 3136.45 2477.35 3136.32 2475.01 3134.98 C 2473.09 3133.87 2472.14 3133.09 2470.08 3132.13 C 2468.95 3131.6 2468.07 3130.64 2466.99 3130.01 C 2466.11 3129.49 2461.75 3126.96 2460.72 3127.25 C 2458.94 3127.74 2457.76 3129.96 2455.97 3130.44 C 2454.81 3130.76 2456.01 3130.55 2456.49 3130.7 C 2457.08 3130.89 2462.48 3134.01 2463.59 3134.69 C 2466.05 3136.22 2467.32 3136.75 2469.68 3138.49 C 2472.5 3140.56 2475.64 3142.12 2478.33 3144.41 C 2479.56 3145.46 2480.58 3146.24 2481.88 3147.15 C 2483.77 3148.46 2485.17 3150.35 2486.99 3151.76 C 2489.02 3153.33 2490.56 3154.52 2492.37 3156.37 C 2496.47 3160.58 2499.91 3163.86 2503.68 3167.95 C 2506.84 3171.39 2510.3 3173.91 2512.33 3178.31 C 2513.48 3180.78 2514.55 3180.27 2514.43 3183.04 C 2512.08 3181.42 2510.49 3178.55 2508.59 3176.4 C 2496.25 3162.49 2481.5 3147.78 2465.42 3138.15 C 2448.94 3128.26 2434.84 3123.14 2415.5 3123.92 C 2400.38 3124.54 2387.92 3131.81 2378.14 3143.07 C 2374.3 3147.49 2371.17 3152.45 2367.32 3156.83 z"/><path transform="translate(0,0)" fill="url(#Gradient24)" d="M 2458.72 3336.18 C 2458.56 3336.11 2457.56 3335.84 2457.6 3335.37 C 2457.65 3334.65 2458.14 3335.51 2457.92 3334.92 C 2457.28 3333.18 2458.05 3331.9 2459.11 3330.57 C 2465.82 3322.12 2472.08 3313.33 2478.82 3304.9 C 2498.98 3279.72 2510.57 3272.58 2534.92 3252.83 C 2538.24 3250.14 2539.3 3251.09 2543.03 3250.41 C 2544.72 3250.1 2544.72 3247.55 2547.31 3251.9 C 2549.89 3256.24 2549.74 3256.61 2553.47 3259.26 C 2564.21 3278.46 2573.18 3298.79 2581.81 3319.01 C 2589.42 3336.81 2594.91 3355.73 2600.56 3374.23 C 2606.54 3393.86 2611.19 3413.87 2615.15 3434 C 2624.32 3480.58 2628.68 3544.55 2618.88 3591.5 C 2611.15 3628.57 2593.77 3680.51 2550.25 3687.16 C 2547.7 3687.7 2545.09 3688.24 2542.5 3687.93 C 2528.81 3686.29 2517.57 3683.44 2505.12 3675.72 C 2464.29 3650.39 2430.81 3597.6 2409.09 3556 C 2404.78 3547.74 2400.41 3539.48 2397.06 3530.79 C 2413.89 3523.91 2430.14 3515.69 2446.91 3508.67 C 2446.92 3508.67 2451 3507 2451 3507 C 2457.8 3504.25 2478.77 3495.25 2487.3 3493.17 C 2490.08 3492.19 2492.86 3491.25 2495.68 3490.44 C 2495.69 3490.43 2497.73 3489.59 2497.73 3489.59 C 2519.65 3480.34 2523.9 3464.96 2525.53 3442.43 C 2527.7 3412.19 2514.03 3373.86 2493.22 3351.79 C 2483.1 3341.06 2473.47 3336.4 2458.72 3336.18 z"/><path transform="translate(0,0)" fill="rgb(162,118,70)" d="M 2487.3 3493.17 C 2490.08 3492.19 2492.86 3491.25 2495.68 3490.44 C 2495.48 3492.7 2494.9 3494.95 2493.63 3496.83 C 2489.26 3505.38 2484.07 3513.52 2480.42 3522.4 C 2478.78 3526.38 2477.3 3530.42 2475.6 3534.38 C 2474.4 3537.18 2473.67 3538.88 2471.64 3540.83 C 2471.03 3543.95 2471.56 3544.02 2471.66 3547.09 C 2471.74 3549.49 2455.33 3553.9 2462.57 3555.62 C 2462.57 3555.62 2464.01 3555.97 2464.02 3555.97 C 2465.09 3557.22 2465.65 3558.13 2466.16 3559.69 C 2468.19 3561.67 2469.79 3562.44 2472.6 3563.21 C 2472.93 3564.02 2473.24 3564.84 2473.55 3565.66 C 2473.96 3566.12 2474.38 3566.59 2474.79 3567.05 C 2475.57 3590.77 2481.33 3598.32 2494 3618.43 C 2497.9 3624.61 2501.96 3630.84 2506.39 3636.64 C 2516.73 3650.19 2534.69 3668.74 2540.31 3684.58 C 2541.31 3687.42 2542.76 3686.81 2545.56 3686.86 C 2547.12 3686.88 2548.69 3687.04 2550.25 3687.16 C 2547.7 3687.7 2545.09 3688.24 2542.5 3687.93 C 2528.81 3686.29 2517.57 3683.44 2505.12 3675.72 C 2464.29 3650.39 2430.81 3597.6 2409.09 3556 C 2404.78 3547.74 2400.41 3539.48 2397.06 3530.79 C 2413.89 3523.91 2430.14 3515.69 2446.91 3508.67 C 2446.92 3508.67 2451 3507 2451 3507 C 2457.8 3504.25 2478.77 3495.25 2487.3 3493.17 z"/><path transform="translate(0,0)" fill="rgb(195,154,81)" d="M 2466.16 3559.69 C 2468.19 3561.67 2469.79 3562.44 2472.6 3563.21 C 2472.93 3564.02 2473.24 3564.84 2473.55 3565.66 C 2469.48 3565.19 2461.18 3566.23 2456.61 3566.54 C 2459.68 3564.1 2462.86 3561.81 2466.16 3559.69 z"/><path transform="translate(0,0)" fill="rgb(179,145,91)" d="M 2487.3 3493.17 C 2490.08 3492.19 2492.86 3491.25 2495.68 3490.44 C 2495.48 3492.7 2494.9 3494.95 2493.63 3496.83 C 2491.35 3495.93 2489.31 3494.57 2487.3 3493.17 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 2471.64 3540.83 C 2473.38 3540.97 2475.12 3541.14 2476.81 3541.53 C 2490.17 3544.61 2503.88 3545.57 2517.5 3547.13 C 2517.5 3547.13 2518.99 3547.34 2518.99 3547.34 C 2536.71 3550.24 2544.72 3551.17 2565.49 3555.26 C 2578.13 3557.75 2590.43 3561.5 2603 3564.12 C 2605.82 3564.71 2608.59 3564.67 2611.37 3565.43 C 2610.42 3576.51 2608.67 3587.48 2607.14 3598.49 C 2605.47 3610.58 2600.48 3621.91 2596.58 3633.48 C 2585 3610.83 2579.77 3608.87 2555 3598.02 C 2533.97 3588.81 2512.04 3581.84 2490.62 3573.58 C 2485.3 3571.52 2480.21 3568.86 2474.79 3567.05 C 2474.38 3566.59 2473.96 3566.12 2473.55 3565.66 C 2473.24 3564.84 2472.93 3564.02 2472.6 3563.21 C 2469.79 3562.44 2468.19 3561.67 2466.16 3559.69 C 2465.65 3558.13 2465.09 3557.22 2464.02 3555.97 C 2464.01 3555.97 2462.57 3555.62 2462.57 3555.62 C 2455.33 3553.9 2471.74 3549.49 2471.66 3547.09 C 2471.56 3544.02 2471.03 3543.95 2471.64 3540.83 z"/><path transform="translate(0,0)" fill="rgb(193,151,92)" d="M 2464.02 3555.97 C 2466.08 3555.59 2472.04 3553.31 2473.63 3555.19 C 2474.88 3556.66 2473.57 3559.6 2473.14 3561.09 C 2473.14 3561.09 2472.6 3563.2 2472.6 3563.21 C 2469.79 3562.44 2468.19 3561.67 2466.16 3559.69 C 2465.65 3558.13 2465.09 3557.22 2464.02 3555.97 z"/><path transform="translate(0,0)" fill="url(#Gradient23)" d="M 2348.08 3356.29 C 2347.18 3341 2345.3 3325.79 2344.39 3310.5 C 2342.98 3286.82 2343.69 3263.02 2346.8 3239.49 C 2347.47 3234.49 2348.23 3229.49 2348.89 3224.49 C 2353.4 3190.18 2378.02 3126.22 2422 3131.38 C 2465.77 3136.51 2503.51 3178.01 2526.66 3212.63 C 2535.59 3225.97 2547.01 3244.63 2553.47 3259.26 C 2549.74 3256.61 2549.89 3256.24 2547.31 3251.9 C 2544.72 3247.55 2544.72 3250.1 2543.03 3250.41 C 2539.3 3251.09 2538.24 3250.14 2534.92 3252.83 C 2510.57 3272.58 2498.98 3279.72 2478.82 3304.9 C 2472.08 3313.33 2465.82 3322.12 2459.11 3330.57 C 2458.05 3331.9 2457.28 3333.18 2457.92 3334.92 C 2458.14 3335.51 2457.65 3334.65 2457.6 3335.37 C 2457.56 3335.84 2458.56 3336.11 2458.72 3336.18 C 2458.71 3336.18 2458.03 3336.54 2458.02 3336.54 C 2457 3336.97 2446.56 3337.97 2444.52 3338.33 C 2441.08 3338.95 2437.61 3339.69 2434.22 3340.46 C 2412.27 3345.41 2370.77 3354.98 2348.08 3356.29 z"/><path transform="translate(0,0)" fill="url(#Gradient22)" d="M 2452.86 3345.93 C 2458.45 3343.58 2462.53 3343.24 2468.5 3344.73 C 2499.68 3352.52 2516.7 3405.24 2517.16 3433 C 2517.44 3449.41 2514.88 3474.44 2495.01 3478.25 C 2495 3478.25 2490.43 3479.12 2490.42 3479.12 C 2488.46 3480.05 2486.76 3481.41 2484.86 3482.45 C 2471.64 3489.12 2454.38 3495.51 2440.44 3501.83 C 2425.16 3508.77 2409.65 3515.31 2395 3523.5 C 2392.87 3519.68 2391.1 3515.69 2389.3 3511.71 C 2382.33 3497.81 2376.46 3481.13 2372.28 3466.43 C 2360.9 3426.42 2358.76 3407.85 2350.59 3365.75 C 2382.06 3361.69 2410.38 3356.03 2441.15 3348.4 C 2444.52 3347.56 2447.88 3346.67 2451.2 3345.63 C 2451.75 3345.73 2452.3 3345.83 2452.86 3345.93 z"/><path transform="translate(0,0)" fill="rgb(208,168,109)" d="M 2452.86 3345.93 C 2458.45 3343.58 2462.53 3343.24 2468.5 3344.73 C 2499.68 3352.52 2516.7 3405.24 2517.16 3433 C 2517.44 3449.41 2514.88 3474.44 2495.01 3478.25 C 2495 3478.25 2490.43 3479.12 2490.42 3479.12 C 2488.46 3480.05 2486.76 3481.41 2484.86 3482.45 C 2481.36 3481.24 2477.75 3480.37 2474.32 3479 C 2471.26 3476.42 2468.35 3473.67 2465.47 3470.89 C 2466.99 3470.17 2468.5 3469.44 2470.01 3468.7 C 2469.03 3467.62 2468.03 3466.55 2467.04 3465.48 C 2462.59 3460.68 2459.4 3455.43 2455.78 3450.06 C 2453.8 3450.9 2453.3 3450.98 2451.2 3450.63 C 2449.8 3448.18 2448.66 3445.59 2447.26 3443.14 C 2445.35 3438.53 2443.83 3433.75 2441.74 3429.22 C 2440.53 3425.05 2439.4 3420.9 2438.45 3416.66 C 2436.3 3407.05 2436.15 3397.49 2435.2 3387.77 C 2435.54 3381.07 2436.18 3374.39 2437.65 3367.84 C 2437.65 3367.84 2437.93 3367.27 2437.93 3367.27 C 2439.17 3364.76 2440.18 3362.14 2441.39 3359.62 C 2445.12 3351.86 2446.19 3351.95 2451.2 3345.63 C 2451.75 3345.73 2452.3 3345.83 2452.86 3345.93 z"/><path transform="translate(0,0)" fill="rgb(99,54,17)" d="M 2451.2 3345.63 C 2451.75 3345.73 2452.3 3345.83 2452.86 3345.93 C 2439.74 3366.63 2439.3 3382.53 2441.99 3406.5 C 2443.73 3421.9 2449.25 3436.14 2455.78 3450.06 C 2453.8 3450.9 2453.3 3450.98 2451.2 3450.63 C 2449.8 3448.18 2448.66 3445.59 2447.26 3443.14 C 2445.35 3438.53 2443.83 3433.75 2441.74 3429.22 C 2440.53 3425.05 2439.4 3420.9 2438.45 3416.66 C 2436.3 3407.05 2436.15 3397.49 2435.2 3387.77 C 2435.54 3381.07 2436.18 3374.39 2437.65 3367.84 C 2437.65 3367.84 2437.93 3367.27 2437.93 3367.27 C 2439.17 3364.76 2440.18 3362.14 2441.39 3359.62 C 2445.12 3351.86 2446.19 3351.95 2451.2 3345.63 z"/><path transform="translate(0,0)" fill="rgb(99,54,17)" d="M 2470.01 3468.7 C 2475.16 3472.27 2479.65 3476.14 2486 3477.9 C 2487.47 3478.31 2488.95 3478.68 2490.42 3479.12 C 2488.46 3480.05 2486.76 3481.41 2484.86 3482.45 C 2481.36 3481.24 2477.75 3480.37 2474.32 3479 C 2471.26 3476.42 2468.35 3473.67 2465.47 3470.89 C 2466.99 3470.17 2468.5 3469.44 2470.01 3468.7 z"/><path transform="translate(0,0)" fill="rgb(195,154,81)" d="M 2502.93 3457.6 C 2499.3 3460.5 2494.56 3463.94 2489.64 3462.54 C 2474.43 3458.21 2464.15 3435.41 2459.46 3422.08 C 2454.62 3408.35 2450.77 3386.54 2455.98 3372.5 C 2459.79 3362.26 2465.57 3357.16 2476.5 3360.13 C 2491.98 3364.32 2501.86 3390.87 2505.74 3404.25 C 2510.45 3415.67 2513.53 3444.57 2505.14 3455.07 C 2504.45 3455.95 2503.68 3456.76 2502.93 3457.6 z"/><path transform="translate(0,0)" fill="rgb(99,54,17)" d="M 2502.93 3457.6 C 2499.3 3460.5 2494.56 3463.94 2489.64 3462.54 C 2474.43 3458.21 2464.15 3435.41 2459.46 3422.08 C 2454.62 3408.35 2450.77 3386.54 2455.98 3372.5 C 2459.79 3362.26 2465.57 3357.16 2476.5 3360.13 C 2491.98 3364.32 2501.86 3390.87 2505.74 3404.25 C 2504.71 3404.82 2503.69 3405.38 2502.66 3405.95 C 2499.22 3392.95 2489.19 3367.64 2473.5 3365.18 C 2460.72 3363.18 2459.55 3381.13 2459.86 3389.5 C 2460.73 3412.57 2468.86 3443.24 2489.07 3456.8 C 2493.69 3459.9 2496.84 3457.58 2501.3 3455.17 C 2501.84 3455.98 2502.39 3456.79 2502.93 3457.6 z"/><path transform="translate(0,0)" fill="rgb(99,54,17)" d="M 2505.74 3404.25 C 2510.45 3415.67 2513.53 3444.57 2505.14 3455.07 C 2504.45 3455.95 2503.68 3456.76 2502.93 3457.6 C 2502.39 3456.79 2501.84 3455.98 2501.3 3455.17 C 2501.3 3455.16 2502.79 3452.93 2502.79 3452.92 C 2509.83 3441.84 2505.97 3417.24 2502.66 3405.95 C 2503.69 3405.38 2504.71 3404.82 2505.74 3404.25 z"/><path transform="translate(0,0)" fill="rgb(195,154,81)" d="M 2435.2 3387.77 C 2436.15 3397.49 2436.3 3407.05 2438.45 3416.66 C 2439.4 3420.9 2440.53 3425.05 2441.74 3429.22 C 2440.67 3430.92 2440.07 3431.32 2438.04 3431.98 C 2431.48 3434.12 2425.27 3436.5 2418.55 3438.23 C 2412.88 3439.69 2407.42 3441.72 2401.84 3443.45 C 2398.99 3444.34 2395.91 3445.34 2393.15 3444.21 C 2389.85 3431.03 2382.33 3411.65 2382.17 3397.16 C 2389.69 3397.82 2397.09 3395.4 2404.49 3393.92 C 2414.63 3391.9 2424.97 3389.02 2435.2 3387.77 z"/><path transform="translate(0,0)" fill="url(#Gradient21)" d="M 2381.23 3379.25 C 2382.65 3378.89 2384.06 3378.5 2385.49 3378.22 C 2399.63 3375.42 2413.41 3371.23 2427.51 3368.26 C 2431.56 3367.41 2434.12 3366.5 2437.65 3367.84 C 2436.18 3374.39 2435.54 3381.07 2435.2 3387.77 C 2424.97 3389.02 2414.63 3391.9 2404.49 3393.92 C 2397.09 3395.4 2389.69 3397.82 2382.17 3397.16 C 2381.67 3391.2 2381.19 3385.24 2381.23 3379.25 z"/><path transform="translate(0,0)" fill="rgb(175,134,86)" d="M 2474.32 3479 C 2477.75 3480.37 2481.36 3481.24 2484.86 3482.45 C 2471.64 3489.12 2454.38 3495.51 2440.44 3501.83 C 2425.16 3508.77 2409.65 3515.31 2395 3523.5 C 2392.87 3519.68 2391.1 3515.69 2389.3 3511.71 C 2390.46 3510.04 2391.4 3509.32 2393.37 3508.46 C 2395.9 3507.35 2398.51 3506.43 2401.11 3505.52 C 2415.75 3500.41 2429.52 3493.48 2443.86 3487.65 C 2443.86 3487.65 2448.47 3485.83 2448.47 3485.82 C 2456.96 3482.59 2465.73 3481.83 2474.32 3479 z"/><path transform="translate(0,0)" fill="rgb(175,134,86)" d="M 2441.74 3429.22 C 2443.83 3433.75 2445.35 3438.53 2447.26 3443.14 C 2431.26 3448.41 2415.19 3453.47 2399 3458.12 C 2395.93 3459 2394.64 3458.95 2393.5 3455.74 C 2392.01 3451.57 2391.79 3448.32 2393.15 3444.21 C 2395.91 3445.34 2398.99 3444.34 2401.84 3443.45 C 2407.42 3441.72 2412.88 3439.69 2418.55 3438.23 C 2425.27 3436.5 2431.48 3434.12 2438.04 3431.98 C 2440.07 3431.32 2440.67 3430.92 2441.74 3429.22 z"/><path transform="translate(0,0)" fill="rgb(99,54,17)" d="M 2455.78 3450.06 C 2459.4 3455.43 2462.59 3460.68 2467.04 3465.48 C 2468.03 3466.55 2469.03 3467.62 2470.01 3468.7 C 2468.5 3469.44 2466.99 3470.17 2465.47 3470.89 C 2459 3463.32 2455.79 3458.59 2451.2 3450.63 C 2453.3 3450.98 2453.8 3450.9 2455.78 3450.06 z"/><path transform="translate(0,0)" fill="rgb(153,103,64)" d="M 2372.5 3530.66 C 2372.51 3530.67 2372.62 3531.07 2372.62 3531.08 C 2373.32 3533.24 2374.43 3535.23 2375.4 3537.28 C 2382.34 3551.96 2388.99 3566.81 2396.9 3581 C 2401.65 3589.52 2406.54 3597.95 2411.47 3606.35 C 2421.13 3622.78 2446.4 3653.5 2461.39 3665.37 C 2468.32 3670.85 2475.07 3676.52 2481.93 3682.08 C 2495.26 3692.89 2517.34 3704.03 2534.49 3706.08 C 2539.89 3706.73 2541.55 3706.7 2547.01 3706.17 C 2549.15 3705.96 2551.29 3705.99 2553.41 3705.58 C 2565.5 3703.24 2576.46 3700.17 2585.84 3691.78 C 2586.89 3690.85 2592.2 3685.19 2592.57 3685.13 C 2593.93 3684.93 2592.03 3687.54 2591.28 3688.27 C 2589.27 3690.24 2587.29 3692.32 2585.26 3694.27 C 2583.56 3695.89 2577.61 3699.92 2575.36 3700.72 C 2573.67 3701.32 2572.66 3701.74 2570.97 3702.44 C 2567.92 3703.71 2564.74 3704.31 2561.6 3705.32 C 2559.73 3705.93 2557.84 3705.91 2556 3706.5 C 2554 3707.14 2551.98 3706.9 2549.96 3707.53 C 2548.59 3707.97 2547.01 3707.71 2545.75 3708.32 C 2543.59 3709.38 2543.84 3712 2539.65 3713.55 C 2538.36 3714.02 2544.48 3714.75 2542.5 3716.49 C 2542.35 3716.62 2538.74 3716.56 2537.98 3716.47 C 2534.74 3716.07 2535.84 3715.28 2531.51 3715.46 C 2523.12 3715.83 2515.76 3714.35 2508.03 3710.43 C 2500.41 3706.56 2491.97 3704.62 2484.62 3700.17 C 2480.89 3697.92 2477.28 3695.48 2473.57 3693.2 C 2471.97 3692.21 2470.89 3690.63 2469.35 3689.62 C 2466.87 3688 2466.55 3686.57 2464.53 3684.85 C 2458.62 3679.81 2446.08 3668.5 2442.3 3663.72 C 2441.34 3662.5 2440.41 3661.27 2439.49 3660.03 C 2434.37 3653.2 2428.65 3647.55 2423.54 3640.94 C 2420.93 3637.57 2418.64 3633.97 2416.34 3630.39 C 2412.47 3624.35 2408.43 3618.47 2404.52 3612.47 C 2399.76 3605.17 2388.09 3584.16 2384.87 3576.97 C 2381.27 3568.96 2377.48 3562.88 2373.51 3554.76 C 2371.95 3551.57 2373.44 3551.32 2374.71 3554.28 C 2375.95 3557.2 2377.26 3558.6 2378.71 3561.27 C 2379.04 3561.87 2380.22 3564.69 2380.49 3564.95 C 2381.04 3565.51 2382.45 3567.54 2383.24 3566.25 C 2383.91 3565.17 2385.78 3563.73 2385.71 3562.52 C 2385.71 3562.47 2383.88 3558.83 2383.77 3558.64 C 2382.48 3556.31 2382.11 3554.26 2381 3552 C 2379.15 3548.24 2377.07 3544.58 2375.73 3540.6 C 2374.84 3537.96 2372.98 3535.62 2372.09 3532.94 C 2372 3532.67 2372.03 3530.52 2372.5 3530.66 z"/><path transform="translate(0,0)" fill="url(#Gradient20)" d="M 2075.15 3642.32 C 2063.3 3635.39 2044.4 3607.52 2039.26 3595.41 C 2029.43 3572.25 2017.32 3540.53 2014.8 3515.5 C 2012.67 3494.29 2012.17 3474.49 2016.24 3453.5 C 2018.73 3440.63 2025.59 3429.25 2036.45 3421.96 C 2046.13 3415.46 2057.29 3411.59 2067.76 3406.46 C 2090.77 3395.2 2112.63 3381.11 2134.38 3367.6 C 2157.34 3353.33 2178.71 3336.32 2199.77 3319.43 C 2199.77 3319.43 2200.91 3318.48 2200.92 3318.48 C 2215.88 3305.61 2231.07 3292.89 2244.16 3278.13 C 2251.91 3269.38 2259.7 3260.68 2267.5 3251.97 C 2267.5 3251.97 2268.64 3250.66 2268.64 3250.66 C 2279.67 3237.44 2290.21 3223.77 2301.31 3210.64 C 2302.63 3209.07 2304.11 3207.62 2305.5 3206.11 C 2304.3 3213.64 2302.75 3221.1 2301.38 3228.6 C 2298.96 3241.9 2299.15 3256.02 2298.15 3269.5 C 2295.96 3298.97 2298.35 3329.07 2300.16 3358.5 C 2301.02 3372.52 2304.82 3395.82 2307.5 3409.78 C 2311.9 3432.7 2318.54 3455.11 2325.17 3477.49 C 2328.39 3488.4 2337.6 3516.73 2342.55 3527.92 C 2347.8 3539.78 2353.13 3551.59 2358.59 3563.36 C 2365.15 3577.51 2372.85 3591.09 2380.33 3604.78 C 2387.38 3617.69 2396.05 3629.62 2403.86 3642.08 C 2404.7 3643.43 2405.5 3644.79 2406.25 3646.19 C 2406.61 3646.68 2406.96 3647.16 2407.34 3647.64 C 2407.34 3647.64 2408.72 3649.25 2408.73 3649.26 C 2416.51 3658.37 2423.79 3667.51 2430.76 3677.26 C 2426.9 3675.93 2422.99 3674.75 2419.01 3673.83 C 2402.9 3670.13 2387.52 3664.06 2371.67 3659.44 C 2371.66 3659.43 2367.89 3658.38 2367.88 3658.38 C 2348.25 3653.04 2322.05 3647.6 2302 3645.66 C 2277.7 3643.31 2252.91 3641.2 2228.5 3641.46 C 2207.59 3641.68 2184.15 3642.59 2163.5 3645.28 C 2149.32 3647.13 2135.2 3649.32 2121 3651.1 C 2118.13 3651.46 2115.34 3652.36 2112.49 3652.84 C 2096.35 3655.56 2087.72 3652.04 2075.15 3642.32 z"/><path transform="translate(0,0)" fill="rgb(148,49,47)" d="M 2075.15 3642.32 C 2078.69 3637.47 2084.36 3637.9 2090.64 3636.59 C 2098.41 3634.97 2106.23 3633.93 2113.97 3632.01 C 2140.73 3625.36 2192.78 3621.61 2218.5 3620.4 C 2255.89 3618.64 2294.78 3619.8 2331.51 3627.84 C 2347.38 3631.32 2363.26 3634.78 2379.04 3638.65 C 2386.14 3640.4 2393.02 3642.93 2399.99 3645.16 C 2402.01 3645.8 2404.14 3645.95 2406.25 3646.19 C 2406.61 3646.68 2406.96 3647.16 2407.34 3647.64 C 2407.34 3647.64 2408.72 3649.25 2408.73 3649.26 C 2416.51 3658.37 2423.79 3667.51 2430.76 3677.26 C 2426.9 3675.93 2422.99 3674.75 2419.01 3673.83 C 2402.9 3670.13 2387.52 3664.06 2371.67 3659.44 C 2371.66 3659.43 2367.89 3658.38 2367.88 3658.38 C 2348.25 3653.04 2322.05 3647.6 2302 3645.66 C 2277.7 3643.31 2252.91 3641.2 2228.5 3641.46 C 2207.59 3641.68 2184.15 3642.59 2163.5 3645.28 C 2149.32 3647.13 2135.2 3649.32 2121 3651.1 C 2118.13 3651.46 2115.34 3652.36 2112.49 3652.84 C 2096.35 3655.56 2087.72 3652.04 2075.15 3642.32 z"/><path transform="translate(0,0)" fill="rgb(216,117,111)" d="M 2266.68 3304.87 C 2267.3 3303.75 2273.07 3294.65 2274.83 3295.58 C 2276.11 3296.26 2275.92 3297.75 2275.91 3299 C 2275.74 3320.5 2275.66 3342.01 2275.12 3363.5 C 2275.03 3367.05 2274.63 3370.59 2273.96 3374.08 C 2271.77 3376.22 2271.06 3375.03 2268.41 3375.79 C 2267.07 3376.17 2262.47 3378.41 2261.25 3378.06 C 2261.24 3378.06 2259.59 3377.48 2259.58 3377.48 C 2259.22 3377.46 2258.85 3377.44 2258.49 3377.43 C 2250.62 3381.28 2242.29 3384.12 2234.6 3388.34 C 2207.67 3403.1 2181.65 3419.63 2153.83 3432.67 C 2135.24 3441.39 2107.97 3453.69 2089.91 3460.5 C 2071.66 3467.38 2053.49 3474.63 2035.2 3481.36 C 2030.66 3483.03 2026.03 3484.4 2021.33 3485.51 C 2020.68 3476 2020.48 3466.43 2021.24 3456.92 C 2039.84 3447.26 2059.6 3440.02 2078.47 3430.88 C 2094.13 3423.29 2109.93 3415.92 2124.99 3407.2 C 2148.83 3393.4 2188.06 3369.06 2211.37 3350.68 C 2211.37 3350.67 2212.66 3349.63 2212.67 3349.63 C 2227.53 3337.15 2242.37 3324.88 2257.6 3312.84 C 2257.6 3312.84 2259.55 3311.23 2259.55 3311.22 C 2261.68 3308.85 2264.19 3306.86 2266.68 3304.87 z"/><path transform="translate(0,0)" fill="rgb(202,81,66)" d="M 2266.68 3304.87 C 2267.3 3303.75 2273.07 3294.65 2274.83 3295.58 C 2276.11 3296.26 2275.92 3297.75 2275.91 3299 C 2275.74 3320.5 2275.66 3342.01 2275.12 3363.5 C 2275.03 3367.05 2274.63 3370.59 2273.96 3374.08 C 2271.77 3376.22 2271.06 3375.03 2268.41 3375.79 C 2267.07 3376.17 2262.47 3378.41 2261.25 3378.06 C 2261.24 3378.06 2259.59 3377.48 2259.58 3377.48 C 2259.22 3377.46 2258.85 3377.44 2258.49 3377.43 C 2257.98 3375.31 2257.39 3373.18 2257.16 3371 C 2255.9 3358.99 2256.88 3342.64 2257.08 3330.5 C 2257.19 3323.81 2258.46 3317.78 2259.55 3311.22 C 2261.68 3308.85 2264.19 3306.86 2266.68 3304.87 z"/><path transform="translate(0,0)" fill="rgb(216,117,111)" d="M 2266.68 3304.87 C 2267.3 3303.75 2273.07 3294.65 2274.83 3295.58 C 2276.11 3296.26 2275.92 3297.75 2275.91 3299 C 2275.74 3320.5 2275.66 3342.01 2275.12 3363.5 C 2275.03 3367.05 2274.63 3370.59 2273.96 3374.08 C 2273.96 3374.07 2272.88 3373.76 2272.87 3373.76 C 2269.58 3372.71 2269.03 3364.28 2268.64 3361.94 C 2268.64 3361.93 2268.53 3360.24 2268.53 3360.24 C 2267.91 3352.15 2266.91 3344.09 2266.24 3336 C 2265.07 3321.83 2266.26 3317.26 2266.68 3304.87 z"/><path transform="translate(0,0)" fill="rgb(179,90,87)" d="M 2259.58 3377.48 C 2260.04 3376.31 2260.47 3375.14 2261.06 3374.04 C 2261.06 3374.03 2261.72 3372.9 2261.72 3372.89 C 2263.38 3370.16 2264.71 3367.36 2266.28 3364.59 C 2266.87 3363.56 2267.76 3362.74 2268.64 3361.94 C 2269.03 3364.28 2269.58 3372.71 2272.87 3373.76 C 2272.88 3373.76 2273.96 3374.07 2273.96 3374.08 C 2271.77 3376.22 2271.06 3375.03 2268.41 3375.79 C 2267.07 3376.17 2262.47 3378.41 2261.25 3378.06 C 2261.24 3378.06 2259.59 3377.48 2259.58 3377.48 z"/><path transform="translate(0,0)" fill="rgb(202,81,66)" d="M 2273.5 3388.15 C 2275.12 3388.47 2275.03 3395.26 2275.04 3396 C 2275.16 3405.59 2275.49 3409.19 2274.43 3417.13 C 2273.84 3415.09 2273.24 3413.05 2272.68 3411.01 C 2271.45 3406.52 2270.35 3395.53 2271 3391.53 C 2271.14 3390.66 2272.11 3387.87 2273.5 3388.15 z"/><path transform="translate(0,0)" fill="url(#Gradient19)" d="M 2003.01 3415.35 C 2008.93 3410.81 2027.24 3407.59 2034.52 3408.36 C 2035.06 3408.41 2040.4 3408.69 2038.44 3410.4 C 2035.66 3412.82 2031.12 3414.6 2027.8 3416.7 C 2009.2 3428.44 2008.11 3450.13 2006.1 3470 C 2000.34 3526.8 2025.09 3607.55 2066.42 3646.58 C 2080.11 3659.5 2095.49 3666.08 2114.26 3661.39 C 2115.62 3661.05 2116.98 3660.67 2118.34 3660.33 C 2116.87 3661.71 2115.43 3663.11 2113.95 3664.49 C 2102.04 3675.6 2085.06 3680.63 2069.62 3674.44 C 2064.21 3672.27 2059.35 3668.96 2054.12 3666.4 L 1934.14 3702.3 C 1934.91 3698.1 1937.42 3682.76 1936.76 3677.56 C 1936.57 3676.6 1936.37 3675.63 1936.22 3674.66 C 1936.18 3674.4 1936.01 3668.84 1935.34 3669.9 C 1935.28 3670 1934.49 3674.13 1934.37 3674.68 C 1934.04 3676.15 1934.33 3677.68 1933.87 3679.12 C 1933.09 3681.54 1932.47 3677.44 1932.44 3677.25 C 1932.96 3673.6 1933.16 3668.35 1934.84 3665.05 C 1937.93 3666.29 1934.95 3660.94 1936.47 3661.52 C 1937.8 3662.04 1937.25 3665.46 1940.19 3663.89 C 1939.85 3663.15 1939.56 3662.59 1939.08 3661.93 C 1936.41 3658.15 1937.88 3654.31 1939.47 3650.37 C 1938.34 3648.53 1936.85 3647.74 1934.94 3646.51 C 1934.58 3645.42 1934.22 3644.32 1933.88 3643.22 C 1933.04 3642.15 1932.19 3641.08 1931.3 3640.05 C 1929.24 3642.44 1928.72 3643.48 1926.03 3645.23 C 1924.35 3646.31 1923.19 3647.88 1921.65 3649.11 C 1921.36 3645.75 1921.75 3647.29 1923.26 3644.94 C 1923.83 3644.05 1920.72 3641.27 1919.21 3644.16 C 1918.08 3646.34 1915.45 3647.11 1913.36 3647.94 C 1914.64 3646.32 1916.12 3644.75 1917.22 3642.99 C 1919.38 3639.54 1913.21 3641.26 1911.96 3641.61 C 1911.95 3641.61 1910.52 3642.04 1910.51 3642.04 C 1904.92 3643.82 1899.36 3645.62 1893.76 3647.39 C 1893.58 3647.5 1893.4 3647.61 1893.22 3647.72 C 1888.29 3649.06 1886.89 3649.91 1883.82 3653.96 C 1887.5 3664.19 1886.98 3666.16 1895.99 3673 C 1899.65 3675.77 1900.64 3679.57 1895.03 3680.15 C 1893.19 3680.34 1891.36 3680.57 1889.53 3680.83 C 1891.52 3681.08 1893.03 3681.11 1895 3681.11 C 1896.62 3681.1 1896.46 3681.86 1894.96 3681.98 C 1893.67 3682.08 1887.54 3682.43 1886.02 3681.67 C 1885.64 3681.48 1883.13 3680.14 1883.17 3681.51 C 1883.22 3683.05 1890.26 3684.95 1892 3685.03 C 1893.91 3685.11 1895.5 3685.45 1897.38 3685.88 C 1897.91 3687.17 1898.12 3688.58 1897.9 3689.97 C 1896.37 3699.48 1895.07 3709.03 1893.03 3718.45 C 1864.19 3698.77 1856.64 3691.11 1838.34 3659.31 C 1826.91 3639.4 1818.48 3613.66 1814.44 3591.78 C 1815.55 3593.02 1815.97 3593.35 1816.67 3594.67 C 1816.92 3595.14 1818.77 3597.73 1819.36 3597.5 C 1820.05 3597.23 1819.69 3586.97 1819.64 3586.51 C 1819.64 3586.5 1819.48 3585.26 1819.48 3585.25 C 1818.01 3575.76 1817.75 3566.06 1816.86 3556.49 C 1816.62 3553.92 1816.64 3552.37 1817.31 3550.03 C 1818.25 3544.83 1819.54 3540.83 1819.49 3535.5 C 1819.46 3531.57 1820.42 3529.89 1820.47 3527 C 1820.55 3522.93 1820.54 3518.85 1820.06 3514.81 C 1819.85 3505.09 1823.87 3495.92 1828.58 3487.61 C 1830.27 3484.63 1830.63 3484.13 1827.88 3482.3 C 1831.52 3476.93 1843.33 3472.55 1847.5 3471.01 C 1858.77 3466.85 1870.11 3462.66 1881.5 3458.86 C 1898.05 3453.32 1914.37 3447.25 1930.88 3441.62 C 1951.63 3434.55 1971.89 3426.03 1992.87 3419.69 C 1996.31 3418.38 1999.65 3416.83 2003.01 3415.35 z"/><path transform="translate(0,0)" fill="url(#Gradient18)" d="M 2003.01 3415.35 C 2008.93 3410.81 2027.24 3407.59 2034.52 3408.36 C 2035.06 3408.41 2040.4 3408.69 2038.44 3410.4 C 2035.66 3412.82 2031.12 3414.6 2027.8 3416.7 C 2009.2 3428.44 2008.11 3450.13 2006.1 3470 C 2000.34 3526.8 2025.09 3607.55 2066.42 3646.58 C 2080.11 3659.5 2095.49 3666.08 2114.26 3661.39 C 2115.62 3661.05 2116.98 3660.67 2118.34 3660.33 C 2116.87 3661.71 2115.43 3663.11 2113.95 3664.49 C 2102.04 3675.6 2085.06 3680.63 2069.62 3674.44 C 2064.21 3672.27 2059.35 3668.96 2054.12 3666.4 L 1934.14 3702.3 C 1934.91 3698.1 1937.42 3682.76 1936.76 3677.56 C 1936.57 3676.6 1936.37 3675.63 1936.22 3674.66 C 1936.18 3674.4 1936.01 3668.84 1935.34 3669.9 C 1935.28 3670 1934.49 3674.13 1934.37 3674.68 C 1934.04 3676.15 1934.33 3677.68 1933.87 3679.12 C 1933.09 3681.54 1932.47 3677.44 1932.44 3677.25 C 1932.96 3673.6 1933.16 3668.35 1934.84 3665.05 C 1937.93 3666.29 1934.95 3660.94 1936.47 3661.52 C 1937.8 3662.04 1937.25 3665.46 1940.19 3663.89 C 1939.85 3663.15 1939.56 3662.59 1939.08 3661.93 C 1936.41 3658.15 1937.88 3654.31 1939.47 3650.37 C 1938.34 3648.53 1936.85 3647.74 1934.94 3646.51 C 1934.58 3645.42 1934.22 3644.32 1933.88 3643.22 C 1935.18 3641.71 1936.44 3640.18 1937.71 3638.64 C 1937.04 3637.18 1936.44 3635.68 1935.75 3634.23 C 1933.9 3633.9 1932.06 3633.49 1930.28 3632.88 C 1930.77 3631.78 1931.26 3630.67 1931.74 3629.57 C 1933.32 3628.17 1935.26 3627.32 1937.14 3626.37 C 1936.17 3625.3 1935.2 3624.24 1934.12 3623.29 C 1935.91 3622.29 1937.51 3621.72 1939.5 3621.05 C 1950.43 3617.35 1953.41 3617.05 1963.61 3621.88 C 1971.94 3621.88 1980.23 3620.89 1988.5 3619.87 C 1997.71 3618.73 2005.39 3614.89 2013.95 3611.89 C 2014.41 3612.38 2014.86 3612.87 2015.32 3613.36 C 2018.05 3613.56 2017.52 3613.51 2018.75 3611 C 2016.74 3606.73 2014.46 3602.56 2012.66 3598.2 C 2010.19 3592.23 2007.75 3586.11 2005.65 3580 C 2005.35 3580 2005.05 3579.99 2004.75 3579.99 C 2003.43 3574.28 1999.84 3564.68 1998.17 3558.99 C 1990 3531.23 1986.66 3494.74 1989.24 3466.5 C 1989.57 3462.89 1990 3459.29 1990.42 3455.69 C 1990.41 3455.68 1989.9 3455 1989.89 3454.99 C 1988.86 3453.86 1983.72 3454.46 1982.16 3454.67 C 1985.35 3442.89 1990.63 3431.69 1992.87 3419.69 C 1996.31 3418.38 1999.65 3416.83 2003.01 3415.35 z"/><path transform="translate(0,0)" fill="rgb(72,34,17)" d="M 1934.12 3623.29 C 1935.91 3622.29 1937.51 3621.72 1939.5 3621.05 C 1950.43 3617.35 1953.41 3617.05 1963.61 3621.88 C 1971.32 3631.6 1978.85 3646.98 1970.75 3658.81 C 1964.63 3667.75 1950.64 3668.62 1940.95 3668.42 C 1937.15 3668.34 1937.64 3672.14 1937.17 3674.98 C 1937.17 3674.99 1936.76 3677.56 1936.76 3677.56 C 1936.57 3676.6 1936.37 3675.63 1936.22 3674.66 C 1936.18 3674.4 1936.01 3668.84 1935.34 3669.9 C 1935.28 3670 1934.49 3674.13 1934.37 3674.68 C 1934.04 3676.15 1934.33 3677.68 1933.87 3679.12 C 1933.09 3681.54 1932.47 3677.44 1932.44 3677.25 C 1932.96 3673.6 1933.16 3668.35 1934.84 3665.05 C 1937.93 3666.29 1934.95 3660.94 1936.47 3661.52 C 1937.8 3662.04 1937.25 3665.46 1940.19 3663.89 C 1939.85 3663.15 1939.56 3662.59 1939.08 3661.93 C 1936.41 3658.15 1937.88 3654.31 1939.47 3650.37 C 1938.34 3648.53 1936.85 3647.74 1934.94 3646.51 C 1934.58 3645.42 1934.22 3644.32 1933.88 3643.22 C 1935.18 3641.71 1936.44 3640.18 1937.71 3638.64 C 1937.04 3637.18 1936.44 3635.68 1935.75 3634.23 C 1933.9 3633.9 1932.06 3633.49 1930.28 3632.88 C 1930.77 3631.78 1931.26 3630.67 1931.74 3629.57 C 1933.32 3628.17 1935.26 3627.32 1937.14 3626.37 C 1936.17 3625.3 1935.2 3624.24 1934.12 3623.29 z"/><path transform="translate(0,0)" fill="rgb(162,118,70)" d="M 1960.95 3631.71 C 1966.48 3637.13 1969.54 3649.67 1964.15 3656.07 C 1957.47 3663.99 1949.46 3663.91 1940.19 3663.89 C 1939.85 3663.15 1939.56 3662.59 1939.08 3661.93 C 1936.41 3658.15 1937.88 3654.31 1939.47 3650.37 C 1938.34 3648.53 1936.85 3647.74 1934.94 3646.51 C 1934.58 3645.42 1934.22 3644.32 1933.88 3643.22 C 1935.18 3641.71 1936.44 3640.18 1937.71 3638.64 C 1937.04 3637.18 1936.44 3635.68 1935.75 3634.23 C 1937.12 3633.87 1938.5 3633.6 1939.9 3633.41 C 1942.24 3633.21 1944.57 3633.02 1946.9 3632.79 C 1949.02 3632.93 1950.91 3633.39 1953 3633.64 C 1956.8 3634.08 1957.86 3633.85 1960.95 3631.71 z"/><path transform="translate(0,0)" fill="url(#Gradient17)" d="M 1935.75 3634.23 C 1937.12 3633.87 1938.5 3633.6 1939.9 3633.41 C 1942.24 3633.21 1944.57 3633.02 1946.9 3632.79 C 1951.89 3635.45 1950.5 3634.23 1953.34 3640.39 C 1955.7 3645.51 1954.83 3654.19 1948 3654.49 C 1945.02 3654.63 1941.8 3651.94 1939.47 3650.37 C 1938.34 3648.53 1936.85 3647.74 1934.94 3646.51 C 1934.58 3645.42 1934.22 3644.32 1933.88 3643.22 C 1935.18 3641.71 1936.44 3640.18 1937.71 3638.64 C 1937.04 3637.18 1936.44 3635.68 1935.75 3634.23 z"/><path transform="translate(0,0)" fill="rgb(179,145,91)" d="M 1935.75 3634.23 C 1937.12 3633.87 1938.5 3633.6 1939.9 3633.41 C 1941.74 3636.06 1942.14 3635.49 1944.67 3637.34 C 1950.35 3641.49 1951.06 3650.53 1944.43 3647.5 C 1941 3645.94 1939.54 3641.94 1937.71 3638.64 C 1937.04 3637.18 1936.44 3635.68 1935.75 3634.23 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 1937.14 3626.37 C 1947.39 3622.74 1953.24 3621.24 1960.25 3630.79 C 1960.26 3630.8 1960.95 3631.7 1960.95 3631.71 C 1957.86 3633.85 1956.8 3634.08 1953 3633.64 C 1950.91 3633.39 1949.02 3632.93 1946.9 3632.79 C 1944.57 3633.02 1942.24 3633.21 1939.9 3633.41 C 1938.5 3633.6 1937.12 3633.87 1935.75 3634.23 C 1933.9 3633.9 1932.06 3633.49 1930.28 3632.88 C 1930.77 3631.78 1931.26 3630.67 1931.74 3629.57 C 1933.32 3628.17 1935.26 3627.32 1937.14 3626.37 z"/><path transform="translate(0,0)" fill="rgb(140,102,57)" d="M 2003.99 3418.13 C 2005.47 3416.93 2009.12 3413.49 2011.47 3414.64 C 2013.62 3415.71 2009.12 3420.59 2008.63 3421.36 C 2000.34 3434.32 1997.68 3444.5 1995.39 3459.53 C 1993.28 3473.34 1994.62 3492.19 1994.85 3504 C 1994.97 3510.01 1995.57 3515.98 1995.76 3522 C 1995.88 3525.92 1997.23 3533.59 1998.17 3537.47 C 2000.47 3546.98 2002.85 3556.49 2005.23 3565.98 C 2006 3569.07 2007.12 3572.04 2007.67 3575.19 C 2006.89 3576.75 2006.26 3578.37 2005.65 3580 C 2005.35 3580 2005.05 3579.99 2004.75 3579.99 C 2003.43 3574.28 1999.84 3564.68 1998.17 3558.99 C 1990 3531.23 1986.66 3494.74 1989.24 3466.5 C 1989.57 3462.89 1990 3459.29 1990.42 3455.69 C 1990.41 3455.68 1989.9 3455 1989.89 3454.99 C 1988.86 3453.86 1983.72 3454.46 1982.16 3454.67 C 1985.35 3442.89 1990.63 3431.69 1992.87 3419.69 C 1996.31 3418.38 1999.65 3416.83 2003.01 3415.35 C 2003.34 3416.28 2003.67 3417.2 2003.99 3418.13 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 2003.01 3415.35 C 2003.34 3416.28 2003.67 3417.2 2003.99 3418.13 C 1996.32 3428.44 1993.33 3441.37 1990.93 3454 C 1990.82 3454.58 1990.61 3455.13 1990.42 3455.69 C 1990.41 3455.68 1989.9 3455 1989.89 3454.99 C 1988.86 3453.86 1983.72 3454.46 1982.16 3454.67 C 1985.35 3442.89 1990.63 3431.69 1992.87 3419.69 C 1996.31 3418.38 1999.65 3416.83 2003.01 3415.35 z"/><path transform="translate(0,0)" fill="rgb(118,70,27)" d="M 2007.67 3575.19 C 2007.67 3575.19 2008.42 3577.08 2008.42 3577.08 C 2014.17 3589.78 2019.44 3602.47 2026.46 3614.56 C 2027.25 3615.91 2027.86 3617.17 2028.5 3618.58 C 2026.15 3620.72 2029.86 3621.91 2028.69 3623.63 C 2028.25 3624.27 2027.21 3624.45 2026.54 3624.66 C 2025.31 3622.62 2020.57 3613.33 2018.75 3611 C 2016.74 3606.73 2014.46 3602.56 2012.66 3598.2 C 2010.19 3592.23 2007.75 3586.11 2005.65 3580 C 2006.26 3578.37 2006.89 3576.75 2007.67 3575.19 z"/><path transform="translate(0,0)" fill="rgb(129,79,45)" d="M 2028.5 3618.58 C 2029.02 3619.23 2029.56 3619.87 2029.98 3620.59 C 2032.35 3624.68 2034.5 3628.91 2037.35 3632.67 C 2039.41 3635.38 2041.27 3638.24 2043.58 3640.74 C 2045.78 3643.12 2047.67 3645.81 2049.61 3648.4 C 2052.27 3651.95 2061.12 3658.27 2061.62 3662.92 C 2061.72 3663.84 2060.32 3663.22 2061.48 3663.52 C 2062.32 3663.74 2059.87 3662.68 2058.96 3662.43 C 2055.54 3661.48 2035.89 3638.68 2033.27 3634.05 C 2032.84 3633.31 2032.34 3633.14 2031.58 3632.74 C 2029.97 3630.01 2028.27 3627.32 2026.54 3624.66 C 2027.21 3624.45 2028.25 3624.27 2028.69 3623.63 C 2029.86 3621.91 2026.15 3620.72 2028.5 3618.58 z"/><path transform="translate(0,0)" fill="rgb(193,151,92)" d="M 2018.75 3611 C 2020.57 3613.33 2025.31 3622.62 2026.54 3624.66 C 2028.27 3627.32 2029.97 3630.01 2031.58 3632.74 C 2031.08 3632.96 2030.61 3633.23 2030.1 3633.42 C 2028.33 3634.04 2026.1 3630.21 2025.3 3629.05 C 2023.4 3626.29 2016.66 3616.81 2015.32 3613.36 C 2018.05 3613.56 2017.52 3613.51 2018.75 3611 z"/><path transform="translate(0,0)" fill="rgb(230,208,172)" d="M 1827.88 3482.3 C 1831.52 3476.93 1843.33 3472.55 1847.5 3471.01 C 1858.77 3466.85 1870.11 3462.66 1881.5 3458.86 C 1898.05 3453.32 1914.37 3447.25 1930.88 3441.62 C 1951.63 3434.55 1971.89 3426.03 1992.87 3419.69 C 1990.63 3431.69 1985.35 3442.89 1982.16 3454.67 C 1983.72 3454.46 1988.86 3453.86 1989.89 3454.99 C 1989.9 3455 1990.41 3455.68 1990.42 3455.69 C 1990 3459.29 1989.57 3462.89 1989.24 3466.5 C 1986.66 3494.74 1990 3531.23 1998.17 3558.99 C 1999.84 3564.68 2003.43 3574.28 2004.75 3579.99 C 2005.05 3579.99 2005.35 3580 2005.65 3580 C 2007.75 3586.11 2010.19 3592.23 2012.66 3598.2 C 2014.46 3602.56 2016.74 3606.73 2018.75 3611 C 2017.52 3613.51 2018.05 3613.56 2015.32 3613.36 C 2014.86 3612.87 2014.41 3612.38 2013.95 3611.89 C 2012.16 3606.6 2009.47 3601.5 2006.11 3597.02 C 2001.48 3590.85 2000.35 3586.11 1998.61 3578.79 C 1998.61 3578.78 1998.46 3578.24 1998.46 3578.23 C 1998.22 3577.35 1997.98 3576.47 1997.69 3575.6 C 1992.68 3560.33 1989.04 3544.65 1984.62 3529.2 C 1984.07 3527.3 1983.46 3525.41 1982.82 3523.54 C 1981.25 3518.99 1977.51 3516.26 1976.82 3511.52 C 1976.07 3506.35 1975.67 3501.15 1975.02 3495.97 C 1965.36 3500.86 1950.31 3505.8 1939.58 3509.33 C 1917.25 3516.68 1894.99 3524.51 1872.55 3531.5 C 1854.01 3537.28 1836.1 3545.09 1817.31 3550.03 C 1818.25 3544.83 1819.54 3540.83 1819.49 3535.5 C 1819.46 3531.57 1820.42 3529.89 1820.47 3527 C 1820.55 3522.93 1820.54 3518.85 1820.06 3514.81 C 1819.85 3505.09 1823.87 3495.92 1828.58 3487.61 C 1830.27 3484.63 1830.63 3484.13 1827.88 3482.3 z"/><path transform="translate(0,0)" fill="rgb(195,154,81)" d="M 1827.88 3482.3 C 1831.52 3476.93 1843.33 3472.55 1847.5 3471.01 C 1858.77 3466.85 1870.11 3462.66 1881.5 3458.86 C 1898.05 3453.32 1914.37 3447.25 1930.88 3441.62 C 1951.63 3434.55 1971.89 3426.03 1992.87 3419.69 C 1990.63 3431.69 1985.35 3442.89 1982.16 3454.67 C 1977.93 3459.9 1973.55 3461.99 1966.21 3464.54 C 1947.2 3471.16 1928.16 3477.62 1909.18 3484.33 C 1888.23 3491.73 1867.02 3498.97 1845.84 3505.64 C 1840.38 3507.36 1834.8 3508.69 1829.37 3510.48 C 1826.12 3511.56 1823.17 3513.37 1820.06 3514.81 C 1819.85 3505.09 1823.87 3495.92 1828.58 3487.61 C 1830.27 3484.63 1830.63 3484.13 1827.88 3482.3 z"/><path transform="translate(0,0)" fill="rgb(208,168,109)" d="M 1998.61 3578.79 C 2001.74 3582.1 2001.94 3583.1 2003.26 3587.44 C 2003.97 3589.8 2006.3 3594.02 2007.93 3596.04 C 2009.11 3597.51 2010.11 3600.16 2011.09 3601.12 C 2011.93 3601.93 2011.41 3600.07 2011.06 3599.7 C 2009.7 3598.26 2009.94 3595.92 2008.81 3594.35 C 2007.91 3593.1 2006.94 3589.69 2006.19 3588.04 C 2004.76 3584.91 2004.4 3583.29 2004.75 3579.99 C 2005.05 3579.99 2005.35 3580 2005.65 3580 C 2007.75 3586.11 2010.19 3592.23 2012.66 3598.2 C 2014.46 3602.56 2016.74 3606.73 2018.75 3611 C 2017.52 3613.51 2018.05 3613.56 2015.32 3613.36 C 2014.86 3612.87 2014.41 3612.38 2013.95 3611.89 C 2012.16 3606.6 2009.47 3601.5 2006.11 3597.02 C 2001.48 3590.85 2000.35 3586.11 1998.61 3578.79 z"/><path transform="translate(0,0)" fill="rgb(175,134,86)" d="M 1905.68 3636.66 C 1914.96 3633.62 1921.92 3631.83 1931.74 3629.57 C 1931.26 3630.67 1930.77 3631.78 1930.28 3632.88 C 1932.06 3633.49 1933.9 3633.9 1935.75 3634.23 C 1936.44 3635.68 1937.04 3637.18 1937.71 3638.64 C 1936.44 3640.18 1935.18 3641.71 1933.88 3643.22 C 1933.04 3642.15 1932.19 3641.08 1931.3 3640.05 C 1929.24 3642.44 1928.72 3643.48 1926.03 3645.23 C 1924.35 3646.31 1923.19 3647.88 1921.65 3649.11 C 1921.36 3645.75 1921.75 3647.29 1923.26 3644.94 C 1923.83 3644.05 1920.72 3641.27 1919.21 3644.16 C 1918.08 3646.34 1915.45 3647.11 1913.36 3647.94 C 1914.64 3646.32 1916.12 3644.75 1917.22 3642.99 C 1919.38 3639.54 1913.21 3641.26 1911.96 3641.61 C 1911.95 3641.61 1910.52 3642.04 1910.51 3642.04 C 1904.92 3643.82 1899.36 3645.62 1893.76 3647.39 C 1893.58 3647.5 1893.4 3647.61 1893.22 3647.72 C 1888.29 3649.06 1886.89 3649.91 1883.82 3653.96 C 1887.5 3664.19 1886.98 3666.16 1895.99 3673 C 1899.65 3675.77 1900.64 3679.57 1895.03 3680.15 C 1893.19 3680.34 1891.36 3680.57 1889.53 3680.83 C 1891.52 3681.08 1893.03 3681.11 1895 3681.11 C 1896.62 3681.1 1896.46 3681.86 1894.96 3681.98 C 1893.67 3682.08 1887.54 3682.43 1886.02 3681.67 C 1885.64 3681.48 1883.13 3680.14 1883.17 3681.51 C 1883.22 3683.05 1890.26 3684.95 1892 3685.03 C 1893.91 3685.11 1895.5 3685.45 1897.38 3685.88 C 1897.91 3687.17 1898.12 3688.58 1897.9 3689.97 C 1896.37 3699.48 1895.07 3709.03 1893.03 3718.45 C 1864.19 3698.77 1856.64 3691.11 1838.34 3659.31 C 1841.29 3658.07 1844.09 3656.47 1847.1 3655.39 C 1854.36 3652.82 1861.75 3650.69 1869.32 3649.26 C 1870.3 3648.42 1870.85 3647.76 1871.73 3646.74 C 1875.2 3642.7 1880.57 3640.2 1885.52 3638.52 C 1890.12 3636.96 1896.03 3634.87 1900.84 3634.11 C 1902.46 3634.96 1904.07 3635.81 1905.68 3636.66 z"/><path transform="translate(0,0)" fill="rgb(67,34,12)" d="M 1905.68 3636.66 C 1914.96 3633.62 1921.92 3631.83 1931.74 3629.57 C 1931.26 3630.67 1930.77 3631.78 1930.28 3632.88 C 1932.06 3633.49 1933.9 3633.9 1935.75 3634.23 C 1936.44 3635.68 1937.04 3637.18 1937.71 3638.64 C 1936.44 3640.18 1935.18 3641.71 1933.88 3643.22 C 1933.04 3642.15 1932.19 3641.08 1931.3 3640.05 C 1929.24 3642.44 1928.72 3643.48 1926.03 3645.23 C 1924.35 3646.31 1923.19 3647.88 1921.65 3649.11 C 1921.36 3645.75 1921.75 3647.29 1923.26 3644.94 C 1923.83 3644.05 1920.72 3641.27 1919.21 3644.16 C 1918.08 3646.34 1915.45 3647.11 1913.36 3647.94 C 1914.64 3646.32 1916.12 3644.75 1917.22 3642.99 C 1919.38 3639.54 1913.21 3641.26 1911.96 3641.61 C 1911.95 3641.61 1910.52 3642.04 1910.51 3642.04 C 1904.92 3643.82 1899.36 3645.62 1893.76 3647.39 C 1893.58 3647.5 1893.4 3647.61 1893.22 3647.72 C 1888.29 3649.06 1886.89 3649.91 1883.82 3653.96 C 1887.5 3664.19 1886.98 3666.16 1895.99 3673 C 1899.65 3675.77 1900.64 3679.57 1895.03 3680.15 C 1893.19 3680.34 1891.36 3680.57 1889.53 3680.83 C 1891.52 3681.08 1893.03 3681.11 1895 3681.11 C 1896.62 3681.1 1896.46 3681.86 1894.96 3681.98 C 1893.67 3682.08 1887.54 3682.43 1886.02 3681.67 C 1885.64 3681.48 1883.13 3680.14 1883.17 3681.51 C 1883.22 3683.05 1890.26 3684.95 1892 3685.03 C 1893.91 3685.11 1895.5 3685.45 1897.38 3685.88 C 1897.37 3685.88 1895.73 3686.27 1895.72 3686.27 C 1887.86 3688.27 1879.09 3682.97 1874.89 3676.52 C 1869.21 3667.8 1868.06 3659.32 1869.32 3649.26 C 1870.3 3648.42 1870.85 3647.76 1871.73 3646.74 C 1875.2 3642.7 1880.57 3640.2 1885.52 3638.52 C 1890.12 3636.96 1896.03 3634.87 1900.84 3634.11 C 1902.46 3634.96 1904.07 3635.81 1905.68 3636.66 z"/><path transform="translate(0,0)" fill="rgb(208,168,109)" d="M 1905.68 3636.66 C 1914.96 3633.62 1921.92 3631.83 1931.74 3629.57 C 1931.26 3630.67 1930.77 3631.78 1930.28 3632.88 C 1932.06 3633.49 1933.9 3633.9 1935.75 3634.23 C 1936.44 3635.68 1937.04 3637.18 1937.71 3638.64 C 1936.44 3640.18 1935.18 3641.71 1933.88 3643.22 C 1933.04 3642.15 1932.19 3641.08 1931.3 3640.05 C 1929.24 3642.44 1928.72 3643.48 1926.03 3645.23 C 1924.35 3646.31 1923.19 3647.88 1921.65 3649.11 C 1921.36 3645.75 1921.75 3647.29 1923.26 3644.94 C 1923.83 3644.05 1920.72 3641.27 1919.21 3644.16 C 1918.08 3646.34 1915.45 3647.11 1913.36 3647.94 C 1914.64 3646.32 1916.12 3644.75 1917.22 3642.99 C 1919.38 3639.54 1913.21 3641.26 1911.96 3641.61 C 1911.95 3641.61 1910.52 3642.04 1910.51 3642.04 C 1904.92 3643.82 1899.36 3645.62 1893.76 3647.39 C 1893.58 3647.5 1893.4 3647.61 1893.22 3647.72 C 1888.29 3649.06 1886.89 3649.91 1883.82 3653.96 C 1879.32 3657.11 1879.41 3657.58 1874.31 3657.15 C 1874.32 3657.14 1874.77 3655.16 1874.77 3655.15 C 1876.08 3647.19 1881.97 3644.42 1889 3641.95 C 1894.5 3640.02 1900.14 3638.49 1905.68 3636.66 z"/><path transform="translate(0,0)" fill="rgb(67,34,12)" d="M 1930.28 3632.88 C 1932.06 3633.49 1933.9 3633.9 1935.75 3634.23 C 1936.44 3635.68 1937.04 3637.18 1937.71 3638.64 C 1936.44 3640.18 1935.18 3641.71 1933.88 3643.22 C 1933.04 3642.15 1932.19 3641.08 1931.3 3640.05 C 1930.79 3639.04 1930.27 3638.05 1929.81 3637.02 C 1929.05 3635.32 1928.4 3633.89 1930.28 3632.88 z"/><path transform="translate(0,0)" fill="rgb(178,122,80)" d="M 1874.31 3657.15 C 1879.41 3657.58 1879.32 3657.11 1883.82 3653.96 C 1887.5 3664.19 1886.98 3666.16 1895.99 3673 C 1899.65 3675.77 1900.64 3679.57 1895.03 3680.15 C 1893.19 3680.34 1891.36 3680.57 1889.53 3680.83 C 1888.95 3680.59 1888.37 3680.37 1887.79 3680.13 C 1879.21 3676.66 1874.1 3666.05 1874.31 3657.15 z"/><path transform="translate(0,0)" fill="rgb(53,13,4)" d="M 1900.84 3634.11 C 1910.63 3630.23 1923.76 3626.52 1934.12 3623.29 C 1935.2 3624.24 1936.17 3625.3 1937.14 3626.37 C 1935.26 3627.32 1933.32 3628.17 1931.74 3629.57 C 1921.92 3631.83 1914.96 3633.62 1905.68 3636.66 C 1904.07 3635.81 1902.46 3634.96 1900.84 3634.11 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 1969.5 3503.51 C 1969.96 3503.36 1970.59 3503.63 1970.84 3504.03 C 1971.33 3504.8 1970.97 3511.31 1971.01 3513 C 1971.13 3517.39 1973.57 3522.35 1967.5 3522.44 C 1963.32 3522.5 1958.14 3522.29 1956.2 3517.89 C 1952.69 3509.92 1961.9 3511.8 1962.64 3511.27 C 1964.82 3509.74 1961.7 3509.81 1966.42 3508.28 C 1969.75 3507.2 1967.74 3504.08 1969.5 3503.51 z"/><path transform="translate(0,0)" fill="rgb(195,154,81)" d="M 1977.39 3598.78 C 1979.71 3596.79 1981.98 3594.76 1984.46 3592.95 C 1987.85 3590.48 1992.05 3585.96 1996.43 3589.02 C 1997.42 3589.71 2000.11 3593.45 1999.86 3594.5 C 1999.43 3596.25 1995.85 3596.84 1994.51 3596.95 C 1988.79 3597.44 1983.1 3598.43 1977.39 3598.78 z"/><path transform="translate(0,0)" fill="url(#Gradient16)" d="M 1747.3 3539.15 C 1747.3 3539.14 1747.39 3537.26 1747.39 3537.25 C 1748.35 3527.49 1757.06 3514.54 1763.68 3507.68 C 1772.9 3498.13 1791.05 3489.97 1804 3488.15 C 1807.19 3487.7 1810.36 3487.19 1813.54 3486.71 C 1811.79 3490.73 1810.14 3494.81 1808.8 3498.98 C 1807.27 3503.7 1805.58 3512.91 1803.47 3516.74 C 1802.02 3523.62 1801.59 3530.66 1800.97 3537.67 C 1801.09 3544.43 1800.94 3551.2 1801.36 3557.95 C 1801.79 3561.82 1801.98 3565.73 1802.6 3569.57 C 1806.39 3593.1 1808.42 3609.99 1818.01 3632.99 C 1831.61 3665.63 1840.96 3679.34 1863.96 3705.98 C 1870.05 3713.03 1878.32 3717.72 1886.12 3722.81 C 1879.76 3726.05 1872.97 3728.42 1865.99 3729.87 C 1852.82 3732.59 1842.58 3735.14 1830 3733.98 C 1802.53 3731.45 1778.98 3701.71 1767.15 3679.01 C 1754.94 3655.58 1745.35 3630.66 1741.18 3604.49 C 1741 3603.33 1741.06 3602.48 1741.12 3601.28 C 1738.56 3589.39 1738.83 3574.9 1741.43 3563.66 C 1743.22 3555.45 1745.37 3547.33 1747.3 3539.15 z"/><path transform="translate(0,0)" fill="rgb(216,117,111)" d="M 1747.3 3539.15 C 1747.3 3539.14 1747.39 3537.26 1747.39 3537.25 C 1748.35 3527.49 1757.06 3514.54 1763.68 3507.68 C 1772.9 3498.13 1791.05 3489.97 1804 3488.15 C 1807.19 3487.7 1810.36 3487.19 1813.54 3486.71 C 1811.79 3490.73 1810.14 3494.81 1808.8 3498.98 C 1807.27 3503.7 1805.58 3512.91 1803.47 3516.74 C 1802.02 3523.62 1801.59 3530.66 1800.97 3537.67 C 1799.72 3543.15 1800.12 3544.69 1799.72 3550.61 C 1799.57 3552.78 1798.65 3553.6 1796.48 3553.92 C 1792.53 3554.51 1793.18 3554.16 1788.86 3555.61 C 1776.03 3559.92 1763.17 3563.35 1750.55 3568.24 C 1749.12 3568.79 1745.97 3570.38 1744.64 3569.07 C 1743.49 3567.94 1742.16 3565.18 1741.43 3563.66 C 1743.22 3555.45 1745.37 3547.33 1747.3 3539.15 z"/><path transform="translate(0,0)" fill="rgb(148,49,47)" d="M 1747.3 3539.15 C 1747.3 3539.14 1747.39 3537.26 1747.39 3537.25 C 1748.35 3527.49 1757.06 3514.54 1763.68 3507.68 C 1772.9 3498.13 1791.05 3489.97 1804 3488.15 C 1807.19 3487.7 1810.36 3487.19 1813.54 3486.71 C 1811.79 3490.73 1810.14 3494.81 1808.8 3498.98 C 1807.27 3503.7 1805.58 3512.91 1803.47 3516.74 C 1802.04 3516.24 1801.51 3516.26 1800.02 3516.87 C 1785.73 3522.74 1771.36 3528.05 1757.23 3534.37 C 1757.22 3534.37 1754.38 3535.63 1754.37 3535.64 C 1751.95 3536.68 1749.61 3537.89 1747.3 3539.15 z"/><path transform="translate(0,0)" fill="rgb(179,90,87)" d="M 1741.43 3563.66 C 1742.16 3565.18 1743.49 3567.94 1744.64 3569.07 C 1745.97 3570.38 1749.12 3568.79 1750.55 3568.24 C 1763.17 3563.35 1776.03 3559.92 1788.86 3555.61 C 1793.18 3554.16 1792.53 3554.51 1796.48 3553.92 C 1798.65 3553.6 1799.57 3552.78 1799.72 3550.61 C 1800.12 3544.69 1799.72 3543.15 1800.97 3537.67 C 1801.09 3544.43 1800.94 3551.2 1801.36 3557.95 C 1800.12 3566.82 1801.58 3565.89 1791.3 3564.56 C 1788.79 3567.97 1787.32 3569.66 1783.01 3571.2 C 1775.8 3573.78 1768.69 3576.01 1761.44 3578.74 C 1759.33 3579.53 1757.21 3580.33 1755.09 3581.1 C 1755.61 3582.86 1754.83 3583.61 1753.33 3584.55 C 1748.32 3587.66 1746.09 3586.27 1743.95 3592.45 C 1743.23 3594.52 1742.57 3594.52 1742.36 3596.97 C 1742.23 3598.5 1741.65 3599.83 1741.12 3601.28 C 1738.56 3589.39 1738.83 3574.9 1741.43 3563.66 z"/><path transform="translate(0,0)" fill="rgb(53,13,4)" d="M 1755.09 3581.1 C 1755.12 3580.24 1755.09 3579.38 1755.15 3578.52 C 1755.43 3573.93 1763.63 3571.88 1766.99 3570.82 C 1772.15 3569.2 1777.32 3567.65 1782.51 3566.13 C 1785.37 3565.3 1788.33 3564.85 1791.3 3564.56 C 1788.79 3567.97 1787.32 3569.66 1783.01 3571.2 C 1775.8 3573.78 1768.69 3576.01 1761.44 3578.74 C 1759.33 3579.53 1757.21 3580.33 1755.09 3581.1 z"/><path transform="translate(0,0)" fill="rgb(87,16,13)" d="M 1800.5 3619.05 C 1801.8 3619.05 1802.94 3619.04 1803.87 3620.07 C 1811.92 3628.97 1769.3 3638.4 1766.5 3638.59 C 1764.37 3638.73 1763.59 3637.93 1762.88 3636 C 1761.12 3631.19 1761.33 3629.73 1766 3628.34 C 1773.57 3626.08 1793.56 3619.05 1800.5 3619.05 z"/><path transform="translate(0,0)" fill="rgb(87,16,13)" d="M 1810.5 3645.88 C 1811.73 3645.88 1812.64 3645.95 1813.62 3646.72 C 1820.83 3652.4 1804.7 3656.98 1801.98 3657.8 C 1798.09 3658.98 1783.18 3664.43 1778.5 3664.59 C 1775.8 3664.69 1770.07 3660.92 1771.11 3657.9 C 1771.68 3656.23 1776.15 3655.85 1777.6 3655.43 C 1784.92 3653.32 1804.33 3645.85 1810.5 3645.88 z"/><path transform="translate(0,0)" fill="rgb(87,16,13)" d="M 1791.5 3591.08 C 1793.38 3591.28 1795.13 3594.39 1795.32 3596.03 C 1795.71 3599.42 1787.15 3601.67 1784.86 3602.48 C 1777.29 3605.16 1769.53 3607.29 1761.98 3610.02 C 1761.16 3610.31 1760.37 3610.77 1759.5 3610.81 C 1759.49 3610.81 1759 3610.79 1759 3610.79 C 1756.86 3610.82 1756.19 3604.15 1756.29 3602.89 C 1756.5 3600.5 1766.86 3597.84 1768.2 3597.42 C 1769.47 3597.02 1788.84 3590.81 1791.5 3591.08 z"/><path transform="translate(0,0)" fill="rgb(53,13,4)" d="M 1824.5 3671.8 C 1825.29 3671.78 1826.13 3671.8 1826.81 3672.24 C 1831.39 3675.21 1826.23 3676.53 1823.6 3677.31 C 1817.55 3679.11 1811.55 3681.13 1805.47 3682.85 C 1803.37 3683.45 1797.6 3684.83 1794.5 3684.84 C 1792.82 3684.84 1789.42 3683.85 1791.47 3681.57 C 1792.23 3680.71 1800.97 3678.89 1802.36 3678.48 C 1806.53 3677.25 1820.07 3671.95 1824.5 3671.8 z"/><path transform="translate(0,0)" fill="rgb(148,49,47)" d="M 1844.5 3715.51 C 1844.57 3715.5 1847.41 3715.32 1847.82 3715.95 C 1848.55 3717.08 1845.05 3717.02 1843.5 3717 C 1841.48 3716.97 1839.93 3717.76 1837.99 3718 C 1835.3 3718.33 1836.58 3718.55 1835.5 3719 C 1835.49 3719 1835.01 3719 1835 3719 C 1834.22 3718.52 1833.41 3719.28 1833.29 3718.73 C 1832.95 3717.16 1837.62 3716.53 1838.33 3716.36 C 1841.19 3715.69 1841.66 3715.72 1844.5 3715.51 z"/><path transform="translate(0,0)" fill="rgb(195,154,81)" d="M 1933.34 3709.65 C 1940 3708.5 1946.57 3706.9 1952.99 3704.78 C 1971.02 3698.81 1989.53 3694.25 2007.49 3688.11 C 2017.97 3684.53 2028.52 3681.45 2039.09 3678.18 C 2039.41 3680.77 2039.26 3682.66 2038.92 3685.35 C 2042.78 3690.76 2045.48 3695.96 2039.7 3701.2 C 2039.7 3701.2 2038.44 3702.46 2038.43 3702.46 C 2036.41 3704.2 2034 3705.38 2031.68 3706.69 C 2027.09 3707.52 2027.42 3707.73 2023 3710.04 C 2021.73 3710.71 2020.53 3711.18 2019.16 3711.62 C 2018.3 3713.3 2017.42 3714.97 2016.51 3716.62 C 2023.7 3714.3 2036.88 3711.33 2044.5 3712.9 C 2046.41 3713.29 2050.86 3712.62 2052.05 3713.44 C 2052.52 3713.76 2052.6 3713.31 2052.45 3714.1 C 2052.27 3715.05 2052.16 3716 2051.99 3716.95 C 2032.55 3733.6 2016.22 3743.71 1999.18 3764.12 C 1991.15 3773.74 1977 3792.64 1967.63 3802.41 C 1960.95 3802.71 1947.31 3804.5 1942.96 3798.04 C 1940.89 3794.96 1939.51 3791.36 1938.39 3787.84 C 1935.22 3777.81 1932.89 3767.47 1928.4 3757.96 C 1926.28 3755.99 1924.74 3753.5 1923.09 3751.12 C 1927.9 3736.64 1930.81 3724.96 1933.1 3710.81 C 1933.1 3710.81 1933.34 3709.65 1933.34 3709.65 z"/><path transform="translate(0,0)" fill="rgb(140,102,57)" d="M 1933.34 3709.65 C 1940 3708.5 1946.57 3706.9 1952.99 3704.78 C 1971.02 3698.81 1989.53 3694.25 2007.49 3688.11 C 2017.97 3684.53 2028.52 3681.45 2039.09 3678.18 C 2039.41 3680.77 2039.26 3682.66 2038.92 3685.35 C 2042.78 3690.76 2045.48 3695.96 2039.7 3701.2 C 2039.7 3701.2 2038.44 3702.46 2038.43 3702.46 C 2036.41 3704.2 2034 3705.38 2031.68 3706.69 C 2027.09 3707.52 2027.42 3707.73 2023 3710.04 C 2021.73 3710.71 2020.53 3711.18 2019.16 3711.62 C 2001.98 3716.03 1985.6 3723.12 1968.48 3727.82 C 1963.87 3729.08 1959.31 3730.53 1954.71 3731.81 C 1950.35 3743.65 1945.24 3755.28 1942.62 3767.63 C 1941.61 3769.85 1941.26 3771.27 1938.99 3772 C 1938.98 3771.99 1938.56 3771.08 1938.56 3771.08 C 1936.78 3767.34 1933.71 3759 1931.57 3756.45 C 1929.78 3754.33 1929.03 3756.49 1928.4 3757.96 C 1926.28 3755.99 1924.74 3753.5 1923.09 3751.12 C 1927.9 3736.64 1930.81 3724.96 1933.1 3710.81 C 1933.1 3710.81 1933.34 3709.65 1933.34 3709.65 z"/><path transform="translate(0,0)" fill="rgb(79,42,16)" d="M 2038.92 3685.35 C 2042.78 3690.76 2045.48 3695.96 2039.7 3701.2 C 2039.7 3701.2 2038.44 3702.46 2038.43 3702.46 C 2037.58 3701.58 2036.76 3700.68 2035.94 3699.77 C 2035.4 3699.98 2034.86 3700.2 2034.32 3700.43 C 2028.9 3702.76 2026.36 3699.72 2022.94 3695.81 C 2021.9 3695.74 2020.86 3695.64 2019.82 3695.66 C 2020.3 3695.05 2020.77 3694.44 2021.25 3693.83 C 2025.24 3688.67 2032.97 3686.81 2038.92 3685.35 z"/><path transform="translate(0,0)" fill="rgb(193,151,92)" d="M 2022.94 3695.81 C 2026.73 3692.87 2029.9 3690.45 2035.04 3690.92 C 2041.09 3691.48 2037.63 3696.86 2035.94 3699.77 C 2035.4 3699.98 2034.86 3700.2 2034.32 3700.43 C 2028.9 3702.76 2026.36 3699.72 2022.94 3695.81 z"/><path transform="translate(0,0)" fill="rgb(99,54,17)" d="M 2031.68 3706.69 C 2029.05 3706.07 2027.27 3705.52 2025 3704.1 C 2021.03 3701.63 2019.45 3700.26 2019.82 3695.66 C 2020.86 3695.64 2021.9 3695.74 2022.94 3695.81 C 2026.36 3699.72 2028.9 3702.76 2034.32 3700.43 C 2034.86 3700.2 2035.4 3699.98 2035.94 3699.77 C 2036.76 3700.68 2037.58 3701.58 2038.43 3702.46 C 2036.41 3704.2 2034 3705.38 2031.68 3706.69 z"/><path transform="translate(0,0)" fill="rgb(175,134,86)" d="M 1954.71 3731.81 C 1959.31 3730.53 1963.87 3729.08 1968.48 3727.82 C 1985.6 3723.12 2001.98 3716.03 2019.16 3711.62 C 2018.3 3713.3 2017.42 3714.97 2016.51 3716.62 C 2005.04 3723.5 1993.75 3730.82 1983.93 3739.89 C 1972.97 3750.01 1959.27 3767.74 1950.54 3780.17 C 1950.04 3780.88 1946.99 3786.61 1946.42 3786.64 C 1945.02 3786.72 1943.04 3783.84 1942.35 3782.97 C 1939.91 3778.91 1938.86 3776.86 1938.99 3772 C 1941.26 3771.27 1941.61 3769.85 1942.62 3767.63 C 1945.24 3755.28 1950.35 3743.65 1954.71 3731.81 z"/><path transform="translate(0,0)" fill="rgb(162,118,70)" d="M 1938.99 3772 C 1941.26 3771.27 1941.61 3769.85 1942.62 3767.63 C 1943.02 3770.76 1944.76 3778.11 1943.37 3781.2 C 1943.09 3781.82 1942.7 3782.38 1942.35 3782.97 C 1939.91 3778.91 1938.86 3776.86 1938.99 3772 z"/><path transform="translate(0,0)" fill="url(#Gradient15)" d="M 1931.3 3640.05 C 1932.19 3641.08 1933.04 3642.15 1933.88 3643.22 C 1934.22 3644.32 1934.58 3645.42 1934.94 3646.51 C 1936.85 3647.74 1938.34 3648.53 1939.47 3650.37 C 1937.88 3654.31 1936.41 3658.15 1939.08 3661.93 C 1939.56 3662.59 1939.85 3663.15 1940.19 3663.89 C 1937.25 3665.46 1937.8 3662.04 1936.47 3661.52 C 1934.95 3660.94 1937.93 3666.29 1934.84 3665.05 C 1933.16 3668.35 1932.96 3673.6 1932.44 3677.25 C 1931.69 3679.65 1931.37 3683.68 1931.13 3686.02 C 1928.02 3715.29 1917.33 3773.94 1889 3791.94 C 1879.12 3798.22 1863.9 3801.19 1861.42 3786 C 1861.42 3785.99 1861.15 3783.78 1861.15 3783.77 C 1861.8 3781.9 1862.37 3780.08 1863.43 3778.38 C 1867.45 3772.01 1879.15 3764.98 1885.15 3758.11 C 1899.76 3741.39 1905.69 3694.69 1905.71 3673 C 1905.71 3667.01 1905.44 3661.01 1905.84 3655.04 C 1908.12 3652.43 1910.38 3649.7 1913.36 3647.94 C 1915.45 3647.11 1918.08 3646.34 1919.21 3644.16 C 1920.72 3641.27 1923.83 3644.05 1923.26 3644.94 C 1921.75 3647.29 1921.36 3645.75 1921.65 3649.11 C 1923.19 3647.88 1924.35 3646.31 1926.03 3645.23 C 1928.72 3643.48 1929.24 3642.44 1931.3 3640.05 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 1913.36 3647.94 C 1915.45 3647.11 1918.08 3646.34 1919.21 3644.16 C 1920.72 3641.27 1923.83 3644.05 1923.26 3644.94 C 1921.75 3647.29 1921.36 3645.75 1921.65 3649.11 C 1913.61 3662.71 1915.2 3656.08 1915.36 3677 C 1915.52 3697.01 1910.02 3728.13 1903.24 3746.56 C 1900.37 3754.36 1871.15 3785.26 1864.02 3784.58 C 1863.03 3784.48 1862.09 3784.09 1861.15 3783.77 C 1861.8 3781.9 1862.37 3780.08 1863.43 3778.38 C 1867.45 3772.01 1879.15 3764.98 1885.15 3758.11 C 1899.76 3741.39 1905.69 3694.69 1905.71 3673 C 1905.71 3667.01 1905.44 3661.01 1905.84 3655.04 C 1908.12 3652.43 1910.38 3649.7 1913.36 3647.94 z"/><path transform="translate(0,0)" fill="rgb(67,34,12)" d="M 1934.94 3646.51 C 1936.85 3647.74 1938.34 3648.53 1939.47 3650.37 C 1937.88 3654.31 1936.41 3658.15 1939.08 3661.93 C 1939.56 3662.59 1939.85 3663.15 1940.19 3663.89 C 1937.25 3665.46 1937.8 3662.04 1936.47 3661.52 C 1934.95 3660.94 1937.93 3666.29 1934.84 3665.05 C 1934.51 3657.58 1934.48 3654.2 1934.94 3646.51 z"/><path transform="translate(0,0)" fill="url(#Gradient14)" d="M 2077.04 3715.27 C 2080.82 3714.96 2084.63 3714.55 2088.26 3713.43 C 2093.42 3730.06 2099.13 3747.24 2111.3 3759.7 C 2116.24 3764.74 2121.3 3769.66 2126.2 3774.74 C 2119.49 3783.74 2120.87 3781.75 2113.65 3785.56 C 2105.99 3790.82 2098.56 3796.47 2090.23 3800.55 C 2077.35 3784.93 2072.55 3766.29 2067.4 3747.42 C 2064.96 3739.99 2064.48 3732.83 2064.43 3724.99 C 2064.39 3718.93 2065.75 3717.64 2069.52 3714.5 C 2072.02 3714.8 2074.53 3715 2077.04 3715.27 z"/><path transform="translate(0,0)" fill="rgb(175,134,86)" d="M 2077.04 3715.27 C 2080.82 3714.96 2084.63 3714.55 2088.26 3713.43 C 2093.42 3730.06 2099.13 3747.24 2111.3 3759.7 C 2116.24 3764.74 2121.3 3769.66 2126.2 3774.74 C 2119.49 3783.74 2120.87 3781.75 2113.65 3785.56 C 2113.99 3784.8 2114.33 3784.03 2114.67 3783.26 C 2114.81 3782.6 2114.98 3781.95 2115.08 3781.29 C 2115.67 3777.23 2110.63 3773.43 2108 3771.04 C 2093.77 3758.17 2089.68 3749.14 2082.57 3731.62 C 2080.67 3726.96 2077.21 3720.31 2077.04 3715.27 z"/><path transform="translate(0,0)" fill="rgb(99,54,17)" d="M 2069.52 3714.5 C 2072.02 3714.8 2074.53 3715 2077.04 3715.27 C 2077.21 3720.31 2080.67 3726.96 2082.57 3731.62 C 2089.68 3749.14 2093.77 3758.17 2108 3771.04 C 2110.63 3773.43 2115.67 3777.23 2115.08 3781.29 C 2114.98 3781.95 2114.81 3782.6 2114.67 3783.26 C 2109.43 3779.53 2103.72 3772.49 2099.13 3767.46 C 2090.33 3757.83 2080.78 3744.29 2076.82 3731.83 C 2075.92 3727.27 2074.16 3722.93 2072.82 3718.48 C 2072.31 3716.79 2070.91 3715.58 2069.52 3714.5 z"/><path transform="translate(0,0)" fill="rgb(153,103,64)" d="M 2069.52 3714.5 C 2070.91 3715.58 2072.31 3716.79 2072.82 3718.48 C 2074.16 3722.93 2075.92 3727.27 2076.82 3731.83 C 2074.41 3731.51 2073.24 3731.65 2073.12 3734.44 C 2072.75 3742.29 2074.14 3743.01 2067.4 3747.42 C 2064.96 3739.99 2064.48 3732.83 2064.43 3724.99 C 2064.39 3718.93 2065.75 3717.64 2069.52 3714.5 z"/><path transform="translate(0,0)" fill="rgb(153,103,64)" d="M 1712.38 3625.71 C 1713.82 3624.91 1714.01 3624.78 1715.68 3624.52 C 1720.33 3623.79 1721.76 3623.9 1726.5 3622.03 C 1728.95 3621.05 1731.31 3619.83 1733.76 3618.84 C 1737.06 3627.85 1739.45 3637.16 1742.71 3646.18 C 1742.72 3646.18 1743.67 3648.14 1743.67 3648.14 C 1750.39 3662.71 1755.14 3678.41 1764.64 3691.34 C 1770.15 3698.84 1776.35 3705.82 1781.62 3713.51 C 1779.41 3713.51 1777.2 3713.57 1775 3713.55 C 1757.32 3713.4 1744.08 3699.91 1734.39 3686.38 C 1727.45 3676.68 1722.02 3665.85 1719.64 3654.12 C 1719.64 3654.11 1719.44 3653.19 1719.43 3653.18 C 1716.63 3644.14 1714.13 3635.01 1712.38 3625.71 z"/><path transform="translate(0,0)" fill="rgb(208,168,109)" d="M 1712.38 3625.71 C 1713.82 3624.91 1714.01 3624.78 1715.68 3624.52 C 1720.33 3623.79 1721.76 3623.9 1726.5 3622.03 C 1728.95 3621.05 1731.31 3619.83 1733.76 3618.84 C 1737.06 3627.85 1739.45 3637.16 1742.71 3646.18 C 1741.96 3646.95 1741.07 3647.6 1740.03 3647.88 C 1733.57 3649.63 1727.07 3651.21 1720.61 3652.95 C 1720.61 3652.96 1719.44 3653.18 1719.43 3653.18 C 1716.63 3644.14 1714.13 3635.01 1712.38 3625.71 z"/><path transform="translate(0,0)" fill="url(#Gradient13)" d="M 2039.09 3678.18 C 2041.91 3677.19 2044.71 3676.16 2047.53 3675.18 C 2050.85 3674.03 2052.07 3673.73 2054.98 3674.55 C 2055.2 3674.84 2055.42 3675.12 2055.64 3675.41 C 2059.29 3676.94 2063.04 3678.57 2065.83 3681.39 C 2077.6 3686.7 2084.17 3684.46 2099.45 3681.88 C 2099.68 3684.43 2099.93 3686.97 2100.19 3689.51 C 2101.46 3701.78 2083.17 3704.41 2070.86 3705.13 C 2070.85 3705.12 2069.51 3704.73 2069.51 3704.72 C 2067.47 3704.14 2067.04 3702.62 2065.09 3704.28 C 2063.73 3706.01 2062.35 3707.73 2060.78 3709.27 C 2059.15 3710.82 2057.49 3712.35 2055.85 3713.89 C 2054.56 3714.92 2053.28 3715.94 2051.99 3716.95 C 2052.16 3716 2052.27 3715.05 2052.45 3714.1 C 2052.6 3713.31 2052.52 3713.76 2052.05 3713.44 C 2050.86 3712.62 2046.41 3713.29 2044.5 3712.9 C 2036.88 3711.33 2023.7 3714.3 2016.51 3716.62 C 2017.42 3714.97 2018.3 3713.3 2019.16 3711.62 C 2020.53 3711.18 2021.73 3710.71 2023 3710.04 C 2027.42 3707.73 2027.09 3707.52 2031.68 3706.69 C 2034 3705.38 2036.41 3704.2 2038.43 3702.46 C 2038.44 3702.46 2039.7 3701.2 2039.7 3701.2 C 2045.48 3695.96 2042.78 3690.76 2038.92 3685.35 C 2039.26 3682.66 2039.41 3680.77 2039.09 3678.18 z"/><path transform="translate(0,0)" fill="rgb(153,103,64)" d="M 2070.86 3705.13 C 2070.63 3704.38 2070.37 3703.64 2070.21 3702.88 C 2068.87 3696.62 2067.17 3692.2 2064.6 3686.35 C 2063.37 3683.54 2063.29 3682.92 2065.83 3681.39 C 2077.6 3686.7 2084.17 3684.46 2099.45 3681.88 C 2099.68 3684.43 2099.93 3686.97 2100.19 3689.51 C 2101.46 3701.78 2083.17 3704.41 2070.86 3705.13 z"/><path transform="translate(0,0)" fill="rgb(136,87,53)" d="M 2055.64 3675.41 C 2059.29 3676.94 2063.04 3678.57 2065.83 3681.39 C 2063.29 3682.92 2063.37 3683.54 2064.6 3686.35 C 2067.17 3692.2 2068.87 3696.62 2070.21 3702.88 C 2070.37 3703.64 2070.63 3704.38 2070.86 3705.13 C 2070.85 3705.12 2069.51 3704.73 2069.51 3704.72 C 2067.47 3704.14 2067.04 3702.62 2065.09 3704.28 C 2064.13 3702.28 2062.92 3700.46 2061.95 3698.48 C 2059.19 3692.92 2056.12 3686.26 2055.75 3680.01 C 2055.67 3678.47 2055.66 3676.94 2055.64 3675.41 z"/><path transform="translate(0,0)" fill="rgb(162,118,70)" d="M 2054.98 3674.55 C 2055.2 3674.84 2055.42 3675.12 2055.64 3675.41 C 2055.66 3676.94 2055.67 3678.47 2055.75 3680.01 C 2056.12 3686.26 2059.19 3692.92 2061.95 3698.48 C 2062.92 3700.46 2064.13 3702.28 2065.09 3704.28 C 2063.73 3706.01 2062.35 3707.73 2060.78 3709.27 C 2060 3708.57 2059.31 3707.84 2058.36 3707.37 C 2056.55 3706.47 2054.78 3705.63 2053 3704.67 C 2052.67 3700.27 2052.24 3696.39 2052.72 3692 C 2053.08 3688.76 2054.61 3685.76 2054.63 3682.5 C 2054.65 3679.82 2054.75 3677.23 2054.98 3674.55 z"/><path transform="translate(0,0)" fill="rgb(175,134,86)" d="M 2053 3704.67 C 2054.78 3705.63 2056.55 3706.47 2058.36 3707.37 C 2059.31 3707.84 2060 3708.57 2060.78 3709.27 C 2059.15 3710.82 2057.49 3712.35 2055.85 3713.89 C 2052.37 3709.69 2052.98 3710.64 2053 3704.67 z"/><path transform="translate(0,0)" fill="rgb(179,145,91)" d="M 1802.8 3473.47 C 1802.32 3461.91 1801.52 3461.37 1812.5 3457.16 C 1827.65 3451.35 1843.08 3445.93 1858.51 3440.9 C 1871.44 3436.67 1881.46 3432.25 1893.56 3440.8 C 1896.89 3443.15 1896.5 3444.02 1894.17 3446.8 C 1892.59 3447.11 1891.02 3447.44 1889.5 3447.95 C 1872.01 3453.8 1854.43 3459.33 1837.05 3465.49 C 1828.95 3468.36 1821.35 3472.44 1813.5 3475.93 C 1811.89 3476.65 1804.72 3480.69 1803.5 3477.6 C 1803 3476.32 1803.01 3474.82 1802.8 3473.47 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 1802.8 3473.47 C 1802.32 3461.91 1801.52 3461.37 1812.5 3457.16 C 1827.65 3451.35 1843.08 3445.93 1858.51 3440.9 C 1871.44 3436.67 1881.46 3432.25 1893.56 3440.8 C 1896.89 3443.15 1896.5 3444.02 1894.17 3446.8 C 1884.48 3444.05 1880.51 3441.07 1870.33 3444.46 C 1859.98 3447.91 1850.05 3451.86 1839.49 3454.75 C 1834.64 3456.08 1829.88 3457.72 1825.13 3459.35 C 1813.89 3463.2 1810.15 3465.34 1802.8 3473.47 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 1733.21 3551.28 C 1732.84 3558.71 1731.79 3566.09 1731.15 3573.5 C 1730.77 3577.97 1730.81 3582.52 1730.72 3587 C 1730.64 3590.92 1731.08 3594.86 1730.66 3598.77 C 1731.03 3603.98 1731.58 3609.18 1732.5 3614.33 C 1733.23 3615.73 1733.2 3617.37 1733.76 3618.84 C 1731.31 3619.83 1728.95 3621.05 1726.5 3622.03 C 1721.76 3623.9 1720.33 3623.79 1715.68 3624.52 C 1714.01 3624.78 1713.82 3624.91 1712.38 3625.71 C 1712 3624.42 1711.84 3623.08 1711.67 3621.74 C 1710.25 3608.96 1710.14 3596.76 1712.29 3584.02 C 1714.17 3570.36 1722.58 3560.24 1733.21 3551.28 z"/><path transform="translate(0,0)" fill="rgb(208,168,109)" d="M 1733.21 3551.28 C 1732.84 3558.71 1731.79 3566.09 1731.15 3573.5 C 1730.77 3577.97 1730.81 3582.52 1730.72 3587 C 1730.64 3590.92 1731.08 3594.86 1730.66 3598.77 C 1729.62 3597.08 1729.75 3594.99 1729.77 3593.01 C 1729.8 3587.91 1729.81 3582.8 1729.87 3577.7 C 1724.63 3579.51 1719.44 3581.44 1714.2 3583.24 C 1713.55 3583.46 1712.92 3583.75 1712.29 3584.02 C 1714.17 3570.36 1722.58 3560.24 1733.21 3551.28 z"/><path transform="translate(0,0)" fill="rgb(179,145,91)" d="M 1732.5 3614.33 C 1733.23 3615.73 1733.2 3617.37 1733.76 3618.84 C 1731.31 3619.83 1728.95 3621.05 1726.5 3622.03 C 1721.76 3623.9 1720.33 3623.79 1715.68 3624.52 C 1714.01 3624.78 1713.82 3624.91 1712.38 3625.71 C 1712 3624.42 1711.84 3623.08 1711.67 3621.74 C 1714.52 3621.19 1717.21 3620.62 1719.99 3619.81 C 1723.37 3618.82 1726.66 3618.13 1730.02 3617.19 C 1731.89 3616.67 1732.08 3616.15 1732.5 3614.33 z"/><path transform="translate(0,0)" fill="rgb(237,203,147)" d="M 1827.88 3482.3 C 1830.63 3484.13 1830.27 3484.63 1828.58 3487.61 C 1823.87 3495.92 1819.85 3505.09 1820.06 3514.81 C 1820.54 3518.85 1820.55 3522.93 1820.47 3527 C 1820.42 3529.89 1819.46 3531.57 1819.49 3535.5 C 1819.54 3540.83 1818.25 3544.83 1817.31 3550.03 C 1816.64 3552.37 1816.62 3553.92 1816.86 3556.49 C 1817.75 3566.06 1818.01 3575.76 1819.48 3585.25 C 1819.48 3585.26 1819.64 3586.5 1819.64 3586.51 C 1819.69 3586.97 1820.05 3597.23 1819.36 3597.5 C 1818.77 3597.73 1816.92 3595.14 1816.67 3594.67 C 1815.97 3593.35 1815.55 3593.02 1814.44 3591.78 C 1814.44 3591.78 1814.16 3590.69 1814.16 3590.68 C 1811.38 3575.99 1808.77 3561 1808.82 3546 C 1808.88 3524.8 1812.69 3498.3 1827.88 3482.3 z"/><path transform="translate(0,0)" fill="rgb(193,151,92)" d="M 1893.22 3647.72 C 1893.4 3647.61 1893.58 3647.5 1893.76 3647.39 C 1896.79 3648.87 1897.45 3649.62 1898.01 3653.48 C 1898.73 3658.46 1899.6 3663.43 1900.22 3668.43 C 1898.74 3666.67 1897.18 3664.96 1895.76 3663.15 C 1892.92 3659.52 1888.73 3654.01 1892.02 3649.47 C 1892.43 3648.9 1892.83 3648.31 1893.22 3647.72 z"/></g></svg>
