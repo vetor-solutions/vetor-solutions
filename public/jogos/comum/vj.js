@@ -273,7 +273,7 @@ window.VJ = { create(cfg) {
     /* só redesenha quando a lista muda, para não perder a rolagem numa atualização */
     const sig = (modes ? view : '') + '|' + rows.map(r => r.n + ':' + r.s + (r.me ? '*' : '')).join(',');
     if (sig === list.dataset.sig && !toMe) return; list.dataset.sig = sig; const keepY = list.scrollTop;
-    list.innerHTML = rows.map((r, i) => '<li' + (r.me ? ' class="me"' : '') + '><span class="p">' + (i + 1) + '</span><span class="n">' + esc(r.n) + '</span><span class="s">' + r.s + '</span></li>').join('');
+    list.innerHTML = rows.map((r, i) => '<li' + (r.me ? ' class="me"' : '') + '><span class="p">' + (i + 1) + '</span><span class="n">' + esc(r.n) + '</span><span class="s">' + esc(r.s) + '</span></li>').join('');
     const me = toMe ? list.querySelector('.me') : null; list.scrollTop = me ? Math.max(0, me.offsetTop - list.offsetTop - list.clientHeight / 2 + 26) : toMe ? 0 : keepY;
   }
   function freshen() { const R = modes ? ranks[view] : Rank, p = R.refresh(); if (p && p.then) p.then(() => { if (vj.sheet === rankSheet) renderRank(); }); }

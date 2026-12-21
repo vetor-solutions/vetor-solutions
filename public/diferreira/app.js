@@ -7,7 +7,7 @@ const CONFIG = {
       cidade: 'Três Corações, MG',
       endereco: 'Av. do Centenário, 772 · Treviso · Três Corações/MG · CEP 37417-550',
       razaoSocial: 'Carolina Florêncio Alexandre Pereira',
-      documento: 'CPF 097.165.266-01',
+      documento: 'CPF ***.165.266-**',
       mapa: '50318',
       horario: 'Seg a sáb · 8h às 18h',
       email: 'dfpcafeicultura@gmail.com',
