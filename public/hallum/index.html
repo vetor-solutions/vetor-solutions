@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hallúm Empório Bar — Cardápio Digital | Três Corações, MG</title>
-  <meta name="description" content="Hallúm Empório Bar em Três Corações, MG. Do Líbano para o Brasil · Queijo que une. Confira mezze, sanduíches e pratos libaneses, hambúrgueres, esfihas, pizzas artesanais e sobremesas.">
+  <title>Cardápio Hallúm Empório Bar | Três Corações, MG</title>
+  <meta name="description" content="Cardápio do Hallúm Empório Bar em Três Corações, MG: mezze, esfihas, kafta e pratos libaneses, hambúrgueres, pizzas artesanais e sobremesas. Do Líbano para o Brasil · Queijo que une.">
   <meta name="theme-color" content="#1E4634">
   <link rel="icon" href="/hallum/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/hallum/favicon.svg">
@@ -20,7 +20,7 @@
   <meta property="og:site_name" content="Hallúm Empório Bar">
   <meta property="og:url" content="https://vetorsolutions.dev.br/hallum/">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Hallúm Empório Bar — Cardápio Digital">
+  <meta property="og:title" content="Cardápio Hallúm Empório Bar · Três Corações, MG">
   <meta property="og:description" content="Do Líbano para o Brasil · Queijo que une. Mezze, sanduíches libaneses, hambúrgueres, esfihas, pizzas artesanais e sobremesas em Três Corações, MG.">
   <meta property="og:image" content="https://vetorsolutions.dev.br/hallum/og-v5.jpg">
   <meta property="og:image:secure_url" content="https://vetorsolutions.dev.br/hallum/og-v5.jpg">
@@ -30,7 +30,7 @@
   <meta property="og:image:alt" content="Hallúm Empório Bar, Do Líbano para o Brasil, queijo que une. Cardápio digital em Três Corações, MG.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vetorsolutions.dev.br/hallum/og-v5.jpg">
-  <meta name="twitter:title" content="Hallúm Empório Bar — Cardápio Digital">
+  <meta name="twitter:title" content="Cardápio Hallúm Empório Bar · Três Corações, MG">
   <meta name="twitter:description" content="Do Líbano para o Brasil · Queijo que une. Confira nosso cardápio digital.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,6 +234,16 @@
     .sobre-frase{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(34px,8vw,86px);line-height:1.04;letter-spacing:-.015em;margin-top:16px;max-width:13em}
     .sobre-frase b{font-weight:700;font-style:normal;color:var(--dourado-claro)}
     .sobre-colunas{display:grid;gap:22px;margin-top:44px;max-width:980px}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .cardapio-texto{margin-top:56px;max-width:980px;border-top:1px solid rgba(245,238,221,.18);padding-top:18px}
+    .cardapio-texto summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--dourado-claro)}
+    .cardapio-texto-corpo{display:grid;gap:8px;margin-top:14px}
+    .cardapio-texto h3{font-family:var(--serif);font-size:22px;margin-top:22px;color:var(--creme)}
+    .cardapio-texto ul{list-style:none;padding:0;margin:8px 0 0}
+    .cardapio-texto li{font-size:15px;line-height:1.6;color:rgba(245,238,221,.82);padding:6px 0;border-bottom:1px solid rgba(245,238,221,.08)}
+    .cardapio-texto li b{color:var(--creme)}
+    .cardapio-texto li i{font-style:normal;color:var(--dourado-claro);margin-left:6px}
+    .cardapio-texto li span{display:block}
     .sobre-colunas p{font-size:17px;line-height:1.7;color:rgba(245,238,221,.82)}
     @media (min-width:820px){.sobre-colunas{grid-template-columns:1fr 1fr;gap:44px}}
 
@@ -362,28 +372,525 @@
     }
   </style>
 
-<script type="application/ld+json">
+<script type="application/ld+json" id="ld-hallum">
 {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  "name": "Hallúm Empório Bar",
+ "@context": "https://schema.org",
+ "@type": "Restaurant",
+ "@id": "https://vetorsolutions.dev.br/hallum/#restaurante",
+ "name": "Hallúm Empório Bar",
+ "alternateName": [
+  "Hallum Empório Bar",
+  "Hallúm Empório & Bar",
+  "Hallúm by Cedro"
+ ],
+ "description": "Empório bar de comida libanesa em Três Corações, MG. Do Líbano para o Brasil · Queijo que une.",
+ "url": "https://vetorsolutions.dev.br/hallum/",
+ "image": "https://vetorsolutions.dev.br/hallum/og-v5.jpg",
+ "logo": "https://vetorsolutions.dev.br/hallum/icon-512.png",
+ "telephone": "+55-35-99777-0888",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Av. Brasil, 398 - Jardim América",
+  "addressLocality": "Três Corações",
+  "addressRegion": "MG",
+  "postalCode": "37410-872",
+  "addressCountry": "BR"
+ },
+ "servesCuisine": [
+  "Libanesa",
+  "Brasileira"
+ ],
+ "hasMenu": {
+  "@type": "Menu",
+  "@id": "https://vetorsolutions.dev.br/hallum/#cardapio",
+  "name": "Cardápio Hallúm Empório Bar",
   "url": "https://vetorsolutions.dev.br/hallum/",
-  "telephone": "+55-35-99777-0888",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Av. Brasil, 398 - Jardim América",
-    "addressLocality": "Três Corações",
-    "addressRegion": "MG",
-    "postalCode": "37410-872",
-    "addressCountry": "BR"
-  },
-  "servesCuisine": ["Libanesa", "Brasileira"],
-  "hasMenu": {
-    "@type": "Menu",
-    "name": "Cardápio Hallúm Empório Bar",
-    "url": "https://vetorsolutions.dev.br/hallum/"
-  },
-  "sameAs": ["https://www.instagram.com/hallumemporiobar/"]
+  "inLanguage": "pt-BR",
+  "hasMenuSection": [
+   {
+    "@type": "MenuSection",
+    "name": "Vamos começar",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Palitos de Hallúm",
+      "description": "Palitos de queijo hallúm da Cedro empanados e crocantes, servidos com nosso molho caseiro de Thousand Island."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Couvert",
+      "description": "Uma generosa seleção de salaminho, azeitona e queijo Nabulsi. Servido com crouton coberto de orégano."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Três Pastas",
+      "description": "Uma seleção diferenciada de coalhada seca, húmmus tahine e babaganush. Servido com pão libanês."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Pão de Alho e Hallúm",
+      "description": "Pão francês com pasta de alho caseira, coberto com queijo hallúm derretido, temperado com ervas e orégano."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Isca de Tilápia",
+      "description": "Isca de tilápia frita e empanada, servida com nosso sensacional molho rosê."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Bolinho de Bacalhau",
+      "description": "10 un. de bolinhos de mandioca artesanais recheados com bacalhau perfeitamente temperado. Acompanhados de geleia de abacaxi picante."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Bolinho de Mandioca",
+      "description": "10 un. de bolinhos de mandioca recheados de costela bovina temperada e pimenta-biquinho. Acompanhados de geleia de abacaxi picante."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Batata Frita-Cheddar-Bacon",
+      "description": "Uma porção consistente de batatas fritas com cheddar e bacon."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Nachos",
+      "description": "Tortilhas Doritos crocantes cobertas com queijo prato e mussarela. Servido com coalhada seca de cedro."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Pastel",
+      "description": "Massa fresca de pastel recheada com queijo ou queijo e presunto. Servido com nosso molho rosê da casa. Feito na hora."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Pastel Especial",
+      "description": "Massa fresca de pastel recheada com bacalhau, camarão ou costela. Servido com nosso molho rosê da casa. Feito na hora."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "Com vontade de comer um hambúrguer?",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Libanês",
+      "description": "Hambúrguer de carne bovina de 150g, salada de repolho e cenoura, tomate e cebola roxa grelhados, mussarela e nosso molho rosé caseiro. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Frango",
+      "description": "150g de peito de frango grelhado, alface, tomate, picles e molho de alho caseiro. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Hallúm",
+      "description": "Hambúrguer caseiro de carne bovina de 150g, hallúm empanado da Cedro, alface, tomate e rúcula, com nosso molho Thousand Island. Acompanha batatas fritas e páprica doce."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Salada Egg",
+      "description": "Hambúrguer caseiro de carne bovina de 150g, alface, tomate, ovo, cebola roxa, mussarela e nosso molho maionese. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Cheese",
+      "description": "Hambúrguer caseiro de carne bovina de 150g, queijo cheddar, bacon e molho barbecue. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Swiss Mushroom",
+      "description": "Hambúrguer caseiro de carne bovina de 150g, folhas de rúcula, cebola caramelizada com nosso molho especial de cogumelos e queijo parmesão. Acompanha batatas fritas."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "Quer uma salada leve?",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Salada de Hallúm",
+      "description": "Verduras frescas variadas, queijo hallúm grelhado, tomate cereja, azeitonas e nozes. Com molho balsâmico."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Salada Dúble Crème",
+      "description": "Verduras frescas variadas, queijo Dúble Crème, tomate cereja e azeitona. Com molho limão e maionese."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Salada de Frango",
+      "description": "Verduras frescas variadas, peito de frango grelhado, tomate cereja e croutons. Com molho mostarda e mel."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Salada de Atum",
+      "description": "Massa tricolor al dente, atum, tomate, pepino, pimentão tricolor, milho e azeitonas pretas. Com molho de limão e maionese."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Bacon",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Presunto",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Queijo",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Ovo",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Batata Rústica",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Molho",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Atum",
+      "description": "Adicional ao pedido."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "A esfiha que você nunca comeu",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Queijo",
+      "description": "Uma mistura de 4 tipos de queijo selecionados perfeitamente para atender seu gosto."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Coalhada",
+      "description": "Uma mistura de coalhada seca (cedro) e bacon."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Zaatar",
+      "description": "Zaatar tradicional libanês."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Carne e Queijo",
+      "description": "Carne moída temperada com tempero especial, coberta com queijo prato, mussarela, maionese e tomate."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Queijo Nabulsi",
+      "description": "O queijo Nabulsi é misturado com cominho preto, tomate cereja e orégano."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Chanklish",
+      "description": "Queijo chanklish da Cedro misturado com cebola e tomate."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Chocotella",
+      "description": "Chocolate Nutella com abacaxi e nozes."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Halawa (doce)",
+      "description": "Uma mistura de Halawa com molho de caramelo."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "Pizza é a sua preferência?",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "William",
+      "description": "Nosso molho especial de tomate, lombinho, champignon, azeitona preta, catupiry e gorgonzola."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Calabresa",
+      "description": "Nosso molho especial de tomate com calabresa, cebola roxa, azeitona preta, tomate, orégano e mussarela."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Portuguesa",
+      "description": "Nosso molho especial de tomate com presunto, ervilha, cebola branca, azeitona preta, tomate, ovo, orégano e mussarela."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Pepperoni",
+      "description": "Nosso molho especial de tomate, mussarela e pepperoni."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Marguerita",
+      "description": "Nosso molho especial de tomate, manjericão, tomate, mussarela e orégano."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Libanesa",
+      "description": "Molho de tomate no estilo libanês, presunto, tomate, cebola, pimentão verde, milho, azeitonas pretas e cogumelos frescos, cobertos com mussarela e temperos libaneses."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Frango Catupiry",
+      "description": "Nosso molho especial de tomate com frango desfiado, milho, palmito, mussarela e catupiry com orégano."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Frango BBQ",
+      "description": "Nosso molho especial BBQ, mussarela, cheddar, cubos de frango, cebola roxa, coentro e pickles."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "Esqueceu-se das nossas porções?",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Prato Chef",
+      "description": "Costela bovina desfiada, batatas noisette, crème de parmesão e croutons. Sugestão do chef."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Mignon Supremo",
+      "description": "Uma combinação sofisticada de filé mignon com molho de gorgonzola e batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Mignon à Moda da Casa",
+      "description": "Uma combinação sofisticada de filé mignon com tomates, cebolas, batatas fritas e queijo mussarela gratinado."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Parmegiana",
+      "description": "Bife de filé mignon à milanesa, coberto com molho de tomate, ervilhas, batatas fritas e queijo mussarela."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Moela",
+      "description": "Moela ao molho de tomate especial, marinada por 24h. Acompanha pão francês."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "Vegetariano?",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Hambúrguer",
+      "description": "Shimeji artesanal de 150g, rúcula, tomate, cebola roxa e queijo mussarela."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Pizza",
+      "description": "Nosso molho especial de tomate com cebola roxa, azeitona preta, tomate, palmito, brócolis, champignon, orégano e mussarela."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Bacon",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Presunto",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Queijo",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Ovo",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Batata Rústica",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Molho",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Atum",
+      "description": "Adicional ao pedido."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "Sempre tem vontade da comida libanesa",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Labneh (cedro)",
+      "description": "Coalhada seca cremosa com azeite, acompanhada de pão libanês coberto de zaatar."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Húmmos (cedro)",
+      "description": "Pasta cremosa de grão-de-bico e tahine, acompanhada de pão libanês."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Babaghanúch (cedro)",
+      "description": "Berinjela defumada com tahine, acompanhada de pão libanês."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Akkaúi com Manjericão (cedro)",
+      "description": "Queijo Akkaúi servido com molho de manjericão fresco e tomate cereja."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Chanklish Zaatar (cedro)",
+      "description": "Queijo Chanklish misturado com tomate, cebola, salsinha e azeite. Acompanha pão libanês."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Charuto",
+      "description": "Mistura de carne, arroz, tomate, cebola e temperos libaneses, tudo envolto em folha de repolho."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Tabule",
+      "description": "Receita típica libanesa: salsinha fresca, tomate, hortelã, trigo fino, cebola, suco de limão, temperos do Líbano e azeite de oliva."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Kibbe Cru",
+      "description": "Mistura de carne crua com trigo fino e temperos especiais do Líbano. Acompanha azeite, hortelã, cebola e húmmos."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Kibbe Frito/Mussarela",
+      "description": "Kibbe frito recheado com carne moída, cebola e nozes. Acompanha pastas de labneh e húmmos / ayran da Cedro."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Sanduíche Hallúm e Bacon",
+      "description": "Uma deliciosa mistura de queijo Hallúm, bacon, maionese especial e tomate, envolto em um pão caseiro."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Hallúm Grelhado (cedro)",
+      "description": "Queijo hallúm grelhado, servido com tomate, pepino, azeitonas pretas e hortelã. Acompanha pão libanês."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Sanduíche Taouk",
+      "description": "1 espetinho de cubos de peito de frango marinados, servido com salada de repolho, alho, picles, tomate e uma pitada de zaatar, tudo envolto em pão libanês. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Sanduíche Kafta",
+      "description": "1 espetinho de kafta grelhado na chapa, com cebola, salsinha, picles e húmmus, tudo envolto em pão libanês. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Prato de Taouk",
+      "description": "2 espetinhos de cubos de peito de frango marinados e grelhados, servidos com salada de repolho, alho, picles e tomate. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Prato de Kafta",
+      "description": "2 espetinhos de kafta grelhados na chapa, acompanha pão coberto com cebola, salsinha, picles e húmmus. Acompanha batatas fritas."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Arayés",
+      "description": "Pão libanês coberto com carne moída temperada e misturada com cebola, tomate e melaço de romã."
+     }
+    ]
+   },
+   {
+    "@type": "MenuSection",
+    "name": "Talvez adoçar seu paladar?",
+    "hasMenuItem": [
+     {
+      "@type": "MenuItem",
+      "name": "Knefe",
+      "description": "Sobremesa árabe tradicional feita com trigo fino, camada de queijo e regada com calda doce à base de açúcar, chamada atar."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Ariche",
+      "description": "Queijo doce da Cedro feito com leite de vaca, servido com abacaxi ou açúcar e mel."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Malban",
+      "description": "O doce mais famoso e tradicional do Oriente Médio, de textura macia e mastigável."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Doces Árabes",
+      "description": "Uma seleção diferenciada de doces árabes. Peça ao garçom para escolher."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Doces Locais",
+      "description": "Uma seleção diferenciada de doces locais. Peça ao garçom para escolher."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Pain Perdue",
+      "description": "Pão de forma embebido em um creme rico feito com ovos, leite e creme de leite. Acompanha sorvete e calda de caramelo."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Bacon",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Queijo",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Batata Rústica",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Molho",
+      "description": "Adicional ao pedido."
+     },
+     {
+      "@type": "MenuItem",
+      "name": "Adicional Trigo",
+      "description": "Adicional ao pedido."
+     }
+    ]
+   }
+  ]
+ },
+ "sameAs": [
+  "https://www.instagram.com/hallumemporiobar/"
+ ]
 }
 </script>
 </head>
@@ -430,7 +937,7 @@
         <div class="hero-veu" aria-hidden="true"></div>
         <div class="wrap-largo hero-conteudo">
           <p class="hero-eyebrow">Empório Bar · Três Corações, MG</p>
-          <h1 class="hero-titulo" id="hero-titulo" aria-label="Hallúm"><svg class="hl" viewBox="0 0 3846 1116" aria-hidden="true"><use href="#hl-palavra"/></svg></h1>
+          <h1 class="hero-titulo" id="hero-titulo"><span class="sr">Hallúm Empório Bar: cardápio</span><svg class="hl" viewBox="0 0 3846 1116" aria-hidden="true"><use href="#hl-palavra"/></svg></h1>
           <p class="hero-sub">Do Líbano para o Brasil · <em>Queijo que une</em></p>
           <div class="hero-acoes">
             <button class="btn-claro" type="button" data-rolar="cardapio">Ver o cardápio <span aria-hidden="true">↓</span></button>
@@ -506,6 +1013,10 @@
             <p class="revela">O Hallúm nasceu de uma história que começou muito antes de suas portas se abrirem. Na Cedro, nossa paixão pela gastronomia libanesa nos levou a preservar sabores, técnicas e tradições que atravessam gerações.</p>
             <p class="revela">Entre esses tesouros está o nosso queijo Hallúm, produzido no Brasil com a essência da tradição libanesa. Foi desse queijo que nasceu o Hallúm Empório &amp; Bar — by Cedro: um espaço pensado para transformar um produto em experiência, onde a cultura libanesa encontra a mesa brasileira.</p>
           </div>
+          <details class="cardapio-texto" id="cardapio-texto">
+            <summary>Cardápio completo em lista</summary>
+            <div class="cardapio-texto-corpo" id="cardapio-texto-corpo"><h3>Vamos começar</h3><ul><li><b>Palitos de Hallúm</b> <span>Palitos de queijo hallúm da Cedro empanados e crocantes, servidos com nosso molho caseiro de Thousand Island.</span></li><li><b>Couvert</b> <span>Uma generosa seleção de salaminho, azeitona e queijo Nabulsi. Servido com crouton coberto de orégano.</span></li><li><b>Três Pastas</b> <span>Uma seleção diferenciada de coalhada seca, húmmus tahine e babaganush. Servido com pão libanês.</span></li><li><b>Pão de Alho e Hallúm</b> <span>Pão francês com pasta de alho caseira, coberto com queijo hallúm derretido, temperado com ervas e orégano.</span></li><li><b>Isca de Tilápia</b> <span>Isca de tilápia frita e empanada, servida com nosso sensacional molho rosê.</span></li><li><b>Bolinho de Bacalhau</b> <span>10 un. de bolinhos de mandioca artesanais recheados com bacalhau perfeitamente temperado. Acompanhados de geleia de abacaxi picante.</span></li><li><b>Bolinho de Mandioca</b> <span>10 un. de bolinhos de mandioca recheados de costela bovina temperada e pimenta-biquinho. Acompanhados de geleia de abacaxi picante.</span></li><li><b>Batata Frita-Cheddar-Bacon</b> <span>Uma porção consistente de batatas fritas com cheddar e bacon.</span></li><li><b>Nachos</b> <span>Tortilhas Doritos crocantes cobertas com queijo prato e mussarela. Servido com coalhada seca de cedro.</span></li><li><b>Pastel</b> <span>Massa fresca de pastel recheada com queijo ou queijo e presunto. Servido com nosso molho rosê da casa. Feito na hora.</span></li><li><b>Pastel Especial</b> <span>Massa fresca de pastel recheada com bacalhau, camarão ou costela. Servido com nosso molho rosê da casa. Feito na hora.</span></li></ul><h3>Com vontade de comer um hambúrguer?</h3><ul><li><b>Libanês</b> <span>Hambúrguer de carne bovina de 150g, salada de repolho e cenoura, tomate e cebola roxa grelhados, mussarela e nosso molho rosé caseiro. Acompanha batatas fritas.</span></li><li><b>Frango</b> <span>150g de peito de frango grelhado, alface, tomate, picles e molho de alho caseiro. Acompanha batatas fritas.</span></li><li><b>Hallúm</b> <span>Hambúrguer caseiro de carne bovina de 150g, hallúm empanado da Cedro, alface, tomate e rúcula, com nosso molho Thousand Island. Acompanha batatas fritas e páprica doce.</span></li><li><b>Salada Egg</b> <span>Hambúrguer caseiro de carne bovina de 150g, alface, tomate, ovo, cebola roxa, mussarela e nosso molho maionese. Acompanha batatas fritas.</span></li><li><b>Cheese</b> <span>Hambúrguer caseiro de carne bovina de 150g, queijo cheddar, bacon e molho barbecue. Acompanha batatas fritas.</span></li><li><b>Swiss Mushroom</b> <span>Hambúrguer caseiro de carne bovina de 150g, folhas de rúcula, cebola caramelizada com nosso molho especial de cogumelos e queijo parmesão. Acompanha batatas fritas.</span></li></ul><h3>Quer uma salada leve?</h3><ul><li><b>Salada de Hallúm</b> <span>Verduras frescas variadas, queijo hallúm grelhado, tomate cereja, azeitonas e nozes. Com molho balsâmico.</span></li><li><b>Salada Dúble Crème</b> <span>Verduras frescas variadas, queijo Dúble Crème, tomate cereja e azeitona. Com molho limão e maionese.</span></li><li><b>Salada de Frango</b> <span>Verduras frescas variadas, peito de frango grelhado, tomate cereja e croutons. Com molho mostarda e mel.</span></li><li><b>Salada de Atum</b> <span>Massa tricolor al dente, atum, tomate, pepino, pimentão tricolor, milho e azeitonas pretas. Com molho de limão e maionese.</span></li><li><b>Adicional Bacon</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Presunto</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Queijo</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Ovo</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Batata Rústica</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Molho</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Atum</b> <span>Adicional ao pedido.</span></li></ul><h3>A esfiha que você nunca comeu</h3><ul><li><b>Queijo</b> <span>Uma mistura de 4 tipos de queijo selecionados perfeitamente para atender seu gosto.</span></li><li><b>Coalhada</b> <span>Uma mistura de coalhada seca (cedro) e bacon.</span></li><li><b>Zaatar</b> <span>Zaatar tradicional libanês.</span></li><li><b>Carne e Queijo</b> <span>Carne moída temperada com tempero especial, coberta com queijo prato, mussarela, maionese e tomate.</span></li><li><b>Queijo Nabulsi</b> <span>O queijo Nabulsi é misturado com cominho preto, tomate cereja e orégano.</span></li><li><b>Chanklish</b> <span>Queijo chanklish da Cedro misturado com cebola e tomate.</span></li><li><b>Chocotella</b> <span>Chocolate Nutella com abacaxi e nozes.</span></li><li><b>Halawa (doce)</b> <span>Uma mistura de Halawa com molho de caramelo.</span></li></ul><h3>Pizza é a sua preferência?</h3><ul><li><b>William</b> <span>Nosso molho especial de tomate, lombinho, champignon, azeitona preta, catupiry e gorgonzola.</span></li><li><b>Calabresa</b> <span>Nosso molho especial de tomate com calabresa, cebola roxa, azeitona preta, tomate, orégano e mussarela.</span></li><li><b>Portuguesa</b> <span>Nosso molho especial de tomate com presunto, ervilha, cebola branca, azeitona preta, tomate, ovo, orégano e mussarela.</span></li><li><b>Pepperoni</b> <span>Nosso molho especial de tomate, mussarela e pepperoni.</span></li><li><b>Marguerita</b> <span>Nosso molho especial de tomate, manjericão, tomate, mussarela e orégano.</span></li><li><b>Libanesa</b> <span>Molho de tomate no estilo libanês, presunto, tomate, cebola, pimentão verde, milho, azeitonas pretas e cogumelos frescos, cobertos com mussarela e temperos libaneses.</span></li><li><b>Frango Catupiry</b> <span>Nosso molho especial de tomate com frango desfiado, milho, palmito, mussarela e catupiry com orégano.</span></li><li><b>Frango BBQ</b> <span>Nosso molho especial BBQ, mussarela, cheddar, cubos de frango, cebola roxa, coentro e pickles.</span></li></ul><h3>Esqueceu-se das nossas porções?</h3><ul><li><b>Prato Chef</b> <span>Costela bovina desfiada, batatas noisette, crème de parmesão e croutons. Sugestão do chef.</span></li><li><b>Mignon Supremo</b> <span>Uma combinação sofisticada de filé mignon com molho de gorgonzola e batatas fritas.</span></li><li><b>Mignon à Moda da Casa</b> <span>Uma combinação sofisticada de filé mignon com tomates, cebolas, batatas fritas e queijo mussarela gratinado.</span></li><li><b>Parmegiana</b> <span>Bife de filé mignon à milanesa, coberto com molho de tomate, ervilhas, batatas fritas e queijo mussarela.</span></li><li><b>Moela</b> <span>Moela ao molho de tomate especial, marinada por 24h. Acompanha pão francês.</span></li></ul><h3>Vegetariano?</h3><ul><li><b>Hambúrguer</b> <span>Shimeji artesanal de 150g, rúcula, tomate, cebola roxa e queijo mussarela.</span></li><li><b>Pizza</b> <span>Nosso molho especial de tomate com cebola roxa, azeitona preta, tomate, palmito, brócolis, champignon, orégano e mussarela.</span></li><li><b>Adicional Bacon</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Presunto</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Queijo</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Ovo</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Batata Rústica</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Molho</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Atum</b> <span>Adicional ao pedido.</span></li></ul><h3>Sempre tem vontade da comida libanesa</h3><ul><li><b>Labneh (cedro)</b> <span>Coalhada seca cremosa com azeite, acompanhada de pão libanês coberto de zaatar.</span></li><li><b>Húmmos (cedro)</b> <span>Pasta cremosa de grão-de-bico e tahine, acompanhada de pão libanês.</span></li><li><b>Babaghanúch (cedro)</b> <span>Berinjela defumada com tahine, acompanhada de pão libanês.</span></li><li><b>Akkaúi com Manjericão (cedro)</b> <span>Queijo Akkaúi servido com molho de manjericão fresco e tomate cereja.</span></li><li><b>Chanklish Zaatar (cedro)</b> <span>Queijo Chanklish misturado com tomate, cebola, salsinha e azeite. Acompanha pão libanês.</span></li><li><b>Charuto</b> <span>Mistura de carne, arroz, tomate, cebola e temperos libaneses, tudo envolto em folha de repolho.</span></li><li><b>Tabule</b> <span>Receita típica libanesa: salsinha fresca, tomate, hortelã, trigo fino, cebola, suco de limão, temperos do Líbano e azeite de oliva.</span></li><li><b>Kibbe Cru</b> <span>Mistura de carne crua com trigo fino e temperos especiais do Líbano. Acompanha azeite, hortelã, cebola e húmmos.</span></li><li><b>Kibbe Frito/Mussarela</b> <span>Kibbe frito recheado com carne moída, cebola e nozes. Acompanha pastas de labneh e húmmos / ayran da Cedro.</span></li><li><b>Sanduíche Hallúm e Bacon</b> <span>Uma deliciosa mistura de queijo Hallúm, bacon, maionese especial e tomate, envolto em um pão caseiro.</span></li><li><b>Hallúm Grelhado (cedro)</b> <span>Queijo hallúm grelhado, servido com tomate, pepino, azeitonas pretas e hortelã. Acompanha pão libanês.</span></li><li><b>Sanduíche Taouk</b> <span>1 espetinho de cubos de peito de frango marinados, servido com salada de repolho, alho, picles, tomate e uma pitada de zaatar, tudo envolto em pão libanês. Acompanha batatas fritas.</span></li><li><b>Sanduíche Kafta</b> <span>1 espetinho de kafta grelhado na chapa, com cebola, salsinha, picles e húmmus, tudo envolto em pão libanês. Acompanha batatas fritas.</span></li><li><b>Prato de Taouk</b> <span>2 espetinhos de cubos de peito de frango marinados e grelhados, servidos com salada de repolho, alho, picles e tomate. Acompanha batatas fritas.</span></li><li><b>Prato de Kafta</b> <span>2 espetinhos de kafta grelhados na chapa, acompanha pão coberto com cebola, salsinha, picles e húmmus. Acompanha batatas fritas.</span></li><li><b>Arayés</b> <span>Pão libanês coberto com carne moída temperada e misturada com cebola, tomate e melaço de romã.</span></li></ul><h3>Talvez adoçar seu paladar?</h3><ul><li><b>Knefe</b> <span>Sobremesa árabe tradicional feita com trigo fino, camada de queijo e regada com calda doce à base de açúcar, chamada atar.</span></li><li><b>Ariche</b> <span>Queijo doce da Cedro feito com leite de vaca, servido com abacaxi ou açúcar e mel.</span></li><li><b>Malban</b> <span>O doce mais famoso e tradicional do Oriente Médio, de textura macia e mastigável.</span></li><li><b>Doces Árabes</b> <span>Uma seleção diferenciada de doces árabes. Peça ao garçom para escolher.</span></li><li><b>Doces Locais</b> <span>Uma seleção diferenciada de doces locais. Peça ao garçom para escolher.</span></li><li><b>Pain Perdue</b> <span>Pão de forma embebido em um creme rico feito com ovos, leite e creme de leite. Acompanha sorvete e calda de caramelo.</span></li><li><b>Adicional Bacon</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Queijo</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Batata Rústica</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Molho</b> <span>Adicional ao pedido.</span></li><li><b>Adicional Trigo</b> <span>Adicional ao pedido.</span></li></ul></div>
+          </details>
         </div>
       </section>
     </section>
@@ -599,7 +1110,7 @@
       <div class="rodape-credito"><span>Do Líbano para o Brasil · Queijo que une</span><span>Cardápio digital por Vetor Solutions</span></div>
     </div>
   </footer>
-  <span class="versao" aria-hidden="true">v2.8</span>
+  <span class="versao" aria-hidden="true">v2.9</span>
 
   <a class="whats-float" data-whats href="#" target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
   <div class="preview-cursor" id="preview-cursor" aria-hidden="true"><img alt="" id="preview-img" width="320" height="240" decoding="async"></div>
@@ -790,9 +1301,18 @@
     document.querySelectorAll("[data-whats]").forEach((a) => { a.href = linkWhatsApp("Olá! Vim pelo cardápio digital e tenho uma dúvida."); });
 
     const porCategoria = new Map(MENU.map((g) => [slug(g.categoria), g]));
-    const TITULO_BASE = "Hallúm Empório Bar — Cardápio Digital";
+    const TITULO_BASE = "Cardápio Hallúm Empório Bar | Três Corações, MG";
     const COM_FOTO = [];
     MENU.forEach((g) => g.itens.forEach((i) => { if (i.foto) COM_FOTO.push({ grupo: g, item: i }); }));
+
+    /* Lista em texto e dados estruturados acompanham o cardápio vivo */
+    (function () {
+      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const corpo = document.getElementById("cardapio-texto-corpo");
+      if (corpo) corpo.innerHTML = MENU.map((g) => "<h3>" + esc(g.categoria) + "</h3><ul>" + g.itens.map((i) => "<li><b>" + esc(i.nome) + "</b><i>" + esc(precoDoItem(i)) + "</i>" + (i.descricao ? " <span>" + esc(i.descricao) + "</span>" : "") + "</li>").join("") + "</ul>").join("");
+      const el = document.getElementById("ld-hallum");
+      if (el) { try { const d = JSON.parse(el.textContent); d.hasMenu.hasMenuSection = MENU.map((g) => ({ "@type": "MenuSection", name: g.categoria, hasMenuItem: g.itens.map((i) => { const o = { "@type": "MenuItem", name: i.nome }; if (i.descricao) o.description = i.descricao; return o; }) })); el.textContent = JSON.stringify(d); } catch (e) {} }
+    })();
     const linkPrato = (g, i) => "#/prato/" + slug(g.categoria) + "/" + slug(i.nome);
 
     function acharItem(catSlug, itemSlug) {
