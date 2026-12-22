@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 
-const VERSAO = '1.5';
+const VERSAO = '1.5.1';
 const API = 'https://script.google.com/macros/s/AKfycbyF9CI0kRz0zhuMsKqzEiSXXub0AgFjQoMR6aAuHzJ_j_0-KmBqiqxdR-s2adxb_igU/exec';
 const FORA = 'https://api.open-meteo.com/v1/forecast?latitude=-21.69&longitude=-45.25&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m&past_days=7&forecast_days=1&timeformat=unixtime&timezone=America%2FSao_Paulo';
 const CONF = { t: [21, 26], u: [40, 70] };
