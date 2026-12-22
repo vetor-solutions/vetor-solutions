@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Segundo Cérebro</title>
+<meta name="description" content="Uma rede de ideias em três dimensões.">
+<meta name="theme-color" content="#0b100f">
+<meta property="og:title" content="Segundo Cérebro">
+<meta property="og:description" content="Uma rede de ideias em três dimensões.">
+<meta property="og:image" content="https://vetorsolutions.dev.br/cerebro/og-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vetorsolutions.dev.br/cerebro/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preload" href="f/s5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cerebro.css?v=1.0">
+</head>
+<body>
+<canvas id="mapa" aria-label="Cérebro em 3D"></canvas>
+<div id="nomes" aria-hidden="true"></div>
+<div id="porta"><h1>Segundo Cérebro</h1><button id="entra">Entrar com o Google</button><p id="entraP" role="status"></p></div>
+<header id="titulo"><h1>Segundo Cérebro</h1><p id="conta"></p></header>
+<div id="legenda"></div>
+<div id="canto">
+  <button id="bNovas" aria-label="Ler as notas de novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4L20 9.2M20 4v5.2h-5.2"/></svg></button>
+  <button id="bCentro" aria-label="Mostrar o cérebro inteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="bSair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9.5"/></svg></button>
+</div>
+
+<section id="busca" class="folha" aria-label="Buscar">
+  <div class="cab"><button data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><input id="q" type="search" placeholder="Buscar nas notas" autocomplete="off" autocorrect="off" enterkeyhint="search"></div>
+  <div class="rola" id="achados"></div>
+</section>
+<section id="lista" class="folha" aria-label="Todas as notas">
+  <div class="cab"><button data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="esp" id="quando"></div></div>
+  <div class="rola" id="pastas"></div>
+</section>
+<section id="nota" class="folha" aria-label="Nota">
+  <div class="cab"><button id="bVolta" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="esp" id="onde"></div>
+  <button id="bVer" aria-label="Ver no cérebro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 8.5V3M14.8 14l4.7 3.4M9.2 14l-4.7 3.4"/></svg></button>
+  <button id="bDrive" aria-label="Abrir no Drive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button></div>
+  <div class="rola" id="rolaNota"><article id="texto"></article></div>
+</section>
+
+<div id="ficha"><div><b></b><span></span></div><button>Abrir</button></div>
+<nav id="barra">
+  <button data-v="mapa" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7.5l4 7M13.5 15.5l4-7.5M8 6.6l8-.4"/><circle cx="6" cy="6" r="2.4" fill="currentColor"/><circle cx="18" cy="6" r="2" fill="currentColor"/><circle cx="12" cy="17" r="3" fill="currentColor"/></svg>Cérebro</button>
+  <button data-v="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar</button>
+  <button data-v="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Notas</button>
+</nav>
+<div id="versao">v1.0</div>
+<script type="module" src="notas.js?v=1.0"></script>
+</body>
+</html>
