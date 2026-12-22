@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ponteiro · Café de dia. Bar de noite.</title>
+<meta name="description" content="Modelo de site da Vetor Solutions para casas que mudam ao longo do dia. Marca fictícia.">
+<meta name="theme-color" content="#F5EBD8">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png" type="image/png">
+<meta name="apple-mobile-web-app-title" content="Ponteiro">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ponteiro · Café de dia. Bar de noite.">
+<meta property="og:description" content="Gire o ponteiro e veja a casa mudar de hora. Modelo de site da Vetor Solutions.">
+<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/ponteiro/miniatura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vetorsolutions.dev.br/propostas/ponteiro/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1.0">
+</head>
+<body>
+<a class="pula" href="#tela">Pular para o conteúdo</a>
+<div id="casca">
+  <a id="marca" href="#/" aria-label="Ponteiro, início">
+    <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9.6"/><line id="mh" y2="-6.4"/><circle class="eixo" r="1.5"/></svg>
+    <span>Ponteiro</span>
+  </a>
+  <nav id="nav" aria-label="Principal"></nav>
+  <button id="hora" type="button" aria-label="Hora da casa"><b></b><span></span></button>
+  <main id="tela" tabindex="-1"></main>
+</div>
+<div id="aviso" role="status" hidden></div>
+<dialog id="caixa"></dialog>
+<noscript><p style="padding:24px">Este site precisa de JavaScript para mostrar o relógio e o cardápio.</p></noscript>
+<script src="marca.js?v=1.0"></script>
+<script src="referencias.js?v=1.0"></script>
+<script src="app.js?v=1.0"></script>
+</body>
+</html>
