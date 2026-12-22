@@ -144,7 +144,7 @@
     if (calmo || Math.abs(d) < 3) { poe(ate); if (fim) fim(); return; }
     const dur = Math.min(1100, 380 + Math.abs(d) * 1.1), t0 = performance.now();
     const f = agora => {
-      const k = Math.min(1, (agora - t0) / dur), s = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const k = Math.min(1, Math.max(0, (agora - t0) / dur)), s = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       if (k < 1) { poe(de + d * s, true); quadro = requestAnimationFrame(f); }
       else { quadro = 0; if (fim) fim(); poe(ate); }
     };
@@ -177,7 +177,8 @@
           <svg id="disco" viewBox="-105 -105 210 210" role="slider" tabindex="0" aria-label="Hora do dia" aria-valuemin="0" aria-valuemax="1439">
             <circle class="trilho" r="80"/>${faixas}<g class="riscos">${riscos}</g><g class="rot">${rot}</g>
             <path id="marcaAgora" d="M0 -86.5l3 5.5h-6z"/>
-            <g id="pont"><line y1="-63" y2="-80"/><circle class="astro" cy="-80" r="7.5"/><circle class="lua" cx="3" cy="-82" r="6"/></g>
+            <mask id="crescente" maskUnits="userSpaceOnUse" x="-12" y="-92" width="24" height="24"><rect x="-12" y="-92" width="24" height="24" fill="#fff"/><circle id="corte" cx="3.6" cy="-82.4" r="6.4"/></mask>
+            <g id="pont"><line y1="-62" y2="-70"/><circle class="halo" cy="-80" r="10.4"/><circle class="astro" cy="-80" r="7.6" mask="url(#crescente)"/></g>
           </svg>
           <div class="centro"><span class="rotulo" id="rotulo"></span><span class="num" id="num"></span><span class="dica" id="dica">gire o ponteiro</span></div>
         </div>

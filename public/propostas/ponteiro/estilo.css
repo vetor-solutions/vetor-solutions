@@ -37,7 +37,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 #hora b{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
 #hora span{color:var(--fraco)}
 #hora.sim span{color:var(--fundo);background:var(--tinta);padding:6px 10px;border-radius:99px}
-#tela{grid-area:tela;align-self:stretch;overflow-y:auto;overflow-x:hidden;outline:0;display:flex;flex-direction:column;overscroll-behavior:contain}
+#tela{grid-area:tela;align-self:stretch;overflow-y:auto;overflow-x:hidden;outline:0;display:flex;flex-direction:column;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
 #tela>section{flex:1 0 auto}
 #tela>.agora{min-height:100%}
 
@@ -68,7 +68,7 @@ i.ex{font:400 10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-t
 .mostrador{position:relative;width:min(78vw,39dvh);aspect-ratio:1;container-type:inline-size}
 #disco{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;overflow:visible}
 .girando #disco{cursor:grabbing}
-#disco:focus-visible{outline-offset:-2px}
+#disco:focus-visible{outline:1px dashed var(--fraco);outline-offset:-4px}
 #disco .trilho{fill:none;stroke:var(--linha);stroke-width:1}
 #disco .faixa{fill:none;stroke-width:5;stroke-linecap:butt}
 #disco .faixa.cafe{stroke:var(--acento)}
@@ -78,9 +78,10 @@ i.ex{font:400 10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-t
 #disco .rot text{font:400 6.4px var(--mono);fill:var(--fraco);text-anchor:middle;dominant-baseline:central;letter-spacing:.06em}
 #marcaAgora{fill:var(--fraco);transition:opacity .3s}
 #pont line{stroke:var(--tinta);stroke-width:1.4;stroke-linecap:round}
-#pont .astro{fill:var(--acento);stroke:var(--fundo);stroke-width:2.2}
-#pont .lua{fill:var(--fundo);opacity:0;transition:opacity .4s}
-[data-ceu=noite] #pont .lua{opacity:1}
+#pont .astro{fill:var(--acento)}
+#pont .halo{fill:var(--fundo)}
+#corte{fill:#000;opacity:0;transition:opacity .4s}
+[data-ceu=noite] #corte{opacity:1}
 .centro{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.2cqw;pointer-events:none}
 .rotulo{font:500 3.5cqw/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acento)}
 .num{font-size:22cqw;font-weight:300;line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums}
