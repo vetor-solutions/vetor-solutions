@@ -61,3 +61,4 @@ Desde a v1.1 há a tela `#nicho`, o estudo do nicho do PS5 (com e sem ventoinha)
 Desde a v1.2 há o botão de atualizar: busca os dados na hora e deixa um pedido de leitura no script (`?pedir=1`). O leitor do notebook lê o pedido em `?v=pedido&leitor=1`; enquanto ele não estiver consultando, o botão só busca o que já foi lido.
 Desde a v1.3 as telas do quarto mostram só leituras do quarto; as do nicho aparecem apenas em `#nicho`. O trecho em que o sensor caiu na cama fica na constante `CAIDO`.
 Desde a v1.4 a tela `#nicho` tem três partes (Agora, Gráficos, Estudo) e usa também as linhas por hora do histórico que caíram inteiras num mesmo estado.
+Desde a v1.5 o local e o estado podem ser mudados no próprio site: o script aceita `POST` só com a chave do aparelho, que fica na propriedade do script e no navegador ativado, nunca no código.

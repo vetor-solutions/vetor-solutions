@@ -190,6 +190,12 @@ a.botao{text-decoration:none;color:#fff}
 #nSeg{margin-bottom:12px}
 .ponto{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
 .duas .heroi .chip{margin-top:4px}
+.controle{margin-bottom:12px}
+.controle .nota{margin:10px 2px 6px}
+.controle .seg button[disabled]{opacity:.5}
+#ativar{font-size:11px;color:var(--tinta3);text-decoration:underline;padding:6px 10px}
+#formAtivar{text-align:center;margin-top:6px}
+#formAtivar input{width:100%;max-width:340px;min-height:44px;border-radius:14px;border:1px solid var(--borda);background:var(--vidro);color:#fff;font-size:16px;padding:0 14px}
 .vazio{padding:60px 0;text-align:center;color:var(--tinta2)}
 
 @media (min-width:860px){
@@ -225,6 +231,7 @@ a.botao{text-decoration:none;color:#fff}
     <button class="botao" id="verNicho" hidden>Ver o nicho do PS5</button>
   </div>
   <div class="lado">
+    <div id="controle"></div>
     <div class="grade">
       <div class="bloco"><div class="rot">Umidade</div><b id="bUmid">&nbsp;</b><span id="sUmid"></span></div>
       <div class="bloco"><div class="rot">Sensação</div><b id="bSens">&nbsp;</b><span id="sSens"></span></div>
@@ -313,7 +320,8 @@ a.botao{text-decoration:none;color:#fff}
   <div id="nCorpo"></div>
 </section>
 
-<p class="rodape">Sensor Xiaomi LYWSD03MMC · clima externo por <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a><br><a href="https://vetorsolutions.dev.br/" rel="noopener">Vetor Solutions</a> · <span id="versao"></span></p>
+<p class="rodape">Sensor Xiaomi LYWSD03MMC · clima externo por <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a><br><a href="https://vetorsolutions.dev.br/" rel="noopener">Vetor Solutions</a> · <span id="versao"></span><br><button id="ativar">botões</button></p>
+<div id="formAtivar" hidden><input id="linkAtivar" type="text" placeholder="Cole aqui o link de ativação" autocomplete="off"></div>
 </main>
 
 <div class="aviso" id="aviso" role="status"></div>
@@ -326,6 +334,6 @@ a.botao{text-decoration:none;color:#fff}
   <button data-tela="nicho"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="3.2"/><path d="M9 8.8v6.4M5.8 12h6.4M15.5 9.5h2.5M15.5 12h2.5M15.5 14.5h2.5"/></svg>Nicho</button>
 </nav>
 
-<script src="app.js?v=1.4.1"></script>
+<script src="app.js?v=1.5"></script>
 </body>
 </html>

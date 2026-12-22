@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 
-const VERSAO = '1.4.1';
+const VERSAO = '1.5';
 const API = 'https://script.google.com/macros/s/AKfycbyF9CI0kRz0zhuMsKqzEiSXXub0AgFjQoMR6aAuHzJ_j_0-KmBqiqxdR-s2adxb_igU/exec';
 const FORA = 'https://api.open-meteo.com/v1/forecast?latitude=-21.69&longitude=-45.25&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m&past_days=7&forecast_days=1&timeformat=unixtime&timezone=America%2FSao_Paulo';
 const CONF = { t: [21, 26], u: [40, 70] };
@@ -40,6 +40,8 @@ let comFora = false;
 let modoMapa = 't';
 let qtdDias = 7;
 let ultimaBusca = 0;
+let chave = null, gravando = false;
+try { chave = localStorage.getItem('termometro_chave'); } catch (e) {}
 const graf = {};
 
 /* ---------- cor ---------- */
@@ -90,7 +92,7 @@ function preparar(d) {
   const rec = ultimo(hT, vT);
 
   // leitura feita no nicho (e até meia hora depois) fica fora das contas do quarto
-  const ev = (d.nicho || []).map(e => ({ de: e[0], s: e[1] }));
+  const ev = (d.nicho || []).filter((e, i, a) => !i || e[1] !== a[i - 1][1]).map(e => ({ de: e[0], s: e[1] }));
   ev.forEach((e, i) => { e.ate = i + 1 < ev.length ? ev[i + 1].de : Infinity; });
   const dentro = ev.filter(e => e.s !== 'fora');
   const foraDoQuarto = (a, b) => dentro.some(e => a < e.ate + 1800 && b > e.de) || CAIDO.some(c => a < c[1] && b > c[0]);
@@ -847,7 +849,7 @@ function sessoes(P) {
   return out;
 }
 
-const planilhaBt = () => `<div class="linha"><a class="botao" href="${PLANILHA}" target="_blank" rel="noopener">Marcar o estado na planilha</a><button class="botao atual">Atualizar agora</button></div>`;
+const planilhaBt = () => `<div class="linha">${chave ? '' : `<a class="botao" href="${PLANILHA}" target="_blank" rel="noopener">Marcar o estado na planilha</a>`}<button class="botao atual">Atualizar agora</button></div>`;
 const numeros = a => a.map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 const legendaNicho = `<div class="chave">${['off', 'com', 'sem'].map(k => `<span><i style="background:${SOLIDA[k]}"></i>${NOMES[k]}</span>`).join('')}</div>`;
 
@@ -880,7 +882,7 @@ function nichoAgora(P, corpo) {
   const depois = local && u.t > atual.de;
   const rua = fora ? u.m - fora.agora : null;
 
-  corpo.innerHTML = `<div class="duas">
+  corpo.innerHTML = `${controleHtml()}<div class="duas">
     <div class="heroi">
       <div class="estado"><i class="pulso${!local ? ' fora' : min <= 50 ? '' : ' velho'}"></i><span>Nicho do PS5 · ${haQuanto(min)}</span>
         <button class="redondo atual" aria-label="Atualizar agora"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5"/><path d="M20 10a8 8 0 1 0 .6 5"/></svg></button></div>
@@ -1021,6 +1023,56 @@ function baixarCsvNicho() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+/* ---------- botões de local e estado ---------- */
+function controleHtml() {
+  if (!chave || !E) return '';
+  const atual = E.ev.length ? E.ev[E.ev.length - 1].s : 'fora';
+  const bt = (k, nome) => `<button data-est="${k}" aria-pressed="${k === atual}"${gravando ? ' disabled' : ''}>${nome}</button>`;
+  return `<div class="cartao controle"><div class="rot">Onde está o termômetro <small>${gravando ? 'gravando…' : 'toque para mudar'}</small></div>
+    <div class="seg">${bt('fora', 'No quarto')}</div>
+    <p class="nota">No nicho, com o PS5:</p>
+    <div class="seg">${bt('off', 'Desligado')}${bt('com', 'Com ventoinha')}${bt('sem', 'Sem ventoinha')}</div></div>`;
+}
+
+function pintarControle() {
+  $('#controle').innerHTML = controleHtml();
+}
+
+async function marcar(estado) {
+  if (gravando || !chave || (E.ev.length && E.ev[E.ev.length - 1].s === estado)) return;
+  gravando = true;
+  pintarControle();
+  repintar();
+  let r = null;
+  try {
+    r = await fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ chave, estado }) }).then(x => x.json());
+  } catch (e) {}
+  if (r && r.ok) await buscar();
+  gravando = false;
+  pintarControle();
+  repintar();
+  aviso(!r ? 'Não consegui gravar. Tente de novo.' : !r.ok ? 'Chave recusada. Ative os botões de novo.'
+    : estado === 'fora' ? 'Marcado no quarto. A leitura do quarto volta a contar em 30 minutos.'
+    : `Marcado: ${NOMES[estado]}.`);
+}
+
+function ativar(texto) {
+  const m = /chave=([0-9a-f]{64})/.exec(texto || '');
+  if (!m) return false;
+  chave = m[1];
+  try { localStorage.setItem('termometro_chave', chave); } catch (e) {}
+  return true;
+}
+
+// o link de ativação traz a chave depois do #
+function lerLink() {
+  if (!location.hash.startsWith('#chave=')) return;
+  const ok = ativar(location.hash);
+  history.replaceState(null, '', location.pathname + '#agora');
+  if (E) { pintarControle(); mostrar(); }
+  if (ok) aviso('Botões ativados neste aparelho.');
+}
+
 /* ---------- navegação e carga ---------- */
 const TELAS = { agora: telaAgora, historico: telaHistorico, mapas: telaMapas, descobertas: telaDescobertas, nicho: telaNicho };
 
@@ -1045,6 +1097,7 @@ function usar(d) {
   E = preparar(d);
   E.gerado = d.gerado;
   pintarFundo(E.ult.m, hora(agoraS()));
+  pintarControle();
   repintar();
 }
 
@@ -1123,7 +1176,20 @@ function iniciar() {
     const b = e.target.closest('#perNicho button');
     if (b) { periodoNicho = +b.dataset.p; telaNicho(); }
   });
-  addEventListener('hashchange', mostrar);
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#chave=')) lerLink(); else mostrar(); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-est]');
+    if (b) marcar(b.dataset.est);
+  });
+  $('#ativar').onclick = () => { $('#formAtivar').hidden = !$('#formAtivar').hidden; };
+  $('#linkAtivar').oninput = e => {
+    if (!ativar(e.target.value)) return;
+    e.target.value = '';
+    $('#formAtivar').hidden = true;
+    pintarControle();
+    repintar();
+    aviso('Botões ativados neste aparelho.');
+  };
   addEventListener('load', () => setTimeout(() => scrollTo(0, 0), 60));
   let espera;
   addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(repintar, 150); });
@@ -1133,6 +1199,7 @@ function iniciar() {
   setInterval(estado, 30000);
   setInterval(() => { if (!document.hidden) { buscar(); buscarFora(); } }, 300000);
 
+  lerLink();
   mostrar();
   try { usar(JSON.parse(localStorage.getItem('termometro'))); } catch (e) {}
   fetch('dados.json').then(r => r.json()).then(usar).catch(() => {});
