@@ -4,7 +4,7 @@
 // REGRA: só entra o que é do Mau. Plataformas de terceiros (ex.: EquiScore) ficam de fora.
 // O widget "Vetor no ar" (iPhone) tem lista própria: ao acrescentar um site aqui, acrescentar lá também.
 
-export const VERSAO_SITES = 'Meus sites v1.4';
+export const VERSAO_SITES = 'Meus sites v1.5';
 export const CONFERIDO_EM = '19/12/2026';
 
 const V = 'https://vetorsolutions.dev.br';
@@ -54,7 +54,7 @@ export const GRUPOS = [
         estado: 'aviso',
         site: `${V}/propostas/terra-morena/`,
         admin: '',
-        versao: 'v2.5',
+        versao: 'v2.5.1',
         pendente: [
           'Aguardando resposta do shopping.',
           'O tour 360 original está bloqueado pelo provedor deles; a proposta oferece recolocá-lo com as imagens 360 originais.',

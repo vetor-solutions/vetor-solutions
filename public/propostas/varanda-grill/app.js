@@ -1,6 +1,6 @@
 (() => {
   const C = window.Comum, M = C.M, { esc, preco, ls } = C;
-  const VERSAO = 'v1.0';
+  const VERSAO = 'v1.0.1';
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const tela = $('#tela'), nav = $('#nav'), topo = $('#topo'), faixa = $('#naBrasa'), dlg = $('#msg');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
