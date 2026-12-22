@@ -53,7 +53,7 @@ jobs:
       - name: Conferir CNAME no build
         run: test "$(cat dist/CNAME)" = "vetorsolutions.dev.br"
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
