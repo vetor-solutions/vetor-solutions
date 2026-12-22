@@ -1,0 +1,821 @@
+(() => {
+'use strict';
+
+const VERSAO = '1.0';
+const API = 'https://script.google.com/macros/s/AKfycbyF9CI0kRz0zhuMsKqzEiSXXub0AgFjQoMR6aAuHzJ_j_0-KmBqiqxdR-s2adxb_igU/exec';
+const FORA = 'https://api.open-meteo.com/v1/forecast?latitude=-21.69&longitude=-45.25&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m&past_days=7&forecast_days=1&timeformat=unixtime&timezone=America%2FSao_Paulo';
+const CONF = { t: [21, 26], u: [40, 70] };
+const FUSO = 10800;
+const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MESES_L = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const FONTE = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const loc = t => new Date((t - FUSO) * 1000);
+const n1 = v => v.toFixed(1).replace('.', ',');
+const n0 = v => String(Math.round(v));
+const d2 = v => String(v).padStart(2, '0');
+const hora = t => loc(t).getUTCHours();
+const hm = t => { const d = loc(t); return d.getUTCHours() + 'h' + d2(d.getUTCMinutes()); };
+const dm = t => { const d = loc(t); return d2(d.getUTCDate()) + '/' + d2(d.getUTCMonth() + 1); };
+const sem = t => DIAS[loc(t).getUTCDay()];
+const kDia = t => loc(t).toISOString().slice(0, 10);
+const tDia = k => Date.parse(k + 'T12:00:00-03:00') / 1000;
+const media = a => a.reduce((x, y) => x + y, 0) / a.length;
+const lim = (v, a, b) => Math.min(b, Math.max(a, v));
+const agoraS = () => Math.round(Date.now() / 1000);
+
+let E = null;
+let fora = null;
+let periodo = 7;
+let comFora = false;
+let modoMapa = 't';
+let qtdDias = 7;
+let ultimaBusca = 0;
+const graf = {};
+
+/* ---------- cor ---------- */
+const ESCALA = [[16, [74, 163, 255]], [21, [128, 204, 236]], [24, [236, 236, 242]], [27, [255, 196, 92]], [30, [255, 128, 56]], [34, [255, 69, 58]]];
+const FUNDOS = [[16, '#0c2f6b', '#1c5aa6'], [21, '#0f3a5f', '#23768a'], [24, '#27365e', '#5a5a8c'], [27, '#4a2650', '#a34a3a'], [30, '#5e1f2a', '#b4480f'], [34, '#5a1414', '#b3300a']];
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k));
+const rgb = (c, a) => a == null ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+function naEscala(tab, v, pega) {
+  if (v <= tab[0][0]) return pega(tab[0]);
+  for (let i = 1; i < tab.length; i++) {
+    if (v <= tab[i][0]) return mix(pega(tab[i - 1]), pega(tab[i]), (v - tab[i - 1][0]) / (tab[i][0] - tab[i - 1][0]));
+  }
+  return pega(tab[tab.length - 1]);
+}
+const corTemp = (v, a) => rgb(naEscala(ESCALA, v, x => x[1]), a);
+const corUmid = (v, a) => rgb(mix([30, 48, 82], [127, 220, 255], lim((v - 40) / 50, 0, 1)), a);
+
+function pintarFundo(temp, h) {
+  let a = naEscala(FUNDOS, temp, x => hex(x[1]));
+  let b = naEscala(FUNDOS, temp, x => hex(x[2]));
+  if (h >= 19 || h < 6) { a = mix(a, [5, 7, 15], .5); b = mix(b, [5, 7, 15], .42); }
+  const r = document.documentElement.style;
+  r.setProperty('--c1', rgb(a));
+  r.setProperty('--c2', rgb(b));
+  $('meta[name=theme-color]').content = rgb(a);
+}
+
+/* ---------- física ---------- */
+function orvalho(t, u) {
+  const g = Math.log(u / 100) + 17.62 * t / (243.12 + t);
+  return 243.12 * g / (17.62 - g);
+}
+function sensacao(t, u) {
+  const e = u / 100 * 6.105 * Math.exp(17.27 * t / (237.7 + t));
+  return t + .33 * e - 4;
+}
+
+/* ---------- dados ---------- */
+function preparar(d) {
+  const h = d.hist.map(r => ({ t: r[0], lo: r[1], hi: r[3], m: (r[1] + r[3]) / 2, ulo: r[2], uhi: r[4], u: (r[2] + r[4]) / 2 }));
+  const vivo = d.vivo.map(r => ({ t: r[0], m: r[1], u: r[2], mv: r[3] }));
+  const fim = h[h.length - 1];
+  const ult = vivo.length && vivo[vivo.length - 1].t >= fim.t ? vivo[vivo.length - 1] : { t: fim.t, m: fim.m, u: fim.u, mv: null };
+
+  const mapa = new Map();
+  const dia = k => {
+    let g = mapa.get(k);
+    if (!g) { g = { k, t: tDia(k), lo: 99, hi: -99, ulo: 101, uhi: -1, s: 0, us: 0, n: 0, horas: [] }; mapa.set(k, g); }
+    return g;
+  };
+  for (const r of h) {
+    const g = dia(kDia(r.t));
+    g.lo = Math.min(g.lo, r.lo); g.hi = Math.max(g.hi, r.hi);
+    g.ulo = Math.min(g.ulo, r.ulo); g.uhi = Math.max(g.uhi, r.uhi);
+    g.s += r.m; g.us += r.u; g.n++;
+    g.horas[hora(r.t)] = r;
+  }
+  for (const r of vivo) {
+    const g = dia(kDia(r.t));
+    g.lo = Math.min(g.lo, r.m); g.hi = Math.max(g.hi, r.m);
+    g.ulo = Math.min(g.ulo, r.u); g.uhi = Math.max(g.uhi, r.u);
+    if (!g.n) { g.s = r.m; g.us = r.u; g.n = 1; g.soVivo = true; }
+  }
+  const dias = [...mapa.values()].sort((a, b) => a.t - b.t);
+  dias.forEach(g => { g.m = g.s / g.n; g.um = g.us / g.n; });
+
+  const perfil = n => {
+    const b = Array.from({ length: 24 }, () => []);
+    for (const r of h) if (r.t > ult.t - n * 86400) b[hora(r.t)].push(r.m);
+    return b.map(x => x.length ? media(x) : null);
+  };
+  return { h, vivo, ult, dias, p30: perfil(30), p14: perfil(14) };
+}
+
+/* ---------- gráfico de linha ---------- */
+function passoBom(bruto) {
+  return [.5, 1, 2, 5, 10, 20].find(p => p >= bruto) || 50;
+}
+
+function marcasX(x0, x1) {
+  const span = x1 - x0, out = [];
+  if (span <= 2.2 * 86400) {
+    const p = span <= 1.3 * 86400 ? 6 * 3600 : 12 * 3600;
+    for (let t = Math.ceil((x0 - FUSO) / p) * p + FUSO; t <= x1; t += p) out.push([t, hora(t) === 0 ? sem(t) : hora(t) + 'h']);
+  } else if (span <= 9 * 86400) {
+    for (let t = Math.ceil((x0 - FUSO) / 86400) * 86400 + FUSO; t <= x1; t += 86400) out.push([t, sem(t)]);
+  } else if (span <= 45 * 86400) {
+    for (let t = Math.ceil((x0 - FUSO) / 86400) * 86400 + FUSO; t <= x1; t += 7 * 86400) out.push([t, dm(t)]);
+  } else {
+    const d = loc(x0);
+    let a = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+    for (;;) {
+      if (m > 11) { m = 0; a++; }
+      const t = Date.UTC(a, m, 1) / 1000 + FUSO;
+      if (t > x1) break;
+      out.push([t, MESES[m]]);
+      m++;
+    }
+  }
+  return out;
+}
+
+function grafico(cv) {
+  const dica = cv.parentElement.querySelector('.dica');
+  const M = { l: 2, r: 38, t: 12, b: 22 };
+  let cfg = null, geo = null, sel = null;
+
+  function desenhar() {
+    if (!cfg) return;
+    const W = cv.clientWidth, H = cv.clientHeight, k = window.devicePixelRatio || 1;
+    if (!W) return;
+    cv.width = W * k; cv.height = H * k;
+    const c = cv.getContext('2d');
+    c.scale(k, k);
+
+    const todos = cfg.series.flatMap(s => s.pts);
+    const x0 = cfg.x0 ?? Math.min(...todos.map(p => p[0]));
+    const x1 = cfg.x1 ?? Math.max(...todos.map(p => p[0]));
+    let lo = Math.min(...todos.map(p => p[1])), hi = Math.max(...todos.map(p => p[1]));
+    if (cfg.faixa) for (const p of cfg.faixa) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[2]); }
+    const passo = passoBom((hi - lo || 1) / 3);
+    lo = Math.floor((lo - passo * .15) / passo) * passo;
+    hi = Math.ceil((hi + passo * .15) / passo) * passo;
+    const X = t => M.l + (t - x0) / (x1 - x0) * (W - M.l - M.r);
+    const Y = v => M.t + (1 - (v - lo) / (hi - lo)) * (H - M.t - M.b);
+    geo = { x0, x1, W };
+
+    c.font = '11px ' + FONTE;
+    c.textBaseline = 'middle';
+    for (let v = lo; v <= hi + 1e-9; v += passo) {
+      c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(M.l, Math.round(Y(v)) + .5); c.lineTo(W - M.r + 4, Math.round(Y(v)) + .5); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.6)'; c.textAlign = 'left';
+      c.fillText(cfg.fmtY(v), W - M.r + 8, Y(v));
+    }
+    c.textBaseline = 'alphabetic'; c.textAlign = 'center';
+    for (const [t, txt] of marcasX(x0, x1)) {
+      const x = X(t);
+      if (x < 14 || x > W - M.r - 6) continue;
+      c.fillStyle = 'rgba(255,255,255,.6)';
+      c.fillText(txt, x, H - 5);
+    }
+
+    if (cfg.faixa && cfg.faixa.length > 1) {
+      c.beginPath();
+      cfg.faixa.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[2])) : c.moveTo(X(p[0]), Y(p[2])));
+      for (let i = cfg.faixa.length - 1; i >= 0; i--) c.lineTo(X(cfg.faixa[i][0]), Y(cfg.faixa[i][1]));
+      c.closePath();
+      c.fillStyle = 'rgba(255,255,255,.16)';
+      c.fill();
+    }
+
+    for (const s of cfg.series) {
+      if (s.pts.length < 2) continue;
+      let traco = s.cor || '#fff';
+      if (s.porTemp) {
+        traco = c.createLinearGradient(0, Y(hi), 0, Y(lo));
+        for (let i = 0; i <= 12; i++) traco.addColorStop(i / 12, corTemp(hi - (hi - lo) * i / 12));
+      }
+      c.strokeStyle = traco; c.lineWidth = s.fina ? 1.5 : 2.25; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.setLineDash(s.tracejada ? [2, 5] : []);
+      c.beginPath();
+      s.pts.forEach((p, i) => {
+        const salto = i && cfg.vao && p[0] - s.pts[i - 1][0] > cfg.vao;
+        if (!i || salto) c.moveTo(X(p[0]), Y(p[1])); else c.lineTo(X(p[0]), Y(p[1]));
+      });
+      c.stroke();
+      c.setLineDash([]);
+    }
+
+    const ponto = (t, v, cor) => {
+      c.beginPath(); c.arc(X(t), Y(v), 6.5, 0, 7); c.fillStyle = 'rgba(10,12,20,.75)'; c.fill();
+      c.beginPath(); c.arc(X(t), Y(v), 4.5, 0, 7); c.fillStyle = cor; c.fill();
+    };
+    if (cfg.destaque) ponto(cfg.destaque[0], cfg.destaque[1], '#fff');
+
+    if (sel != null) {
+      const p = cfg.series[0].pts[sel];
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(Math.round(X(p[0])) + .5, M.t - 4); c.lineTo(Math.round(X(p[0])) + .5, H - M.b); c.stroke();
+      ponto(p[0], p[1], '#fff');
+      dica.innerHTML = cfg.dica(sel);
+      dica.style.opacity = 1;
+      const lw = dica.offsetWidth;
+      dica.style.transform = `translate(${lim(X(p[0]) - lw / 2, 0, W - lw)}px, -6px)`;
+    } else {
+      dica.style.opacity = 0;
+    }
+  }
+
+  function maisPerto(t) {
+    const p = cfg.series[0].pts;
+    let a = 0, b = p.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (p[m][0] < t) a = m; else b = m; }
+    return t - p[a][0] < p[b][0] - t ? a : b;
+  }
+  function mover(e) {
+    if (!geo) return;
+    const r = cv.getBoundingClientRect();
+    const t = geo.x0 + (e.clientX - r.left - M.l) / (geo.W - M.l - M.r) * (geo.x1 - geo.x0);
+    const i = maisPerto(t);
+    if (i === sel) return;
+    sel = i;
+    desenhar();
+    if (cfg.aoSel) cfg.aoSel(cfg.series[0].pts[i][0]);
+  }
+  function sair() { sel = null; desenhar(); if (cfg && cfg.aoSel) cfg.aoSel(null); }
+  cv.addEventListener('pointermove', mover);
+  cv.addEventListener('pointerdown', mover);
+  cv.addEventListener('pointerleave', sair);
+  cv.addEventListener('pointercancel', sair);
+
+  return {
+    usar(novo) { cfg = novo; sel = null; desenhar(); },
+    marcar(t) { if (!cfg) return; sel = t == null ? null : maisPerto(t); desenhar(); },
+    desenhar
+  };
+}
+
+/* ---------- faixas mín/máx ---------- */
+function faixas(el, lista, opc = {}) {
+  if (!lista.length) { el.innerHTML = ''; return; }
+  const lo = Math.min(...lista.map(d => d.lo)), hi = Math.max(...lista.map(d => d.hi));
+  const pos = v => (v - lo) / (hi - lo || 1) * 100;
+  el.innerHTML = lista.map(d => {
+    const bola = d.agora != null ? `<em style="left:${pos(d.agora)}%"></em>` : '';
+    const tick = d.tick != null ? `<em style="left:${pos(d.tick)}%;width:3px;height:12px;margin:-6px 0 0 -1px;border-radius:1px"></em>` : '';
+    return `<div class="fx"><div class="q">${d.nome}${d.sub ? `<small>${d.sub}</small>` : ''}</div>
+      <div class="mn">${n1(d.lo)}°</div>
+      <div class="trilho"><i style="left:${pos(d.lo)}%;width:${Math.max(pos(d.hi) - pos(d.lo), 1.5)}%;background:linear-gradient(90deg,${corTemp(d.lo)},${corTemp(d.hi)})"></i>${bola}${tick}</div>
+      <div class="mx">${n1(d.hi)}°</div></div>`;
+  }).join('');
+}
+
+function nomeDia(g) {
+  const hoje = kDia(agoraS()), ontem = kDia(agoraS() - 86400);
+  return g.k === hoje ? 'Hoje' : g.k === ontem ? 'Ontem' : sem(g.t).replace(/^./, x => x.toUpperCase());
+}
+
+/* ---------- tela: agora ---------- */
+function telaAgora() {
+  const { h, vivo, ult, dias, p30, p14 } = E;
+  const H = hora(ult.t);
+  const [int, dec] = n1(ult.m).split(',');
+  $('#temp').innerHTML = `${int}<span class="dec">,${dec}</span><sup>°</sup>`;
+  estado();
+
+  let ref = vivo.filter(r => r.t <= ult.t - 2700 && r.t >= ult.t - 6000).pop();
+  if (!ref) ref = h.filter(r => r.t <= ult.t - 2700).pop();
+  const ritmo = ref ? (ult.m - ref.m) / ((ult.t - ref.t) / 3600) : 0;
+  $('#frase').textContent = Math.abs(ritmo) < .25 ? 'Estável' : `${ritmo > 0 ? 'Subindo' : 'Caindo'} ${n1(Math.abs(ritmo))}° por hora`;
+
+  const normal = p30[H];
+  if (normal != null) {
+    const dn = ult.m - normal;
+    $('#sub').textContent = Math.abs(dn) < .3 ? `Dentro do normal para as ${H}h`
+      : `${n1(Math.abs(dn))}° mais ${dn > 0 ? 'quente' : 'fresco'} que o normal das ${H}h`;
+  }
+
+  $('#bUmid').textContent = n0(ult.u) + '%';
+  $('#sUmid').textContent = ult.u < CONF.u[0] ? 'Ar seco' : ult.u <= CONF.u[1] ? 'Confortável' : 'Ar úmido';
+  const sen = sensacao(ult.m, ult.u), ds = sen - ult.m;
+  $('#bSens').textContent = n0(sen) + '°';
+  $('#sSens').textContent = Math.abs(ds) < 1 ? 'Igual ao termômetro' : `${n0(Math.abs(ds))}° ${ds > 0 ? 'acima' : 'abaixo'}, pela umidade`;
+  const orv = orvalho(ult.m, ult.u);
+  $('#bOrv').textContent = n0(orv) + '°';
+  $('#sOrv').textContent = orv < 13 ? 'Ar seco' : orv < 16 ? 'Confortável' : orv < 19 ? 'Um pouco abafado' : orv < 22 ? 'Abafado' : 'Muito abafado';
+  blocoFora();
+
+  const de = ult.t - 86400;
+  const pts = h.filter(r => r.t >= de).map(r => [r.t, r.m]);
+  for (const r of vivo) if (r.t > pts[pts.length - 1][0] + 600) pts.push([r.t, r.m]);
+  const est = [[ult.t, ult.m]];
+  const base = p14[H];
+  if (base != null) {
+    for (let i = 1; i <= 6; i++) {
+      const alvo = p14[(H + i) % 24];
+      if (alvo != null) est.push([ult.t + i * 3600, alvo + (ult.m - base) * Math.pow(.85, i)]);
+    }
+  }
+  const v24 = pts.map(p => p[1]);
+  $('#r24').textContent = `mín ${n1(Math.min(...v24))}° · máx ${n1(Math.max(...v24))}°`;
+  graf.g24.usar({
+    series: [{ pts, porTemp: true }, { pts: est, tracejada: true, cor: 'rgba(255,255,255,.7)', fina: true }],
+    x0: de, x1: ult.t + 6 * 3600,
+    destaque: [ult.t, ult.m],
+    fmtY: v => n0(v) + '°',
+    dica: i => `<i>${sem(pts[i][0])} ${dm(pts[i][0])} · ${hm(pts[i][0])}</i><b>${n1(pts[i][1])}°</b>`
+  });
+
+  const hojeK = kDia(ult.t);
+  faixas($('#semana'), dias.slice(-7).reverse().map(g => ({
+    nome: nomeDia(g), sub: dm(g.t), lo: g.lo, hi: g.hi, agora: g.k === hojeK ? ult.m : null
+  })));
+}
+
+function estado() {
+  if (!E) return;
+  const min = Math.max(0, Math.round((agoraS() - E.ult.t) / 60));
+  const p = $('#pulso');
+  p.className = 'pulso' + (min <= 50 ? '' : min <= 180 ? ' velho' : ' fora');
+  $('#estado').textContent = min <= 180
+    ? `Quarto · ${min < 1 ? 'agora' : min < 60 ? `há ${min} min` : `há ${Math.floor(min / 60)} h ${d2(min % 60)}`}`
+    : `Sem leitura desde ${dm(E.ult.t)}, ${hm(E.ult.t)}`;
+}
+
+function blocoFora() {
+  if (!E) return;
+  if (!fora) { $('#bFora').textContent = ' '; $('#sFora').textContent = 'Buscando'; return; }
+  const d = E.ult.m - fora.agora;
+  $('#bFora').textContent = n0(fora.agora) + '°';
+  $('#sFora').textContent = Math.abs(d) < .5 ? 'Igual ao quarto' : `Quarto ${n1(Math.abs(d))}° mais ${d > 0 ? 'quente' : 'fresco'}`;
+}
+
+/* ---------- tela: histórico ---------- */
+function telaHistorico() {
+  const { h, dias, ult } = E;
+  $('#hDesde').textContent = `desde ${dm(h[0].t)}/${loc(h[0].t).getUTCFullYear()}`;
+  $$('#periodo button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === periodo)));
+
+  const diario = periodo === 0 || periodo > 31;
+  const de = periodo ? ult.t - periodo * 86400 : h[0].t;
+  let faixaT, linhaT, faixaU, linhaU, rotulo;
+  if (diario) {
+    const ds = dias.filter(g => !g.soVivo && g.t >= de - 43200);
+    faixaT = ds.map(g => [g.t, g.lo, g.hi]); linhaT = ds.map(g => [g.t, g.m]);
+    faixaU = ds.map(g => [g.t, g.ulo, g.uhi]); linhaU = ds.map(g => [g.t, g.um]);
+    rotulo = i => `${sem(ds[i].t)} ${dm(ds[i].t)}`;
+  } else {
+    const hs = h.filter(r => r.t >= de);
+    faixaT = hs.map(r => [r.t, r.lo, r.hi]); linhaT = hs.map(r => [r.t, r.m]);
+    faixaU = hs.map(r => [r.t, r.ulo, r.uhi]); linhaU = hs.map(r => [r.t, r.u]);
+    rotulo = i => `${sem(hs[i].t)} ${dm(hs[i].t)} · ${hora(hs[i].t)}h`;
+  }
+
+  const series = [{ pts: linhaT, porTemp: true }];
+  const podeFora = fora && periodo && periodo <= 7;
+  if (podeFora && comFora) series.push({ pts: fora.h.filter(p => p[0] >= de && p[0] <= ult.t), tracejada: true, cor: 'rgba(255,255,255,.75)', fina: true });
+  const vao = diario ? 3 * 86400 : 3 * 3600;
+  const foraEm = t => { const p = fora.h.find(x => Math.abs(x[0] - t) <= 1800); return p ? p[1] : null; };
+
+  graf.gT.usar({
+    series, faixa: faixaT, vao, fmtY: v => n0(v) + '°',
+    dica: i => {
+      const f = podeFora && comFora ? foraEm(linhaT[i][0]) : null;
+      return `<i>${rotulo(i)}</i><b>${n1(faixaT[i][1])}° a ${n1(faixaT[i][2])}°</b>${f != null ? `<i>lá fora ${n1(f)}°</i>` : ''}`;
+    },
+    aoSel: t => graf.gU.marcar(t)
+  });
+  graf.gU.usar({
+    series: [{ pts: linhaU, cor: '#7fdcff' }], faixa: faixaU, vao, fmtY: v => n0(v) + '%',
+    dica: i => `<i>${rotulo(i)}</i><b>${n0(faixaU[i][1])}% a ${n0(faixaU[i][2])}%</b>`,
+    aoSel: t => graf.gT.marcar(t)
+  });
+
+  $('#legT').innerHTML = `<span><u></u>${diario ? 'Média do dia' : 'Média da hora'}</span><span><u class="bd"></u>Mínima a máxima</span>`
+    + (podeFora ? `<button class="botao" id="btFora" style="min-height:36px;margin-left:auto" aria-pressed="${comFora}">${comFora ? 'Ocultar lá fora' : 'Comparar com lá fora'}</button>` : '');
+  const bt = $('#btFora');
+  if (bt) bt.onclick = () => { comFora = !comFora; telaHistorico(); };
+
+  const hs = h.filter(r => r.t >= de);
+  const ds = dias.filter(g => !g.soVivo && g.t >= de - 43200 && g.n >= 12);
+  const min = hs.reduce((a, r) => r.lo < a.lo ? r : a), max = hs.reduce((a, r) => r.hi > a.hi ? r : a);
+  const quando = r => periodo === 1 ? hora(r.t) + 'h' : dm(r.t);
+  $('#numsT').innerHTML = [
+    [n1(media(hs.map(r => r.m))) + '°', 'média'],
+    [n1(min.lo) + '°', 'mínima · ' + quando(min)],
+    [n1(max.hi) + '°', 'máxima · ' + quando(max)],
+    [ds.length ? n1(media(ds.map(g => g.hi - g.lo))) + '°' : n1(max.hi - min.lo) + '°', ds.length ? 'variação por dia' : 'variação']
+  ].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const umin = hs.reduce((a, r) => r.ulo < a.ulo ? r : a), umax = hs.reduce((a, r) => r.uhi > a.uhi ? r : a);
+  $('#numsU').innerHTML = [
+    [n0(media(hs.map(r => r.u))) + '%', 'média'],
+    [n0(umin.ulo) + '%', 'mínima · ' + quando(umin)],
+    [n0(umax.uhi) + '%', 'máxima · ' + quando(umax)],
+    [n0(hs.filter(r => r.u > CONF.u[1]).length / hs.length * 100) + '%', 'do tempo acima de 70%']
+  ].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+
+  const lista = dias.slice().reverse();
+  faixas($('#diasLista'), lista.slice(0, qtdDias).map(g => ({ nome: nomeDia(g), sub: dm(g.t), lo: g.lo, hi: g.hi })));
+  $('#maisDias').hidden = qtdDias >= lista.length;
+
+  $('#leituras').innerHTML = '<tr><th>Hora</th><th>Temperatura</th><th>Umidade</th><th>Pilha</th></tr>'
+    + E.vivo.slice(-8).reverse().map(r => `<tr><td>${dm(r.t)} · ${hm(r.t)}</td><td>${r.m.toFixed(2).replace('.', ',')} °C</td><td>${n0(r.u)}%</td><td>${(r.mv / 1000).toFixed(2).replace('.', ',')} V</td></tr>`).join('');
+}
+
+function baixarCsv() {
+  const linhas = ['data_hora_brasilia;temp_min_c;temp_max_c;umid_min_pct;umid_max_pct'];
+  for (const r of E.h) {
+    const d = loc(r.t).toISOString();
+    linhas.push([d.slice(0, 10) + ' ' + d.slice(11, 16), n1(r.lo), n1(r.hi), r.ulo, r.uhi].join(';'));
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + linhas.join('\r\n')], { type: 'text/csv' }));
+  a.download = 'termometro-quarto.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- tela: mapas ---------- */
+function mapaCalor() {
+  const cv = $('#calor'), { dias } = E;
+  const ds = dias.filter(g => !g.soVivo);
+  const W = cv.clientWidth, H = cv.clientHeight, k = window.devicePixelRatio || 1;
+  if (!W) return;
+  cv.width = W * k; cv.height = H * k;
+  const c = cv.getContext('2d');
+  c.scale(k, k);
+  const L = 26, T = 18, cw = (W - L) / ds.length, ch = (H - T) / 24;
+  const temp = modoMapa === 't';
+
+  c.font = '11px ' + FONTE; c.fillStyle = 'rgba(255,255,255,.6)';
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (const hh of [0, 6, 12, 18]) c.fillText(hh + 'h', L - 6, T + (hh + .5) * ch);
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  let mes = -1;
+  ds.forEach((g, i) => {
+    const m = loc(g.t).getUTCMonth();
+    if (m !== mes) { mes = m; if (i < ds.length - 8) c.fillText(MESES[m], L + i * cw + 1, 11); }
+  });
+  ds.forEach((g, i) => {
+    for (let hh = 0; hh < 24; hh++) {
+      const r = g.horas[hh];
+      if (!r) continue;
+      c.fillStyle = temp ? corTemp(r.m) : corUmid(r.u);
+      c.fillRect(L + i * cw, T + hh * ch, Math.ceil(cw * k) / k, Math.ceil(ch * k) / k);
+    }
+  });
+
+  const todos = ds.flatMap(g => g.horas.filter(Boolean));
+  if (temp) {
+    $('#eLo').textContent = n1(Math.min(...todos.map(r => r.m))) + '°';
+    $('#eHi').textContent = n1(Math.max(...todos.map(r => r.m))) + '°';
+    $('#eBar').style.background = `linear-gradient(90deg,${ESCALA.map(e => rgb(e[1])).join(',')})`;
+  } else {
+    $('#eLo').textContent = '40%'; $('#eHi').textContent = '90%';
+    $('#eBar').style.background = `linear-gradient(90deg,${corUmid(40)},${corUmid(90)})`;
+  }
+  $('#mTot').textContent = `${todos.length.toLocaleString('pt-BR')} horas`;
+
+  const dica = cv.parentElement.querySelector('.dica');
+  cv.onpointermove = cv.onpointerdown = e => {
+    const b = cv.getBoundingClientRect();
+    const i = Math.floor((e.clientX - b.left - L) / cw), hh = Math.floor((e.clientY - b.top - T) / ch);
+    const r = ds[i] && ds[i].horas[hh];
+    if (!r) { dica.style.opacity = 0; return; }
+    dica.innerHTML = `<i>${sem(r.t)} ${dm(r.t)} · ${hh}h</i><b>${temp ? n1(r.m) + '°' : n0(r.u) + '%'}</b>`;
+    dica.style.opacity = 1;
+    const lw = dica.offsetWidth;
+    dica.style.transform = `translate(${lim(e.clientX - b.left - lw / 2, 0, W - lw)}px, ${Math.max(e.clientY - b.top - 58, -6)}px)`;
+  };
+  cv.onpointerleave = cv.onpointercancel = () => { dica.style.opacity = 0; };
+}
+
+function relogio() {
+  const cv = $('#relogio'), c = cv.getContext('2d'), p = E.p30;
+  const S = 600, R = 282, r = 196;
+  c.clearRect(0, 0, S, S);
+  const vals = p.filter(v => v != null);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const hLo = p.indexOf(lo), hHi = p.indexOf(hi);
+  const cor = v => corTemp(17 + (v - lo) / (hi - lo || 1) * 14);
+  const ang = hh => hh / 24 * Math.PI * 2 - Math.PI / 2;
+  for (let hh = 0; hh < 24; hh++) {
+    if (p[hh] == null) continue;
+    c.beginPath();
+    c.arc(S / 2, S / 2, R, ang(hh) + .012, ang(hh + 1) - .012);
+    c.arc(S / 2, S / 2, r, ang(hh + 1) - .016, ang(hh) + .016, true);
+    c.closePath();
+    c.fillStyle = cor(p[hh]);
+    c.fill();
+  }
+  const H = hora(agoraS());
+  const a = ang(H + .5);
+  c.beginPath(); c.arc(S / 2 + Math.cos(a) * (r - 20), S / 2 + Math.sin(a) * (r - 20), 8, 0, 7); c.fillStyle = '#fff'; c.fill();
+
+  c.fillStyle = 'rgba(255,255,255,.62)'; c.font = '22px ' + FONTE; c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const hh of [0, 6, 12, 18]) c.fillText(hh + 'h', S / 2 + Math.cos(ang(hh)) * (r - 56), S / 2 + Math.sin(ang(hh)) * (r - 56));
+  c.fillStyle = '#fff'; c.font = '300 84px ui-rounded,' + FONTE;
+  c.fillText(p[H] != null ? n1(p[H]) + '°' : '', S / 2, S / 2 - 8);
+  c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '22px ' + FONTE;
+  c.fillText(`típico às ${H}h`, S / 2, S / 2 + 46);
+
+  const dn = p[H] != null ? E.ult.m - p[H] : 0;
+  $('#fatosDia').innerHTML = `
+    <p><b>Mais quente por volta das ${hHi}h</b>, com ${n1(hi)}° em média.</p>
+    <p><b>Mais fresco por volta das ${hLo}h</b>, com ${n1(lo)}° em média.</p>
+    <p>Entre um e outro, o quarto varia <b>${n1(hi - lo)}°</b> num dia comum.</p>
+    <p>Agora está <b>${Math.abs(dn) < .3 ? 'dentro do típico' : n1(Math.abs(dn)) + '° ' + (dn > 0 ? 'acima' : 'abaixo') + ' do típico'}</b> para as ${hora(E.ult.t)}h.</p>`;
+}
+
+function mapaConforto() {
+  const cv = $('#conforto'), { h, ult } = E;
+  const W = cv.clientWidth, H = cv.clientHeight, k = window.devicePixelRatio || 1;
+  if (!W) return;
+  cv.width = W * k; cv.height = H * k;
+  const c = cv.getContext('2d');
+  c.scale(k, k);
+  const L = 34, B = 24, T = 6, Rm = 6;
+  const tx = [16, 35], uy = [30, 95], pt = .5, pu = 2.5;
+  const X = v => L + (v - tx[0]) / (tx[1] - tx[0]) * (W - L - Rm);
+  const Y = v => T + (1 - (v - uy[0]) / (uy[1] - uy[0])) * (H - T - B);
+  const cont = new Map();
+  for (const r of h) {
+    const key = Math.floor(r.m / pt) + '|' + Math.floor(r.u / pu);
+    cont.set(key, (cont.get(key) || 0) + 1);
+  }
+  const maior = Math.max(...cont.values());
+  for (const [key, q] of cont) {
+    const [a, b] = key.split('|').map(Number);
+    c.fillStyle = corTemp(a * pt + pt / 2, .18 + .82 * Math.log(1 + q) / Math.log(1 + maior));
+    c.fillRect(X(a * pt) + .5, Y((b + 1) * pu) + .5, X(pt) - X(0) - 1, Y(0) - Y(pu) - 1);
+  }
+  c.font = '11px ' + FONTE; c.fillStyle = 'rgba(255,255,255,.6)';
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  for (const v of [18, 22, 26, 30, 34]) c.fillText(v + '°', X(v), H - 6);
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (const v of [40, 60, 80]) c.fillText(v + '%', L - 6, Y(v));
+
+  c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.5; c.setLineDash([5, 4]);
+  c.strokeRect(X(CONF.t[0]), Y(CONF.u[1]), X(CONF.t[1]) - X(CONF.t[0]), Y(CONF.u[0]) - Y(CONF.u[1]));
+  c.setLineDash([]);
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.textAlign = 'left'; c.textBaseline = 'top';
+  c.fillText('conforto', X(CONF.t[0]) + 6, Y(CONF.u[0]) + 5);
+
+  c.beginPath(); c.arc(X(ult.m), Y(ult.u), 9, 0, 7); c.fillStyle = 'rgba(10,12,20,.8)'; c.fill();
+  c.beginPath(); c.arc(X(ult.m), Y(ult.u), 6, 0, 7); c.fillStyle = '#fff'; c.fill();
+
+  const dentro = h.filter(r => r.m >= CONF.t[0] && r.m <= CONF.t[1] && r.u >= CONF.u[0] && r.u <= CONF.u[1]).length;
+  $('#confNota').textContent = `Quanto mais forte o quadrado, mais horas o quarto passou ali. O ponto branco é agora. ${n0(dentro / h.length * 100)}% das horas caíram dentro da faixa de conforto usada aqui: ${CONF.t[0]} a ${CONF.t[1]} °C, com umidade de ${CONF.u[0]} a ${CONF.u[1]}%.`;
+
+  const dica = cv.parentElement.querySelector('.dica');
+  cv.onpointermove = cv.onpointerdown = e => {
+    const b = cv.getBoundingClientRect();
+    const tv = tx[0] + (e.clientX - b.left - L) / (W - L - Rm) * (tx[1] - tx[0]);
+    const uv = uy[0] + (1 - (e.clientY - b.top - T) / (H - T - B)) * (uy[1] - uy[0]);
+    const a = Math.floor(tv / pt), bb = Math.floor(uv / pu), q = cont.get(a + '|' + bb);
+    if (!q) { dica.style.opacity = 0; return; }
+    dica.innerHTML = `<i>${n1(a * pt)}° a ${n1(a * pt + pt)}° · ${n0(bb * pu)}% a ${n0(bb * pu + pu)}%</i><b>${q} ${q > 1 ? 'horas' : 'hora'}</b>`;
+    dica.style.opacity = 1;
+    const lw = dica.offsetWidth;
+    dica.style.transform = `translate(${lim(e.clientX - b.left - lw / 2, 0, W - lw)}px, ${Math.max(e.clientY - b.top - 58, -6)}px)`;
+  };
+  cv.onpointerleave = cv.onpointercancel = () => { dica.style.opacity = 0; };
+}
+
+function telaMapas() {
+  $$('#modoMapa button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === modoMapa)));
+  mapaCalor(); relogio(); mapaConforto();
+}
+
+/* ---------- tela: descobertas ---------- */
+function telaDescobertas() {
+  const { h, dias, ult, p30, vivo } = E;
+  const cheios = dias.filter(g => g.n >= 20);
+  const blocos = [];
+  const cartao = (rot, corpo) => `<div class="cartao achado"><div class="rot">${rot}</div>${corpo}</div>`;
+  $('#dTot').textContent = `${dias.length} dias de dados`;
+
+  const saltos = h.slice().sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo));
+  const s = saltos[0];
+  const diaS = dias.find(g => g.k === kDia(s.t));
+  const antes = h[h.indexOf(s) - 1], depois = h[h.indexOf(s) + 1];
+  const subiu = !antes || !depois || depois.m > antes.m;
+  const outros = [];
+  for (const r of saltos.slice(1)) {
+    if (outros.length === 4) break;
+    if (kDia(r.t) !== kDia(s.t) && !outros.some(o => kDia(o.t) === kDia(r.t))) outros.push(r);
+  }
+  blocos.push(cartao('A hora mais brusca', `
+    <h3>${dm(s.t)}, ${hora(s.t)}h: ${n1(s.hi - s.lo)}° em uma hora</h3>
+    <p>O quarto ${subiu ? `foi de <b>${n1(s.lo)}°</b> a <b>${n1(s.hi)}°</b>` : `caiu de <b>${n1(s.hi)}°</b> para <b>${n1(s.lo)}°</b>`} dentro de uma única hora, a maior variação já registrada. Naquele dia a máxima chegou a <b>${n1(diaS.hi)}°</b>.</p>
+    <ul class="lista">${outros.map(r => `<li><span>${dm(r.t)} · ${hora(r.t)}h</span><b>${n1(r.lo)}° ↔ ${n1(r.hi)}°</b></li>`).join('')}</ul>`));
+
+  const vals = p30.filter(v => v != null), pLo = Math.min(...vals), pHi = Math.max(...vals);
+  const hHi = p30.indexOf(pHi), hLo = p30.indexOf(pLo);
+  blocos.push(cartao('Ritmo do dia', `
+    <h3>O pico é por volta das ${hHi}h</h3>
+    <p>Nos últimos 30 dias o quarto chega ao máximo perto das <b>${hHi}h</b> (${n1(pHi)}° em média) e ao ponto mais fresco perto das <b>${hLo}h</b> (${n1(pLo)}°). ${hHi <= 13 ? 'Pico antes do meio da tarde costuma indicar sol batendo de manhã.' : 'O calor do dia demora a chegar e a sair do quarto.'}</p>`));
+
+  const cls = { frio: 0, conf: 0, umido: 0, seco: 0, quente: 0 };
+  for (const r of h) {
+    if (r.m < CONF.t[0]) cls.frio++;
+    else if (r.m > CONF.t[1]) cls.quente++;
+    else if (r.u > CONF.u[1]) cls.umido++;
+    else if (r.u < CONF.u[0]) cls.seco++;
+    else cls.conf++;
+  }
+  const partes = [['Fresco', cls.frio, corTemp(17)], ['Confortável', cls.conf, '#f2f2f6'], ['Úmido', cls.umido, '#56c7b4'], ['Seco', cls.seco, '#c9b28a'], ['Quente', cls.quente, corTemp(30)]].filter(x => x[1] / h.length >= .005);
+  const pc = q => q / h.length * 100;
+  blocos.push(cartao('Conforto', `
+    <h3>${n0(pc(cls.conf))}% do tempo na faixa de conforto</h3>
+    <div class="pilha-barra">${partes.map(x => `<i style="width:${pc(x[1])}%;background:${x[2]}" title="${x[0]}"></i>`).join('')}</div>
+    <div class="chave">${partes.map(x => `<span><i style="background:${x[2]}"></i>${x[0]} ${n0(pc(x[1]))}%</span>`).join('')}</div>
+    <p>Faixa usada: ${CONF.t[0]} a ${CONF.t[1]} °C com umidade de ${CONF.u[0]} a ${CONF.u[1]}%. ${cls.quente > cls.frio ? 'O quarto erra mais para o calor do que para o frio.' : 'O quarto erra mais para o frio do que para o calor.'}</p>`));
+
+  const meses = new Map();
+  for (const g of cheios) {
+    const km = g.k.slice(0, 7);
+    let m = meses.get(km);
+    if (!m) { m = { lo: 99, hi: -99, s: 0, n: 0, mes: +g.k.slice(5, 7) - 1 }; meses.set(km, m); }
+    m.lo = Math.min(m.lo, g.lo); m.hi = Math.max(m.hi, g.hi); m.s += g.m; m.n++;
+  }
+  const lm = [...meses.values()];
+  const prim = lm[0], atual = lm[lm.length - 1];
+  blocos.push(`<div class="cartao achado"><div class="rot">Mês a mês <small>mínima, média e máxima</small></div>
+    <div class="faixas" id="fxMeses"></div>
+    <p>${MESES_L[atual.mes].replace(/^./, x => x.toUpperCase())} está <b>${n1(Math.abs(atual.s / atual.n - prim.s / prim.n))}° ${atual.s / atual.n > prim.s / prim.n ? 'acima' : 'abaixo'}</b> de ${MESES_L[prim.mes]} na média.</p></div>`);
+
+  const noites = new Map();
+  for (const r of h) {
+    const hh = hora(r.t);
+    if (hh >= 22 || hh < 6) {
+      const k = kDia(hh < 6 ? r.t - 86400 : r.t);
+      (noites.get(k) || noites.set(k, []).get(k)).push(r.m);
+    }
+  }
+  const ln = [...noites.entries()].filter(x => x[1].length >= 6).map(x => [x[0], media(x[1])]);
+  const quentes = ln.filter(x => x[1] > 26);
+  const piorN = ln.reduce((a, x) => x[1] > a[1] ? x : a), melhorN = ln.reduce((a, x) => x[1] < a[1] ? x : a);
+  blocos.push(cartao('Noites <small>22h às 6h</small>', `
+    <h3>${quentes.length} ${quentes.length === 1 ? 'noite passou' : 'noites passaram'} de 26° de média</h3>
+    <ul class="lista">
+      <li><span>Noite típica</span><b>${n1(media(ln.map(x => x[1])))}°</b></li>
+      <li><span>Mais quente · ${dm(tDia(piorN[0]))}</span><b>${n1(piorN[1])}°</b></li>
+      <li><span>Mais fresca · ${dm(tDia(melhorN[0]))}</span><b>${n1(melhorN[1])}°</b></li>
+    </ul>`));
+
+  const d30 = cheios.filter(g => g.hi >= 30);
+  let seq = 0, melhorSeq = 0, fimSeq = null;
+  for (const g of cheios) {
+    seq = g.hi >= 28 ? seq + 1 : 0;
+    if (seq > melhorSeq) { melhorSeq = seq; fimSeq = g; }
+  }
+  blocos.push(cartao('Dias quentes', `
+    <h3>${d30.length} de ${cheios.length} dias chegaram a 30°</h3>
+    <p>${d30.length ? `O último foi em <b>${dm(d30[d30.length - 1].t)}</b>. ` : ''}${melhorSeq > 1 ? `A maior sequência de dias com máxima de 28° ou mais teve <b>${melhorSeq} dias</b> e terminou em ${dm(fimSeq.t)}.` : ''}</p>`));
+
+  const rec = (f, cmp) => h.reduce((a, r) => cmp(f(r), f(a)) ? r : a);
+  const maisQ = rec(r => r.hi, (a, b) => a > b), maisF = rec(r => r.lo, (a, b) => a < b);
+  const maisU = rec(r => r.uhi, (a, b) => a > b), maisS = rec(r => r.ulo, (a, b) => a < b);
+  blocos.push(cartao('Recordes', `<ul class="lista" style="margin-top:0">
+      <li><span>Mais quente · ${dm(maisQ.t)}, ${hora(maisQ.t)}h</span><b>${n1(maisQ.hi)}°</b></li>
+      <li><span>Mais frio · ${dm(maisF.t)}, ${hora(maisF.t)}h</span><b>${n1(maisF.lo)}°</b></li>
+      <li><span>Mais úmido · ${dm(maisU.t)}, ${hora(maisU.t)}h</span><b>${n0(maisU.uhi)}%</b></li>
+      <li><span>Mais seco · ${dm(maisS.t)}, ${hora(maisS.t)}h</span><b>${n0(maisS.ulo)}%</b></li>
+    </ul>`));
+
+  const calmo = cheios.reduce((a, g) => g.hi - g.lo < a.hi - a.lo ? g : a), agitado = cheios.reduce((a, g) => g.hi - g.lo > a.hi - a.lo ? g : a);
+  const amps = cheios.map(g => g.hi - g.lo).sort((a, b) => a - b);
+  blocos.push(cartao('Estabilidade', `
+    <h3>Num dia comum, o quarto varia ${n1(amps[amps.length >> 1])}°</h3>
+    <ul class="lista">
+      <li><span>Dia mais estável · ${dm(calmo.t)}</span><b>${n1(calmo.hi - calmo.lo)}°</b></li>
+      <li><span>Dia mais instável · ${dm(agitado.t)}</span><b>${n1(agitado.hi - agitado.lo)}°</b></li>
+    </ul>`));
+
+  if (fora) {
+    const pares = [];
+    for (const p of fora.h) {
+      const r = h.find(x => Math.abs(x.t - p[0]) <= 1800);
+      if (r) pares.push([r.m, p[1]]);
+    }
+    if (pares.length > 24) {
+      const dif = media(pares.map(x => x[0] - x[1]));
+      const ampF = Math.max(...pares.map(x => x[1])) - Math.min(...pares.map(x => x[1]));
+      const ampD = Math.max(...pares.map(x => x[0])) - Math.min(...pares.map(x => x[0]));
+      blocos.push(cartao('Dentro × fora <small>últimos 7 dias</small>', `
+        <h3>O quarto fica ${n1(Math.abs(dif))}° ${dif > 0 ? 'acima' : 'abaixo'} da rua</h3>
+        <p>Lá fora a temperatura oscilou <b>${n1(ampF)}°</b> na semana; aqui dentro, <b>${n1(ampD)}°</b>. A variação aqui dentro é ${n0((1 - ampD / ampF) * 100)}% menor.</p>
+        <div class="plot baixo" style="margin-top:12px"><canvas id="gFora" style="touch-action:auto"></canvas><div class="dica"></div></div>
+        <div class="legenda"><span><u></u>Quarto</span><span><u class="tr"></u>Lá fora</span></div>`));
+    }
+  }
+
+  const mv = (vivo.filter(r => r.mv).pop() || {}).mv;
+  blocos.push(cartao('O sensor', `<ul class="lista" style="margin-top:0">
+      ${mv ? `<li><span>Pilha</span><b>${(mv / 1000).toFixed(2).replace('.', ',')} V · ${mv >= 2800 ? 'nova' : mv >= 2500 ? 'boa' : mv >= 2300 ? 'trocar em breve' : 'trocar'}</b></li>` : ''}
+      <li><span>Acompanhando há</span><b>${dias.length} dias</b></li>
+      <li><span>Horas registradas</span><b>${h.length.toLocaleString('pt-BR')}</b></li>
+      <li><span>Última leitura</span><b>${dm(ult.t)} · ${hm(ult.t)}</b></li>
+    </ul>`));
+
+  $('#achados').innerHTML = `<div class="dupla">${blocos.join('')}</div>`;
+  const trilha = $('.dupla'), pontos = $('#pontos');
+  pontos.innerHTML = blocos.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
+  trilha.onscroll = () => {
+    const meio = trilha.scrollLeft + trilha.clientWidth / 2 + trilha.offsetLeft;
+    const i = [...trilha.children].findIndex(c => c.offsetLeft <= meio && c.offsetLeft + c.offsetWidth >= meio);
+    [...pontos.children].forEach((p, n) => p.classList.toggle('on', n === i));
+  };
+  faixas($('#fxMeses'), lm.map(m => ({ nome: MESES[m.mes].replace(/^./, x => x.toUpperCase()), lo: m.lo, hi: m.hi, tick: m.s / m.n })));
+
+  const cvF = $('#gFora');
+  if (cvF) {
+    const de = ult.t - 7 * 86400;
+    const dentro = h.filter(r => r.t >= de).map(r => [r.t, r.m]);
+    grafico(cvF).usar({
+      series: [{ pts: dentro, porTemp: true }, { pts: fora.h.filter(p => p[0] >= de && p[0] <= ult.t), tracejada: true, cor: 'rgba(255,255,255,.75)', fina: true }],
+      vao: 3 * 3600, fmtY: v => n0(v) + '°',
+      dica: i => {
+        const f = fora.h.find(x => Math.abs(x[0] - dentro[i][0]) <= 1800);
+        return `<i>${sem(dentro[i][0])} ${dm(dentro[i][0])} · ${hora(dentro[i][0])}h</i><b>${n1(dentro[i][1])}°</b>${f ? `<i>lá fora ${n1(f[1])}°</i>` : ''}`;
+      }
+    });
+  }
+}
+
+/* ---------- navegação e carga ---------- */
+const TELAS = { agora: telaAgora, historico: telaHistorico, mapas: telaMapas, descobertas: telaDescobertas };
+
+function telaAtual() {
+  const t = location.hash.slice(1);
+  return TELAS[t] ? t : 'agora';
+}
+function mostrar() {
+  const t = telaAtual();
+  $$('.tela').forEach(s => s.classList.toggle('ativa', s.id === t));
+  $$('nav button').forEach(b => b.dataset.tela === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+  if (E) TELAS[t]();
+}
+function repintar() {
+  if (E) TELAS[telaAtual()]();
+}
+
+function usar(d) {
+  if (!d || !d.hist || !d.hist.length) return;
+  if (E && E.gerado >= d.gerado) return;
+  E = preparar(d);
+  E.gerado = d.gerado;
+  pintarFundo(E.ult.m, hora(agoraS()));
+  repintar();
+}
+
+async function buscar() {
+  ultimaBusca = Date.now();
+  try {
+    const d = await fetch(API, { credentials: 'omit' }).then(r => r.json());
+    usar(d);
+    try { localStorage.setItem('termometro', JSON.stringify(d)); } catch (e) {}
+  } catch (e) {}
+}
+async function buscarFora() {
+  try {
+    const j = await fetch(FORA).then(r => r.json());
+    fora = { agora: j.current.temperature_2m, h: j.hourly.time.map((t, i) => [t, j.hourly.temperature_2m[i]]).filter(p => p[1] != null) };
+    blocoFora();
+    if (E && telaAtual() !== 'agora') repintar();
+  } catch (e) {
+    $('#sFora').textContent = 'Indisponível';
+  }
+}
+
+function iniciar() {
+  $('#versao').textContent = 'v' + VERSAO;
+  graf.g24 = grafico($('#g24'));
+  graf.gT = grafico($('#gT'));
+  graf.gU = grafico($('#gU'));
+
+  $$('nav button').forEach(b => b.onclick = () => { location.hash = b.dataset.tela; });
+  $$('#periodo button').forEach(b => b.onclick = () => { periodo = +b.dataset.p; telaHistorico(); });
+  $$('#modoMapa button').forEach(b => b.onclick = () => { modoMapa = b.dataset.m; telaMapas(); });
+  $('#maisDias').onclick = () => { qtdDias += 30; telaHistorico(); };
+  $('#csv').onclick = baixarCsv;
+  addEventListener('hashchange', mostrar);
+  let espera;
+  addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(repintar, 150); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - ultimaBusca > 120000) { buscar(); buscarFora(); }
+  });
+  setInterval(estado, 30000);
+  setInterval(() => { if (!document.hidden) { buscar(); buscarFora(); } }, 300000);
+
+  mostrar();
+  try { usar(JSON.parse(localStorage.getItem('termometro'))); } catch (e) {}
+  fetch('dados.json').then(r => r.json()).then(usar).catch(() => {});
+  buscar();
+  buscarFora();
+}
+
+iniciar();
+})();

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Termômetro do quarto</title>
+<meta name="description" content="Temperatura e umidade do quarto, ao vivo, com cinco meses de histórico.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12385c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Termômetro">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/svg+xml" href="icone.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Termômetro do quarto">
+<meta property="og:description" content="Temperatura e umidade ao vivo, com cinco meses de histórico.">
+<meta property="og:image" content="https://vetorsolutions.dev.br/termometro/og-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vetorsolutions.dev.br/termometro/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --c1:#0f3a5f;--c2:#23768a;
+  --tinta:#fff;--tinta2:rgba(255,255,255,.78);--tinta3:rgba(255,255,255,.5);
+  --vidro:rgba(255,255,255,.1);--vidro2:rgba(255,255,255,.16);--borda:rgba(255,255,255,.14);
+  --fundo-plot:rgba(0,0,0,.22);
+  --umid:#7fdcff;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --redonda:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --raio:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--c1)}
+body{margin:0;min-height:100dvh;color:var(--tinta);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  background:linear-gradient(170deg,var(--c1),var(--c2)) fixed;transition:--c1 1.2s,--c2 1.2s}
+@property --c1{syntax:'<color>';inherits:true;initial-value:#0f3a5f}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#23768a}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+canvas{display:block;width:100%}
+
+main{max-width:1040px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 108px)}
+.tela{display:none;animation:entra .35s ease both}
+.tela.ativa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:6px 4px 18px}
+.cab h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.cab p{font-size:13px;color:var(--tinta2)}
+
+.cartao{background:var(--vidro);border:1px solid var(--borda);border-radius:var(--raio);padding:16px 16px 14px;
+  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+.cartao + .cartao,.grade + .cartao,.cartao + .grade{margin-top:12px}
+.rot{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta2);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.rot small{font:inherit;text-transform:none;letter-spacing:0;font-weight:500;color:var(--tinta3)}
+.nota{font-size:13px;line-height:1.45;color:var(--tinta2);margin-top:10px}
+
+/* agora */
+.heroi{text-align:center;padding:14px 0 22px}
+.estado{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--tinta2)}
+.pulso{width:8px;height:8px;border-radius:50%;background:#5ee28a;box-shadow:0 0 0 0 rgba(94,226,138,.6);animation:pulsa 2.4s infinite}
+.pulso.velho{background:#ffc94d;animation:none}
+.pulso.fora{background:rgba(255,255,255,.45);animation:none}
+@keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(94,226,138,0)}100%{box-shadow:0 0 0 0 rgba(94,226,138,0)}}
+.grande{font-family:var(--redonda);font-weight:300;font-size:clamp(104px,31vw,168px);line-height:1;letter-spacing:-.045em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.grande sup{font-size:.42em;font-weight:300;vertical-align:top;position:relative;top:.16em;margin-left:.02em;letter-spacing:0}
+.grande .dec{font-size:.5em;letter-spacing:-.02em;opacity:.82}
+.frase{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.sub{font-size:15px;color:var(--tinta2);margin-top:4px}
+
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.bloco{background:var(--vidro);border:1px solid var(--borda);border-radius:var(--raio);padding:14px 16px;min-height:104px;
+  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+.bloco .rot{margin-bottom:6px}
+.bloco b{font-family:var(--redonda);font-size:32px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bloco span{display:block;font-size:13px;color:var(--tinta2);margin-top:2px}
+
+.plot{position:relative}
+.plot canvas{height:170px;touch-action:pan-y}
+.plot.alto canvas{height:230px}
+.plot.baixo canvas{height:130px}
+.dica{position:absolute;top:0;left:0;pointer-events:none;opacity:0;transition:opacity .12s;background:rgba(12,14,22,.92);border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:7px 10px;font-size:12px;line-height:1.35;white-space:nowrap;z-index:3}
+.dica b{display:block;font-family:var(--redonda);font-size:15px;font-weight:600}
+.dica i{font-style:normal;color:var(--tinta2)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--tinta2);margin-top:8px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda u{width:16px;height:0;border-top:2px solid #fff;text-decoration:none}
+.legenda u.tr{border-top-style:dashed;opacity:.7}
+.legenda u.bd{height:8px;border:0;background:rgba(255,255,255,.22);border-radius:2px}
+
+/* faixas por dia */
+.faixas{display:grid;gap:0}
+.fx{display:grid;grid-template-columns:64px 44px 1fr 44px;align-items:center;gap:8px;min-height:44px;border-top:1px solid rgba(255,255,255,.1);font-size:16px}
+.fx:first-child{border-top:0}
+.fx .q{font-weight:600}
+.fx .q small{display:block;font-size:11px;font-weight:500;color:var(--tinta3)}
+.fx .mn{color:var(--tinta2);text-align:right;font-variant-numeric:tabular-nums}
+.fx .mx{font-weight:600;font-variant-numeric:tabular-nums}
+.trilho{position:relative;height:6px;border-radius:3px;background:rgba(0,0,0,.22)}
+.trilho i{position:absolute;top:0;bottom:0;border-radius:3px;min-width:6px}
+.trilho em{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+
+/* controles */
+.seg{display:flex;background:rgba(0,0,0,.22);border-radius:14px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:40px;border-radius:11px;font-size:14px;font-weight:600;color:var(--tinta2);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.22);color:#fff}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:14px;background:var(--vidro2);font-size:14px;font-weight:600}
+.botao:active,.seg button:active{transform:scale(.97)}
+.linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.nums div{min-width:0}
+.nums b{display:block;font-family:var(--redonda);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.nums span{font-size:11px;color:var(--tinta2);display:block;line-height:1.3}
+
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3);text-align:right;padding:0 0 8px}
+td{padding:9px 0;border-top:1px solid rgba(255,255,255,.1);text-align:right}
+th:first-child,td:first-child{text-align:left}
+
+/* mapas */
+.escala{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tinta2);margin-top:10px;font-variant-numeric:tabular-nums}
+.escala i{flex:1;height:6px;border-radius:3px}
+.relogio{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+.relogio canvas{max-width:300px;height:auto;aspect-ratio:1;margin:0 auto}
+.fatos{display:grid;gap:10px}
+.fatos p{font-size:15px;line-height:1.4;color:var(--tinta2)}
+.fatos b{color:#fff;font-weight:600}
+
+/* descobertas */
+.dupla{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.dupla::-webkit-scrollbar{display:none}
+.dupla .cartao{flex:0 0 88%;scroll-snap-align:center;margin-top:0}
+.pontos{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.pontos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .2s,transform .2s}
+.pontos i.on{background:#fff;transform:scale(1.25)}
+.achado h3{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.achado p{font-size:15px;line-height:1.45;color:var(--tinta2);margin-top:6px}
+.achado p b{color:#fff;font-weight:600}
+.pilha-barra{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin-top:14px}
+.pilha-barra i{display:block;min-width:2px}
+.lista{list-style:none;margin:12px 0 0;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
+.lista li span{color:var(--tinta2)}
+.lista li b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.chave{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--tinta2)}
+.chave span{display:inline-flex;align-items:center;gap:6px}
+.chave i{width:10px;height:10px;border-radius:3px}
+
+/* navegação */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:10;display:flex;gap:2px;padding:5px;border-radius:26px;
+  background:rgba(18,20,30,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
+  width:min(440px,calc(100vw - 24px))}
+nav button{flex:1;min-height:58px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--tinta2);transition:background .2s,color .2s}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{background:rgba(255,255,255,.18);color:#fff}
+
+.rodape{margin-top:22px;text-align:center;font-size:11px;color:var(--tinta3);line-height:1.6}
+.rodape a{color:inherit}
+.vazio{padding:60px 0;text-align:center;color:var(--tinta2)}
+
+@media (min-width:860px){
+  main{padding-top:92px;padding-bottom:60px}
+  nav{bottom:auto;top:18px}
+  nav button{flex-direction:row;gap:8px;min-height:46px;font-size:14px}
+  nav button svg{width:20px;height:20px}
+  #agora.ativa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;align-items:start}
+  #agora .heroi{padding:48px 0 30px;position:sticky;top:92px}
+  #agora .lado > * + *{margin-top:12px}
+  .dupla{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}
+  .pontos{display:none}
+  .relogio{grid-template-columns:300px 1fr;gap:28px}
+  .plot canvas{height:200px}.plot.alto canvas{height:300px}
+  .grade{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="tela ativa" id="agora">
+  <div class="heroi">
+    <div class="estado"><i class="pulso fora" id="pulso"></i><span id="estado">Carregando</span></div>
+    <div class="grande" id="temp" aria-live="polite">&nbsp;</div>
+    <p class="frase" id="frase">&nbsp;</p>
+    <p class="sub" id="sub">&nbsp;</p>
+  </div>
+  <div class="lado">
+    <div class="grade">
+      <div class="bloco"><div class="rot">Umidade</div><b id="bUmid">&nbsp;</b><span id="sUmid"></span></div>
+      <div class="bloco"><div class="rot">Sensação</div><b id="bSens">&nbsp;</b><span id="sSens"></span></div>
+      <div class="bloco"><div class="rot">Ponto de orvalho</div><b id="bOrv">&nbsp;</b><span id="sOrv"></span></div>
+      <div class="bloco"><div class="rot">Lá fora</div><b id="bFora">&nbsp;</b><span id="sFora"></span></div>
+    </div>
+    <div class="cartao">
+      <div class="rot">Últimas 24 horas <small id="r24"></small></div>
+      <div class="plot"><canvas id="g24"></canvas><div class="dica"></div></div>
+      <div class="legenda"><span><u></u>Quarto</span><span><u class="tr"></u>Estimativa das próximas 6 h</span></div>
+    </div>
+    <div class="cartao">
+      <div class="rot">Últimos 7 dias</div>
+      <div class="faixas" id="semana"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tela" id="historico">
+  <div class="cab"><h1>Histórico</h1><p id="hDesde"></p></div>
+  <div class="seg" id="periodo" role="group" aria-label="Período">
+    <button data-p="1" aria-pressed="false">24 h</button>
+    <button data-p="7" aria-pressed="true">7 dias</button>
+    <button data-p="30" aria-pressed="false">30 dias</button>
+    <button data-p="0" aria-pressed="false">Tudo</button>
+  </div>
+  <div class="cartao" style="margin-top:12px">
+    <div class="rot">Temperatura <small id="hSel"></small></div>
+    <div class="plot alto"><canvas id="gT"></canvas><div class="dica"></div></div>
+    <div class="legenda" id="legT"></div>
+    <div class="nums" id="numsT"></div>
+  </div>
+  <div class="cartao">
+    <div class="rot">Umidade</div>
+    <div class="plot baixo"><canvas id="gU"></canvas><div class="dica"></div></div>
+    <div class="nums" id="numsU"></div>
+  </div>
+  <div class="cartao">
+    <div class="rot">Dia a dia <small>mínima e máxima</small></div>
+    <div class="faixas" id="diasLista"></div>
+    <div class="linha"><button class="botao" id="maisDias">Mostrar mais dias</button></div>
+  </div>
+  <div class="cartao">
+    <div class="rot">Leituras ao vivo <small>a cada 30 min</small></div>
+    <table id="leituras"></table>
+    <div class="linha"><button class="botao" id="csv">Baixar histórico em CSV</button></div>
+  </div>
+</section>
+
+<section class="tela" id="mapas">
+  <div class="cab"><h1>Mapas</h1><p>Cada ponto é uma hora</p></div>
+  <div class="cartao">
+    <div class="rot">Todas as horas <small id="mTot"></small></div>
+    <div class="seg" id="modoMapa" role="group" aria-label="Medida" style="margin-bottom:12px">
+      <button data-m="t" aria-pressed="true">Temperatura</button>
+      <button data-m="u" aria-pressed="false">Umidade</button>
+    </div>
+    <div class="plot"><canvas id="calor" style="height:300px;touch-action:pan-y"></canvas><div class="dica"></div></div>
+    <div class="escala"><span id="eLo"></span><i id="eBar"></i><span id="eHi"></span></div>
+    <p class="nota">Cada coluna é um dia, de cima (0h) para baixo (23h). Toque para ver a hora.</p>
+  </div>
+  <div class="cartao">
+    <div class="rot">O dia típico <small>últimos 30 dias</small></div>
+    <div class="relogio">
+      <canvas id="relogio" width="600" height="600"></canvas>
+      <div class="fatos" id="fatosDia"></div>
+    </div>
+  </div>
+  <div class="cartao">
+    <div class="rot">Mapa de conforto <small>temperatura × umidade</small></div>
+    <div class="plot"><canvas id="conforto" style="height:280px;touch-action:pan-y"></canvas><div class="dica"></div></div>
+    <p class="nota" id="confNota"></p>
+  </div>
+</section>
+
+<section class="tela" id="descobertas">
+  <div class="cab"><h1>Descobertas</h1><p id="dTot"></p></div>
+  <div id="achados"></div>
+  <div class="pontos" id="pontos"></div>
+</section>
+
+<p class="rodape">Sensor Xiaomi LYWSD03MMC · clima externo por <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a><br><a href="https://vetorsolutions.dev.br/" rel="noopener">Vetor Solutions</a> · <span id="versao"></span></p>
+</main>
+
+<nav aria-label="Telas">
+  <button data-tela="agora" aria-current="page"><svg viewBox="0 0 24 24"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/></svg>Agora</button>
+  <button data-tela="historico"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/><path d="M3 21h18"/></svg>Histórico</button>
+  <button data-tela="mapas"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Mapas</button>
+  <button data-tela="descobertas"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></svg>Descobertas</button>
+</nav>
+
+<script src="app.js?v=1.0"></script>
+</body>
+</html>
