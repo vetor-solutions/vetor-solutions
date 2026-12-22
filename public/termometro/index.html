@@ -187,6 +187,9 @@ a.botao{text-decoration:none;color:#fff}
 @media (max-width:400px){nav button{font-size:10px}}
 .rodape{margin-top:22px;text-align:center;font-size:11px;color:var(--tinta3);line-height:1.6}
 .rodape a{color:inherit}
+#nSeg{margin-bottom:12px}
+.ponto{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.duas .heroi .chip{margin-top:4px}
 .vazio{padding:60px 0;text-align:center;color:var(--tinta2)}
 
 @media (min-width:860px){
@@ -198,6 +201,8 @@ a.botao{text-decoration:none;color:#fff}
   #agora.ativa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;align-items:start}
   #agora .heroi{padding:48px 0 30px;position:sticky;top:92px}
   #agora .lado > * + *{margin-top:12px}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;align-items:start}
+  .duas .heroi{padding:40px 0 30px;position:sticky;top:92px}
   .dupla{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0;padding:0}
   .pontos{display:none}
   .relogio{grid-template-columns:300px 1fr;gap:28px}
@@ -304,6 +309,7 @@ a.botao{text-decoration:none;color:#fff}
 
 <section class="tela" id="nicho">
   <div class="cab"><h1>Nicho do PS5</h1><p id="nEstado"></p></div>
+  <div class="seg" id="nSeg" role="group" aria-label="Parte" hidden><button data-v="agora" aria-pressed="true">Agora</button><button data-v="graficos" aria-pressed="false">Gráficos</button><button data-v="estudo" aria-pressed="false">Estudo</button></div>
   <div id="nCorpo"></div>
 </section>
 
@@ -320,6 +326,6 @@ a.botao{text-decoration:none;color:#fff}
   <button data-tela="nicho"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="3.2"/><path d="M9 8.8v6.4M5.8 12h6.4M15.5 9.5h2.5M15.5 12h2.5M15.5 14.5h2.5"/></svg>Nicho</button>
 </nav>
 
-<script src="app.js?v=1.3"></script>
+<script src="app.js?v=1.4"></script>
 </body>
 </html>

@@ -60,3 +60,4 @@ A versão fica na constante `VERSAO` do `app.js` e no `?v=` do script no HTML.
 Desde a v1.1 há a tela `#nicho`, o estudo do nicho do PS5 (com e sem ventoinha). O estado é marcado na aba Nicho da mesma planilha (célula B2); cada troca vira uma linha do registro, que o script devolve em `nicho`. Leituras feitas dentro do nicho, e até meia hora depois, ficam fora das contas do quarto.
 Desde a v1.2 há o botão de atualizar: busca os dados na hora e deixa um pedido de leitura no script (`?pedir=1`). O leitor do notebook lê o pedido em `?v=pedido&leitor=1`; enquanto ele não estiver consultando, o botão só busca o que já foi lido.
 Desde a v1.3 as telas do quarto mostram só leituras do quarto; as do nicho aparecem apenas em `#nicho`. O trecho em que o sensor caiu na cama fica na constante `CAIDO`.
+Desde a v1.4 a tela `#nicho` tem três partes (Agora, Gráficos, Estudo) e usa também as linhas por hora do histórico que caíram inteiras num mesmo estado.
