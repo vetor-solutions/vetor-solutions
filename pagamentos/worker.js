@@ -1,0 +1,131 @@
+import { compra } from '../src/content/compra.ts';
+
+const SITE = 'https://vetorsolutions.dev.br';
+const VOLTA = SITE + '/comprar/vetorizacao/';
+const IP = 'https://api.checkout.infinitepay.io';
+const MP = 'https://api.mercadopago.com';
+const CENTAVOS = Math.round(compra.preco * 100);
+const TITULO = 'Vetorização de logo';
+
+const PEDIDO = /^VS-[A-Z2-9]{8}$/;
+const CODIGO = /^[\w.-]{1,80}$/;
+
+/* O que sai da tela do Mercado Pago em cada escolha. O saldo em conta sempre fica. */
+const TIRAR = {
+  debito: ['credit_card', 'ticket', 'bank_transfer'],
+  boleto: ['credit_card', 'debit_card', 'bank_transfer'],
+  saldo: ['ticket'],
+};
+
+const novoPedido = () => {
+  const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return 'VS-' + [...crypto.getRandomValues(new Uint8Array(8))].map((n) => letras[n % 32]).join('');
+};
+
+async function chamar(url, opcoes = {}) {
+  const r = await fetch(url, { ...opcoes, signal: AbortSignal.timeout(9000) });
+  if (!r.ok) throw new Error(new URL(url).host + ' ' + r.status);
+  return r.json();
+}
+
+const json = (corpo) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+
+function linkSeguro(valor, dominios) {
+  try {
+    const u = new URL(valor);
+    if (u.protocol === 'https:' && dominios.some((d) => u.hostname === d || u.hostname.endsWith('.' + d))) return u.href;
+  } catch {}
+  throw new Error('link inesperado');
+}
+
+async function abrirInfinitePay(env, pedido) {
+  const envio = json({
+    handle: env.INFINITEPAY_TAG,
+    order_nsu: pedido,
+    redirect_url: VOLTA,
+    items: [{ quantity: 1, price: CENTAVOS, description: TITULO }],
+    ...(env.INFINITEPAY_KEY && { options: { require_delivery_address: false, single_payment: true } }),
+  });
+  if (env.INFINITEPAY_KEY) envio.headers['X-Api-Key'] = env.INFINITEPAY_KEY;
+  const r = await chamar(IP + '/links', envio);
+  return linkSeguro(r.url || r.link || r.checkout_url, ['infinitepay.io', 'infinitepay.com.br']);
+}
+
+async function abrirMercadoPago(env, pedido, meio) {
+  const r = await chamar(MP + '/checkout/preferences', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + env.MP_ACCESS_TOKEN,
+      'X-Idempotency-Key': pedido,
+    },
+    body: JSON.stringify({
+      items: [{ id: 'vetorizacao', title: TITULO, quantity: 1, unit_price: compra.preco, currency_id: 'BRL' }],
+      external_reference: pedido,
+      back_urls: { success: VOLTA, pending: VOLTA, failure: VOLTA },
+      auto_return: 'approved',
+      statement_descriptor: 'VETOR',
+      payment_methods: { excluded_payment_types: TIRAR[meio].map((id) => ({ id })) },
+    }),
+  });
+  return linkSeguro(r.init_point, ['mercadopago.com.br', 'mercadopago.com']);
+}
+
+async function pagar(req, env) {
+  const { meio } = await req.json();
+  const escolha = compra.meios.find((m) => m.id === meio);
+  if (!escolha) return [400, { erro: 'meio' }];
+  const pedido = novoPedido();
+  if (escolha.por === 'infinitepay') return [200, { pedido, url: await abrirInfinitePay(env, pedido) }];
+  if (!env.MP_ACCESS_TOKEN) return [503, { erro: 'indisponivel' }];
+  return [200, { pedido, url: await abrirMercadoPago(env, pedido, meio) }];
+}
+
+async function conferir(q, env) {
+  const pedido = q.get('pedido') || '';
+  if (!PEDIDO.test(pedido)) return [400, { erro: 'pedido' }];
+
+  const transacao = q.get('transacao');
+  const fatura = q.get('fatura');
+  if (transacao && fatura) {
+    if (!CODIGO.test(transacao) || !CODIGO.test(fatura)) return [400, { erro: 'codigo' }];
+    const r = await chamar(IP + '/payment_check', json({ handle: env.INFINITEPAY_TAG, order_nsu: pedido, transaction_nsu: transacao, slug: fatura }));
+    return [200, { pedido, situacao: r.success && r.paid && r.amount >= CENTAVOS ? 'pago' : 'pendente' }];
+  }
+
+  const pagamento = q.get('pagamento') || '';
+  if (!/^\d{5,20}$/.test(pagamento)) return [400, { erro: 'pagamento' }];
+  if (!env.MP_ACCESS_TOKEN) return [503, { erro: 'indisponivel' }];
+  const p = await chamar(MP + '/v1/payments/' + pagamento, { headers: { Authorization: 'Bearer ' + env.MP_ACCESS_TOKEN } });
+  if (p.external_reference !== pedido) return [404, { erro: 'pedido' }];
+  const certo = p.currency_id === 'BRL' && p.transaction_amount >= compra.preco;
+  if (p.status === 'approved' && certo) return [200, { pedido, situacao: 'pago' }];
+  return [200, { pedido, situacao: ['pending', 'in_process', 'authorized'].includes(p.status) ? 'pendente' : 'recusado' }];
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const cab = {
+      'Access-Control-Allow-Origin': SITE,
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      Vary: 'Origin',
+    };
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cab });
+
+    let saida = [404, { erro: 'rota' }];
+    try {
+      if (req.method === 'POST' && url.pathname === '/pagar') {
+        if (req.headers.get('Origin') !== SITE) saida = [403, { erro: 'origem' }];
+        else if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') || '-' })).success) saida = [429, { erro: 'limite' }];
+        else saida = await pagar(req, env);
+      } else if (req.method === 'GET' && url.pathname === '/conferir') saida = await conferir(url.searchParams, env);
+    } catch (e) {
+      console.error(e.message);
+      saida = [502, { erro: 'pagamento' }];
+    }
+    return Response.json(saida[1], { status: saida[0], headers: cab });
+  },
+};

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Trail from '../components/Trail.astro';
+import { compra } from '../content/compra';
 import { empresa, mensagens, wa } from '../content/site';
 ---
 <Base
@@ -29,6 +30,11 @@ import { empresa, mensagens, wa } from '../content/site';
 
       <h2 class="h2" style="margin-top:40px">Orçamento e contato</h2>
       <p>Os botões de orçamento só abrem o WhatsApp com uma mensagem pronta. O que você escreve vai na sua conversa com a Vetor e não fica salvo no site.</p>
+
+      {!compra.teste && <>
+        <h2 class="h2" style="margin-top:40px">Compra pelo site</h2>
+        <p>O pagamento acontece na página da InfinitePay{compra.mercadopago && ' ou do Mercado Pago, a que você escolher'}, que pede os seus dados e segue a própria política. O número do cartão não passa pela Vetor. A Vetor recebe só o que precisa para identificar a compra e devolver o valor, se for o caso.</p>
+      </>}
 
       <h2 class="h2" style="margin-top:40px">No seu próprio navegador</h2>
       <p>O site guarda no seu navegador, e só nele, detalhes de uso: se a abertura animada já foi vista, de onde você chegou ao site e, nos jogos do Lab, o seu recorde. Nos jogos com ranking online, vão para o ranking só o apelido que você escolher e a pontuação.</p>

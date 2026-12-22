@@ -48,6 +48,8 @@ jobs:
             git push || echo "::warning::Não consegui guardar o histórico de notícias; a notícia do dia pode se repetir amanhã"
           fi
       - run: npm run build
+        env:
+          VENDEDOR_CPF: ${{ secrets.VENDEDOR_CPF }}
       - name: Conferir CNAME no build
         run: test "$(cat dist/CNAME)" = "vetorsolutions.dev.br"
       - if: github.event_name != 'pull_request'

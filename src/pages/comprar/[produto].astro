@@ -1,0 +1,292 @@
+---
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import Arrow from '../../components/Arrow.astro';
+import Cartao from '../../components/IconePagamento.astro';
+import Marca from '../../components/MarcaExemplo.astro';
+import { compra as c, meios } from '../../content/compra';
+import { empresa, reais, wa } from '../../content/site';
+import { cursorPath } from '../../lib/logo';
+
+export const getStaticPaths = () => (c.teste && import.meta.env.PROD ? [] : [{ params: { produto: 'vetorizacao' } }]);
+
+const duvida = wa('Olá! Quero vetorizar minha logo. Vou mandar a imagem para saber se dá certo.');
+const enviar = wa('Olá! Comprei a vetorização de logo no site da Vetor. Vou mandar o comprovante e a imagem da logo.');
+const devolver = wa('Olá! Comprei a vetorização de logo no site da Vetor e quero cancelar.');
+const v = c.vendedor;
+---
+<Base
+  title={`Vetorização de logo por ${reais(c.preco)} · ${empresa.nome}`}
+  description={`Mande a foto ou o print da sua logo e receba em vetor, pronta para gráfica, fachada e redes. Pix ou cartão.`}
+  ogImage="/comprar/vetorizacao-og.jpg"
+  ogAlt="A mesma logo em pixels borrados e em vetor nítido, ao lado do título Sua logo em vetor"
+  enxuto
+  noindex={c.teste}
+>
+  <div class="compra">
+    <header class="topo">
+      <a href="/" aria-label="Vetor Solutions, página inicial"><Logo variant="wordmark" label="" /></a>
+      <a class="link" href={duvida} target="_blank" rel="noopener">Tirar dúvida</a>
+    </header>
+
+    <figure class="antes" style="--x:50%">
+      <div class="antes__tela">
+        <Marca />
+        <img class="antes__px" src="/comprar/marca-pixel.png" alt="" width="64" height="64" />
+        <svg class="antes__cursor" viewBox="0 0 12 19" shape-rendering="crispEdges" aria-hidden="true">
+          <path d={cursorPath('W', 0, 0)} fill="#fff" /><path d={cursorPath('B', 0, 0)} fill="#141414" />
+        </svg>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar a imagem com o vetor" />
+      </div>
+      <figcaption><span>O que você manda</span><span>O que você recebe</span></figcaption>
+      <p class="antes__nota">Marca fictícia. Arraste para comparar.</p>
+    </figure>
+
+    <div class="painel">
+      <section data-etapa="pagar">
+        <h1 class="h1">Sua logo em vetor</h1>
+        <p class="lead">Você manda a foto ou o print. A Vetor redesenha e devolve pronta para imprimir em qualquer tamanho.</p>
+
+        <div class="preco">
+          <b>{reais(c.preco)}</b>
+          <span>por logo</span>
+        </div>
+        {c.aviso && <p class="aviso">{c.aviso}</p>}
+
+        <p class="aviso" role="status" data-recusado hidden>O pagamento não foi concluído. Você pode tentar de novo ou escolher outra forma.</p>
+        <p class="pagar__t" id="pagar">Como você quer pagar?</p>
+        <div class="pagar" role="group" aria-labelledby="pagar" data-servico={c.servico}>
+          {meios.map((m) => (
+            <a href={c.links[m.por]} target="_blank" rel="noopener" data-meio={m.id} aria-label={`Pagar com ${m.nome}`}>
+              {m.logo
+                ? <img src={`/comprar/${m.logo}`} alt="" class:list={[m.id]} />
+                : <Cartao tipo={m.id} />}
+              {!m.soLogo && <span>{m.nome}</span>}
+            </a>
+          ))}
+        </div>
+        <p class="meios">
+          Você paga na página segura da <img src="/comprar/infinitepay.svg" alt="InfinitePay" height="16" />{c.mercadopago && <> ou do <img src="/comprar/mercadopago.svg" alt="Mercado Pago" height="24" /></>}
+          <br />No crédito parcelado, o total aumenta.
+        </p>
+
+        <div class="abas" role="tablist" aria-label="Detalhes da compra">
+          <button role="tab" id="a1" aria-controls="p1" aria-selected="true">O que vem</button>
+          <button role="tab" id="a2" aria-controls="p2" aria-selected="false" tabindex="-1">Prazo</button>
+          <button role="tab" id="a3" aria-controls="p3" aria-selected="false" tabindex="-1">Reembolso</button>
+        </div>
+        <div class="folhas">
+          <div role="tabpanel" id="p1" aria-labelledby="a1">
+            <ul class="rules">{c.recebe.map((r) => <li>{r}</li>)}</ul>
+            <p>Vale para uma logo, sem fotografia dentro dela. <a href={duvida} target="_blank" rel="noopener">Na dúvida, mande a imagem antes.</a></p>
+          </div>
+          <div role="tabpanel" id="p2" aria-labelledby="a2" hidden>
+            <p><strong>A prévia chega em {c.prazo}</strong>, contados do pagamento confirmado e da imagem recebida.</p>
+            <p>Está incluída {c.ajustes}. Com a prévia aprovada, os arquivos vão pelo WhatsApp.</p>
+          </div>
+          <div role="tabpanel" id="p3" aria-labelledby="a3" hidden>
+            <p><strong>Desistiu em até 7 dias da compra? Você recebe tudo de volta</strong>, sem precisar explicar. <a href={devolver} target="_blank" rel="noopener">Peça pelo WhatsApp.</a></p>
+            <p>Se a sua imagem não servir, a Vetor avisa antes de começar e devolve o valor inteiro.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-etapa="enviar" hidden>
+        <p class="selo" data-selo hidden></p>
+        <h2 class="h1" tabindex="-1">Agora mande a sua logo</h2>
+        <p class="lead" data-texto>Depois de pagar, mande pelo WhatsApp:</p>
+        <ul class="rules envio">
+          <li data-comprovante>o comprovante do pagamento</li>
+          <li>a melhor imagem que você tiver da logo</li>
+          <li>o nome escrito nela, se estiver difícil de ler</li>
+        </ul>
+        <a class="btn btn--cta" data-zap href={enviar} target="_blank" rel="noopener">Mandar pelo WhatsApp <Arrow /></a>
+        <p class="depois">O prazo de {c.prazo} começa quando o pagamento e a imagem chegam.</p>
+        <button class="link" type="button" data-voltar>Voltar ao pagamento</button>
+      </section>
+    </div>
+
+    <footer class="pe">
+      <p data-nosnippet>
+        Vendido por {v.nome} · CPF {v.documento || <mark>a preencher</mark>} · WhatsApp {empresa.whatsappExibicao} · <a href={`mailto:${v.email}`}>{v.email}</a>
+      </p>
+      <p><a href="/privacidade/">Privacidade</a> <span class="ver">v{c.versao}</span></p>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .compra [hidden] { display: none !important; }
+  .compra .folhas > [hidden] { display: grid !important; }
+  .compra {
+    max-width: 1240px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 24px;
+  }
+  .topo { display: flex; justify-content: space-between; align-items: center; padding-block: 16px 0; }
+  .topo a:first-child { width: 132px; }
+
+  .antes { margin: 0 calc(var(--gutter) * -1); background: var(--pixel); padding: 20px var(--gutter) 14px; align-self: start; }
+  .antes__tela { position: relative; width: min(100%, 236px); aspect-ratio: 1; margin: 0 auto; background: var(--paper); overflow: hidden; }
+  .antes__tela > :global(svg:first-child), .antes__px { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .antes__px { image-rendering: pixelated; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .antes__tela::after { content: ''; position: absolute; inset: 0 auto 0 var(--x); width: 4px; margin-left: -2px; background: var(--red); }
+  .antes__cursor { position: absolute; z-index: 1; left: var(--x); top: 58%; width: 30px; }
+  .antes input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .antes__tela:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .antes figcaption { display: flex; justify-content: space-between; gap: 16px; max-width: 300px; margin: 10px auto 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .antes figcaption span:last-child { text-align: right; }
+  .antes__nota { font-size: 13px; color: var(--graphite); text-align: center; margin-top: 6px; }
+
+  .painel { min-width: 0; }
+  .painel .h1 { font-size: clamp(30px, 8vw, 54px); outline: none; }
+  .painel .lead { margin-top: 14px; font-size: 17px; max-width: 34em; }
+  .preco { display: flex; align-items: flex-end; gap: 14px; margin: 20px 0 16px; }
+  .preco b { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 12vw, 64px); line-height: 0.9; white-space: nowrap; }
+  .preco span { font-size: 15px; line-height: 1.3; display: grid; }
+  .painel .btn { width: 100%; }
+  .aviso { border: 2px solid var(--ink); padding: 10px 14px; margin: 16px 0; font-size: 15px; }
+  .pagar__t { font-weight: 650; margin-bottom: 10px; }
+  .pagar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pagar a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; padding: 4px 10px; border: 2px solid var(--ink); background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.2; transition: box-shadow 0.15s, transform 0.15s; }
+  .pagar a:hover, .pagar a:focus-visible { box-shadow: 4px 4px 0 var(--red); transform: translate(-2px, -2px); }
+  .pagar a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .pagar[aria-busy='true'] a { pointer-events: none; opacity: 0.4; }
+  .pagar[aria-busy='true'] a[aria-current] { opacity: 1; box-shadow: 4px 4px 0 var(--red); }
+  .pagar a > :global(svg) { flex: none; width: 24px; height: 24px; }
+  .pagar img { width: auto; height: 24px; max-width: 100%; }
+  .pagar img.apple { height: 42px; }
+  .pagar img.saldo { height: 34px; }
+  .meios { margin-top: 14px; font-size: 14px; line-height: 1.7; color: var(--graphite); }
+  .meios img { display: inline-block; width: auto; vertical-align: middle; margin: 0 2px; }
+  .selo { display: inline-block; margin-bottom: 14px; padding: 6px 12px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600; }
+
+  .abas { display: flex; margin-top: 24px; border-bottom: 4px solid var(--ink); }
+  .abas button { flex: 1; min-height: 46px; padding: 8px 6px; background: none; border: 0; font-size: 15px; font-weight: 600; color: var(--graphite); }
+  .abas button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+  .folhas { display: grid; padding-top: 18px; font-size: 16px; }
+  .folhas > div { grid-area: 1 / 1; display: grid; gap: 12px; align-content: start; }
+  .folhas > div[hidden] { visibility: hidden; }
+  .folhas strong { font-weight: 650; }
+
+  .envio { margin: 18px 0 24px; }
+  .depois { margin: 16px 0; font-size: 15px; color: var(--graphite); }
+  button.link { background: none; border: 0; padding: 10px 0; }
+
+  .pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; border-top: 2px solid var(--pixel); padding: 14px 0 18px; font-size: 13px; color: var(--graphite); }
+  .pe mark { background: #ffe58a; color: var(--ink); padding: 0 4px; }
+  .ver { margin-left: 12px; opacity: 0.55; }
+
+  @media (min-width: 860px) {
+    .compra { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: clamp(32px, 5vw, 72px); padding-inline: 32px; }
+    .topo, .pe { grid-column: 1 / -1; }
+    .antes { margin: 0; align-self: center; padding: 32px 32px 18px; }
+    .antes__tela { width: min(100%, 56svh); }
+    .antes figcaption { max-width: 56svh; }
+    .painel { align-self: center; }
+    .painel .h1 { font-size: clamp(30px, 3.1vw, 46px); }
+    .painel .lead { margin-top: 10px; }
+    .preco { margin: 14px 0 12px; }
+    .pagar { grid-template-columns: repeat(3, 1fr); }
+    .pagar a:first-child:nth-last-child(odd) { grid-column: auto; }
+    .pagar a { min-height: 48px; font-size: 14px; }
+    .meios { margin-top: 10px; }
+    .abas { margin-top: 16px; }
+    .folhas { padding-top: 14px; font-size: 15px; }
+    .folhas .rules { gap: 6px; }
+    .painel .btn { width: auto; min-width: 320px; }
+  }
+</style>
+
+<script>
+  const tela = document.querySelector<HTMLElement>('.antes')!;
+  tela.querySelector('input')!.addEventListener('input', (e) => tela.style.setProperty('--x', `${(e.target as HTMLInputElement).value}%`));
+
+  const abas = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const abrir = (aba: HTMLButtonElement, foco = false) => {
+    for (const a of abas) {
+      const ativa = a === aba;
+      a.setAttribute('aria-selected', String(ativa));
+      a.tabIndex = ativa ? 0 : -1;
+      document.getElementById(a.getAttribute('aria-controls')!)!.hidden = !ativa;
+    }
+    if (foco) aba.focus();
+  };
+  abas.forEach((a, i) => {
+    a.addEventListener('click', () => abrir(a));
+    a.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) abrir(abas[(i + d + abas.length) % abas.length], true);
+    });
+  });
+
+  const etapa = (nome: string) => {
+    document.querySelectorAll<HTMLElement>('[data-etapa]').forEach((s) => (s.hidden = s.dataset.etapa !== nome));
+    const t = document.querySelector<HTMLElement>(`[data-etapa=${nome}] .h1`)!;
+    t.tabIndex = -1;
+    t.focus({ preventScroll: true });
+    document.querySelector('.painel')!.scrollIntoView({ block: 'nearest' });
+  };
+  const pagar = document.querySelector<HTMLElement>('.pagar')!;
+  const servico = pagar.dataset.servico;
+
+  pagar.addEventListener('click', async (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a');
+    if (!a) return;
+    if (!servico) return void setTimeout(() => etapa('enviar'));
+    e.preventDefault();
+    a.setAttribute('aria-current', 'true');
+    pagar.setAttribute('aria-busy', 'true');
+    let destino = a.href;
+    try {
+      const r = await fetch(`${servico}/pagar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ meio: a.dataset.meio }),
+        signal: AbortSignal.timeout(12000),
+      });
+      if (r.ok) destino = (await r.json()).url;
+    } catch {}
+    location.href = destino;
+  });
+  addEventListener('pageshow', () => {
+    pagar.removeAttribute('aria-busy');
+    pagar.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  });
+
+  const volta = new URLSearchParams(location.search);
+  const pedido = volta.get('order_nsu') || volta.get('external_reference');
+  if (pedido) {
+    const codigos = { pedido, transacao: volta.get('transaction_nsu'), fatura: volta.get('slug'), pagamento: volta.get('payment_id') };
+    const q = new URLSearchParams(Object.entries(codigos).filter((c): c is [string, string] => !!c[1] && c[1] !== 'null'));
+    const mostrar = (situacao: string) => {
+      if (situacao === 'recusado') {
+        document.querySelector<HTMLElement>('[data-recusado]')!.hidden = false;
+        return;
+      }
+      const selo = document.querySelector<HTMLElement>('[data-selo]')!;
+      const zap = document.querySelector<HTMLAnchorElement>('[data-zap]')!;
+      const pago = situacao === 'pago';
+      selo.textContent = pago ? `Pagamento confirmado · pedido ${pedido}` : `Esperando a confirmação · pedido ${pedido}`;
+      selo.hidden = false;
+      document.querySelector('[data-texto]')!.textContent = pago ? 'Mande pelo WhatsApp:' : 'Você já pode mandar a imagem. O prazo começa quando o pagamento cair.';
+      document.querySelector<HTMLElement>('[data-comprovante]')!.hidden = pago;
+      document.querySelector<HTMLElement>('[data-voltar]')!.hidden = true;
+      const u = new URL(zap.href);
+      u.searchParams.set('text', `Olá! Comprei a vetorização de logo no site da Vetor, pedido ${pedido}. Vou mandar a imagem da logo.`);
+      zap.href = u.href;
+      etapa('enviar');
+    };
+    if (!q.has('transacao') && !q.has('pagamento')) mostrar('recusado');
+    else
+      fetch(`${servico}/conferir?${q}`)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((r) => mostrar(r.situacao))
+        .catch(() => mostrar('pendente'));
+  }
+  document.querySelector('[data-voltar]')!.addEventListener('click', () => etapa('pagar'));
+</script>

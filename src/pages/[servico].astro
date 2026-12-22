@@ -4,7 +4,8 @@ import Arrow from '../components/Arrow.astro';
 import Trail from '../components/Trail.astro';
 import PixelArt from '../components/PixelArt.astro';
 import Faq from '../components/Faq.astro';
-import { empresa, paginas, portfolio, servicos, wa } from '../content/site';
+import { compra } from '../content/compra';
+import { empresa, paginas, portfolio, reais, servicos, wa } from '../content/site';
 
 export function getStaticPaths() {
   return paginas.map((p, i) => ({ params: { servico: p.slug }, props: { i } }));
@@ -15,6 +16,7 @@ const servico = servicos.find((s) => s.id === p.categoria);
 const trabalhos = p.trabalhos.map((slug) => portfolio.find((t) => t.slug === slug)).filter((t) => !!t);
 const outras = paginas.filter((o) => o.slug !== p.slug);
 const url = `${empresa.url}/${p.slug}/`;
+const vende = p.slug === 'vetorizacao-de-logomarca' && !compra.teste;
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -70,6 +72,7 @@ const schema = [
             <ul class="rules">{p.inclui.map((e) => <li>{e}</li>)}</ul>
           </div>
           <div class="case__actions">
+            {vende && <a class="btn btn--cta" href="/comprar/vetorizacao/">Comprar por {reais(compra.preco)} <Arrow /></a>}
             <a class="btn" href={wa(p.mensagem)} target="_blank" rel="noopener">{p.cta} <Arrow /></a>
           </div>
         </div>

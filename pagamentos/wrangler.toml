@@ -1,0 +1,14 @@
+name = "vetor-pagamentos"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+INFINITEPAY_TAG = "mauricio_veiga"
+
+# As chaves não entram aqui: são coladas no painel da Cloudflare, como segredo (MP_ACCESS_TOKEN e INFINITEPAY_KEY).
+# Workers > vetor-pagamentos > Settings > Variables and Secrets > Add > tipo Secret
+
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1070"
+simple = { limit = 10, period = 60 }
