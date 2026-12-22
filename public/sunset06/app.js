@@ -1,8 +1,8 @@
-/* Sunset 06 v1.1 */
+/* Sunset 06 v1.1.1 */
 (function () {
   "use strict";
 
-  const VERSAO = "v1.1";
+  const VERSAO = "v1.1.1";
   const COR_OUTROS = "#A8B3C4";
 
   // ---------- armazenamento local ----------
@@ -570,7 +570,7 @@
 
   // ---------- guia ----------
   const TELAS = {
-    codigos: { t: "Códigos", chips: [["", "Todos"], ["escondido", "Escondidos"], ["gangue", "Gangues"], ["missao", "Missões"], ["carro", "Carros"], ["duvida", "Em dúvida"]] },
+    codigos: { t: "Códigos", chips: [["escondido", "Escondidos"], ["gangue", "Gangues"], ["missao", "Missões"], ["carro", "Carros"], ["duvida", "Em dúvida"]] },
     capitulos: { t: "Antes que feche", chips: [["1", "Cap. 1"], ["2", "Cap. 2"], ["3", "Cap. 3"], ["4", "Cap. 4"], ["5", "Cap. 5"]] },
     segredos: { t: "Segredos", chips: [["forca", "Força"], ["arma", "Armas e itens"], ["susto", "Sustos"], ["curioso", "Curiosos"]] },
     dinheiro: { t: "Dinheiro", chips: [["0", "Guardar"], ["1", "Vender"], ["2", "Ganhar"]] },
@@ -583,7 +583,7 @@
   const vGuia = $("#view-guia"), gHub = $("#gHub"), gTela = $("#gTela"), gCorpo = $("#gCorpo"), gChips = $("#gChips");
   const gq = $("#gq"), gqClear = $("#gqClear"), gRes = $("#gRes");
   const temPalavra = (texto, p) => texto.startsWith(p) || /[\s('"$.,-]/.test(texto[texto.indexOf(p) - 1] || "x") || texto.includes(" " + p);
-  const usd = (n) => "US$ " + fmt(n);
+  const usd = (n) => "US$\u00a0" + fmt(n);
   const abertos = new Set(store.get("capsAbertos", []));
   let tela = null, codTermo = "", codAberto = -1, segAberto = -1, faqAberta = 0;
 
@@ -600,7 +600,7 @@
   }
   function pintarCem() {
     const n = G.cem.filter((r) => marcados.has("cem:" + r[1])).length;
-    $("#gtCem").textContent = n ? n + " de 35 metas" : "35 metas para marcar";
+    $("#gtCem").textContent = n ? n + " de 35 metas" : "35 metas";
   }
   function buscarCodigos(partes, termo) {
     if (!G) return [];
@@ -609,7 +609,7 @@
   }
   function abrirCodigo(i) {
     irPara("guia");
-    store.set("g:codigos", ""); codTermo = ""; codAberto = i;
+    store.set("g:codigos", G.codigos[i].g); codTermo = ""; codAberto = i;
     abrirTela("codigos");
     const el = gCorpo.querySelector("details[open]");
     if (el) el.scrollIntoView({ block: "center" });
@@ -642,7 +642,7 @@
 
   const PINTA = {
     codigos: () => '<div class="search search-inline"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
-      '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome do lugar" aria-label="Buscar código" value="' + esc(codTermo) + '"></div>' +
+      '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar em todos" aria-label="Buscar código" value="' + esc(codTermo) + '"></div>' +
       '<div id="cLista"></div>',
     capitulos: (v) => {
       const c = G.capitulos[v - 1];
@@ -673,8 +673,7 @@
 
   function listarCodigos() {
     const v = chipAtual(), termo = norm(codTermo.trim()), partes = termo.split(/\s+/).filter(Boolean);
-    const lista = G.codigos.filter((c) => (termo || !v || c.g === v) && partes.every((p) => temPalavra(c.busca, p)));
-    if (!termo && !v) lista.sort((a, b) => (a.g === "duvida") - (b.g === "duvida") || a.n.localeCompare(b.n));
+    const lista = G.codigos.filter((c) => (termo || c.g === v) && partes.every((p) => temPalavra(c.busca, p)));
     $("#cLista").innerHTML = (v === "duvida" && !termo ? '<p class="gnote">Só apareceram em um lugar, ou os guias discordam. Podem falhar.</p>' : "") +
       '<div class="glista">' + lista.map((c) => {
         const nomeLongo = c.c.length > 8;
