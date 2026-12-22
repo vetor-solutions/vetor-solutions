@@ -376,7 +376,7 @@ function renderCatalogFilters() {
         return `
           <article id="cafe-${cafe.id}" class="rounded-none bg-white border border-areia overflow-hidden flex flex-col justify-between hover:border-caramelo/60 hover:shadow-md transition-all">
             <div>
-              <div class="relative aspect-[4/5] overflow-hidden bg-creme">
+              <div class="relative aspect-[4/5] overflow-hidden bg-creme fc-abre" data-ficha="${cafe.id}">
                 <img src="${srcImg(cafe.img)}" alt="Pacote do café ${cafe.nome} da Di.Ferreira" class="w-full h-full object-cover" width="900" height="1125" loading="lazy" decoding="async">
                 <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
                   ${tagsExtras(cafe)}
@@ -388,7 +388,8 @@ function renderCatalogFilters() {
               <div class="p-5 space-y-3">
                 <div>
                   <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-caramelo">${cafe.categoria}</p>
-                  <h3 class="font-display text-xl font-semibold text-espresso leading-snug">${cafe.nome}</h3>
+                  <h3 class="font-display text-xl font-semibold text-espresso leading-snug fc-abre" data-ficha="${cafe.id}">${cafe.nome}</h3>
+                  <button type="button" class="fc-link" data-ficha="${cafe.id}">Ver ficha do café</button>
                 </div>
 
                 <div class="flex flex-wrap gap-1.5">
@@ -457,6 +458,8 @@ function renderCatalogFilters() {
         });
       });
 
+      grid.querySelectorAll('[data-ficha]').forEach((el) => el.addEventListener('click', () => abreFicha(el.dataset.ficha)));
+
       grid.querySelectorAll('.add-cart-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           addToCart(btn.dataset.add);
@@ -484,6 +487,7 @@ function renderCatalogFilters() {
       }
       if (cafe.permiteMoagem && !sel.moagem) {
         const box = document.querySelector(`[data-box="${cafe.id}"]`);
+        if (!box) { abreFicha(cafe.id); return; }
         if (box) {
           box.classList.remove('moagem-erro'); void box.offsetWidth; box.classList.add('moagem-erro');
           const av = box.querySelector('.moagem-aviso'); if (av) av.hidden = false;
@@ -1170,7 +1174,7 @@ function bindGlobais() {
       return audioCtx;
     }
 
-    const VERSAO = 'v5.2';
+    const VERSAO = 'v5.3';
 
 function polimento() {
   // O painel do menu começa logo abaixo do cabeçalho (que fica depois da faixa de prévia)
@@ -1223,3 +1227,67 @@ document.addEventListener('DOMContentLoaded', () => {
   polimento();
   atualizaProdutos();
 });
+
+// ficha do café
+let fichaEl = null;
+function fechaFicha() {
+  if (!fichaEl) return;
+  fichaEl.remove();
+  fichaEl = null;
+  document.documentElement.style.overflow = '';
+}
+function abreFicha(id) {
+  const c = PRODUTOS.find((p) => p.id === id);
+  if (!c) return;
+  fechaFicha();
+  let tipo = '', qtd = 1;
+  const barra = (rot, n) => '<div class="fc-perf"><span>' + rot + '</span><b>' + [1, 2, 3, 4, 5].map((i) => '<i class="' + (i <= n ? 'on' : '') + '"></i>').join('') + '</b></div>';
+  const el = fichaEl = document.createElement('div');
+  el.className = 'fc-veu';
+  el.innerHTML = '<div class="fc" role="dialog" aria-modal="true" aria-label="' + c.nome + '"><button type="button" class="fc-x" data-fc="fecha" aria-label="Fechar">×</button>' +
+    '<div class="fc-rola"><img src="' + srcImg(c.img) + '" alt="Pacote do café ' + c.nome + '"><div class="fc-txt">' +
+    '<p class="fc-olho">' + c.categoria + (c.pontos ? ' · ' + c.pontos + ' pontos SCA' : '') + '</p><h3>' + c.nome + '</h3>' +
+    '<div class="fc-tags">' + tagsExtras(c) + c.notas.map((n) => '<span>' + n + '</span>').join('') + '</div><p>' + c.descricao + '</p>' +
+    (c.perfil ? '<div>' + barra('Doçura', c.perfil.docura) + barra('Acidez', c.perfil.acidez) + barra('Corpo', c.perfil.corpo) + '</div>' : '') +
+    (c.permiteMoagem ? '<p class="fc-rot">Como você quer? <em>obrigatório</em></p><div class="fc-seg">' +
+      ['inteiro', 'moido'].map((k) => '<button type="button" data-tipo="' + k + '" aria-pressed="false"' + (esgotadoTipo(c, k) ? ' disabled' : '') + '><b>' + (k === 'inteiro' ? 'Grãos inteiros' : 'Moído') + '</b><small>' + (esgotadoTipo(c, k) ? 'esgotado' : k === 'inteiro' ? 'precisa de moedor' : 'pronto para coar') + '</small></button>').join('') +
+      '</div><label class="fc-met" hidden><span>Moído para qual método?</span><select>' + MOAGENS.slice(1).map((m) => '<option value="' + m + '">' + m.replace('Moído · ', '') + '</option>').join('') + '</select></label>' : '') +
+    '</div></div><div class="fc-pe"><div class="fc-qtd"><button type="button" data-fc="menos" aria-label="Diminuir">−</button><span>1</span><button type="button" data-fc="mais" aria-label="Aumentar">+</button></div>' +
+    '<button type="button" class="fc-por" data-fc="por"' + (esgotado(c) ? ' disabled' : '') + '></button></div></div>';
+  document.body.appendChild(el);
+  document.documentElement.style.overflow = 'hidden';
+  const preco = () => {
+    el.querySelector('.fc-por').textContent = esgotado(c) ? 'Esgotado' : 'Adicionar · ' + formatBRL(c.preco * qtd);
+    el.querySelector('.fc-qtd span').textContent = qtd;
+  };
+  preco();
+  el.addEventListener('click', (e) => {
+    if (e.target === el || e.target.closest('[data-fc="fecha"]')) return fechaFicha();
+    const k = e.target.closest('[data-tipo]');
+    if (k) {
+      tipo = k.dataset.tipo;
+      el.querySelectorAll('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', String(b === k)));
+      el.querySelector('.fc-met').hidden = tipo !== 'moido';
+      el.querySelector('.fc-seg').classList.remove('fc-falta');
+      return;
+    }
+    const a = e.target.closest('[data-fc]')?.dataset.fc;
+    if (a === 'menos' && qtd > 1) { qtd--; preco(); }
+    if (a === 'mais' && qtd < 20) { qtd++; preco(); }
+    if (a !== 'por') return;
+    if (c.permiteMoagem && !tipo) {
+      const s = el.querySelector('.fc-seg');
+      s.classList.remove('fc-falta'); void s.offsetWidth; s.classList.add('fc-falta');
+      s.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    const antes = state.cardSelections[c.id];
+    const metodo = el.querySelector('select')?.value || MOAGENS[1];
+    state.cardSelections[c.id] = { tipo, metodo, moagem: !c.permiteMoagem ? 'Sachês individuais' : tipo === 'inteiro' ? 'Grãos inteiros' : metodo };
+    fechaFicha();
+    for (let i = 0; i < qtd; i++) addToCart(c.id);
+    state.cardSelections[c.id] = antes;
+  });
+  el.querySelector('.fc-x').focus({ preventScroll: true });
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechaFicha(); });
