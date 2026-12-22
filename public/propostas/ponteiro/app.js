@@ -70,7 +70,7 @@
     const st = raiz.style;
     st.setProperty('--fundo', fundo);
     st.setProperty('--soft', Math.round(15 + 85 * Math.min(1, L / .6)));
-    const ceu = L < .18 ? 'noite' : L > .5 ? 'dia' : 'meio';
+    const ceu = L < .18 ? 'noite' : L > .6 ? 'dia' : 'meio';
     if (ceu !== ceuAntes) {
       ceuAntes = ceu;
       raiz.dataset.ceu = ceu;
@@ -199,6 +199,7 @@
       disco.addEventListener('pointerdown', ev => {
         if (!gira(ev)) return;
         preso = true;
+        disco.classList.add('rato');
         raiz.classList.add('girando');
         try { disco.setPointerCapture(ev.pointerId); } catch (_) {}
         this.usou();
@@ -211,6 +212,7 @@
         const d = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 60, PageDown: -60 }[ev.key];
         if (ev.key === 'Home') { ev.preventDefault(); return aoVivo(); }
         if (!d) return;
+        disco.classList.remove('rato');
         ev.preventDefault();
         this.usou();
         simula(Math.round(S.min / 5) * 5 + d);
