@@ -4,11 +4,13 @@
 // REGRA: só entra o que é do Mau. Plataformas de terceiros (ex.: EquiScore) ficam de fora.
 // O widget "Vetor no ar" (iPhone) tem lista própria: ao acrescentar um site aqui, acrescentar lá também.
 
-export const VERSAO_SITES = 'Meus sites v1.5';
+export const VERSAO_SITES = 'Meus sites v1.6';
 export const CONFERIDO_EM = '19/12/2026';
 
 const V = 'https://vetorsolutions.dev.br';
 const GH = 'https://vetor-solutions.github.io';
+const TREM = 'https://trem.orionbelt.com.br';
+const ORION = 'https://orionbelt.com.br';
 
 // estado: 'ok' (no ar), 'aviso' (no ar, com ressalva), 'fora' (fora do ar)
 export const GRUPOS = [
@@ -67,6 +69,66 @@ export const GRUPOS = [
         site: `${V}/propostas/buffet-sabor-e-arte/`,
         admin: '',
         versao: 'Sem número na página',
+        pendente: [],
+      },
+    ],
+  },
+  {
+    titulo: 'Trem',
+    itens: [
+      {
+        nome: 'Hallúm no Trem',
+        cliente: 'Hallúm Empório Bar',
+        estado: 'ok',
+        site: `${TREM}/hallum/`,
+        admin: '',
+        versao: 'Trem 0.4.0',
+        pendente: [],
+      },
+      {
+        nome: 'Di.Ferreira no Trem',
+        cliente: 'Di.Ferreira Especial Coffee Uai (Diego)',
+        estado: 'ok',
+        site: `${TREM}/diferreira/`,
+        admin: '',
+        versao: 'Trem 0.4.0',
+        pendente: [],
+      },
+      {
+        nome: 'DiCasa no Trem',
+        cliente: 'Empório DiCasa',
+        estado: 'ok',
+        site: `${TREM}/emporio-dicasa/`,
+        admin: '',
+        versao: 'Trem 0.4.0',
+        pendente: [],
+      },
+      {
+        nome: 'Demo V1 do Trem',
+        cliente: 'Trem (demonstração com a Cantina Mineira)',
+        estado: 'ok',
+        site: `${ORION}/trem/demo/`,
+        admin: '',
+        versao: 'Demonstração anterior',
+        pendente: ['A demo V2 ainda não abre; incluir quando estiver no ar.'],
+      },
+      {
+        nome: 'Site do Trem',
+        cliente: 'Trem (página de venda)',
+        estado: 'ok',
+        site: `${ORION}/trem/`,
+        admin: '',
+        versao: 'Sem número na página',
+        pendente: [],
+      },
+      {
+        nome: 'Redesign do Trem',
+        cliente: 'Trem (proposta de visual novo)',
+        estado: 'ok',
+        site: `${V}/trem/`,
+        admin: `${V}/trem/v2/`,
+        adminRotulo: 'Versão sóbria',
+        versao: 'Demonstração do visual',
         pendente: [],
       },
     ],
