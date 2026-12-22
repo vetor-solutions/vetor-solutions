@@ -1110,14 +1110,14 @@
       <div class="rodape-credito"><span>Do Líbano para o Brasil · Queijo que une</span><span>Cardápio digital por Vetor Solutions</span></div>
     </div>
   </footer>
-  <span class="versao" aria-hidden="true">v2.11</span>
+  <span class="versao" aria-hidden="true">v2.12</span>
 
   <a class="whats-float" data-whats href="#" target="_blank" rel="noopener" aria-label="Falar com o Hallúm pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
   <div class="preview-cursor" id="preview-cursor" aria-hidden="true"><img alt="" id="preview-img" width="320" height="240" decoding="async"></div>
 
   <script>
     document.documentElement.classList.add("js");
-    /* Plano B: cardápio embutido. O cardápio vivo vem da planilha (painel escondido); se a leitura falhar, vale o último bom guardado no aparelho e, sem ele, este. */
+    /* Plano B: cardápio embutido. O cardápio vivo vem do Trem; este vale se a leitura falhar. */
     const MENU_EMBUTIDO = [
       {
         categoria: "Vamos começar", foto: "fotos/palitos-de-hallum.webp",
@@ -1251,26 +1251,60 @@
       }
     ];
 
-    const CARDAPIO_API = 'https://script.google.com/macros/s/AKfycbx14xpovwiYRLIA_PeL1yEFse7roe0Ee5cCN2PUeSSSQslAPS8bbuzqby5rDQwEs_W3/exec';
+    /* O cardápio vem do Trem (Cardápio, no menu da equipe). Sem rede vale o último lido neste aparelho e, sem ele, o embutido. */
+    const TREM = 'https://trem.orionbelt.com.br/', GUARDADO = 'hallum:cardapio';
+    const VIVO = 'https://trem-sistema-default-rtdb.firebaseio.com/tenants/hallum/menu/';
+    const nomeFoto = (u) => String(u || '').split('/').pop().replace(/\.\w+$/, '');
     function cardapioValido(m) { return Array.isArray(m) && m.length > 0 && m.every((g) => g && typeof g.categoria === 'string' && Array.isArray(g.itens) && g.itens.length > 0 && g.itens.every((i) => i && i.nome && Number(i.preco) > 0)); }
+    function montar(m) {
+      if (!m || !m.categories || !m.items) return null;
+      const ordem = (a, b) => (a.order || 0) - (b.order || 0);
+      const itens = Object.values(m.items).filter((i) => i && i.available !== false && !i.byWeight && Number(i.price) > 0).sort(ordem);
+      return Object.entries(m.categories).map(([id, c]) => Object.assign({ id }, c)).sort(ordem).map((c) => {
+        const casa = MENU_EMBUTIDO.find((g) => g.categoria === c.label) || { itens: [] };
+        const dela = itens.filter((i) => i.cat === c.id).map((i) => {
+          const antes = casa.itens.find((x) => x.nome === i.name) || {};
+          const tam = (Array.isArray(i.groups) ? i.groups : []).find((g) => g && /^tam/i.test(g.id || g.name || ''));
+          let p = tam && tam.choices ? tam.choices.map((x) => Number(i.price) + Number(x.price || 0)) : [Number(i.price)];
+          if (antes.preco2 && antes.preco > antes.preco2) p = p.slice().sort((x, y) => y - x);
+          let foto = i.photo ? new URL(i.photo, TREM).href : undefined;
+          if (antes.foto && (!i.photo || nomeFoto(antes.foto) === nomeFoto(i.photo))) foto = antes.foto;
+          return { nome: i.name, descricao: i.desc || antes.descricao || '', preco: p[0], preco2: p[1], foto, assinatura: !!antes.assinatura };
+        });
+        return { categoria: c.label, foto: casa.foto || (dela.find((i) => i.foto) || {}).foto, itens: dela };
+      }).filter((g) => g.itens.length);
+    }
+    async function menuDoTrem() {
+      const fim = new AbortController(), t = setTimeout(() => fim.abort(), 6000);
+      try {
+        const [categories, items] = await Promise.all(['categories', 'items'].map((n) => fetch(VIVO + n + '.json', { cache: 'no-store', signal: fim.signal }).then((r) => (r.ok ? r.json() : null))));
+        const m = montar({ categories, items });
+        if (!cardapioValido(m)) return null;
+        try { localStorage.setItem(GUARDADO, JSON.stringify(m)); } catch (e) { /* sem espaço */ }
+        return m;
+      } catch (e) { return null; } finally { clearTimeout(t); }
+    }
     (function () {
-      let guardado = null; try { guardado = JSON.parse(localStorage.getItem('hl_cardapio_v1')); } catch (e) {}
+      let guardado = null; try { guardado = JSON.parse(localStorage.getItem(GUARDADO)); } catch (e) {}
       let usado = null, iniciado = false, espera = null;
       function ir(m) { if (iniciado) return; iniciado = true; clearTimeout(espera); usado = JSON.stringify(m); iniciar(m); }
       const plano = () => (cardapioValido(guardado) ? guardado : MENU_EMBUTIDO);
+      function atualizar() {
+        menuDoTrem().then((m) => {
+          if (!m) { ir(plano()); return; }
+          const novo = JSON.stringify(m);
+          if (!iniciado) { ir(m); return; }
+          if (novo !== usado && sessionStorage.getItem('hl_recarregou') !== novo) { try { sessionStorage.setItem('hl_recarregou', novo); } catch (e) {} location.reload(); }
+        });
+      }
       if (cardapioValido(guardado)) ir(guardado); else espera = setTimeout(() => ir(MENU_EMBUTIDO), 2500);
-      fetch(CARDAPIO_API + '?acao=cardapio').then((r) => r.json()).then((j) => {
-        if (!j || !j.ok || !cardapioValido(j.menu)) { ir(plano()); return; }
-        const novo = JSON.stringify(j.menu);
-        try { localStorage.setItem('hl_cardapio_v1', novo); } catch (e) {}
-        if (!iniciado) { ir(j.menu); return; }
-        if (novo !== usado && sessionStorage.getItem('hl_recarregou') !== novo) { try { sessionStorage.setItem('hl_recarregou', novo); } catch (e) {} location.reload(); }
-      }).catch(() => ir(plano()));
+      atualizar();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
     })();
 
     function iniciar(MENU) {
     // cache antigo do navegador guardou 404 de fotos; o ?v força baixar de novo
-    const fotoV = (f) => (!f || /^https?:|\?/.test(f)) ? f : f + "?v=210";
+    const fotoV = (f) => (!f || /^(https?|data):|\?/.test(f)) ? f : f + "?v=210";
     MENU.forEach((g) => { g.foto = fotoV(g.foto); g.itens.forEach((i) => { i.foto = fotoV(i.foto); }); });
 
     /* ======================================================================
@@ -1703,5 +1737,6 @@
     }
   </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "defbd769de3b480fbb966e684d82d232"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="aberto.js" data-banco="https://trem-sistema-default-rtdb.firebaseio.com/tenants/hallum/config/settings.json"></script>
 </body>
 </html>
