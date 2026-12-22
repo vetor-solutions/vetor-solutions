@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bolão dos 2020 para a família</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="O tamanho do bolão, a chance de ganhar e como participar. Sugestão de um participante, não é o site oficial.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bolão dos 2020, explicado para a família">
+<meta property="og:description" content="O tamanho, a chance e como participar. Sugestão de um participante, não é o site oficial.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://vetorsolutions.dev.br/propostas/bolao-dos-2020/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/bolao-dos-2020/miniatura.jpg?v=1.0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2334552b%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%23f5c638%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#34552b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--verde:#34552b;--mata:#17230f;--ouro:#f5c638;--papel:#fff;--tinta:#1a2413;--folha:#dfe9cf;--fundo:var(--verde);--sobre:#fff;--calmo:#dbe7cd;--linha:#ffffff3d}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.45 Rubik,system-ui,sans-serif;color:var(--sobre);background:var(--fundo);min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;padding-bottom:calc(66px + env(safe-area-inset-bottom));transition:background .35s;overflow-x:clip}
+body[data-t=chance]{--fundo:var(--mata);--calmo:#c3d0b4}
+body[data-t=premio]{--fundo:var(--ouro);--sobre:var(--tinta);--calmo:#4a3f10;--linha:#1a241340}
+body[data-t=participar]{--fundo:#fff;--sobre:var(--tinta);--calmo:#4d5945;--linha:#1a241326}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sobre);outline-offset:3px;border-radius:6px}
+#faixa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;padding:calc(6px + env(safe-area-inset-top)) 16px 6px;font-size:13px;font-weight:500;line-height:1.25;color:var(--calmo);border-bottom:1px solid var(--linha);text-align:center}
+#faixa u{text-underline-offset:3px;white-space:nowrap}
+main{width:100%;max-width:1120px;margin:0 auto;padding:18px 18px 22px;display:grid}
+.tela{display:grid;gap:16px;align-content:center;outline:0}
+h1{font-weight:800;font-size:clamp(29px,8.1vw,54px);line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+p{max-width:58ch}
+.calmo{color:var(--calmo)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--ouro);color:var(--tinta)}
+.bt.fio{background:none;color:var(--sobre);box-shadow:inset 0 0 0 2px var(--linha)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.volante{background:var(--papel);color:var(--verde);border-radius:14px;padding:14px 16px 12px;transform:rotate(-1.6deg);box-shadow:0 14px 0 -6px #0002;max-width:520px;width:100%;justify-self:center}
+.volante svg{display:block;width:100%;height:auto}
+.volante p{font-size:14px;line-height:1.35;color:#3d4b33;margin-top:10px}
+.volante b{color:var(--tinta)}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 14px;border-top:1px solid var(--linha);padding-top:14px}
+.nums dt{grid-row:2;font-size:13px;line-height:1.25;color:var(--calmo)}
+.nums dd{grid-row:1;font-weight:800;font-size:clamp(22px,6.2vw,34px);line-height:1.1;letter-spacing:-.015em}
+.grande{font-weight:800;font-size:clamp(46px,14vw,92px);line-height:.98;letter-spacing:-.035em;color:var(--ouro)}
+.grande small{display:block;font-size:16px;font-weight:500;letter-spacing:0;line-height:1.35;color:var(--sobre);margin-bottom:6px}
+.escolha{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:#ffffff1f}
+.escolha button{min-height:46px;padding:6px 8px;border-radius:10px;font-size:14px;font-weight:500;line-height:1.15}
+.escolha [aria-pressed=true]{background:#fff;color:var(--tinta);font-weight:700}
+[data-t=participar] .escolha{background:var(--folha)}
+[data-t=participar] .escolha [aria-pressed=true]{background:var(--verde);color:#fff}
+#campo{position:relative;height:clamp(190px,34vh,420px)}
+#campo canvas{position:absolute;inset:0;width:100%;height:100%}
+#alvo{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid var(--ouro);animation:p 2.4s ease-out infinite}
+@keyframes p{0%{transform:scale(.55)}70%,100%{transform:scale(1.5);opacity:0}}
+.valor{font-weight:800;font-size:clamp(44px,13.4vw,96px);line-height:1;letter-spacing:-.035em}
+.passos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.passo{align-content:space-between;background:#fff;color:var(--tinta);border-radius:14px;padding:10px 10px 10px 14px;display:grid;gap:4px}
+.passo span{font-size:14px;line-height:1.2;font-weight:500}
+.passo div{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.passo output{font-weight:800;font-size:28px;line-height:1}
+.passo button{height:44px;border-radius:10px;background:var(--tinta);color:#fff;font-size:24px;line-height:1}
+.passo button:disabled{opacity:.25;cursor:default}
+.anos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:112px}
+.anos button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:13px;font-weight:500;padding:0}
+.anos i{display:grid;place-items:start center;padding-top:4px;border-radius:7px 7px 0 0;background:#1a241326;font-style:normal;font-weight:700;font-size:15px;line-height:1.1}
+.anos [aria-pressed=true] i{background:var(--tinta);color:#fff}
+ol{list-style:none;padding:0;display:grid;gap:14px;counter-reset:n}
+li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:0 12px;font-size:15px;line-height:1.4;color:var(--calmo)}
+li::before{content:counter(n);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--ouro);color:var(--tinta);display:grid;place-items:center;font-weight:800;font-size:17px}
+li b{color:var(--sobre);font-size:17px;font-weight:700;line-height:1.25}
+.aviso{background:var(--folha);border-radius:14px;padding:14px 16px;font-size:15px;display:grid;gap:6px}
+nav{position:fixed;z-index:2;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;color:#4d5945;padding:5px 6px calc(5px + env(safe-area-inset-bottom));border-top:1px solid #1a24131f}
+nav a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:56px;border-radius:12px;font-size:13px;font-weight:500;text-decoration:none}
+nav a:focus-visible{outline-color:var(--verde);outline-offset:-3px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{background:var(--folha);color:var(--verde);font-weight:700}
+dialog{border:0;border-radius:18px;padding:22px;width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 40px);margin:auto;color:var(--tinta);background:#fff;line-height:1.45;overflow:auto}
+dialog::backdrop{background:#0b1207b3}
+dialog h2{outline:0;font-size:23px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
+dialog p{margin-bottom:10px;font-size:15px}
+dialog .bt{width:100%;margin-top:6px;background:var(--verde);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:500;color:#4d5945;text-align:right;padding:4px 0;line-height:1.2;vertical-align:bottom}
+td{white-space:nowrap;text-align:right;padding:6px 0;border-top:1px solid #1a24131f}
+th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:700;border-top:2px solid var(--tinta)}
+#v{position:absolute;right:10px;top:calc(48px + env(safe-area-inset-top));font-size:10px;opacity:.38}
+@media(min-width:900px){
+body{padding-bottom:0;grid-template-rows:auto auto 1fr}
+nav{position:static;order:0;display:flex;justify-content:center;gap:6px;background:none;color:var(--sobre);border:0;padding:16px 0 0}
+nav a{grid-auto-flow:column;gap:8px;min-height:46px;padding:0 18px;font-size:16px}
+nav [aria-current]{background:var(--sobre);color:var(--fundo)}
+nav a:focus-visible{outline-color:var(--sobre)}
+main{padding:28px 32px 40px;align-items:center}
+.tela{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px 60px;align-content:center}
+.tela>*{grid-column:1}
+.tela>.lado{grid-column:2;grid-row:1/span 9;align-self:center}
+#campo{height:min(520px,60vh)}
+.volante{padding:24px 26px 20px;max-width:none}
+.volante p{font-size:16px}
+.anos{height:300px}
+.anos i{font-size:22px;padding-top:10px}
+.anos button{font-size:16px}
+ol{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-t="bolao">
+<button id="faixa" type="button"><span>Demonstração, não é o site oficial. <u>Saiba mais</u></span></button>
+<nav aria-label="Telas">
+<a href="#bolao"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 8h.01M12 8h.01M15.5 8h.01M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>O bolão</a>
+<a href="#chance"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12h.01"/></svg>A chance</a>
+<a href="#premio"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 14v4M8 20h8"/></svg>O prêmio</a>
+<a href="#participar"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M18.5 8v6M15.5 11h6"/></svg>Participar</a>
+</nav>
+<main>
+<section class="tela" id="t-bolao" tabindex="-1">
+<h1><span data-n="gente"></span> participantes juntaram <span data-n="total"></span> para a Mega da Virada</h1>
+<div class="volante lado"><svg id="volante" viewBox="0 0 300 180" role="img" aria-label="Volante com 60 números, 18 deles marcados"></svg>
+<p><b>A maior aposta do bolão marca <span data-n="maior"></span> números.</b> Uma aposta comum marca 6. Desenho só ilustrativo.</p></div>
+<dl class="nums"><dt>cotas de <span data-n="cota"></span></dt><dd data-n="cotas"></dd><dt>turmas de militares</dt><dd data-n="turmas"></dd><dt>de prêmio estimado</dt><dd>R$ 1 bi</dd></dl>
+<p class="calmo">Todo o valor vai para as apostas. Se sair prêmio, cada um recebe conforme as suas cotas. Números de <span data-n="quando"></span>.</p>
+<div class="acoes"><a class="bt" href="#chance">Ver a chance de ganhar</a></div>
+</section>
+<section class="tela" id="t-chance" tabindex="-1" hidden>
+<h1 class="grande"><small id="c-quem"></small><span id="c-num"></span></h1>
+<div id="campo" class="lado"><canvas role="img" aria-label="Campo de pontos, um para cada resultado possível"></canvas><span id="alvo"></span></div>
+<p id="c-txt" aria-live="polite"></p>
+<div class="escolha" id="modos" role="group" aria-label="Comparar com"><button type="button" data-m="bolao">Bolão</button><button type="button" data-m="cem">R$ 100 sozinho</button><button type="button" data-m="seis">Uma aposta de R$ 6</button></div>
+<div class="acoes"><button type="button" class="bt fio" data-abre="conta">Conferir a conta</button></div>
+</section>
+<section class="tela" id="t-premio" tabindex="-1" hidden>
+<div><h1 style="font-size:clamp(20px,5.4vw,30px);line-height:1.15;letter-spacing:-.01em">Se a sena sair para o bolão, <span id="p-c"></span> cerca de</h1>
+<p class="valor" id="p-v" aria-live="polite"></p></div>
+<div class="passos">
+<div class="passo"><span id="l-g">Apostas ganhadoras</span><div role="group" aria-labelledby="l-g"><button type="button" data-p="g-" aria-label="Diminuir ganhadoras">−</button><output id="g"></output><button type="button" data-p="g+" aria-label="Aumentar ganhadoras">+</button></div></div>
+<div class="passo"><span id="l-q">Suas cotas</span><div role="group" aria-labelledby="l-q"><button type="button" data-p="q-" aria-label="Diminuir cotas">−</button><output id="q"></output><button type="button" data-p="q+" aria-label="Aumentar cotas">+</button></div></div>
+</div>
+<div class="lado"><p style="font-weight:700;margin-bottom:8px">Quantas apostas dividiram a sena em cada Virada</p><div class="anos" id="anos"></div></div>
+<p class="calmo">Desde a primeira, em 2009, a Virada nunca teve um ganhador só. Por isso a conta já começa dividida.</p>
+<p><b>O mais provável é não ganhar.</b> A sena vem para o bolão em 1 de cada <span data-n="chance"></span> vezes.</p>
+</section>
+<section class="tela" id="t-participar" tabindex="-1" hidden>
+<h1 id="u-t"></h1>
+<div class="escolha" id="quem" role="group" aria-label="Quem é você"><button type="button" data-u="civil">Família e amigos</button><button type="button" data-u="mil">Militar de carreira</button></div>
+<ol class="lado" id="passos"></ol>
+<div class="aviso"><p><b id="u-d"></b></p><p>Esta página não recebe dinheiro nem pede dados. Loteria é só para maiores de 18 anos: use apenas o que não vai fazer falta.</p></div>
+<div class="acoes" id="u-a"><a class="bt" id="oficial" target="_blank" rel="noopener">Abrir o site do bolão</a></div>
+</section>
+</main>
+<span id="v">v1.0</span>
+<dialog id="conta" aria-labelledby="h-c"><h2 id="h-c" tabindex="-1" autofocus>De onde sai o 1 em <span data-n="chance"></span></h2>
+<p>Uma aposta com mais números vale por muitas apostas de 6. Estas são as que o bolão faria com o valor de agora:</p>
+<table><thead><tr><th>Apostas</th><th>Jogos de 6</th><th>Custo</th></tr></thead><tbody id="linhas"></tbody><tfoot id="soma"></tfoot></table>
+<p id="divisao"></p>
+<p>Se entrarem mais cotas, a chance sobe e a parte de cada cota no prêmio cai.</p>
+<button class="bt" type="button" data-fecha>Fechar</button></dialog>
+<dialog id="sobre" aria-labelledby="h-s"><h2 id="h-s" tabindex="-1" autofocus>O que é esta página</h2>
+<p>É uma demonstração feita por um participante, para sugerir à administração um jeito de explicar o bolão a familiares e amigos. Não é o site oficial.</p>
+<p><b>Os números não atualizam sozinhos.</b> São os que o site do bolão mostrava em <span data-n="quando"></span>. Os de agora estão em <a href="https://bolaodos2020.com.br/" target="_blank" rel="noopener">bolaodos2020.com.br</a>.</p>
+<p>O prêmio é uma estimativa. Data do sorteio e ganhadores de outros anos: notícias do <a href="https://www.nsctotal.com.br/loterias/guia-da-mega-da-virada-2026" target="_blank" rel="noopener">NSC Total</a> e tabela do <a href="https://www.somatematica.com.br/megaVirada.php" target="_blank" rel="noopener">Só Matemática</a>.</p>
+<button class="bt" type="button" data-fecha>Entendi</button></dialog>
+<script>
+{
+const D={
+  quando:'22/12/2026, às 0h44',
+  gente:725,cotas:1349,cota:100,turmas:44,premio:1e9,
+  apostas:[[1,18],[1,14],[1,11],[2,10],[1,8],[6,6]],
+  fecha:'2026-12-27T23:59:59-03:00',
+  viradas:[[2020,2],[2021,2],[2022,5],[2023,5],[2024,8],[2025,6]],
+  site:'https://bolaodos2020.com.br/'
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const n=x=>Math.round(x).toLocaleString('pt-BR');
+const comb=(a,b)=>{let r=1;for(let i=1;i<=b;i++)r=r*(a-b+i)/i;return Math.round(r)};
+const todos=comb(60,6);
+const jogos=D.apostas.reduce((s,[q,k])=>s+q*comb(k,6),0);
+const chance=Math.round(todos/jogos);
+const total=D.cotas*D.cota;
+const maior=Math.max(...D.apostas.map(a=>a[1]));
+const txt={gente:n(D.gente),total:'R$\u00a0'+n(total),cotas:n(D.cotas),cota:'R$\u00a0'+D.cota,turmas:D.turmas,maior,chance:n(chance),quando:D.quando};
+$$('[data-n]').forEach(e=>e.textContent=txt[e.dataset.n]);
+
+const marca=new Set([3,7,10,14,18,21,25,26,30,33,37,40,42,45,49,52,55,58].slice(0,maior));
+$('#volante').innerHTML=Array.from({length:60},(_,i)=>{
+  const x=15+i%10*30,y=15+(i/10|0)*30,m=marca.has(i);
+  return `<circle cx="${x}" cy="${y}" r="11" fill="${m?'#f5c638':'#fff'}" stroke="${m?'#c99a12':'#a9bd97'}" stroke-width="1.6"/>`+(m?`<path d="M${x-4.500} ${y-4.500}l9 9m0-9l-9 9" stroke="#1a2413" stroke-width="2.600" stroke-linecap="round"/>`:'');
+}).join('');
+
+const cem=Math.floor(D.cota/6);
+const modos={
+  bolao:['Chance do bolão acertar a sena','1 em '+n(chance),`Aqui há ${n(chance)} pontos. O bolão ganha se o sorteio cair no dourado. O mais provável, de longe, é cair em outro.`],
+  cem:[`Com R$ ${D.cota} jogados sozinho`,'1 em 3,1 milhões',`São ${cem} apostas simples. Para achar um ponto dourado, seriam precisos uns ${n(todos/cem/chance)} quadros como este.`],
+  seis:['Com uma aposta simples de R$ 6','1 em 50 milhões',`Para achar um ponto dourado, seriam precisos uns ${n(todos/chance)} quadros como este.`]
+};
+modos.cem[1]='1 em '+(todos/cem/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' milhões';
+let modo='bolao';
+const cv=$('#campo canvas');
+const campo=()=>{
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  const d=Math.min(devicePixelRatio||1,3),g=cv.getContext('2d');
+  cv.width=w*d;cv.height=h*d;g.scale(d,d);
+  let c=Math.ceil(Math.sqrt(chance*w/h));
+  while(chance%c&&chance%c<c*.6)c++;
+  const l=Math.ceil(chance/c),px=w/c,py=h/l,r=Math.min(px,py)*.31,alvo=Math.floor(l*.36)*c+Math.floor(c*.68);
+  for(let i=0;i<chance;i++){
+    const x=(i%c+.5)*px,y=((i/c|0)+.5)*py,o=i===alvo&&modo==='bolao';
+    g.fillStyle=o?'#f5c638':'#7f9a68';g.beginPath();g.arc(x,y,o?r*2:r,0,7);g.fill();
+    if(i===alvo){$('#alvo').style.left=x+'px';$('#alvo').style.top=y+'px'}
+  }
+  $('#alvo').hidden=modo!=='bolao';
+};
+const poeModo=m=>{
+  modo=m;const [a,b,c]=modos[m];
+  $('#c-quem').textContent=a;$('#c-num').textContent=b;$('#c-txt').textContent=c;
+  $('#c-num').style.fontSize=m==='bolao'?'':'.72em';
+  $$('#modos button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.m===m));campo();
+};
+$('#modos').onclick=e=>{const b=e.target.closest('button');if(b)poeModo(b.dataset.m)};
+const olho=new ResizeObserver(campo);olho.observe($('#campo'));
+
+let g=5,q=1;
+const reais=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+(v<2e6?' milhão':' milhões'):v>=1e3?'R$ '+n(v/1e3)+' mil':'R$ '+n(v);
+const topo=Math.max(...D.viradas.map(v=>v[1]));
+$('#anos').innerHTML=D.viradas.map(([a,k])=>`<button type="button" data-g="${k}" data-a="${a}" aria-label="${a}: ${k} apostas ganhadoras. Usar na conta"><i style="height:${k/topo*76}%">${k}</i>${a}</button>`).join('');
+let ano=2023;
+const premio=()=>{
+  $('#g').textContent=g;$('#q').textContent=q;
+  $('#p-c').textContent=q===1?'cada cota recebe':q+' cotas recebem';
+  $('#p-v').textContent=reais(D.premio/g/D.cotas*q);
+  $('[data-p="g-"]').disabled=g<2;$('[data-p="g+"]').disabled=g>59;$('[data-p="q-"]').disabled=q<2;$('[data-p="q+"]').disabled=q>19;
+  $$('#anos button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===ano));
+};
+$('.passos').onclick=e=>{const p=e.target.dataset.p;if(!p)return;const k=p[1]==='+'?1:-1;if(p[0]==='g'){g+=k;ano=0}else q+=k;premio()};
+$('#anos').onclick=e=>{const b=e.target.closest('button');if(b){g=+b.dataset.g;ano=+b.dataset.a;premio()}};
+
+const guia={
+  civil:['Família e amigos entram com um padrinho',[
+    ['Fale com o militar que te mandou esta página.','Quem não é militar de carreira só entra por meio de um padrinho que seja.'],
+    ['Combinem quantas cotas.',`Cada uma custa R$ ${D.cota} e leva 10 números, de 1 a 60. Os mais escolhidos por todos definem as apostas.`],
+    ['Ele paga e registra a cota no site.','Só vale depois que a administração aprova. Peça para ver a aprovação.'],
+    ['Se sair prêmio, ele repassa a sua parte.','A cota fica no nome dele. Por isso, entre só com quem você confia.']]],
+  mil:['Militar de carreira entra direto pelo site',[
+    ['Faça o cadastro no site do bolão.','Vale para militares de carreira de qualquer turma.'],
+    ['Pague as cotas.',`Cada uma custa R$ ${D.cota}, quantas quiser.`],
+    ['Escolha 10 números por cota e anexe o comprovante.','Os mais escolhidos por todos definem as apostas.'],
+    ['Espere a aprovação da administração.','Se for recusada, o motivo aparece no site e dá para reenviar no prazo.']]]
+};
+const poeQuem=u=>{
+  $('#u-t').textContent=guia[u][0];
+  $('#passos').innerHTML=guia[u][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+  $('#u-a').hidden=u!=='mil';
+  $$('#quem button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.u===u));
+};
+$('#quem').onclick=e=>{const b=e.target.closest('button');if(b)poeQuem(b.dataset.u)};
+$('#oficial').href=D.site;
+$('#u-d').textContent=Date.now()>new Date(D.fecha)?'As compras fecharam em 27/12/2026. O sorteio é em 1º/1/2027, às 11h.':'Compras até 27/12/2026, às 23h59. Sorteio em 1º/1/2027, às 11h.';
+
+$('#linhas').innerHTML=D.apostas.map(([k,m])=>`<tr><td>${k} com ${m} números</td><td>${n(k*comb(m,6))}</td><td>R$ ${n(k*comb(m,6)*6)}</td></tr>`).join('');
+$('#soma').innerHTML=`<tr><td>Total</td><td>${n(jogos)}</td><td>R$ ${n(jogos*6)}</td></tr>`;
+$('#divisao').textContent=`Existem ${n(todos)} jogos possíveis de 6 números. Dividindo por ${n(jogos)}, dá 1 em ${n(chance)}. A conta vale se nenhum jogo se repetir entre as apostas.`;
+
+$$('[data-abre]').forEach(b=>b.onclick=()=>$('#'+b.dataset.abre).showModal());
+$('#faixa').onclick=()=>$('#sobre').showModal();
+$$('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('[data-fecha]'))d.close()});
+
+const telas=['bolao','chance','premio','participar'];
+const vai=f=>{
+  const h=location.hash.slice(1),t=telas.includes(h)?h:telas[0];
+  document.body.dataset.t=t;
+  telas.forEach(x=>$('#t-'+x).hidden=x!==t);
+  $$('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('meta[name=theme-color]').content={bolao:'#34552b',chance:'#17230f',premio:'#f5c638',participar:'#ffffff'}[t];
+  scrollTo(0,0);if(f)$('#t-'+t).focus({preventScroll:true});if(t==='chance')campo();
+};
+addEventListener('hashchange',()=>vai(1));
+poeModo('bolao');premio();poeQuem('civil');vai();
+}
+</script>
+</body>
+</html>
