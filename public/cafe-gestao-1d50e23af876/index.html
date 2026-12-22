@@ -23,6 +23,8 @@
 <meta name="twitter:image" content="https://vetorsolutions.dev.br/cafe-gestao-1d50e23af876/og-painel-v1.jpg" />
 <link rel="icon" href="favicon.svg?v=20261218" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Painel DF" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preload" href="/diferreira/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
 <style>
@@ -478,7 +480,7 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
   </form>
 </dialog>
 
-<span class="versao" aria-hidden="true">painel 2.1</span>
+<span class="versao" aria-hidden="true">painel 2.2</span>
 
 <script>
 (function () {
@@ -1261,6 +1263,40 @@ dialog h2 { font-size: 24px; margin-bottom: 4px; }
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vigiar);else vigiar();
+})();
+</script>
+<style>
+.ins-veu{position:fixed;inset:0;z-index:999;background:rgba(30,21,18,.7);display:flex;align-items:flex-end;justify-content:center}
+.ins-cx{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#F5ECD7;color:#1E1512;border-radius:16px 16px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));font-size:15px;line-height:1.4}
+.ins-cx h2{margin:0 0 12px;font-size:20px}
+.ins-p{display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:12px;margin-bottom:8px}
+.ins-p svg{flex:none;width:30px;height:30px;fill:none;stroke:#964222;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ins-ok{width:100%;min-height:48px;margin-top:6px;border:0;border-radius:10px;background:#964222;color:#fff;font-size:16px;font-weight:700}
+.ins-rever{position:fixed;right:8px;bottom:8px;z-index:50;border:1px solid #964222;border-radius:999px;background:#F5ECD7;color:#964222;font-size:12px;padding:7px 12px}
+</style>
+<script>
+(function(){
+  var forca=/[?&]tutorial=1/.test(location.search);
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(!forca&&(!ios||app))return;
+  function passo(svg,txt){return '<div class="ins-p"><svg viewBox="0 0 24 24" aria-hidden="true">'+svg+'</svg><span>'+txt+'</span></div>';}
+  function abre(){
+    var v=document.createElement('div');v.className='ins-veu';v.setAttribute('role','dialog');
+    v.innerHTML='<div class="ins-cx"><h2>Coloque o painel na tela do iPhone</h2>'+
+      passo('<path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/>','1. No Safari, toque em <b>Compartilhar</b>.')+
+      passo('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>','2. Toque em <b>Adicionar à Tela de Início</b>.')+
+      passo('<path d="M4 12l5 5L20 6"/>','3. Toque em <b>Adicionar</b>. O ícone aparece junto dos seus apps.')+
+      passo('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>','Ao entrar, se o iPhone oferecer, toque em <b>Salvar Senha</b>. Depois o Face ID preenche para você.')+
+      '<button type="button" class="ins-ok">Entendi</button></div>';
+    v.addEventListener('click',function(e){if(e.target===v||e.target.className==='ins-ok')v.remove();});
+    document.body.appendChild(v);
+    try{localStorage.setItem('df_tuto','1');}catch(e){}
+  }
+  var b=document.createElement('button');b.type='button';b.className='ins-rever';b.textContent='Instalar no iPhone';
+  b.addEventListener('click',abre);document.body.appendChild(b);
+  var visto=false;try{visto=localStorage.getItem('df_tuto')==='1';}catch(e){}
+  if(forca||!visto)abre();
 })();
 </script>
 </body>
