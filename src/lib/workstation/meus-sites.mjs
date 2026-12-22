@@ -299,7 +299,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: `${V}/sunset06/`,
         admin: '',
-        versao: 'v1.0',
+        versao: 'v1.1',
         pendente: [],
       },
       {

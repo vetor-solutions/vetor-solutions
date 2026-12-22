@@ -1,7 +1,7 @@
-/* Sunset 06 service worker — v1.0 */
-const VERSAO = "s6-1.0.0";
-const SHELL = ["./", "index.html", "app.css?v=1.0.0", "app.js?v=1.0.0", "vendor/leaflet/leaflet.js",
-  "vendor/leaflet/leaflet.css", "data/locais.json", "data/rotulos.json", "data/veiculos.json", "fonts/inter.woff2", "fonts/bricolage.woff2",
+/* Sunset 06 service worker v1.1 */
+const VERSAO = "s6-1.1.0";
+const SHELL = ["./", "index.html", "app.css?v=1.1.0", "app.js?v=1.1.0", "vendor/leaflet/leaflet.js",
+  "vendor/leaflet/leaflet.css", "data/locais.json", "data/rotulos.json", "data/veiculos.json", "data/guia.json", "fonts/inter.woff2", "fonts/bricolage.woff2",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 const TILES = "s6-tiles-1";
 const MAX_TILES = 3000;

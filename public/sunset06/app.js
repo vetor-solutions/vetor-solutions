@@ -1,8 +1,8 @@
-/* Sunset 06 v1.0 — mapa de GTA VI (nasceu do Vice Hub v0.4) */
+/* Sunset 06 v1.1 */
 (function () {
   "use strict";
 
-  const VERSAO = "v1.0";
+  const VERSAO = "v1.1";
   const COR_OUTROS = "#A8B3C4";
 
   // ---------- armazenamento local ----------
@@ -12,7 +12,8 @@
   };
   const encontrados = new Set(store.get("encontrados", []));
   const garagem = new Set(store.get("garagem", []));
-  const salvar = () => { store.set("encontrados", [...encontrados]); store.set("garagem", [...garagem]); };
+  const marcados = new Set(store.get("guia", []));
+  const salvar = () => { store.set("encontrados", [...encontrados]); store.set("garagem", [...garagem]); store.set("guia", [...marcados]); };
 
   // ---------- utilidades ----------
   const $ = (s) => document.querySelector(s);
@@ -20,6 +21,8 @@
   const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const fmt = (n) => n.toLocaleString("pt-BR");
   const primeiraFrase = (t) => { const m = t.match(/^.+?[.!?](\s|$)/); return m ? m[0].trim() : t; };
+  const emPortugues = (t) => t.replace(/A member reports the code (\w+)\.?/g, "Um membro relata o código $1.").replace(/Computer password: /g, "Senha do computador: ")
+    .replace(/\bCode: ?/g, "Código: ").replace(/Unlocked: Chapter (\d) \(/g, "Libera no capítulo $1 (");
   let toastT;
   function toast(msg) {
     const t = $("#toast"); t.textContent = msg; t.classList.add("is-on");
@@ -45,7 +48,8 @@
   map.fitBounds(ILHA, { paddingTopLeft: [8, 120], paddingBottomRight: [8, 24] });
 
   // ---------- estado ----------
-  let D = null;                 // dados
+  let D = null, G = null;       // dados do mapa e do guia
+  const codPorLocal = new Map();
   let locais = [], porId = new Map(), rotulos = [];
   let cats = [], grupos = [];
   let filtro = store.get("filtro", { g: -1, k: -1 }); // g: grupo (-1 = tudo); k: categoria (-1 = nenhuma)
@@ -58,15 +62,17 @@
   let selMarker = null;
 
   Promise.all([fetch("data/locais.json").then((r) => r.json()), fetch("data/rotulos.json").then((r) => r.json()),
-    fetch("data/veiculos.json").then((r) => r.json()).catch(() => null)])
-    .then(([d, r, dv]) => {
+    fetch("data/veiculos.json").then((r) => r.json()).catch(() => null),
+    fetch("data/guia.json").then((r) => r.json()).catch(() => null)])
+    .then(([d, r, dv, gu]) => {
       D = d;
+      const ajustes = gu ? gu.ajustes : {};
       grupos = d.grupos.map((g) => g[1]);
       cats = d.categorias.map((c, i) => ({ i, key: c[0], nome: c[1], cor: c[2], g: c[3], conta: !!c[4], total: 0 }));
       locais = d.locais.map((a) => {
         const c = cats[a[1]]; c.total++;
         return {
-          id: a[0], k: a[1], c, tipo: d.tipos[a[2]], x: a[3], y: a[4], nome: a[5], desc: a[6], foto: a[7], area: a[8],
+          id: a[0], k: a[1], c, tipo: d.tipos[a[2]], x: a[3], y: a[4], nome: a[5], desc: ajustes[a[0]] || emPortugues(a[6]), foto: a[7], area: a[8],
           ll: toLL(a[3], a[4]),
           busca: norm(a[5] + " " + d.tipos[a[2]] + " " + c.nome + " " + a[8]),
           buscaDesc: norm(a[6]),
@@ -74,6 +80,7 @@
       });
       if (dv) montarVeiculos(dv);
       locais.forEach((l) => porId.set(l.id, l));
+      if (gu) montarGuia(gu);
       rotulos = r.map((x) => ({ nome: x[0], ll: toLL(x[1], x[2]), nivel: x[3] }));
       if (filtro.k >= cats.length) filtro = { g: -1, k: -1 };
       montarChips();
@@ -225,7 +232,9 @@
     achados.sort((a, b) => a[0] - b[0] || a[1].nome.localeCompare(b[1].nome));
     const vs = veics.filter((v) => partes.every((p) => v.busca.includes(p)))
       .sort((a, b) => (norm(a.nome).includes(termo) ? 0 : 1) - (norm(b.nome).includes(termo) ? 0 : 1)).slice(0, 3);
-    let h = cs.map((c) => '<li><button data-k="' + c.i + '"><i class="sq" style="--c:' + c.cor + '"></i><span><b>' + esc(c.nome) +
+    const cods = buscarCodigos(partes, termo).slice(0, 3);
+    let h = cods.map((c) => '<li><button data-cod="' + c.i + '"><i class="sq" style="--c:#FFC24D"></i><span><b>' + esc(c.n) + "</b><small>Código · " + esc(c.area) + '</small></span><em class="cod-n">' + esc(c.c) + "</em></button></li>").join("");
+    h += cs.map((c) => '<li><button data-k="' + c.i + '"><i class="sq" style="--c:' + c.cor + '"></i><span><b>' + esc(c.nome) +
       "</b><small>Categoria · " + fmt(c.total) + " no mapa</small></span></button></li>").join("");
     h += vs.map((v) => '<li><button data-v="' + esc(v.slug) + '"><i class="sq" style="--c:' + COR_VEIC + '"></i><span><b>' + esc(v.nome) +
       "</b><small>Veículo · " + esc(v.cl.nome) + (v.pontos.length ? " · " + fmt(v.pontos.length) + " no mapa" : "") + "</small></span></button></li>").join("");
@@ -252,6 +261,7 @@
     const b = e.target.closest("button"); if (!b) return;
     fecharBusca(); q.blur();
     if (!b.dataset.v) tirarVeiculoDoMapa();
+    if (b.dataset.cod) return abrirCodigo(+b.dataset.cod);
     if (b.dataset.k) { q.value = ""; qClear.hidden = true; return escolherCategoria(+b.dataset.k); }
     if (b.dataset.v) return abrirVeiculo(veicPorSlug.get(b.dataset.v));
     abrir(porId.get(b.dataset.id), true);
@@ -272,7 +282,11 @@
     else if (l.foto) { sImg.alt = "Foto: " + l.nome; sImg.src = D.fotos + l.foto; }
     $("#sKicker").innerHTML = '<i style="--c:' + l.c.cor + '"></i>' + esc(l.tipo + (l.area ? " · " + l.area : ""));
     $("#sTitle").textContent = l.nome;
-    const frase = l.desc ? primeiraFrase(l.desc) : "";
+    const cods = codPorLocal.get(l.id) || [], sCod = $("#sCod");
+    sCod.hidden = !cods.length;
+    sCod.innerHTML = cods.map((c) => '<button data-cod="' + c.i + '"><small>' + (c.g === "duvida" ? "Código não confirmado" : c.st ? "Código sorteado" : "Código") + "</small><b>" + esc(c.c) + "</b></button>").join("");
+    const soCodigo = cods.length && /^Código: ?\S+$/.test(l.desc);
+    const frase = l.desc && !soCodigo ? primeiraFrase(l.desc) : "";
     $("#sLine").textContent = frase;
     $("#sLine").hidden = !frase;
     const resto = l.desc && l.desc.length > frase.length + 2 ? l.desc : "";
@@ -357,7 +371,9 @@
     const m = location.hash.match(/^#l=(.+)$/);
     if (m) abrir(porId.get(decodeURIComponent(m[1])), true);
     const mt = location.hash.match(/^#(veiculos|guia|mais)$/);
-    if (mt) irPara(mt[1]);
+    if (mt) { if (mt[1] === "guia") fecharTela(); irPara(mt[1]); }
+    const mg = location.hash.match(/^#guia\/(\w+)$/);
+    if (mg && TELAS[mg[1]]) { irPara("guia"); abrirTela(mg[1]); }
     const mv = location.hash.match(/^#v=(.+)$/);
     if (mv) abrirVeiculo(veicPorSlug.get(decodeURIComponent(mv[1])));
   }
@@ -547,16 +563,188 @@
     if (v === "veiculos") pintarListaV();
     if (v === "mapa") setTimeout(() => map.invalidateSize(), 0);
   }
-  tabs.forEach((t) => t.addEventListener("click", () => irPara(t.dataset.view)));
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    if (t.dataset.view === "guia" && !$("#view-guia").hidden) fecharTela();
+    irPara(t.dataset.view);
+  }));
 
-  // ---------- guia: atalhos para o mapa ----------
-  $("#view-guia").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ir-cat],[data-ir-tab]"); if (!b) return;
-    if (b.dataset.irTab) return irPara(b.dataset.irTab);
-    const c = cats.find((x) => x.key === b.dataset.irCat);
-    if (!c) return;
-    irPara("mapa");
-    escolherCategoria(c.i);
+  // ---------- guia ----------
+  const TELAS = {
+    codigos: { t: "Códigos", chips: [["", "Todos"], ["escondido", "Escondidos"], ["gangue", "Gangues"], ["missao", "Missões"], ["carro", "Carros"], ["duvida", "Em dúvida"]] },
+    capitulos: { t: "Antes que feche", chips: [["1", "Cap. 1"], ["2", "Cap. 2"], ["3", "Cap. 3"], ["4", "Cap. 4"], ["5", "Cap. 5"]] },
+    segredos: { t: "Segredos", chips: [["forca", "Força"], ["arma", "Armas e itens"], ["susto", "Sustos"], ["curioso", "Curiosos"]] },
+    dinheiro: { t: "Dinheiro", chips: [["0", "Guardar"], ["1", "Vender"], ["2", "Ganhar"]] },
+    garagens: { t: "Garagens", chips: [["livre", "De graça"], ["venda", "À venda"], ["edicao", "Por edição"]] },
+    cem: { t: "100%", chips: [["crime", "Crime"], ["colecao", "Coleção"], ["atividade", "Atividades"], ["descobrir", "Descobrir"]] },
+    policia: { t: "Polícia", chips: [["0", "Despistar"], ["1", "Estrelas"], ["2", "Perfil"]] },
+    perguntas: { t: "Perguntas" },
+    novidades: { t: "Novidades" },
+  };
+  const vGuia = $("#view-guia"), gHub = $("#gHub"), gTela = $("#gTela"), gCorpo = $("#gCorpo"), gChips = $("#gChips");
+  const gq = $("#gq"), gqClear = $("#gqClear"), gRes = $("#gRes");
+  const temPalavra = (texto, p) => texto.startsWith(p) || /[\s('"$.,-]/.test(texto[texto.indexOf(p) - 1] || "x") || texto.includes(" " + p);
+  const usd = (n) => "US$ " + fmt(n);
+  const abertos = new Set(store.get("capsAbertos", []));
+  let tela = null, codTermo = "", codAberto = -1, segAberto = -1, faqAberta = 0;
+
+  function montarGuia(gu) {
+    G = gu;
+    G.codigos.forEach((c, i) => {
+      c.i = i;
+      c.busca = norm([c.n, c.area, c.abre, c.c, c.dentro || "", "codigo cofre porta senha"].join(" "));
+      (c.ids || []).forEach((id) => { if (!codPorLocal.has(id)) codPorLocal.set(id, []); codPorLocal.get(id).push(c); });
+    });
+    $("#gtCod").textContent = G.codigos.length + " portas, cofres e garagens";
+    pintarCem();
+    if (tela) pintarTela();
+  }
+  function pintarCem() {
+    const n = G.cem.filter((r) => marcados.has("cem:" + r[1])).length;
+    $("#gtCem").textContent = n ? n + " de 35 metas" : "35 metas para marcar";
+  }
+  function buscarCodigos(partes, termo) {
+    if (!G) return [];
+    return G.codigos.filter((c) => partes.every((p) => temPalavra(c.busca, p)))
+      .sort((a, b) => (norm(a.n).includes(termo) ? 0 : 1) - (norm(b.n).includes(termo) ? 0 : 1));
+  }
+  function abrirCodigo(i) {
+    irPara("guia");
+    store.set("g:codigos", ""); codTermo = ""; codAberto = i;
+    abrirTela("codigos");
+    const el = gCorpo.querySelector("details[open]");
+    if (el) el.scrollIntoView({ block: "center" });
+  }
+  function abrirTela(nome) {
+    tela = nome;
+    gHub.hidden = true; gTela.hidden = false; vGuia.scrollTop = 0;
+    $("#gTitulo").textContent = TELAS[nome].t;
+    pintarTela();
+    history.replaceState(null, "", "#guia/" + nome);
+  }
+  function fecharTela() {
+    tela = null; codAberto = -1; codTermo = "";
+    gTela.hidden = true; gHub.hidden = false; vGuia.scrollTop = 0;
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  const chipAtual = () => { const c = TELAS[tela].chips; const v = store.get("g:" + tela, c[0][0]); return c.some((x) => x[0] === v) ? v : c[0][0]; };
+  function pintarTela() {
+    const cs = TELAS[tela].chips;
+    gChips.hidden = !cs;
+    const v = cs ? chipAtual() : null;
+    if (cs) gChips.innerHTML = cs.map((c) => '<button class="chip" role="radio" data-v="' + c[0] + '" aria-checked="' + (c[0] === v) + '">' + c[1] + "</button>").join("");
+    if (!G && !["dinheiro", "policia", "novidades"].includes(tela)) { gCorpo.innerHTML = '<p class="gnote">Carregando…</p>'; return; }
+    gCorpo.innerHTML = PINTA[tela](v);
+    if (tela === "codigos") listarCodigos();
+  }
+  const mapaBtn = (id, txt) => (id && porId.has(id) ? '<button class="btn-soft" data-local="' + id + '">' + (txt || "Ver no mapa") + "</button>" : "");
+  const check = (chave, titulo, sub, fim) => '<li><label class="gchk"><input type="checkbox" data-chk="' + esc(chave) + '"' + (marcados.has(chave) ? " checked" : "") +
+    '><i aria-hidden="true"></i><span><b>' + esc(titulo) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span></label>" + (fim || "") + "</li>";
+
+  const PINTA = {
+    codigos: () => '<div class="search search-inline"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
+      '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome do lugar" aria-label="Buscar código" value="' + esc(codTermo) + '"></div>' +
+      '<div id="cLista"></div>',
+    capitulos: (v) => {
+      const c = G.capitulos[v - 1];
+      if (!abertos.has(c.n)) return '<div class="gcapa"><b>Capítulo ' + c.n + "</b><p>Mostra nomes de missões e personagens deste capítulo.</p>" +
+        '<button class="btn-main" data-cap="' + c.n + '">Mostrar</button></div>';
+      return '<div class="gfecha"><small>Fecha quando você começa</small><b>' + esc(c.fecha) + "</b><p>" + esc(c.aviso) + '</p></div><ul class="gchks">' +
+        c.itens.map((i) => check("cap" + c.n + ":" + i[0], i[0], i[1])).join("") + "</ul>";
+    },
+    segredos: (v) => '<div class="glista">' + G.segredos.map((s, i) => (s.g !== v ? "" :
+      '<details class="gitem" data-seg="' + i + '"' + (segAberto === i ? " open" : "") + "><summary><span><b>" + esc(s.n) + "</b><small>" + esc(s.area) + '</small></span></summary><div class="gbox"><p class="gganha">' + esc(s.ganha) +
+      '</p><ol class="gpassos">' + s.t.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol>" + mapaBtn(s.id, "Ver onde começa") + "</div></details>")).join("") + "</div>",
+    dinheiro: (v) => $("#t-dinheiro-" + v).innerHTML,
+    policia: (v) => $("#t-policia-" + v).innerHTML,
+    novidades: () => $("#t-novidades").innerHTML,
+    garagens: (v) => (v === "venda" ? '<p class="gnote">Pelo app Vice City Real Estate, a partir do capítulo 2. O preço menor é com o BuckMe Gold, que vem ao guardar US$ 100 mil no Family Savings.</p>' : "") +
+      '<ul class="gtab gtab-b">' + G.garagens.filter((x) => x.g === v).map((x) => '<li><button data-local="' + x.id + '"><span>' + esc(x.n) + "<small>" + esc(x.area) + (x.v ? " · " + x.v + (x.v > 1 ? " vagas" : " vaga") : "") +
+        (x.d ? "</small><small>" + esc(x.d) : "") + "</small></span>" + (x.p ? "<b>" + usd(x.p) + "<small>" + usd(x.o) + "</small></b>" : "") + "</button></li>").join("") + "</ul>" +
+      (v === "venda" ? '<p class="gnote gnote-b">Comprar as oito libera o troféu Little Boxes. As de graça não contam.</p>' : ""),
+    cem: (v) => {
+      const feitos = G.cem.filter((r) => marcados.has("cem:" + r[1])), pct = feitos.reduce((a, r) => a + parseInt(r[3], 10), 0);
+      return '<div class="gpct"><b>' + pct + '%</b><em style="--p:' + pct + '%"></em></div><ul class="gchks">' +
+        check("cem:" + G.cem[0][1], G.cem[0][1], "Até os créditos · vale 50%") +
+        G.cem.filter((r) => r[0] === v).map((r) => check("cem:" + r[1], r[1], r[2] + " · vale " + r[3],
+          r[4] ? '<button class="gver" ' + (r[4] === "veiculos" ? 'data-ir-tab="veiculos"' : 'data-ir-cat="' + r[4] + '"') + ' aria-label="Ver ' + esc(r[1]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></button>' : "")).join("") + "</ul>";
+    },
+    perguntas: () => '<div class="glista">' + G.faq.map((f, i) => '<details class="gitem"' + (faqAberta === i ? " open" : "") + "><summary><span><b>" + esc(f[0]) + '</b></span></summary><div class="gbox"><p>' + esc(f[1]) + "</p></div></details>").join("") + "</div>",
+  };
+
+  function listarCodigos() {
+    const v = chipAtual(), termo = norm(codTermo.trim()), partes = termo.split(/\s+/).filter(Boolean);
+    const lista = G.codigos.filter((c) => (termo || !v || c.g === v) && partes.every((p) => temPalavra(c.busca, p)));
+    if (!termo && !v) lista.sort((a, b) => (a.g === "duvida") - (b.g === "duvida") || a.n.localeCompare(b.n));
+    $("#cLista").innerHTML = (v === "duvida" && !termo ? '<p class="gnote">Só apareceram em um lugar, ou os guias discordam. Podem falhar.</p>' : "") +
+      '<div class="glista">' + lista.map((c) => {
+        const nomeLongo = c.c.length > 8;
+        return '<details class="gitem gcod" data-c="' + c.i + '"' + (codAberto === c.i ? " open" : "") + "><summary><span><b>" + esc(c.n) + "</b><small>" + esc(c.area) +
+          (c.g === "duvida" ? ' · <em class="tag">não confirmado</em>' : c.st ? ' · <em class="tag">sorteado</em>' : "") + '</small></span><strong' + (nomeLongo ? ' class="lg"' : "") + ">" + esc(c.c) + '</strong></summary><div class="gbox"><p>' + esc(c.abre) + ".</p>" +
+          (c.nota ? '<p class="gnote">' + esc(c.nota) + "</p>" : "") + (c.combos ? combos() : "") +
+          (c.dentro ? '<button class="spo" data-spo="' + esc(c.dentro) + '">Mostrar o que tem dentro</button>' : "") + mapaBtn((c.ids || [])[0]) + "</div></details>";
+      }).join("") + "</div>" + (lista.length ? '<p class="gnote gnote-b">Lojas, penhores, joalherias e bancos sorteiam o código a cada assalto. Procure o número lá dentro.</p>' : '<p class="gnote">Nenhum código para “' + esc(codTermo.trim()) + "”.</p>");
+  }
+  function combos() {
+    const r = [];
+    for (const a of "1234") for (const b of "1234") for (const c of "1234") for (const d of "1234") if (new Set(a + b + c + d).size === 4) r.push(a + b + c + d);
+    return '<div class="gcombos">' + r.map((x) => '<button data-combo="' + x + '" aria-pressed="' + marcados.has("ovni:" + x) + '">' + x + "</button>").join("") + "</div>";
+  }
+
+  function buscarNoGuia() {
+    const termo = norm(gq.value.trim()), partes = termo.split(/\s+/).filter(Boolean);
+    gqClear.hidden = !gq.value;
+    const on = termo.length >= 2 && !!G;
+    gRes.hidden = !on; $("#gTiles").hidden = on;
+    if (!on) return;
+    const tem = (s) => { const n = norm(s); return partes.every((p) => temPalavra(n, p)); };
+    const li = (attr, b, s, fim) => "<li><button " + attr + "><span><b>" + esc(b) + "</b><small>" + esc(s) + "</small></span>" + (fim ? '<em class="cod-n">' + esc(fim) + "</em>" : "") + "</button></li>";
+    let h = Object.keys(TELAS).filter((k) => tem(TELAS[k].t + " " + (TELAS[k].chips || []).map((c) => c[1]).join(" "))).map((k) => li('data-tela="' + k + '"', TELAS[k].t, "Tela do guia")).join("");
+    h += buscarCodigos(partes, termo).slice(0, 12).map((c) => li('data-cod="' + c.i + '"', c.n, "Código · " + c.area, c.c)).join("");
+    h += G.segredos.map((s, i) => (tem(s.n + " " + s.area + " " + s.ganha) ? li('data-segredo="' + i + '"', s.n, "Segredo · " + s.area) : "")).join("");
+    h += G.garagens.map((x) => (tem(x.n + " " + x.area + " garagem") ? li('data-local="' + x.id + '"', x.n, "Garagem · " + (x.p ? usd(x.p) : x.d)) : "")).join("");
+    h += G.faq.map((f, i) => (tem(f[0] + " " + f[1]) ? li('data-faq="' + i + '"', f[0], "Pergunta") : "")).join("");
+    h += G.cem.map((r) => (tem(r[1]) ? li('data-cem="' + r[0] + '"', r[1], "100% · " + r[2]) : "")).join("");
+    gRes.innerHTML = h || '<li class="empty">Nada para “' + esc(gq.value.trim()) + "”. Tente na busca do mapa.</li>";
+  }
+  gq.addEventListener("input", buscarNoGuia);
+  gq.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === "Escape") gq.blur(); });
+  gqClear.addEventListener("click", () => { gq.value = ""; buscarNoGuia(); gq.focus(); });
+  $("#gBack").addEventListener("click", fecharTela);
+  $("#sCod").addEventListener("click", (e) => { const b = e.target.closest("[data-cod]"); if (b) abrirCodigo(+b.dataset.cod); });
+
+  vGuia.addEventListener("input", (e) => { if (e.target.id === "cq") { codTermo = e.target.value; codAberto = -1; listarCodigos(); } });
+  vGuia.addEventListener("change", (e) => {
+    const k = e.target.dataset.chk; if (!k) return;
+    if (e.target.checked) marcados.add(k); else marcados.delete(k);
+    salvar();
+    if (k.startsWith("cem:")) {
+      pintarCem();
+      const pct = G.cem.reduce((a, r) => a + (marcados.has("cem:" + r[1]) ? parseInt(r[3], 10) : 0), 0);
+      const p = gCorpo.querySelector(".gpct"); if (p) { p.firstChild.textContent = pct + "%"; p.lastChild.style.setProperty("--p", pct + "%"); }
+    }
+  });
+  vGuia.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = b.dataset;
+    if (d.tela) return abrirTela(d.tela);
+    if (b.parentNode === gChips) { store.set("g:" + tela, d.v); codTermo = ""; codAberto = segAberto = -1; vGuia.scrollTop = 0; return pintarTela(); }
+    if (d.cod) return abrirCodigo(+d.cod);
+    if (d.segredo) { segAberto = +d.segredo; store.set("g:segredos", G.segredos[segAberto].g); return abrirTela("segredos"); }
+    if (d.faq) { faqAberta = +d.faq; return abrirTela("perguntas"); }
+    if (d.cem) { store.set("g:cem", d.cem === "historia" ? "crime" : d.cem); return abrirTela("cem"); }
+    if (d.cap) { abertos.add(+d.cap); store.set("capsAbertos", [...abertos]); return pintarTela(); }
+    if (d.spo) { b.outerHTML = '<p class="gganha">' + esc(d.spo) + "</p>"; return; }
+    if (d.combo) {
+      const k = "ovni:" + d.combo;
+      if (marcados.has(k)) marcados.delete(k); else marcados.add(k);
+      b.setAttribute("aria-pressed", marcados.has(k)); return salvar();
+    }
+    if (d.local) { const l = porId.get(d.local); if (l) { tirarVeiculoDoMapa(); abrir(l, true); } return; }
+    if (d.irTab) return irPara(d.irTab);
+    if (d.irCat) {
+      const c = cats.find((x) => x.key === d.irCat);
+      if (c) { irPara("mapa"); escolherCategoria(c.i); }
+    }
   });
 
   // ---------- mais: instalar, cópia do progresso ----------
@@ -573,7 +761,7 @@
   });
   $("#btnBackup").addEventListener("click", () => {
     const dados = { app: "sunset06", versao: VERSAO, data: new Date().toISOString(),
-      encontrados: [...encontrados], garagem: [...garagem] };
+      encontrados: [...encontrados], garagem: [...garagem], guia: [...marcados] };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(dados)], { type: "application/json" }));
     a.download = "sunset06-progresso-" + new Date().toISOString().slice(0, 10) + ".json";
@@ -588,6 +776,7 @@
       if ((d.app !== "sunset06" && d.app !== "vicehub") || !Array.isArray(d.encontrados)) throw 0;
       d.encontrados.forEach((id) => encontrados.add(id));
       (d.garagem || []).forEach((id) => garagem.add(id));
+      (d.guia || []).forEach((id) => marcados.add(id));
       salvar(); redesenhar();
       toast("Progresso restaurado: " + fmt(encontrados.size) + " itens");
     } catch { toast("Esse arquivo não é uma cópia do Sunset 06"); }

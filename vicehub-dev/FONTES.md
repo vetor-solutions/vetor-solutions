@@ -16,6 +16,7 @@ Legenda de status: **USADO** (está no app), **AVALIADO** (olhado, pouco ou nada
 | GTA Town — tiles "detailed-v2" | Mapa nítido no zoom alto (nosso z6,5–9), carregado direto do servidor deles | `https://maptiles.gtatown.com/detailed-v2/{z}/{y}/{x}.webp`, 512 px, z deles = nosso z + 1, vai até z9 (z10 dá 404) | Redesenho da arte do gtadb (CC BY 4.0); não baixamos em massa | 18/12/2026 | USADO |
 | GTAVIMap (jeanropke), via cópia suntoryl2/gtavimap-pwa | 132 itens novos (eventos, aviões/helicópteros raros, drones, pontes, saltos) | `git clone https://github.com/suntoryl2/gtavimap-pwa` → `data/gtavi/native-*.json` (coordenadas de jogo: px=(x+16384)/32, py=(16384−y)/32); resultado em `tools/dados/gtavimap_novos.json` | "Pode reusar os dados, sujeito aos direitos dos donos do jogo" (repositório original não é público) | 18/12/2026 | USADO |
 | Planilha do Drive "GTA 6 Vehicles Stats - Bisons Caracaras and Owned Fleet" | Stats de estoque, estimativas com tuning e notas de 20 veículos | Google Drive, id `1jAAABF_VwUqS3DKCfZ30L2PjLY6x3RvRN2PfcnyrUjU` | Do Mauricio | 18/12/2026 | USADO |
+| Guias da comunidade para a aba Guia (GameRant, games.gg, KeenGamer, gameriv, Beebom, GTABase, GTA BOOM, GameLeap, VGC, MagicGameWorld, MP1st) | Códigos, o que fecha por capítulo, garagens, dinheiro, segredos, 100%, atualizações | Lidos em 22/12/2026; resultado em `public/sunset06/data/guia.json`. Códigos cruzados em duas fontes ou mais; o resto fica em "Em dúvida" | Só fatos, texto próprio | 22/12/2026 | USADO |
 
 ## Avaliadas ou bloqueadas
 

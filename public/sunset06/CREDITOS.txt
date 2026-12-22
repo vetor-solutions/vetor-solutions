@@ -1,4 +1,4 @@
-Sunset 06 v1.0 — créditos e licenças (site de fã, sem fins comerciais)
+Sunset 06 v1.1 — créditos e licenças (site de fã, sem fins comerciais)
 (antes chamado Vice Hub; unido ao guia de fã da Vetor em 19/12/2026)
 
 Locais, categorias e traduções pt-BR:
@@ -26,6 +26,9 @@ Veículos (fotos, estatísticas 0-10, vagas, registro, como conseguir):
 Itens a mais no mapa (ids gv-):
   GTAVIMap (jeanropke) — posições dos arquivos do jogo, via cópia pública suntoryl2/gtavimap-pwa.
 
-Guia rápido: texto próprio, resumido de guias da comunidade (Player.one, GameLeap, PowerPyx, Gfinity, games.gg).
+Guia (códigos, capítulos, segredos, garagens, dinheiro, 100%): texto próprio, a partir de fatos publicados por guias da comunidade.
+  Códigos: GameRant, games.gg, KeenGamer, Dexerto, Everything Edinburgh e Open GTA 6 Map. Só entra sem aviso o que aparece em dois lugares ou mais.
+  Capítulos: gameriv. Garagens: Beebom e games.gg. Dinheiro: GTABase, KeenGamer e Bloxodes. Taxas do Abe: MagicGameWorld.
+  Segredos: GTA BOOM, GameLeap e VGC. 100%: GTABase. Atualizações: MP1st, GTA BOOM e KeenGamer. Perfil criminal: VGC, GameLeap e gameriv.
 O zoom alto usa os tiles do gtadb (o redesenho do GTA Town foi retirado: sem licença para tiles).
 Veículos: licença de dados do GTA Town (https://gtatown.com/licence/data): crédito "Data: GTA Town" com link em cada ficha.

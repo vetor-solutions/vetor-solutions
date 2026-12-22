@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunset 06 · O mapa de GTA VI</title>
+<meta name="description" content="Mapa de GTA VI para o celular: busque qualquer lugar, filtre por tipo, veja veículos e marque o que já encontrou. Site de fã.">
+<meta name="theme-color" content="#0A0912">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sunset 06">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunset 06">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sunset 06 · O mapa de GTA VI">
+<meta property="og:description" content="Busque qualquer lugar, filtre por tipo, veja veículos e marque o que já encontrou. Site de fã.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/sunset06/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/sunset06/og-v1.jpg">
+<meta property="og:image:secure_url" content="https://vetorsolutions.dev.br/sunset06/og-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunset 06: o mapa de GTA VI no celular">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vetorsolutions.dev.br/sunset06/og-v1.jpg">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css?v=1.0.0">
+</head>
+<body>
+
+<div id="map" aria-label="Mapa de GTA VI"></div>
+
+<!-- Topo do mapa: busca, canal e filtro -->
+<header class="top" id="top">
+  <div class="top-row">
+    <div class="search">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+             placeholder="Buscar: cofre, carro…" aria-label="Buscar no mapa">
+      <button class="search-clear" id="qClear" aria-label="Limpar busca" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <a class="yt-btn" href="https://www.youtube.com/@sunset_zero6" target="_blank" rel="noopener" aria-label="Canal SUNSET 06 no YouTube">
+      <svg class="yt-logo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11 5.6v8.8L18.6 10z" fill="#fff"/></svg>
+    </a>
+  </div>
+  <div class="chips" id="chips" role="radiogroup" aria-label="Filtrar o mapa"></div>
+  <ol class="results" id="results" hidden></ol>
+  <div class="vbanner" id="vBanner" hidden>
+    <button class="vbanner-main" id="vBannerOpen"><img id="vBannerImg" alt=""><span><b id="vBannerNome"></b><small id="vBannerInfo"></small></span></button>
+    <button class="vbanner-x" id="vBannerX" aria-label="Tirar veículo do mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</header>
+
+<div class="map-meta"><span class="ver" id="ver">v1.0</span></div>
+
+<!-- Ficha de um lugar: folha inferior -->
+<section class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sTitle" role="dialog">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <button class="sheet-close" id="sClose" aria-label="Fechar ficha">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <figure class="sheet-photo" id="sPhoto" hidden><img id="sImg" alt="" decoding="async"></figure>
+  <p class="sheet-kicker" id="sKicker"></p>
+  <h2 class="sheet-title" id="sTitle"></h2>
+  <p class="sheet-line" id="sLine"></p>
+  <div class="sheet-actions">
+    <button class="btn-main" id="sDone" aria-label="Concluir seleção"></button>
+    <button class="btn-icon" id="sNext" aria-label="Próximo desta categoria">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <details class="sheet-more" id="sMoreBox">
+    <summary>Ver mais</summary>
+    <div id="sMore"></div>
+  </details>
+</section>
+
+<!-- Categorias -->
+<section class="sheet sheet-tall" id="catSheet" aria-hidden="true" role="dialog" aria-labelledby="catTitle">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <button class="sheet-close" id="catClose" aria-label="Fechar categorias">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <h2 class="sheet-title" id="catTitle">Categorias</h2>
+  <label class="switch-row">
+    <span>Esconder o que já encontrei</span>
+    <input type="checkbox" id="hideFound" role="switch"><i aria-hidden="true"></i>
+  </label>
+  <div id="catList"></div>
+</section>
+
+<!-- Veículos -->
+<section class="view" id="view-veiculos" hidden>
+  <div class="view-inner">
+    <h1 class="view-title">Veículos</h1>
+    <div class="search search-inline">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="vq" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar: Thrax, Caracara, moto…" aria-label="Buscar veículo">
+      <button class="search-clear" id="vqClear" aria-label="Limpar busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chips chips-flat" id="vChips" role="radiogroup" aria-label="Tipo de veículo"></div>
+    <div class="vbar">
+      <span id="vConta"></span>
+      <button class="vsort" id="vSort" aria-label="Mudar ordem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span id="vSortNome"></span></button>
+    </div>
+    <ul class="vlist" id="vList"></ul>
+  </div>
+</section>
+
+<!-- Veículo: ficha -->
+<section class="view vficha" id="vFicha" hidden role="dialog" aria-labelledby="vfTitle">
+  <button class="vf-back" id="vfBack" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="vf-photo" id="vfPhoto"><img id="vfImg" alt="" decoding="async"></figure>
+  <div class="view-inner vf-inner">
+    <p class="sheet-kicker" id="vfKicker"></p>
+    <h2 class="vf-title" id="vfTitle"></h2>
+    <p class="sheet-line" id="vfResumo"></p>
+    <div class="sheet-actions">
+      <button class="btn-main" id="vfMapa"></button>
+      <button class="btn-icon" id="vfGaragem" aria-pressed="false" aria-label="Tenho na garagem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M8 20v-5h8v5"/></svg>
+      </button>
+    </div>
+    <div class="vstats" id="vfStats"></div>
+    <div id="vfPlanilha"></div>
+    <dl class="vfacts" id="vfFatos"></dl>
+    <div id="vfComo"></div>
+    <p class="src" id="vfFonte"></p>
+  </div>
+</section>
+
+<!-- Guia -->
+<section class="view" id="view-guia" hidden>
+  <div class="view-inner">
+    <h1 class="view-title">Guia rápido</h1>
+    <p class="view-lead">O essencial para jogar, sem spoiler de história.</p>
+    <div class="gcards">
+
+      <details class="gcard" open>
+        <summary><span>Como despistar a polícia</span></summary>
+        <ul class="gtips">
+          <li><b>Troque tudo.</b> A polícia reage ao que viu: rosto, roupa, carro e arma. Saia da linha de visão, pinte o carro no Pay ’n’ Spray e mude de roupa.</li>
+          <li><b>Banco, não bolso.</b> Deposite o que ganha nos caixas eletrônicos logo no início.</li>
+          <li><b>Fique com o carro roubado.</b> Registrar o carro no Pay ’n’ Spray garante que ele é seu. Quanto pior o carro, menor a taxa.</li>
+          <li><b>Confira o menu Progresso do jogo.</b> Ele mostra suas coleções e as metas dos 100%, e vale mais que qualquer guia.</li>
+        </ul>
+      </details>
+
+      <details class="gcard">
+        <summary><span>De onde vem o dinheiro</span></summary>
+        <p class="gnote">Faixas reportadas por guias da comunidade; mudam de uma fonte para outra e com patches.</p>
+        <ul class="grows">
+          <li><span>Assaltos a lojas e esconderijos</span><small>Centenas a poucos milhares · início</small></li>
+          <li><span>Mergulhos de tesouro</span><small>Varia · início</small></li>
+          <li><span>Carros roubados</span><small>Depende do carro · a partir do capítulo 2</small></li>
+          <li><span>Joalherias</span><small>US$ 9 mil a 25 mil por loja · meio do jogo</small></li>
+          <li><span>Cofres de banco</span><small>US$ 65 mil a 205 mil por cofre · fim do capítulo 4</small></li>
+        </ul>
+        <button class="btn-soft" data-ir-cat="bank">Ver bancos no mapa</button>
+      </details>
+
+      <details class="gcard">
+        <summary><span>Metas para 100%</span></summary>
+        <p class="gnote">Os totais variam um pouco entre guias; vale a lista do menu Progresso, no jogo. Toque para ver no mapa.</p>
+        <ul class="grows grows-btn">
+          <li><button data-ir-cat="card"><span>Cartões colecionáveis</span><small>15 dos 18 conjuntos</small></button></li>
+          <li><button data-ir-cat="flamingo"><span>Flamingos de cocaína</span><small>100 de 125</small></button></li>
+          <li><button data-ir-cat="waink"><span>Escaneamentos WAiNK</span><small>100 (guias citam 108 a 112 no total)</small></button></li>
+          <li><button data-ir-cat="meditation"><span>Meditação</span><small>15 ou 18 (guias divergem)</small></button></li>
+          <li><button data-ir-tab="veiculos"><span>Veículos escaneados</span><small>200 dos 277 modelos base (Standouts não contam)</small></button></li>
+          <li><span>Animais</span><small>100 de 255</small></li>
+        </ul>
+      </details>
+
+      <details class="gcard">
+        <summary><span>Novidades do jogo</span></summary>
+        <p class="gnote">GTA VI saiu em 19/11/2026 para PS5 e Xbox Series X|S. Versão de PC ainda não anunciada.</p>
+        <h3 class="gh3">Patch 01.002.002 · 23/11/2026</h3>
+        <ul class="gtips gtips-s">
+          <li>Corrigidas várias quedas e travamentos.</li>
+          <li>O clima parava de mudar por longos períodos.</li>
+          <li>O autosave não funcionava direito.</li>
+          <li>Ligações da história que não disparavam, inclusive as que abrem missões.</li>
+          <li>O nível de procurado às vezes não baixava.</li>
+          <li>Barra do levantamento terra na academia.</li>
+          <li>Receptadores não entregavam as bolsas.</li>
+        </ul>
+      </details>
+
+    </div>
+    <p class="view-note">Resumo próprio feito a partir de guias da comunidade (Player.one, GameLeap, PowerPyx, Gfinity, games.gg e outros). Confirme no jogo.</p>
+  </div>
+</section>
+
+<!-- Mais -->
+<section class="view" id="view-mais" hidden>
+  <div class="view-inner">
+    <h1 class="view-title">Mais</h1>
+    <a class="yt-card" href="https://www.youtube.com/@sunset_zero6" target="_blank" rel="noopener">
+      <svg class="yt-logo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11 5.6v8.8L18.6 10z" fill="#fff"/></svg>
+      <span><b>SUNSET 06 no YouTube</b><small>Lives e vídeos de GTA VI</small></span>
+    </a>
+    <ul class="list rows">
+      <li><button class="row" id="btnInstall"><span>Instalar na tela inicial</span><small id="installHint">Abre como app, em tela cheia</small></button></li>
+      <li><button class="row" id="btnBackup"><span>Salvar cópia do que encontrei</span><small>Baixa um arquivo com o seu progresso</small></button></li>
+      <li><button class="row" id="btnRestore"><span>Restaurar cópia</span><small>Traz de volta o que você salvou</small></button><input type="file" id="fileRestore" accept="application/json,.json" hidden></li>
+      <li>
+        <details class="row-details">
+          <summary class="row"><span>Créditos e licenças</span><small>De onde vem o mapa</small></summary>
+          <div class="prose">
+            <p><b>Locais, categorias e traduções:</b> <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (fbritoferreira e colaboradores), licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>. Alterações: dados reorganizados para este site. Fotos carregadas do site do projeto; imagens do jogo são da Rockstar Games.</p>
+            <p><b>Mapa:</b> GTA VI Map Tiles, de <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> e colaboradores (CC BY 4.0), derivado do mapa da Rockstar Games. Nomes de bairros calculados a partir dos dados de lugares do gtadb.</p>
+            <p><b>Veículos (fotos, estatísticas, vagas, como conseguir):</b> Data: <a href="https://gtatown.com/garage/vehicles" target="_blank" rel="noopener">GTA Town</a>; cada ficha tem o link da página do veículo. Textos traduzidos e resumidos aqui. Pontos de vagas cruzados com o Open GTA 6 Map.</p>
+            <p><b>Itens extras no mapa:</b> GTAVIMap (jeanropke).</p>
+            <p><b>Guia rápido:</b> texto próprio, resumido de guias da comunidade.</p>
+            <p><b>Motor do mapa:</b> <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2). <b>Fontes:</b> Inter e Bricolage Grotesque (SIL OFL).</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="row-details">
+          <summary class="row"><span>Sobre</span><small>O que é o Sunset 06</small></summary>
+          <div class="prose">
+            <p>O Sunset 06 é um mapa de GTA VI feito para o celular: abrir, achar e seguir jogando. Nasceu da união do Vice Hub com o guia de fã da Vetor Solutions.</p>
+            <p>Site de fã, sem vínculo com a Rockstar Games nem com a Take-Two Interactive. Grand Theft Auto e GTA são marcas de seus respectivos donos.</p>
+          </div>
+        </details>
+      </li>
+    </ul>
+    <p class="version-foot">Sunset 06 <b id="verFoot">v1.0</b> · 19/12/2026 · <a href="https://vetorsolutions.dev.br/" target="_blank" rel="noopener">Vetor Solutions</a></p>
+  </div>
+</section>
+
+<!-- Navegação: quatro destinos -->
+<nav class="tabs" id="tabs" aria-label="Navegação principal">
+  <button class="tab is-on" data-view="mapa" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+    <span>Mapa</span>
+  </button>
+  <button class="tab" data-view="veiculos">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg>
+    <span>Veículos</span>
+  </button>
+  <button class="tab" data-view="guia">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h6"/></svg>
+    <span>Guia</span>
+  </button>
+  <button class="tab" data-view="mais">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    <span>Mais</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<script defer src="app.js?v=1.0.0"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "defbd769de3b480fbb966e684d82d232"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

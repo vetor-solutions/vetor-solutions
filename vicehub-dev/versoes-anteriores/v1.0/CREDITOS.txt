@@ -1,0 +1,31 @@
+Sunset 06 v1.0 — créditos e licenças (site de fã, sem fins comerciais)
+(antes chamado Vice Hub; unido ao guia de fã da Vetor em 19/12/2026)
+
+Locais, categorias e traduções pt-BR:
+  Open GTA 6 Map (fbritoferreira e colaboradores) — CC BY 4.0
+  https://github.com/fbritoferreira/gta6
+  Alterações: dados reorganizados em formato compacto para este app.
+  Fotos carregadas de https://gta6.fbritoferreira.com/screenshots/ (imagens do jogo © Rockstar Games).
+
+Mapa (tiles, zoom 0 a 6):
+  "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org", gtadb.org e colaboradores.
+  Nomes de bairros calculados a partir de "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org".
+  Base cartográfica derivada do mapa de Leonida da Rockstar Games.
+
+Leaflet 1.9.4 — BSD-2-Clause — https://leafletjs.com (vendor/leaflet/LICENSE)
+Inter e Bricolage Grotesque — SIL Open Font License 1.1
+
+Sunset 06 é independente. Não é afiliado, patrocinado nem endossado pela
+Rockstar Games ou pela Take-Two Interactive.
+
+Veículos (fotos, estatísticas 0-10, vagas, registro, como conseguir):
+  GTA Town — https://gtatown.com/garage/vehicles (Data: GTA Town; link de cada veículo na ficha)
+  Cruzados com os pontos do Open GTA 6 Map e com a planilha pessoal de stats do dono.
+  Imagens do jogo: Rockstar Games.
+
+Itens a mais no mapa (ids gv-):
+  GTAVIMap (jeanropke) — posições dos arquivos do jogo, via cópia pública suntoryl2/gtavimap-pwa.
+
+Guia rápido: texto próprio, resumido de guias da comunidade (Player.one, GameLeap, PowerPyx, Gfinity, games.gg).
+O zoom alto usa os tiles do gtadb (o redesenho do GTA Town foi retirado: sem licença para tiles).
+Veículos: licença de dados do GTA Town (https://gtatown.com/licence/data): crédito "Data: GTA Town" com link em cada ficha.

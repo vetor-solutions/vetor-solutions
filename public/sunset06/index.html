@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunset 06 · O mapa de GTA VI</title>
-<meta name="description" content="Mapa de GTA VI para o celular: busque qualquer lugar, filtre por tipo, veja veículos e marque o que já encontrou. Site de fã.">
+<meta name="description" content="Mapa e guia de GTA VI para o celular: códigos de cofres, lugares, veículos, garagens e segredos. Site de fã.">
 <meta name="theme-color" content="#0A0912">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex, nofollow">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Sunset 06">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Sunset 06 · O mapa de GTA VI">
-<meta property="og:description" content="Busque qualquer lugar, filtre por tipo, veja veículos e marque o que já encontrou. Site de fã.">
+<meta property="og:description" content="Mapa, códigos de cofres, veículos, garagens e segredos, em português. Site de fã.">
 <meta property="og:url" content="https://vetorsolutions.dev.br/sunset06/">
 <meta property="og:image" content="https://vetorsolutions.dev.br/sunset06/og-v1.jpg">
 <meta property="og:image:secure_url" content="https://vetorsolutions.dev.br/sunset06/og-v1.jpg">
@@ -34,7 +34,7 @@
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="app.css?v=1.0.0">
+<link rel="stylesheet" href="app.css?v=1.1.0">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
   </div>
 </header>
 
-<div class="map-meta"><span class="ver" id="ver">v1.0</span></div>
+<div class="map-meta"><span class="ver" id="ver">v1.1</span></div>
 
 <!-- Ficha de um lugar: folha inferior -->
 <section class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sTitle" role="dialog">
@@ -74,6 +74,7 @@
   <figure class="sheet-photo" id="sPhoto" hidden><img id="sImg" alt="" decoding="async"></figure>
   <p class="sheet-kicker" id="sKicker"></p>
   <h2 class="sheet-title" id="sTitle"></h2>
+  <p class="sheet-cod" id="sCod" hidden></p>
   <p class="sheet-line" id="sLine"></p>
   <div class="sheet-actions">
     <button class="btn-main" id="sDone" aria-label="Concluir seleção"></button>
@@ -143,66 +144,156 @@
 
 <!-- Guia -->
 <section class="view" id="view-guia" hidden>
-  <div class="view-inner">
-    <h1 class="view-title">Guia rápido</h1>
-    <p class="view-lead">O essencial para jogar, sem spoiler de história.</p>
-    <div class="gcards">
-
-      <details class="gcard" open>
-        <summary><span>Como despistar a polícia</span></summary>
-        <ul class="gtips">
-          <li><b>Troque tudo.</b> A polícia reage ao que viu: rosto, roupa, carro e arma. Saia da linha de visão, pinte o carro no Pay ’n’ Spray e mude de roupa.</li>
-          <li><b>Banco, não bolso.</b> Deposite o que ganha nos caixas eletrônicos logo no início.</li>
-          <li><b>Fique com o carro roubado.</b> Registrar o carro no Pay ’n’ Spray garante que ele é seu. Quanto pior o carro, menor a taxa.</li>
-          <li><b>Confira o menu Progresso do jogo.</b> Ele mostra suas coleções e as metas dos 100%, e vale mais que qualquer guia.</li>
-        </ul>
-      </details>
-
-      <details class="gcard">
-        <summary><span>De onde vem o dinheiro</span></summary>
-        <p class="gnote">Faixas reportadas por guias da comunidade; mudam de uma fonte para outra e com patches.</p>
-        <ul class="grows">
-          <li><span>Assaltos a lojas e esconderijos</span><small>Centenas a poucos milhares · início</small></li>
-          <li><span>Mergulhos de tesouro</span><small>Varia · início</small></li>
-          <li><span>Carros roubados</span><small>Depende do carro · a partir do capítulo 2</small></li>
-          <li><span>Joalherias</span><small>US$ 9 mil a 25 mil por loja · meio do jogo</small></li>
-          <li><span>Cofres de banco</span><small>US$ 65 mil a 205 mil por cofre · fim do capítulo 4</small></li>
-        </ul>
-        <button class="btn-soft" data-ir-cat="bank">Ver bancos no mapa</button>
-      </details>
-
-      <details class="gcard">
-        <summary><span>Metas para 100%</span></summary>
-        <p class="gnote">Os totais variam um pouco entre guias; vale a lista do menu Progresso, no jogo. Toque para ver no mapa.</p>
-        <ul class="grows grows-btn">
-          <li><button data-ir-cat="card"><span>Cartões colecionáveis</span><small>15 dos 18 conjuntos</small></button></li>
-          <li><button data-ir-cat="flamingo"><span>Flamingos de cocaína</span><small>100 de 125</small></button></li>
-          <li><button data-ir-cat="waink"><span>Escaneamentos WAiNK</span><small>100 (guias citam 108 a 112 no total)</small></button></li>
-          <li><button data-ir-cat="meditation"><span>Meditação</span><small>15 ou 18 (guias divergem)</small></button></li>
-          <li><button data-ir-tab="veiculos"><span>Veículos escaneados</span><small>200 dos 277 modelos base (Standouts não contam)</small></button></li>
-          <li><span>Animais</span><small>100 de 255</small></li>
-        </ul>
-      </details>
-
-      <details class="gcard">
-        <summary><span>Novidades do jogo</span></summary>
-        <p class="gnote">GTA VI saiu em 19/11/2026 para PS5 e Xbox Series X|S. Versão de PC ainda não anunciada.</p>
-        <h3 class="gh3">Patch 01.002.002 · 23/11/2026</h3>
-        <ul class="gtips gtips-s">
-          <li>Corrigidas várias quedas e travamentos.</li>
-          <li>O clima parava de mudar por longos períodos.</li>
-          <li>O autosave não funcionava direito.</li>
-          <li>Ligações da história que não disparavam, inclusive as que abrem missões.</li>
-          <li>O nível de procurado às vezes não baixava.</li>
-          <li>Barra do levantamento terra na academia.</li>
-          <li>Receptadores não entregavam as bolsas.</li>
-        </ul>
-      </details>
-
+  <div class="view-inner" id="gHub">
+    <h1 class="view-title">Guia</h1>
+    <div class="search search-inline">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="gq" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar: Kingpin, garagem, Abe…" aria-label="Buscar no guia">
+      <button class="search-clear" id="gqClear" aria-label="Limpar busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <p class="view-note">Resumo próprio feito a partir de guias da comunidade (Player.one, GameLeap, PowerPyx, Gfinity, games.gg e outros). Confirme no jogo.</p>
+    <ul class="gres" id="gRes" hidden></ul>
+    <div class="ghub" id="gTiles">
+      <button class="gt gt-1" data-tela="codigos"><b>Códigos</b><small id="gtCod">Portas e cofres</small><i aria-hidden="true">0300</i></button>
+      <button class="gt" data-tela="capitulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M6 4h11l-2.5 4L17 12H6"/></svg><b>Capítulos</b><small>O que fazer antes que feche</small></button>
+      <button class="gt" data-tela="segredos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg><b>Segredos</b><small>Força, armas e sustos</small></button>
+      <button class="gt" data-tela="dinheiro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/></svg><b>Dinheiro</b><small>Guardar, vender e ganhar</small></button>
+      <button class="gt" data-tela="garagens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M7 20v-7h10v7M7 16.5h10"/></svg><b>Garagens</b><small>De graça e à venda</small></button>
+      <button class="gt" data-tela="cem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><b>100%</b><small id="gtCem">35 metas para marcar</small></button>
+      <button class="gt" data-tela="policia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.500l6.300-.8z"/></svg><b>Polícia</b><small>Estrelas, provas e perfil</small></button>
+      <button class="gt" data-tela="perguntas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.200a3 3 0 1 1 4.200 2.700c-.8.400-1.200 1-1.200 1.900M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><b>Perguntas</b><small>As dúvidas que mais voltam</small></button>
+      <button class="gt" data-tela="novidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg><b>Novidades</b><small>O que cada patch mudou</small></button>
+    </div>
+  </div>
+  <div class="view-inner gtela" id="gTela" hidden>
+    <div class="gtop">
+      <button class="gback" id="gBack" aria-label="Voltar ao guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 id="gTitulo"></h1>
+    </div>
+    <div class="chips chips-flat" id="gChips" role="radiogroup" aria-label="Filtrar" hidden></div>
+    <div id="gCorpo"></div>
   </div>
 </section>
+
+<template id="t-dinheiro-0">
+  <p class="gnote">O dinheiro do bolso some quando você morre ou é preso. Deposite sempre.</p>
+  <ul class="gtips">
+    <li><b>Family Savings.</b> O que entra não sai mais e não se perde. No fim do capítulo 1, é só o que passa, até US$ 5.000.</li>
+    <li><b>Conta corrente.</b> Tem teto. O que passa do teto fica preso até você gastar ou guardar.</li>
+  </ul>
+  <h2 class="gh3">Teto da conta por valor guardado</h2>
+  <ul class="gtab">
+    <li><span>US$ 5 mil</span><b>US$ 15 mil</b></li>
+    <li><span>US$ 10 mil</span><b>US$ 100 mil</b></li>
+    <li><span>US$ 100 mil <small>20% de desconto em garagens</small></span><b>US$ 500 mil</b></li>
+    <li><span>US$ 500 mil</span><b>US$ 2 milhões</b></li>
+  </ul>
+  <h2 class="gh3">Quanto a história pede</h2>
+  <ul class="gtab">
+    <li><span>Fim do capítulo 2</span><b>US$ 15 mil</b></li>
+    <li><span>Capítulo 4, taxa do Abe</span><b>US$ 75 mil</b></li>
+    <li><span>Capítulo 5, taxa do Abe</span><b>US$ 150 mil</b></li>
+    <li><span>Capítulo 5, opcional <small>conta para o final</small></span><b>US$ 2 milhões</b></li>
+  </ul>
+</template>
+<template id="t-dinheiro-1">
+  <p class="gnote">Quem paga melhor por cada coisa. No mapa do jogo, o ícone de cada um mostra os preços.</p>
+  <ul class="gtab">
+    <li><span>Drogas</span><b>Tyrone <small>La Perle</small></b></li>
+    <li><span>Joias</span><b>Yasmani <small>Little Cuba</small></b></li>
+    <li><span>Notas marcadas <small>precisa do Dye Pack Jammer</small></span><b>Yasmani <small>Little Cuba</small></b></li>
+    <li><span>Carro sem rastreador</span><b>Moses <small>Port Gellhorn</small></b></li>
+    <li><span>Carro caro com rastreador avançado</span><b>Randy <small>Balsero</small></b></li>
+  </ul>
+  <p class="gnote">Brian, Donnie e Dunk pagam pouco. Tyrone, Yasmani e Randy aparecem no capítulo 3.</p>
+  <button class="btn-soft" data-ir-cat="fence">Ver no mapa</button>
+</template>
+<template id="t-dinheiro-2">
+  <p class="gnote">Faixas citadas pela comunidade. Mudam de um guia para outro e com os patches.</p>
+  <ul class="gtab">
+    <li><span>Lojas e esconderijos <small>início</small></span><b>centenas a poucos mil</b></li>
+    <li><span>Joalherias <small>meio do jogo</small></span><b>US$ 9 a 25 mil</b></li>
+    <li><span>Cofres de banco <small>fim do capítulo 4</small></span><b>US$ 65 a 205 mil</b></li>
+    <li><span>Payday Loans <em class="tag">não confirmado</em></span><b>US$ 2 a 25 mil</b></li>
+    <li><span>Bancos pequenos <em class="tag">não confirmado</em></span><b>US$ 5 a 45 mil</b></li>
+    <li><span>Carros-fortes <em class="tag">não confirmado</em></span><b>US$ 9 a 21 mil</b></li>
+  </ul>
+  <button class="btn-soft" data-ir-cat="bank">Ver bancos no mapa</button>
+  <h2 class="gh3">Assalto com esterco</h2>
+  <p class="gnote">Esvazia a joalheria sem testemunhas.</p>
+  <ol class="gpassos">
+    <li>Pegue um trator e engate o espalhador na fazenda ao norte de Belville.</li>
+    <li>Pare com a lateral do espalhador virada para a porta da joalheria.</li>
+    <li>Escolha Manure Spray na roda de armas e use até todos saírem.</li>
+    <li>Entre, limpe as vitrines e o cofre dos fundos. Câmeras e alarme continuam ligados.</li>
+  </ol>
+</template>
+<template id="t-policia-0">
+  <ul class="gtips">
+    <li><b>Troque tudo.</b> A polícia procura o que viu: rosto, roupa, carro e arma. Saia da vista, pinte o carro no Pay 'n' Spray e mude de roupa.</li>
+    <li><b>Separe a dupla.</b> Se procuram o casal, jogue com um só por um tempo.</li>
+    <li><b>Apague a gravação.</b> Ache o gravador das câmeras e destrua. Se for câmera em nuvem, não adianta: vá embora.</li>
+    <li><b>Esconda a arma.</b> Arma longa não some no casaco. Guarde no porta-malas.</li>
+  </ul>
+</template>
+<template id="t-policia-1">
+  <ul class="gestrela">
+    <li><i class="e e-vb"></i><span><b>Contorno branco</b>Houve denúncia, mas não sabem quem foi.</span></li>
+    <li><i class="e e-b"></i><span><b>Branca cheia</b>Sabem que é você e estão atrás.</span></li>
+    <li><i class="e e-c"></i><span><b>Cinza cheia</b>Perderam você de vista e ainda procuram.</span></li>
+    <li><i class="e e-v"></i><span><b>Vermelha cheia</b>A região está em alerta máximo.</span></li>
+    <li><i class="e e-vv"></i><span><b>Contorno vermelho</b>Vigiam a área, mas a descrição já não bate com você.</span></li>
+  </ul>
+</template>
+<template id="t-policia-2">
+  <p class="gnote">Jason e Lucia têm perfis separados. O perfil pesa no final da história.</p>
+  <ol class="gperfil">
+    <li><b>Professional</b>Sem mortes e sem ser visto.</li>
+    <li><b>Hardened</b>Usa força só para fazer o trabalho.</li>
+    <li><b>Violent</b>Mata civis e policiais sem precisar. Voltar daqui é difícil.</li>
+    <li><b>Psycho</b>Mata sempre, até animais. Já não dá para se render.</li>
+    <li><b>Irredeemable</b>Não tem volta. O jogo avisa antes, com Breaking Point.</li>
+  </ol>
+</template>
+<template id="t-novidades">
+  <details class="gcard" open>
+    <summary><span>01.003.001 <small>8 de dezembro</small></span></summary>
+    <p class="gnote">No Xbox, 1.0.3.1. É a mais recente que achamos até 21/12.</p>
+    <ul class="gtips gtips-s">
+      <li>Fully Catered aparecia duas vezes e travava no fim.</li>
+      <li>Power Play não deixava fotografar os itens nem virar o quadro.</li>
+      <li>The Cartel Heist perdia as bolsas de explosivo se você morresse.</li>
+      <li>Salvamento automático melhorado.</li>
+      <li>Personagem preso na Joey's Mod Shop.</li>
+      <li>Nível de procurado que não era aplicado direito.</li>
+    </ul>
+    <p class="gnote gnote-b">Ainda relatado: clima travado por dias.</p>
+  </details>
+  <details class="gcard">
+    <summary><span>01.003.000 <small>30 de novembro</small></span></summary>
+    <ul class="gtips gtips-s">
+      <li>Vários bloqueios de progresso, em todos os capítulos.</li>
+      <li>Não dava para trocar de personagem depois de Missing Tourists.</li>
+      <li>Clima que congelava ou mudava rápido demais.</li>
+      <li>Juros do BuckMe que não caíam.</li>
+      <li>GPS com destino errado e avisos adiantados.</li>
+      <li>Saltos acrobáticos que não contavam.</li>
+      <li>Roupas compradas que sumiam do armário.</li>
+    </ul>
+  </details>
+  <details class="gcard">
+    <summary><span>01.002.002 <small>23 de novembro</small></span></summary>
+    <ul class="gtips gtips-s">
+      <li>Várias quedas e travamentos.</li>
+      <li>O clima parava de mudar por longos períodos.</li>
+      <li>O salvamento automático não funcionava direito.</li>
+      <li>Ligações da história que não disparavam, inclusive as que abrem missões.</li>
+      <li>O nível de procurado às vezes não baixava.</li>
+      <li>Barra do levantamento terra na academia.</li>
+      <li>Receptadores não entregavam as bolsas.</li>
+    </ul>
+  </details>
+  <p class="gnote gnote-b">O jogo saiu em 19 de novembro para PS5 e Xbox Series X|S. O Online e a versão de PC não têm data oficial.</p>
+</template>
 
 <!-- Mais -->
 <section class="view" id="view-mais" hidden>
@@ -224,7 +315,7 @@
             <p><b>Mapa:</b> GTA VI Map Tiles, de <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> e colaboradores (CC BY 4.0), derivado do mapa da Rockstar Games. Nomes de bairros calculados a partir dos dados de lugares do gtadb.</p>
             <p><b>Veículos (fotos, estatísticas, vagas, como conseguir):</b> Data: <a href="https://gtatown.com/garage/vehicles" target="_blank" rel="noopener">GTA Town</a>; cada ficha tem o link da página do veículo. Textos traduzidos e resumidos aqui. Pontos de vagas cruzados com o Open GTA 6 Map.</p>
             <p><b>Itens extras no mapa:</b> GTAVIMap (jeanropke).</p>
-            <p><b>Guia rápido:</b> texto próprio, resumido de guias da comunidade.</p>
+            <p><b>Guia:</b> texto próprio, a partir de fatos publicados por guias da comunidade. Códigos: <a href="https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/" target="_blank" rel="noopener">GameRant</a>, <a href="https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-safe-codes-list/" target="_blank" rel="noopener">games.gg</a> e <a href="https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/" target="_blank" rel="noopener">KeenGamer</a>. Capítulos: <a href="https://gameriv.com/gta-6-all-points-of-no-return/" target="_blank" rel="noopener">gameriv</a>. Garagens: <a href="https://beebom.com/gta-6-garage-locations/" target="_blank" rel="noopener">Beebom</a> e games.gg. Segredos: <a href="https://www.gtaboom.com/gta-6-easter-eggs-and-secrets-guide-d60c" target="_blank" rel="noopener">GTA BOOM</a> e GameLeap. 100%: <a href="https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist" target="_blank" rel="noopener">GTABase</a>.</p>
             <p><b>Motor do mapa:</b> <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2). <b>Fontes:</b> Inter e Bricolage Grotesque (SIL OFL).</p>
           </div>
         </details>
@@ -239,7 +330,7 @@
         </details>
       </li>
     </ul>
-    <p class="version-foot">Sunset 06 <b id="verFoot">v1.0</b> · 19/12/2026 · <a href="https://vetorsolutions.dev.br/" target="_blank" rel="noopener">Vetor Solutions</a></p>
+    <p class="version-foot">Sunset 06 <b id="verFoot">v1.1</b> · 22/12/2026 · <a href="https://vetorsolutions.dev.br/" target="_blank" rel="noopener">Vetor Solutions</a></p>
   </div>
 </section>
 
@@ -266,7 +357,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script defer src="vendor/leaflet/leaflet.js"></script>
-<script defer src="app.js?v=1.0.0"></script>
+<script defer src="app.js?v=1.1.0"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "defbd769de3b480fbb966e684d82d232"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
