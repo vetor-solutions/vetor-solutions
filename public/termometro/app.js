@@ -1,10 +1,12 @@
 (() => {
 'use strict';
 
-const VERSAO = '1.2';
+const VERSAO = '1.3';
 const API = 'https://script.google.com/macros/s/AKfycbyF9CI0kRz0zhuMsKqzEiSXXub0AgFjQoMR6aAuHzJ_j_0-KmBqiqxdR-s2adxb_igU/exec';
 const FORA = 'https://api.open-meteo.com/v1/forecast?latitude=-21.69&longitude=-45.25&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m&past_days=7&forecast_days=1&timeformat=unixtime&timezone=America%2FSao_Paulo';
 const CONF = { t: [21, 26], u: [40, 70] };
+// termômetro caído na cama
+const CAIDO = [['2026-12-22T06:25', '2026-12-22T08:05']].map(p => p.map(x => Date.parse(x + ':00-03:00') / 1000));
 const FUSO = 10800;
 const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -81,16 +83,21 @@ function sensacao(t, u) {
 function preparar(d) {
   const hT = d.hist.map(r => ({ t: r[0], lo: r[1], hi: r[3], m: (r[1] + r[3]) / 2, ulo: r[2], uhi: r[4], u: (r[2] + r[4]) / 2 }));
   const vT = d.vivo.map(r => ({ t: r[0], m: r[1], u: r[2], mv: r[3] }));
-  const fim = hT[hT.length - 1];
-  const ult = vT.length && vT[vT.length - 1].t >= fim.t ? vT[vT.length - 1] : { t: fim.t, m: fim.m, u: fim.u, mv: null };
+  const ultimo = (hs, vs) => {
+    const a = hs[hs.length - 1], b = vs[vs.length - 1];
+    return b && (!a || b.t >= a.t) ? b : a ? { t: a.t, m: a.m, u: a.u, mv: null } : null;
+  };
+  const rec = ultimo(hT, vT);
 
   // leitura feita no nicho (e até meia hora depois) fica fora das contas do quarto
   const ev = (d.nicho || []).map(e => ({ de: e[0], s: e[1] }));
   ev.forEach((e, i) => { e.ate = i + 1 < ev.length ? ev[i + 1].de : Infinity; });
   const dentro = ev.filter(e => e.s !== 'fora');
-  const noNicho = (a, b) => dentro.some(e => a < e.ate + 1800 && b > e.de);
-  const h = hT.filter(r => !noNicho(r.t, r.t + 3600));
-  const vivo = vT.filter(r => !noNicho(r.t, r.t + 1));
+  const foraDoQuarto = (a, b) => dentro.some(e => a < e.ate + 1800 && b > e.de) || CAIDO.some(c => a < c[1] && b > c[0]);
+  // cada linha do histórico resume a hora que termina em t
+  const h = hT.filter(r => !foraDoQuarto(r.t - 3600, r.t));
+  const vivo = vT.filter(r => !foraDoQuarto(r.t, r.t + 1));
+  const ult = ultimo(h, vivo) || rec;
   const atual = ev[ev.length - 1];
   const local = atual && atual.s !== 'fora' ? atual.s : null;
 
@@ -121,7 +128,7 @@ function preparar(d) {
     for (const r of h) if (r.t > ult.t - n * 86400) b[hora(r.t)].push(r.m);
     return b.map(x => x.length ? media(x) : null);
   };
-  return { h, vivo, hT, vT, ult, dias, ev, local, p30: perfil(30), p14: perfil(14) };
+  return { h, vivo, hT, vT, ult, rec, dias, ev, local, p30: perfil(30), p14: perfil(14) };
 }
 
 /* ---------- gráfico de linha ---------- */
@@ -296,22 +303,26 @@ function nomeDia(g) {
 
 /* ---------- tela: agora ---------- */
 function telaAgora() {
-  const { ult, dias, p30, p14 } = E, h = E.hT, vivo = E.vT;
+  const { ult, dias, p30, p14, local, h, vivo } = E;
   const H = hora(ult.t);
   const [int, dec] = n1(ult.m).split(',');
   $('#temp').innerHTML = `${int}<span class="dec">,${dec}</span><sup>°</sup>`;
   estado();
+  $('.heroi').classList.toggle('antigo', !!local);
+  $('#verNicho').hidden = !local;
 
-  let ref = vivo.filter(r => r.t <= ult.t - 2700 && r.t >= ult.t - 6000).pop();
-  if (!ref) ref = h.filter(r => r.t <= ult.t - 2700).pop();
-  const ritmo = ref ? (ult.m - ref.m) / ((ult.t - ref.t) / 3600) : 0;
-  $('#frase').textContent = Math.abs(ritmo) < .25 ? 'Estável' : `${ritmo > 0 ? 'Subindo' : 'Caindo'} ${n1(Math.abs(ritmo))}° por hora`;
+  if (local) {
+    $('#frase').textContent = 'Sem leitura ao vivo';
+    $('#sub').textContent = 'O termômetro está no nicho do PS5';
+  } else {
+    let ref = vivo.filter(r => r.t <= ult.t - 2700 && r.t >= ult.t - 6000).pop();
+    if (!ref) ref = h.filter(r => r.t <= ult.t - 2700 && r.t >= ult.t - 7500).pop();
+    const ritmo = ref ? (ult.m - ref.m) / ((ult.t - ref.t) / 3600) : null;
+    $('#frase').textContent = ritmo == null ? '\u00a0' : Math.abs(ritmo) < .25 ? 'Estável' : `${ritmo > 0 ? 'Subindo' : 'Caindo'} ${n1(Math.abs(ritmo))}° por hora`;
 
-  const normal = p30[H];
-  if (E.local) $('#sub').textContent = NOMES[E.local];
-  else if (normal != null) {
+    const normal = p30[H];
     const dn = ult.m - normal;
-    $('#sub').textContent = Math.abs(dn) < .3 ? `Dentro do normal para as ${H}h`
+    $('#sub').textContent = normal == null ? '\u00a0' : Math.abs(dn) < .3 ? `Dentro do normal para as ${H}h`
       : `${n1(Math.abs(dn))}° mais ${dn > 0 ? 'quente' : 'fresco'} que o normal das ${H}h`;
   }
 
@@ -325,14 +336,26 @@ function telaAgora() {
   $('#sOrv').textContent = orv < 13 ? 'Ar seco' : orv < 16 ? 'Confortável' : orv < 19 ? 'Um pouco abafado' : orv < 22 ? 'Abafado' : 'Muito abafado';
   blocoFora();
 
-  const de = ult.t - 86400;
+  const fim = local ? agoraS() : ult.t;
+  const de = fim - 86400;
   const pts = h.filter(r => r.t >= de).map(r => [r.t, r.m]);
-  for (const r of vivo) if (r.t > pts[pts.length - 1][0] + 600) pts.push([r.t, r.m]);
-  if (pts[pts.length - 1][0] < ult.t) pts.push([ult.t, ult.m]);
-  $('#leg24').innerHTML = `<span><u></u>${E.local ? 'Nicho do PS5' : 'Quarto'}</span>` + (E.local ? '' : '<span><u class="tr"></u>Estimativa das próximas 6 h</span>');
+  for (const r of vivo) if (r.t >= de && (!pts.length || r.t > pts[pts.length - 1][0] + 600)) pts.push([r.t, r.m]);
+  if (ult.t >= de && (!pts.length || pts[pts.length - 1][0] < ult.t)) pts.push([ult.t, ult.m]);
+
+  const dias7 = dias.slice(-7).reverse();
+  const hojeK = kDia(ult.t);
+  faixas($('#semana'), dias7.map(g => ({
+    nome: nomeDia(g), sub: dm(g.t), lo: g.lo, hi: g.hi, agora: !local && g.k === hojeK ? ult.m : null
+  })));
+
+  $('#g24').parentElement.hidden = !pts.length;
+  $('#sem24').hidden = !!pts.length;
+  $('#leg24').hidden = !pts.length;
+  if (!pts.length) { $('#r24').textContent = ''; return; }
+  $('#leg24').innerHTML = '<span><u></u>Quarto</span>' + (local ? '' : '<span><u class="tr"></u>Estimativa das próximas 6 h</span>');
   const est = [[ult.t, ult.m]];
   const base = p14[H];
-  if (base != null && !E.local) {
+  if (base != null && !local) {
     for (let i = 1; i <= 6; i++) {
       const alvo = p14[(H + i) % 24];
       if (alvo != null) est.push([ult.t + i * 3600, alvo + (ult.m - base) * Math.pow(.85, i)]);
@@ -342,25 +365,21 @@ function telaAgora() {
   $('#r24').textContent = `mín ${n1(Math.min(...v24))}° · máx ${n1(Math.max(...v24))}°`;
   graf.g24.usar({
     series: [{ pts, porTemp: true }, { pts: est, tracejada: true, cor: 'rgba(255,255,255,.7)', fina: true }],
-    x0: de, x1: ult.t + 6 * 3600,
+    x0: de, x1: local ? fim : ult.t + 6 * 3600,
+    vao: 2.2 * 3600,
     destaque: [ult.t, ult.m],
     fmtY: v => n0(v) + '°',
     dica: i => `<i>${sem(pts[i][0])} ${dm(pts[i][0])} · ${hm(pts[i][0])}</i><b>${n1(pts[i][1])}°</b>`
   });
-
-  const hojeK = kDia(ult.t);
-  faixas($('#semana'), dias.slice(-7).reverse().map(g => ({
-    nome: nomeDia(g), sub: dm(g.t), lo: g.lo, hi: g.hi, agora: g.k === hojeK ? ult.m : null
-  })));
 }
 
 function estado() {
   if (!E) return;
   const min = Math.max(0, Math.round((agoraS() - E.ult.t) / 60));
   const p = $('#pulso');
-  p.className = 'pulso' + (min <= 50 ? '' : min <= 180 ? ' velho' : ' fora');
-  $('#estado').textContent = min <= 180
-    ? `${E.local ? 'Nicho do PS5' : 'Quarto'} · ${min < 1 ? 'agora' : min < 60 ? `há ${min} min` : `há ${Math.floor(min / 60)} h ${d2(min % 60)}`}`
+  p.className = 'pulso' + (E.local ? ' fora' : min <= 50 ? '' : min <= 180 ? ' velho' : ' fora');
+  $('#estado').textContent = E.local ? `Quarto · última leitura ${dm(E.ult.t)}, ${hm(E.ult.t)}`
+    : min <= 180 ? `Quarto · ${min < 1 ? 'agora' : min < 60 ? `há ${min} min` : `há ${Math.floor(min / 60)} h ${d2(min % 60)}`}`
     : `Sem leitura desde ${dm(E.ult.t)}, ${hm(E.ult.t)}`;
 }
 
@@ -369,13 +388,13 @@ function blocoFora() {
   if (!fora) { $('#bFora').textContent = ' '; $('#sFora').textContent = 'Buscando'; return; }
   const d = E.ult.m - fora.agora;
   $('#bFora').textContent = n0(fora.agora) + '°';
-  $('#sFora').textContent = Math.abs(d) < .5 ? (E.local ? 'Igual ao nicho' : 'Igual ao quarto') : `${E.local ? 'Nicho' : 'Quarto'} ${n1(Math.abs(d))}° mais ${d > 0 ? 'quente' : 'fresco'}`;
+  $('#sFora').textContent = E.local ? 'Agora, na rua' : Math.abs(d) < .5 ? 'Igual ao quarto' : `Quarto ${n1(Math.abs(d))}° mais ${d > 0 ? 'quente' : 'fresco'}`;
 }
 
 /* ---------- tela: histórico ---------- */
 function telaHistorico() {
   const { h, dias, ult } = E;
-  $('#hDesde').textContent = `desde ${dm(h[0].t)}/${loc(h[0].t).getUTCFullYear()}`;
+  $('#hDesde').textContent = `desde ${dm(h[0].t)}/${loc(h[0].t).getUTCFullYear()}` + (E.local ? ` · até ${dm(ult.t)}, ${hm(ult.t)}` : '');
   $$('#periodo button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === periodo)));
 
   const diario = periodo === 0 || periodo > 31;
@@ -547,7 +566,7 @@ function relogio() {
     <p><b>Mais quente por volta das ${hHi}h</b>, com ${n1(hi)}° em média.</p>
     <p><b>Mais fresco por volta das ${hLo}h</b>, com ${n1(lo)}° em média.</p>
     <p>Entre um e outro, o quarto varia <b>${n1(hi - lo)}°</b> num dia comum.</p>
-    <p>Agora está <b>${Math.abs(dn) < .3 ? 'dentro do típico' : n1(Math.abs(dn)) + '° ' + (dn > 0 ? 'acima' : 'abaixo') + ' do típico'}</b> para as ${hora(E.ult.t)}h.</p>`;
+    <p>${E.local ? 'Na última leitura estava' : 'Agora está'} <b>${Math.abs(dn) < .3 ? 'dentro do típico' : n1(Math.abs(dn)) + '° ' + (dn > 0 ? 'acima' : 'abaixo') + ' do típico'}</b> para as ${hora(E.ult.t)}h.</p>`;
 }
 
 function mapaConforto() {
@@ -588,7 +607,7 @@ function mapaConforto() {
   c.beginPath(); c.arc(X(ult.m), Y(ult.u), 6, 0, 7); c.fillStyle = '#fff'; c.fill();
 
   const dentro = h.filter(r => r.m >= CONF.t[0] && r.m <= CONF.t[1] && r.u >= CONF.u[0] && r.u <= CONF.u[1]).length;
-  $('#confNota').textContent = `Quanto mais forte o quadrado, mais horas o quarto passou ali. O ponto branco é agora. ${n0(dentro / h.length * 100)}% das horas caíram dentro da faixa de conforto usada aqui: ${CONF.t[0]} a ${CONF.t[1]} °C, com umidade de ${CONF.u[0]} a ${CONF.u[1]}%.`;
+  $('#confNota').textContent = `Quanto mais forte o quadrado, mais horas o quarto passou ali. O ponto branco é ${E.local ? 'a última leitura do quarto' : 'agora'}. ${n0(dentro / h.length * 100)}% das horas caíram dentro da faixa de conforto usada aqui: ${CONF.t[0]} a ${CONF.t[1]} °C, com umidade de ${CONF.u[0]} a ${CONF.u[1]}%.`;
 
   const dica = cv.parentElement.querySelector('.dica');
   cv.onpointermove = cv.onpointerdown = e => {
@@ -734,12 +753,12 @@ function telaDescobertas() {
     }
   }
 
-  const mv = (vivo.filter(r => r.mv).pop() || {}).mv;
+  const mv = (E.vT.filter(r => r.mv).pop() || {}).mv;
   blocos.push(cartao('O sensor', `<ul class="lista" style="margin-top:0">
       ${mv ? `<li><span>Pilha</span><b>${(mv / 1000).toFixed(2).replace('.', ',')} V · ${mv >= 2800 ? 'nova' : mv >= 2500 ? 'boa' : mv >= 2300 ? 'trocar em breve' : 'trocar'}</b></li>` : ''}
       <li><span>Acompanhando há</span><b>${dias.length} dias</b></li>
       <li><span>Horas registradas</span><b>${h.length.toLocaleString('pt-BR')}</b></li>
-      <li><span>Última leitura</span><b>${dm(ult.t)} · ${hm(ult.t)}</b></li>
+      <li><span>Última do quarto</span><b>${dm(ult.t)} · ${hm(ult.t)}</b></li>
     </ul>`));
 
   $('#achados').innerHTML = `<div class="dupla">${blocos.join('')}</div>`;
@@ -770,16 +789,16 @@ function telaDescobertas() {
 
 /* ---------- tela: nicho ---------- */
 function sessoes() {
-  const { ev, vT, hT, ult } = E, out = [];
+  const { ev, vT, hT, rec } = E, out = [];
   ev.forEach((e, i) => {
     if (e.s !== 'com' && e.s !== 'sem') return;
-    const ate = Math.min(e.ate, ult.t);
+    const ate = Math.min(e.ate, rec.t);
     const pts = vT.filter(r => r.t >= e.de && r.t <= ate);
     const antes = vT.filter(r => r.t < e.de && r.t >= e.de - 2700).pop();
     const base = antes ? antes.m : pts.length ? pts[0].m : null;
     if (base == null) return;
     let pico = Math.max(base, ...pts.map(r => r.m));
-    for (const r of hT) if (r.t >= e.de && r.t + 3600 <= ate) pico = Math.max(pico, r.hi);
+    for (const r of hT) if (r.t - 3600 >= e.de && r.t <= ate) pico = Math.max(pico, r.hi);
     const ant = ev[i - 1];
     out.push({
       s: e.s, de: e.de, ate, dur: ate - e.de, base, pico, sub: pico - base, andando: e.ate === Infinity,
@@ -790,7 +809,7 @@ function sessoes() {
 }
 
 function telaNicho() {
-  const { ev, vT, ult, local } = E;
+  const { ev, vT, rec, local } = E;
   const dentro = ev.filter(e => e.s !== 'fora');
   const botao = `<div class="linha"><a class="botao" href="${PLANILHA}" target="_blank" rel="noopener">Marcar o estado na planilha</a><button class="botao atual">Atualizar agora</button></div>`;
 
@@ -841,8 +860,7 @@ function telaNicho() {
   const pontos = vT.filter(r => dentro.some(e => r.t >= e.de && r.t < e.ate));
   const noPico = pontos.length ? pontos.reduce((a, r) => r.m > a.m ? r : a) : null;
 
-  const de = Math.max(dentro[0].de - 1800, ult.t - 7 * 86400);
-  const serie = vT.filter(r => r.t >= de).map(r => [r.t, r.m]);
+  const serie = pontos.filter(r => r.t >= rec.t - 7 * 86400).map(r => [r.t, r.m]);
   const linhas = S.slice().reverse().map(x => {
     const f = fora && fora.h.find(p => Math.abs(p[0] - x.de) <= 1800);
     return `<tr><td>${dm(x.de)} · ${hm(x.de)}</td><td>${x.s === 'com' ? 'Com' : 'Sem'}</td><td>${Math.floor(x.dur / 3600)}h${d2(Math.round(x.dur % 3600 / 60))}</td><td>${n1(x.base)}°</td><td>${n1(x.pico)}°</td><td>+${n1(x.sub)}°${x.valida ? '' : ' *'}</td><td>${f ? n0(f[1]) + '°' : ''}</td></tr>`;
@@ -851,7 +869,7 @@ function telaNicho() {
   $('#nCorpo').innerHTML = `
     <div class="cartao achado"><div class="rot">Agora <small>${haMin < 60 ? `há ${haMin} min` : `há ${Math.floor(haMin / 60)} h ${d2(haMin % 60)}`}</small></div>
       <span class="chip"><i style="background:${SOLIDA[atual.s]}"></i>${NOMES[atual.s]}</span>
-      ${local ? `<p>O nicho está em <b>${n1(ult.m)}°</b> com ${n0(ult.u)}% de umidade (leitura das ${hm(ult.t)}).</p>` : '<p>O termômetro voltou para o quarto. O que já foi medido continua aqui.</p>'}
+      ${local ? `<p>O nicho está em <b>${n1(rec.m)}°</b> com ${n0(rec.u)}% de umidade (leitura das ${hm(rec.t)}).</p>` : '<p>O termômetro voltou para o quarto. O que já foi medido continua aqui.</p>'}
       ${botao}</div>
     <div class="cartao achado"><div class="rot">Resultado</div>
       <h3>${titulo}</h3><p>${texto}</p>
@@ -872,7 +890,7 @@ function telaNicho() {
     const estadoEm = t => { const e = ev.filter(x => x.de <= t).pop(); return e ? NOMES[e.s] : ''; };
     grafico(cv).usar({
       series: [{ pts: serie, porTemp: true }],
-      bandas: dentro.map(e => ({ de: e.de, ate: Math.min(e.ate, ult.t), cor: FAIXA[e.s] })),
+      bandas: dentro.map(e => ({ de: e.de, ate: Math.min(e.ate, rec.t), cor: FAIXA[e.s] })),
       vao: 2 * 3600, fmtY: v => n0(v) + '°',
       dica: i => `<i>${sem(serie[i][0])} ${dm(serie[i][0])} · ${hm(serie[i][0])}</i><b>${n1(serie[i][1])}°</b><i>${estadoEm(serie[i][0])}</i>`
     });
@@ -928,21 +946,22 @@ async function atualizar() {
   if (ocupado) return;
   ocupado = true;
   $$('.atual, #atualizar').forEach(b => b.classList.add('girando'));
-  const antes = E ? E.ult.t : 0;
+  const antes = E ? E.rec.t : 0;
   let r = null;
   try { r = await fetch(API + '?pedir=1', { credentials: 'omit' }).then(x => x.json()); } catch (e) {}
   await Promise.all([buscar(), buscarFora()]);
-  const chegou = () => E && E.ult.t > antes;
-  if (chegou()) aviso(`Leitura nova: ${n1(E.ult.m)}° às ${hm(E.ult.t)}`);
+  const chegou = () => E && E.rec.t > antes;
+  const nova = () => `Leitura nova${E.local ? ' do nicho' : ''}: ${n1(E.rec.m)}° às ${hm(E.rec.t)}`;
+  if (chegou()) aviso(nova());
   else if (r && r.ouvindo) {
     aviso('Leitura pedida ao termômetro. Chega em até 2 minutos.');
     for (let i = 0; i < 9 && !chegou(); i++) { await new Promise(ok => setTimeout(ok, 15000)); await buscar(); }
-    aviso(chegou() ? `Leitura nova: ${n1(E.ult.m)}° às ${hm(E.ult.t)}` : 'O termômetro não respondeu agora. A leitura automática continua.');
+    aviso(chegou() ? nova() : 'O termômetro não respondeu agora. A leitura automática continua.');
   } else if (E) {
-    const prox = hm(E.ult.t + Math.ceil((agoraS() - E.ult.t + 60) / 1800) * 1800);
-    aviso(agoraS() - E.ult.t > 2400
-      ? `A última leitura é das ${hm(E.ult.t)}. Depois dela alguma falhou; a próxima tentativa é por volta das ${prox}.`
-      : `Tudo em dia. A última leitura é das ${hm(E.ult.t)}; a próxima sai por volta das ${prox}.`);
+    const prox = hm(E.rec.t + Math.ceil((agoraS() - E.rec.t + 60) / 1800) * 1800);
+    aviso(agoraS() - E.rec.t > 2400
+      ? `A última leitura é das ${hm(E.rec.t)}. Depois dela alguma falhou; a próxima tentativa é por volta das ${prox}.`
+      : `Tudo em dia. A última leitura é das ${hm(E.rec.t)}; a próxima sai por volta das ${prox}.`);
   }
   else aviso('Não consegui buscar os dados agora.');
   $$('.atual, #atualizar').forEach(b => b.classList.remove('girando'));
@@ -972,6 +991,7 @@ function iniciar() {
   $('#maisDias').onclick = () => { qtdDias += 30; telaHistorico(); };
   $('#csv').onclick = baixarCsv;
   $('#atualizar').onclick = atualizar;
+  $('#verNicho').onclick = () => { location.hash = 'nicho'; };
   $('#nCorpo').addEventListener('click', e => { if (e.target.closest('.atual')) atualizar(); });
   addEventListener('hashchange', mostrar);
   let espera;

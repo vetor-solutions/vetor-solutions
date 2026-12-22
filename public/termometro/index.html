@@ -42,6 +42,7 @@ body{margin:0;min-height:100dvh;color:var(--tinta);font-family:var(--sans);-webk
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 h1,h2,h3,p{margin:0}
 canvas{display:block;width:100%}
+[hidden]{display:none!important}
 
 main{max-width:1040px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 108px)}
 .tela{display:none;animation:entra .35s ease both}
@@ -79,6 +80,8 @@ main{max-width:1040px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px
 .grande .dec{font-size:.5em;letter-spacing:-.02em;opacity:.82}
 .frase{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .sub{font-size:15px;color:var(--tinta2);margin-top:4px}
+#verNicho{margin-top:14px}
+.heroi.antigo .grande{opacity:.55}
 
 .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .bloco{background:var(--vidro);border:1px solid var(--borda);border-radius:var(--raio);padding:14px 16px;min-height:104px;
@@ -214,6 +217,7 @@ a.botao{text-decoration:none;color:#fff}
     <div class="grande" id="temp" aria-live="polite">&nbsp;</div>
     <p class="frase" id="frase">&nbsp;</p>
     <p class="sub" id="sub">&nbsp;</p>
+    <button class="botao" id="verNicho" hidden>Ver o nicho do PS5</button>
   </div>
   <div class="lado">
     <div class="grade">
@@ -225,6 +229,7 @@ a.botao{text-decoration:none;color:#fff}
     <div class="cartao">
       <div class="rot">Últimas 24 horas <small id="r24"></small></div>
       <div class="plot"><canvas id="g24"></canvas><div class="dica"></div></div>
+      <p class="nota" id="sem24" hidden>Sem leitura do quarto nas últimas 24 horas.</p>
       <div class="legenda" id="leg24"></div>
     </div>
     <div class="cartao">
@@ -259,7 +264,7 @@ a.botao{text-decoration:none;color:#fff}
     <div class="linha"><button class="botao" id="maisDias">Mostrar mais dias</button></div>
   </div>
   <div class="cartao">
-    <div class="rot">Leituras ao vivo <small>a cada 30 min</small></div>
+    <div class="rot">Leituras do quarto <small>a cada 30 min</small></div>
     <table id="leituras"></table>
     <div class="linha"><button class="botao" id="csv">Baixar histórico em CSV</button></div>
   </div>
@@ -315,6 +320,6 @@ a.botao{text-decoration:none;color:#fff}
   <button data-tela="nicho"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="3.2"/><path d="M9 8.8v6.4M5.8 12h6.4M15.5 9.5h2.5M15.5 12h2.5M15.5 14.5h2.5"/></svg>Nicho</button>
 </nav>
 
-<script src="app.js?v=1.2"></script>
+<script src="app.js?v=1.3"></script>
 </body>
 </html>
