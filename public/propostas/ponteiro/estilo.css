@@ -70,6 +70,7 @@ i.ex{font:400 10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-t
 .mostrador{position:relative;width:min(78vw,39dvh);aspect-ratio:1;container-type:inline-size}
 #disco{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;overflow:visible}
 .girando #disco{cursor:grabbing}
+#disco:focus{outline:0}
 #disco:focus-visible{outline:1px dashed var(--fraco);outline-offset:-4px}
 #disco.rato:focus-visible{outline:0}
 #disco .trilho{fill:none;stroke:var(--linha);stroke-width:1}
