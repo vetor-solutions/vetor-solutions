@@ -17,7 +17,7 @@ As chaves não vão para o código, o GitHub nem o chat.
 A InfinitePay já funciona sem chave: a etapa de endereço foi desligada na conta.
 Sem a do Mercado Pago, débito, boleto e saldo ficam fora da página. Se o serviço cair, tudo abre os links antigos.
 
-O CPF do rodapé fica no secret `VENDEDOR_CPF` do GitHub (Settings > Secrets and variables > Actions). Sem ele a página de compra não é gerada.
+O CPF do rodapé vem do secret `VENDEDOR_CPF` do GitHub (Settings > Secrets and variables > Actions) e aparece mascarado. Sem ele, a linha sai sem CPF.
 Com a chave do Mercado Pago testada, mude `mercadopago` para `true` em `compra.ts`.
 
 ## Quem cuida de cada forma

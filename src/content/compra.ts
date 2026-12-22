@@ -1,13 +1,11 @@
-const cpf = (globalThis.process?.env?.VENDEDOR_CPF ?? '').replace(/\D/g, '');
-const digito = (n: number) => ([...cpf.slice(0, n)].reduce((s, d, i) => s + +d * (n + 1 - i), 0) * 10) % 11 % 10;
-const cpfOk = cpf.length === 11 && !/^(\d)\1+$/.test(cpf) && digito(9) === +cpf[9] && digito(10) === +cpf[10];
-if (cpf && !cpfOk) console.warn('::warning::VENDEDOR_CPF não confere; a página de compra fica fora do ar');
+/** Rodapé: só o começo e o fim do CPF, vindos do secret VENDEDOR_CPF. Vazio = não aparece. */
+const cpf = (globalThis.process?.env?.VENDEDOR_CPF ?? '').match(/^\s*(\d{3})\D?[\d*]{3}\D?[\d*]{3}\D?(\d{2})\s*$/);
 
 /** Pagamento fechado com a InfinitePay; o Mercado Pago entra com a chave. */
 export const compra = {
-  versao: '1.7',
-  /** Sem o CPF do vendedor (secret VENDEDOR_CPF) a página não é gerada. */
-  teste: !cpfOk,
+  versao: '1.8',
+  /** true = a página não é gerada. */
+  teste: false,
   mercadopago: false,
   preco: 70,
   /** Endereço do serviço de pagamentos (pasta pagamentos/). Vazio = usa os links abaixo. */
@@ -30,7 +28,7 @@ export const compra = {
   aviso: '',
   vendedor: {
     nome: 'Mauricio Pereira do Amaral Veiga',
-    documento: cpfOk ? cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : '',
+    documento: cpf ? `${cpf[1]}.***.***-${cpf[2]}` : '',
     email: 'vetorsolutions@gmail.com',
   },
   recebe: [

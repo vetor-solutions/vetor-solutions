@@ -108,7 +108,7 @@ const v = c.vendedor;
 
     <footer class="pe">
       <p data-nosnippet>
-        Vendido por {v.nome} · CPF {v.documento || <mark>a preencher</mark>} · WhatsApp {empresa.whatsappExibicao} · <a href={`mailto:${v.email}`}>{v.email}</a>
+        Vendido por {v.nome}{v.documento && ` · CPF ${v.documento}`} · WhatsApp {empresa.whatsappExibicao} · <a href={`mailto:${v.email}`}>{v.email}</a>
       </p>
       <p><a href="/privacidade/">Privacidade</a> <span class="ver">v{c.versao}</span></p>
     </footer>
@@ -178,7 +178,6 @@ const v = c.vendedor;
   button.link { background: none; border: 0; padding: 10px 0; }
 
   .pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; border-top: 2px solid var(--pixel); padding: 14px 0 18px; font-size: 13px; color: var(--graphite); }
-  .pe mark { background: #ffe58a; color: var(--ink); padding: 0 4px; }
   .ver { margin-left: 12px; opacity: 0.55; }
 
   @media (min-width: 860px) {
