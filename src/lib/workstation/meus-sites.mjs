@@ -4,7 +4,7 @@
 // REGRA: só entra o que é do Mau. Plataformas de terceiros (ex.: EquiScore) ficam de fora.
 // O widget "Vetor no ar" (iPhone) tem lista própria: ao acrescentar um site aqui, acrescentar lá também.
 
-export const VERSAO_SITES = 'Meus sites v1.6';
+export const VERSAO_SITES = 'Meus sites v1.7';
 export const CONFERIDO_EM = '19/12/2026';
 
 const V = 'https://vetorsolutions.dev.br';
@@ -110,7 +110,16 @@ export const GRUPOS = [
         site: `${ORION}/trem/demo/`,
         admin: '',
         versao: 'Demonstração anterior',
-        pendente: ['A demo V2 ainda não abre; incluir quando estiver no ar.'],
+        pendente: [],
+      },
+      {
+        nome: 'Demo V2 do Trem',
+        cliente: 'Trem (demonstração com a Cantina Mineira)',
+        estado: 'ok',
+        site: `${TREM}/demo-v2/`,
+        admin: '',
+        versao: 'Trem 0.4.0',
+        pendente: [],
       },
       {
         nome: 'Site do Trem',
