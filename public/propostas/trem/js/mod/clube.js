@@ -1,0 +1,1 @@
+import{renderClubePublic as t}from"./clube-public.js";import{renderClubeAdmin as l}from"./clube-admin.js";export const routes=[{path:"/clube",area:"public",title:"Clube",render:(e,r)=>t(e,r)},{path:"/clube-admin",area:"staff",perm:"clube",title:"Clube",nav:{group:"Gestão",label:"Clube",icon:"ti-heart-handshake",order:35},render:(e,r)=>l(e,r)}];

@@ -1,0 +1,62 @@
+{
+ "name": "Varanda Grill",
+ "shortName": "Varanda",
+ "themeColor": "#100D0B",
+ "background": "#F6F1EC",
+ "fonts": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600;700&family=Albert+Sans:wght@400;600;700&display=swap",
+ "logo": "logo.png",
+ "selo": "selo.png",
+ "palavra": "palavra.png",
+ "tagline": "Do freezer para a brasa",
+ "footer": [
+  "Av. Brasil, 377 · Jardim América · Três Corações/MG",
+  "Demonstração da Vetor · não é o site oficial",
+  "Preços de exemplo"
+ ],
+ "instagram": "varandagrilloficial",
+ "sections": {
+  "espetinhos": {
+   "color": "#B23C10"
+  },
+  "cozinha": {
+   "color": "#B23C10"
+  },
+  "caldos": {
+   "color": "#B23C10"
+  },
+  "bar": {
+   "color": "#B23C10"
+  }
+ },
+ "perfil": {
+  "versao": "sob-medida",
+  "confirmaRodada": true,
+  "vagoes": [
+   "painel",
+   "pedidos",
+   "pdv",
+   "salao",
+   "online",
+   "caixa",
+   "cardapio",
+   "cozinha",
+   "entregas",
+   "financeiro",
+   "clientes",
+   "cupons",
+   "equipe",
+   "reservas",
+   "impressao"
+  ],
+  "ordemMenu": [
+   "/salao",
+   "/pedidos",
+   "/kds",
+   "/pdv",
+   "/caixa"
+  ],
+  "variacoes": {
+   "cardapio": "passos"
+  }
+ }
+}

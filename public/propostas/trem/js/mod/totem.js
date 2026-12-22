@@ -1,0 +1,1 @@
+import{renderKiosk as e}from"./totem-kiosk.js";import{renderTotemAdmin as t}from"./totem-admin.js";export const routes=[{path:"/totem",area:"public",title:"Autoatendimento",render:e},{path:"/totem-iniciar",area:"staff",perm:"totem",title:"Autoatendimento",nav:{group:"Operação",label:"Autoatendimento",icon:"ti-device-tablet",order:45},render:t}];

@@ -1,0 +1,64 @@
+{
+ "name": "Cabana Creperia",
+ "shortName": "Cabana",
+ "themeColor": "#33190D",
+ "background": "#F8F1E6",
+ "fonts": "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap",
+ "logo": "logo.png",
+ "selo": "selo.png",
+ "palavra": "palavra.png",
+ "tagline": "Creperia e cozinha mineira",
+ "footer": [
+  "Av. Brasil, 345 · Jardim América · Três Corações/MG",
+  "Demonstração da Vetor · não é o site oficial"
+ ],
+ "instagram": "cabanacreperia",
+ "sections": {
+  "crepes": {
+   "color": "#4A2616"
+  },
+  "doces": {
+   "color": "#4A2616"
+  },
+  "mineira": {
+   "color": "#4A2616"
+  },
+  "caldos": {
+   "color": "#4A2616"
+  },
+  "bebidas": {
+   "color": "#4A2616"
+  }
+ },
+ "perfil": {
+  "versao": "sob-medida",
+  "confirmaRodada": true,
+  "vagoes": [
+   "painel",
+   "pedidos",
+   "pdv",
+   "salao",
+   "online",
+   "caixa",
+   "cardapio",
+   "cozinha",
+   "entregas",
+   "financeiro",
+   "clientes",
+   "cupons",
+   "equipe",
+   "reservas",
+   "impressao"
+  ],
+  "ordemMenu": [
+   "/salao",
+   "/pedidos",
+   "/kds",
+   "/pdv",
+   "/caixa"
+  ],
+  "variacoes": {
+   "cardapio": "passos"
+  }
+ }
+}

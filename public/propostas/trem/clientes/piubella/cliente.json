@@ -1,0 +1,79 @@
+{
+ "name": "Piu Bella",
+ "shortName": "Piu Bella",
+ "themeColor": "#111111",
+ "background": "#FFFDF0",
+ "fonts": "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap",
+ "logo": "logo.png",
+ "selo": "selo.png",
+ "palavra": "palavra.png",
+ "tagline": "Amamos pizza",
+ "footer": [
+  "Av. Brasil, 277 · Jardim América · Três Corações/MG",
+  "Demonstração da Vetor · não é o site oficial"
+ ],
+ "instagram": "piubellatc",
+ "sections": {
+  "top": {
+   "color": "#111111"
+  },
+  "gourmet": {
+   "color": "#111111"
+  },
+  "trad": {
+   "color": "#111111"
+  },
+  "doces": {
+   "color": "#111111"
+  },
+  "entradas": {
+   "color": "#111111"
+  },
+  "fogao": {
+   "color": "#111111"
+  },
+  "sobremesas": {
+   "color": "#111111"
+  },
+  "bebidas": {
+   "color": "#111111"
+  },
+  "cervejas": {
+   "color": "#111111"
+  },
+  "vinhos": {
+   "color": "#111111"
+  }
+ },
+ "perfil": {
+  "versao": "sob-medida",
+  "confirmaRodada": true,
+  "vagoes": [
+   "painel",
+   "pedidos",
+   "pdv",
+   "salao",
+   "online",
+   "caixa",
+   "cardapio",
+   "cozinha",
+   "entregas",
+   "financeiro",
+   "clientes",
+   "cupons",
+   "equipe",
+   "reservas",
+   "impressao"
+  ],
+  "ordemMenu": [
+   "/salao",
+   "/pedidos",
+   "/kds",
+   "/pdv",
+   "/caixa"
+  ],
+  "variacoes": {
+   "cardapio": "passos"
+  }
+ }
+}

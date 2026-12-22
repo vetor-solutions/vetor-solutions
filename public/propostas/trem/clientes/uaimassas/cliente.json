@@ -1,0 +1,73 @@
+{
+ "name": "Uai Massas",
+ "shortName": "Uai Massas",
+ "themeColor": "#232323",
+ "background": "#FAF5EA",
+ "fonts": "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;600;700&display=swap",
+ "logo": "logo.png",
+ "selo": "selo.png",
+ "palavra": "palavra.png",
+ "tagline": "Massas",
+ "footer": [
+  "Av. Brasil, 338 · Jardim América · Três Corações/MG",
+  "Demonstração da Vetor · não é o site oficial"
+ ],
+ "instagram": "uai.massas",
+ "sections": {
+  "trad": {
+   "color": "#B5362B"
+  },
+  "file": {
+   "color": "#B5362B"
+  },
+  "risoto": {
+   "color": "#B5362B"
+  },
+  "canelone": {
+   "color": "#B5362B"
+  },
+  "forno": {
+   "color": "#B5362B"
+  },
+  "nhoque": {
+   "color": "#B5362B"
+  },
+  "pratos": {
+   "color": "#B5362B"
+  },
+  "bebidas": {
+   "color": "#B5362B"
+  }
+ },
+ "perfil": {
+  "versao": "sob-medida",
+  "confirmaRodada": true,
+  "vagoes": [
+   "painel",
+   "pedidos",
+   "pdv",
+   "salao",
+   "online",
+   "caixa",
+   "cardapio",
+   "cozinha",
+   "entregas",
+   "financeiro",
+   "clientes",
+   "cupons",
+   "equipe",
+   "reservas",
+   "impressao"
+  ],
+  "ordemMenu": [
+   "/salao",
+   "/pedidos",
+   "/kds",
+   "/pdv",
+   "/caixa"
+  ],
+  "variacoes": {
+   "cardapio": "passos"
+  }
+ }
+}

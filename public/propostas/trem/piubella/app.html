@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+window.TREM_DEPLOY = { mode: 'local', tenantFromPath: false };
+try { document.documentElement.dataset.modo = localStorage.getItem('trem:modo') === 'noite' ? 'noite' : 'dia'; } catch (e) { document.documentElement.dataset.modo = 'dia'; }
+</script>
+<title>Trem · Piu Bella</title>
+<meta name="description" content="Salão, balcão e delivery em um só sistema.">
+<meta name="theme-color" content="#111111">
+<meta name="application-name" content="Trem">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trem">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#17181A;color:#F1EBDD;font:600 16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
+.splash i{display:block;width:30px;height:30px;border:3px solid rgba(255,255,255,.18);border-top-color:#B8903A;border-radius:50%;animation:splash .8s linear infinite}
+@keyframes splash{to{transform:rotate(360deg)}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../css/tabler.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+</style>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Piu Bella · demonstração do Trem">
+<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/trem/piubella/og.jpg">
+<link rel="icon" href="../clientes/piubella/icon-32.png">
+<link rel="stylesheet" href="../vetor.css">
+<style>.demo-bar{flex-wrap:wrap;gap:6px}.demo-bar a,.demo-bar button{font:inherit;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor;border-radius:99px;padding:3px 11px;min-height:30px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Pular para o conteúdo</a>
+<div id="app"><div class="splash"><img src="../clientes/piubella/selo.png" alt="Piu Bella" width="120" height="120"><i></i></div></div>
+<div id="overlay"></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript>O Trem precisa de JavaScript para funcionar.</noscript>
+<div class="vpainel" id="vpainel" hidden><div class="vcaixa" role="dialog" aria-modal="true" aria-label="Referências de design"><header><h2>De onde veio o desenho</h2><button type="button" class="vfechar" aria-label="Fechar">×</button></header><div class="vref"><img src="../ref/mordidela.jpg" alt="Tela da referência Mordidela" loading="lazy"><div><b>Mordidela</b><a href="https://www.mordidela.com.br/" target="_blank" rel="noopener">www.mordidela.com.br</a><p><em>Lá:</em> Abas por categoria: o cardápio troca no mesmo lugar, sem rolar a página toda.</p><p><em>Aqui:</em> A entrada é uma vitrine por abas, e o cardápio completo mostra uma categoria por vez.</p></div></div><div class="vref"><img src="../ref/bao.jpg" alt="Tela da referência BAO London" loading="lazy"><div><b>BAO London</b><a href="https://baolondon.com/" target="_blank" rel="noopener">baolondon.com</a><p><em>Lá:</em> Cada unidade tem o seu atalho e a sua página; nada de procurar numa lista longa.</p><p><em>Aqui:</em> O menu central: cada casa tem endereço próprio, com atalho direto para o cardápio e para a equipe.</p></div></div></div></div>
+<script>(function(){var p=document.getElementById('vpainel');function a(v){p.hidden=!v}document.addEventListener('click',function(ev){var t=ev.target;if(t.closest&&t.closest('[data-vetor]'))a(true);else if(t===p||(t.closest&&t.closest('.vfechar')))a(false)},true);document.addEventListener('keydown',function(ev){if(ev.key==='Escape')a(false)})})()</script>
+<script src="../demo-data.js"></script>
+<script type="module">
+window.TREM_DEMO = window.TREM_CASAS['piubella'];
+var q = new URLSearchParams(location.search).get('cat');
+try { if (q) sessionStorage.setItem('demoCat', q); else sessionStorage.removeItem('demoCat'); } catch (err) {}
+if (!location.hash) location.hash = '#/';
+import('../js/app.js');
+</script>
+</body>
+</html>
