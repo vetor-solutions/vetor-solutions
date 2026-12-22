@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 
-const VERSAO = '1.1';
+const VERSAO = '1.2';
 const API = 'https://script.google.com/macros/s/AKfycbyF9CI0kRz0zhuMsKqzEiSXXub0AgFjQoMR6aAuHzJ_j_0-KmBqiqxdR-s2adxb_igU/exec';
 const FORA = 'https://api.open-meteo.com/v1/forecast?latitude=-21.69&longitude=-45.25&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m&past_days=7&forecast_days=1&timeformat=unixtime&timezone=America%2FSao_Paulo';
 const CONF = { t: [21, 26], u: [40, 70] };
@@ -792,7 +792,7 @@ function sessoes() {
 function telaNicho() {
   const { ev, vT, ult, local } = E;
   const dentro = ev.filter(e => e.s !== 'fora');
-  const botao = `<div class="linha"><a class="botao" href="${PLANILHA}" target="_blank" rel="noopener">Marcar o estado na planilha</a></div>`;
+  const botao = `<div class="linha"><a class="botao" href="${PLANILHA}" target="_blank" rel="noopener">Marcar o estado na planilha</a><button class="botao atual">Atualizar agora</button></div>`;
 
   if (!dentro.length) {
     $('#nEstado').textContent = 'aguardando o início';
@@ -914,6 +914,41 @@ async function buscar() {
     try { localStorage.setItem('termometro', JSON.stringify(d)); } catch (e) {}
   } catch (e) {}
 }
+let tAviso;
+function aviso(txt) {
+  const a = $('#aviso');
+  a.textContent = txt;
+  a.classList.add('on');
+  clearTimeout(tAviso);
+  tAviso = setTimeout(() => a.classList.remove('on'), 5000);
+}
+
+let ocupado = false;
+async function atualizar() {
+  if (ocupado) return;
+  ocupado = true;
+  $$('.atual, #atualizar').forEach(b => b.classList.add('girando'));
+  const antes = E ? E.ult.t : 0;
+  let r = null;
+  try { r = await fetch(API + '?pedir=1', { credentials: 'omit' }).then(x => x.json()); } catch (e) {}
+  await Promise.all([buscar(), buscarFora()]);
+  const chegou = () => E && E.ult.t > antes;
+  if (chegou()) aviso(`Leitura nova: ${n1(E.ult.m)}° às ${hm(E.ult.t)}`);
+  else if (r && r.ouvindo) {
+    aviso('Leitura pedida ao termômetro. Chega em até 2 minutos.');
+    for (let i = 0; i < 9 && !chegou(); i++) { await new Promise(ok => setTimeout(ok, 15000)); await buscar(); }
+    aviso(chegou() ? `Leitura nova: ${n1(E.ult.m)}° às ${hm(E.ult.t)}` : 'O termômetro não respondeu agora. A leitura automática continua.');
+  } else if (E) {
+    const prox = hm(E.ult.t + Math.ceil((agoraS() - E.ult.t + 60) / 1800) * 1800);
+    aviso(agoraS() - E.ult.t > 2400
+      ? `A última leitura é das ${hm(E.ult.t)}. Depois dela alguma falhou; a próxima tentativa é por volta das ${prox}.`
+      : `Tudo em dia. A última leitura é das ${hm(E.ult.t)}; a próxima sai por volta das ${prox}.`);
+  }
+  else aviso('Não consegui buscar os dados agora.');
+  $$('.atual, #atualizar').forEach(b => b.classList.remove('girando'));
+  ocupado = false;
+}
+
 async function buscarFora() {
   try {
     const j = await fetch(FORA).then(r => r.json());
@@ -936,6 +971,8 @@ function iniciar() {
   $$('#modoMapa button').forEach(b => b.onclick = () => { modoMapa = b.dataset.m; telaMapas(); });
   $('#maisDias').onclick = () => { qtdDias += 30; telaHistorico(); };
   $('#csv').onclick = baixarCsv;
+  $('#atualizar').onclick = atualizar;
+  $('#nCorpo').addEventListener('click', e => { if (e.target.closest('.atual')) atualizar(); });
   addEventListener('hashchange', mostrar);
   let espera;
   addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(repintar, 150); });

@@ -58,3 +58,4 @@ Os dados vêm do Apps Script preso à planilha "Temperatura e umidade do quarto"
 A versão fica na constante `VERSAO` do `app.js` e no `?v=` do script no HTML.
 
 Desde a v1.1 há a tela `#nicho`, o estudo do nicho do PS5 (com e sem ventoinha). O estado é marcado na aba Nicho da mesma planilha (célula B2); cada troca vira uma linha do registro, que o script devolve em `nicho`. Leituras feitas dentro do nicho, e até meia hora depois, ficam fora das contas do quarto.
+Desde a v1.2 há o botão de atualizar: busca os dados na hora e deixa um pedido de leitura no script (`?pedir=1`). O leitor do notebook lê o pedido em `?v=pedido&leitor=1`; enquanto ele não estiver consultando, o botão só busca o que já foi lido.
