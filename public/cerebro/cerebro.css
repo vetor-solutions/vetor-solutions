@@ -138,6 +138,8 @@ body.dentro #porta{bottom:auto;top:calc(76px + var(--topo))} body.dentro :is(#po
 body.dentro #entraP:not(:empty){background:var(--papel);color:var(--tinta);padding:10px 18px;border-radius:22px;margin:0;min-height:0} body.dentro #entraP:empty{display:none}
 #ficha,#barra{background:#141a18e6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #versao{color:var(--tinta)}
+@media(min-width:820px){#legenda{left:16px;bottom:16px;padding:8px 16px 8px 12px;border-radius:16px;background:#0b100fb8}#titulo{text-shadow:0 0 14px #000,0 0 4px #000}}
+#canto button{background:#0b100f8c}
 @media(max-width:819px){
   #barra{border-top-color:#f1e8d414} #titulo{left:18px;top:calc(14px + var(--topo))} #titulo h1{font-size:23px}
   body:not(.dentro) #versao{bottom:calc(10px + var(--pe))}

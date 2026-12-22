@@ -71,18 +71,18 @@ layout(location=0) in vec2 aQ;layout(location=1) in vec2 aI;
 out vec2 vU;out vec4 vC;out vec3 vF;
 void main(){int i=int(aI.x);vec4 A=no(i);vec4 e=est(i);float w;vec4 c=proj(A.xyz,w);
  float r=A.w*(1.+.35*e.g*uFoco)*(1.+.05*sin(uT*1.6+aI.x));
- float px=max(r*uP.y*uTela.y*.5/max(w,.05),uDpr*1.5);px=min(px,uDpr*46.);
+ float px=max(r*uP.y*uTela.y*.5/max(w,.05),uDpr*1.5);px=min(px,uDpr*34.);
  c.xy+=aQ*px*4.5/uTela*2.*c.w;if(w<.05)c=vec4(9.,9.,0.,1.);gl_Position=c;vU=aQ*4.5;
  float l=mix(.13,1.,e.r)*e.b*fundo(w)*perto(w);
  vC=vec4(cor(i),l);vF=vec3(aI.y,float(i%7)*.9,e.g*uFoco);}`,
 `#version 300 es
 precision highp float;in vec2 vU;in vec4 vC;in vec3 vF;out vec4 o;
-void main(){float a=atan(vU.y,vU.x),d=length(vU);
- float b=vF.x>0.?1.+.17*sin(a*vF.x+vF.y)+.07*sin(a*(vF.x+2.)-vF.y*2.):1.;
- float s=smoothstep(b+.12,b-.12,d);
+void main(){float d=length(vU),a=atan(vU.y,vU.x)+.3*sin(d*2.6+vF.y*3.)+.12*sin(d*6.-vF.y);
+ float b=1.;if(vF.x>0.){float h=.5+.5*sin(a*vF.x+vF.y),g=.5+.5*sin(a*(vF.x-2.)-vF.y*2.);b=.74+h*h*(.38+.95*g*h);}
+ float s=smoothstep(b+.1,b-.22,d);
  float halo=exp(-d*1.25)*.34*smoothstep(4.5,2.6,d);
- float miolo=smoothstep(.75,.05,d);
- vec3 k=mix(vC.rgb,vec3(1.,.97,.9),miolo*.6);
+ float miolo=smoothstep(.62,.0,d);
+ vec3 k=mix(vC.rgb*(.42+.75*exp(-d*.9)),vec3(1.,.97,.9),miolo*.75);
  float anel=vF.z*smoothstep(.13,.0,abs(d-2.));
  o=vec4((k*s*(.9+miolo*.7)+vC.rgb*halo+vec3(1.,.95,.85)*anel)*vC.a,s*.9*vC.a);}`]
 };
@@ -191,7 +191,7 @@ export function arrumar(N, E) {
       const a = N[i];
       for (let j = i + 1; j < n; j++) {
         const b = N[j], x = a.P[0] - b.P[0], y = a.P[1] - b.P[1], z = a.P[2] - b.P[2], d = Math.sqrt(x * x + y * y + z * z) + 1e-4;
-        if (d > alc) continue; const f = (alc - d) / d * .11; a.v[0] += x * f; a.v[1] += y * f; a.v[2] += z * f; b.v[0] -= x * f; b.v[1] -= y * f; b.v[2] -= z * f;
+        if (d > alc) continue; const f = (alc - d) / d * .15; a.v[0] += x * f; a.v[1] += y * f; a.v[2] += z * f; b.v[0] -= x * f; b.v[1] -= y * f; b.v[2] -= z * f;
       }
       for (let k = 0; k < 3; k++) a.v[k] += (a.c[k] - a.P[k]) * .006;
     }
@@ -289,7 +289,7 @@ export function criar(cv) {
     const p = k => [Math.max(2, w >> k), Math.max(2, h >> k)];
     const a = alvoDe(w, h, msaa), b = alvoDe(...p(2)), b2 = alvoDe(...p(2)), c = alvoDe(...p(4)), c2 = alvoDe(...p(4)); rt = { a, b, b2, c, c2, l: [a, b, b2, c, c2], msaa };
   };
-  cena.pior = () => { if (q > 1.5) q = 1.5; else if (msaa > 0 && q > 1.2) { msaa = 0; q = 1.25 } else if (q > 1) q = 1; else return false; cena.medir(); return true };
+  cena.pior = () => { if (q > 1.5) q = 1.5; else if (msaa) { msaa = 0; q = Math.min(q, 1.25) } else if (q > 1) q = 1; else if (q > .8) q = .8; else if (q > .62) { q = .62; nPulso = Math.floor(nPulso / 2) } else return false; cena.medir(); return true };
   cena.qual = () => q + '/' + msaa;
 
   let R = [1, 0, 0, 0, 1, 0, 0, 0, 1];

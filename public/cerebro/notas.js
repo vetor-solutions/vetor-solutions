@@ -1,4 +1,4 @@
-import { criar, arrumar } from './cerebro.js?v=1.0';
+import { criar, arrumar } from './cerebro.js?v=1.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const semAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -103,7 +103,7 @@ function zoom(x,y,f){
   const a=cena.dist,b=Math.max(LIM[0],Math.min(Math.max(LIM[1],longe()*1.5),a/f)),k=(a-b),W=innerWidth,H=innerHeight;
   const v=cena.volta([((x/W*2-1)-cena.ox)*k/cena.fx(),((1-y/H*2)-cena.oy)*k/cena.fy,0]);cena.dist=b;mover(v);
 }
-function mover(v){const a=cena.alvo.map((c,i)=>c+v[i]),l=Math.hypot(...a);cena.alvo=l>1?a.map(c=>c/l):a}
+function mover(v){const a=cena.alvo.map((c,i)=>c+v[i]),l=Math.hypot(...a);cena.alvo=l>.8?a.map(c=>c*.8/l):a}
 const dedos=new Map();let ini=null,pin=null,ultTap=0;
 const parar=()=>{if(voo){cena.ox=voo.para.ox;cena.oy=voo.para.oy}voo=null;vy=vp=0;toque=performance.now()};
 if(cena){
@@ -155,7 +155,7 @@ function sortearNomes(){
   const a=area(),W=a.W,f=sobre||sel,vis=n=>!escondidos.has(n.raiz)&&(f?n===f||f.viz.has(n):!acesos||acesos.has(n)),cx=[];
   const max=f||acesos?26:largo()?18:9,jaTem=new Set(postos.map(p=>p.n)),x0=(1+a.ox)*W/2-a.w/2,x1=x0+a.w;
   const l=[];
-  for(const n of N){if(!vis(n))continue;const[X,Y,w]=cena.tela(n.P);if(w<.12||X<x0||X>x1||Y<54||Y>a.H-40)continue;
+  for(const n of N){if(!vis(n))continue;const[X,Y,w]=cena.tela(n.P);if(w<.12||X<x0||X>x1||Y<62||Y>a.H-(largo()?34:104)||largo()&&!document.body.classList.contains('lado')&&X<190&&Y>a.H-265)continue;
     const frente=(cena.dist-w);if(!f&&!acesos&&frente<-.12)continue;
     l.push([(n===f?1e6:0)+cena.raio(n,w)*10+n.gr+frente*40+(jaTem.has(n)?14:0),n,X,Y,w])}
   l.sort((p,q)=>q[0]-p[0]);postos=[];
@@ -176,7 +176,7 @@ function quadro(t){
   requestAnimationFrame(quadro);
   if(!cena||document.hidden)return;
   if(!largo()&&$('.folha.on')&&!voo){ant=t;return}
-  if(t-toque>25000&&!voo&&cena.nasce>=1&&(par^=1))return;
+  if(t-toque>40000&&!voo&&cena.nasce>=1&&(par^=1))return;
   const real=t-ant,dt=Math.min(.05,real/1000);ant=t;
   if(voo){
     voo.t+=dt/voo.d;const u=Math.min(1,voo.t),k=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,m=(a,b)=>a+(b-a)*k,{de,para}=voo;
@@ -189,7 +189,7 @@ function quadro(t){
   if(N.length&&cena.nasce<1)cena.nasce=reduz?1:Math.min(1,cena.nasce+dt/2.6);
   cena.pintar(t/1000,dt);
   if(N.length&&cena.nasce>.75){if(!(vezNome++%9))sortearNomes();porNomes()}
-  if(real<200){soma+=real;if(++quad===50){if(soma/50>27&&!location.hash.includes('fixo'))cena.pior();soma=quad=0}}
+  if(real<200&&t-toque<=40000){soma+=real;if(++quad===40){if(location.hash==='#medir')$('#versao').textContent=(40000/soma).toFixed(0)+' qps '+cena.qual();if(soma/40>23&&!location.hash.includes('fixo'))cena.pior();soma=quad=0}}
 }
 
 // markdown
