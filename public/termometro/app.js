@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 
-const VERSAO = '1.4';
+const VERSAO = '1.4.1';
 const API = 'https://script.google.com/macros/s/AKfycbyF9CI0kRz0zhuMsKqzEiSXXub0AgFjQoMR6aAuHzJ_j_0-KmBqiqxdR-s2adxb_igU/exec';
 const FORA = 'https://api.open-meteo.com/v1/forecast?latitude=-21.69&longitude=-45.25&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m&past_days=7&forecast_days=1&timeformat=unixtime&timezone=America%2FSao_Paulo';
 const CONF = { t: [21, 26], u: [40, 70] };
@@ -974,7 +974,7 @@ function nichoEstudo(P, corpo) {
       <h3>${titulo}</h3><p>${texto}</p>
       <div style="margin-top:12px">${barra('Com ventoinha', com, SOLIDA.com)}${barra('Sem ventoinha', semV, SOLIDA.sem)}</div></div>
     <div class="cartao"><div class="rot">Estado por estado</div>
-      <div class="rolavel"><table><tr><th>Estado</th><th>Tempo</th><th>Média</th><th>Mín.</th><th>Máx.</th></tr>${estados}</table></div></div>
+      <table><tr><th>Estado</th><th>Tempo</th><th>Média</th><th>Mín.</th><th>Máx.</th></tr>${estados}</table></div>
     <div class="cartao"><div class="rot">Marcos <small>temperatura na hora da troca</small></div>
       <ul class="lista" style="margin-top:0">${marcos}</ul></div>
     ${S.length ? `<div class="cartao"><div class="rot">Sessões</div><div class="rolavel"><table>
@@ -1124,6 +1124,7 @@ function iniciar() {
     if (b) { periodoNicho = +b.dataset.p; telaNicho(); }
   });
   addEventListener('hashchange', mostrar);
+  addEventListener('load', () => setTimeout(() => scrollTo(0, 0), 60));
   let espera;
   addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(repintar, 150); });
   document.addEventListener('visibilitychange', () => {
