@@ -33,6 +33,17 @@ try { document.documentElement.dataset.modo = localStorage.getItem('trem:modo') 
 <link rel="icon" href="../clientes/varanda/icon-32.png">
 <link rel="stylesheet" href="../vetor.css">
 <style>.demo-bar{flex-wrap:wrap;gap:6px}.demo-bar a,.demo-bar button{font:inherit;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor;border-radius:99px;padding:3px 11px;min-height:30px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}</style>
+<style>.sf .sf-hero{background-color:#100D0B;background-image:radial-gradient(90% 130% at 85% 125%,rgba(178,60,16,.85) 0,rgba(58,20,6,.7) 45%,transparent 78%)!important}
+.sf .sf-cats .chip{font-family:'Albert Sans',system-ui,sans-serif!important;font-weight:700;font-size:15px}
+.sf .sf-search input{border-width:2px}
+.sf .sf-price{white-space:nowrap}
+.sf .sf-plus{width:40px;height:40px}
+.sf .sf-item{transition:border-color .2s}
+@media(hover:hover){.sf .sf-item:hover{border-color:#F0622A}}
+@media(max-width:600px){.sf .sf-title-row{display:flex;flex-wrap:nowrap;align-items:baseline;gap:10px}.sf .sf-title-row>:first-child{flex:1;min-width:0;font-size:16px;letter-spacing:-.01em}.sf .sf-price{font-size:16px}.sf .sf-leader{display:none}.demo-bar a,.demo-bar button{min-height:40px;padding:3px 16px}}
+@media(min-width:1100px){.sf .sf-wrap{max-width:1200px}}
+@media(prefers-reduced-motion:reduce){.sf .sf-item{transition:none}}</style>
+<style>.sf-status small,.sf-hero-info{display:none!important}</style>
 </head>
 <body>
 <a class="skip-link" href="#app">Pular para o conteúdo</a>

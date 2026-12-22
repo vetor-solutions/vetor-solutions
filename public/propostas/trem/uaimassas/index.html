@@ -17,13 +17,52 @@
 <link rel="icon" href="../ref/icone.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="../vetor.css">
-<style>*{box-sizing:border-box}html,body{margin:0}button,a{-webkit-tap-highlight-color:transparent}body{background:#232323;color:#FFF9EF;min-height:100vh;font-family:var(--c),system-ui,sans-serif}main{max-width:620px;margin:auto;padding:14px 14px 92px}a{color:inherit;text-decoration:none}.eq{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.eq a{flex:1;text-align:center;border:2px solid #E8B84A;border-radius:99px;padding:11px 6px;font-weight:700}.dica{font-size:12.5px;opacity:.7;text-align:center;margin:8px 0 0}:root{--c:'Lato'}body{background:radial-gradient(circle at 80% 0,#B5362B 0,#232323 55%)}header{display:flex;align-items:center;gap:14px;margin-bottom:12px}header img{border-radius:50%}h1{margin:0;font:700 clamp(36px,11vw,64px)/1 'Oswald';letter-spacing:.01em}.bl{display:grid;grid-template-columns:1fr auto;align-items:center;background:#FBF4E9;color:#232323;border-radius:6px;padding:8px 18px 12px;margin-bottom:10px}.bl b{font:700 clamp(40px,12vw,74px)/1.1 'Oswald';text-transform:uppercase}.bl small{grid-column:1;font-size:13px;color:#6b5a4a}.bl i{grid-column:2;grid-row:1/3;font-style:normal;font-size:30px;color:#B5362B}.bl:active{background:#E8B84A}</style>
+<style>*{box-sizing:border-box}html,body{margin:0}button,a{-webkit-tap-highlight-color:transparent}body{background:#232323;color:#FFF9EF;min-height:100vh;font-family:var(--c),system-ui,sans-serif}main{max-width:620px;margin:auto;padding:14px 14px 92px}a{color:inherit;text-decoration:none}.eq{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.eq a{flex:1;text-align:center;border:2px solid #E8B84A;border-radius:99px;padding:11px 6px;font-weight:700}.dica{font-size:12.5px;opacity:.7;text-align:center;margin:8px 0 0}
+:root{--c:'Lato'}
+body{background:#232323}
+main{box-sizing:border-box;max-width:1240px;min-height:calc(100svh - 46px);display:flex;flex-direction:column;padding:14px 14px 76px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+header img{border-radius:50%;width:64px;height:64px;flex:none}
+h1{margin:0;font:700 clamp(36px,10.5vw,68px)/1 'Oswald',sans-serif;text-transform:uppercase}
+header p{margin:5px 0 0;font-size:16px;color:#E8B84A}
+.gr{flex:1;display:grid;gap:10px;grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1.1fr 1fr}
+.bl{box-sizing:border-box;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-width:0;min-height:96px;padding:14px 16px;border-radius:6px;background:#FBF4E9;color:#232323;transition:background .15s}
+.bl span{min-width:0}
+.bl b{display:block;font:700 clamp(44px,14vw,60px)/1.04 'Oswald',sans-serif;text-transform:uppercase}
+.bl small{display:block;margin-top:6px;font-size:14.5px;line-height:1.3}
+.bl svg{flex:none}
+.b1,.b2{grid-column:1/-1}
+.b1{background:#B5362B;color:#fff}
+.b2{background:#E8B84A}
+.b3 b,.b4 b{font-size:clamp(25px,7.6vw,38px)}
+.b3 svg,.b4 svg{display:none}
+.bl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bl:active{background:#FFF9EF;color:#232323}
+@media(hover:hover){.bl:hover{background:#FFF9EF;color:#232323}}
+.dica{opacity:1;color:#D8CFC2;font-size:13px}
+@media(min-width:900px){
+main{padding:28px 32px 84px}
+header{gap:20px;margin-bottom:22px}
+header img{width:88px;height:88px}
+header p{font-size:19px}
+.gr{gap:14px;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:1.25fr 1fr}
+.bl{padding:24px 28px}
+.b1{grid-column:1;grid-row:1/3;position:relative}.b1 svg{position:absolute;top:28px;right:28px}
+.b2{grid-column:2/4;grid-row:1}
+.b1 b{font-size:clamp(84px,9.4vw,136px);line-height:.98}
+.b2 b{font-size:clamp(64px,7vw,100px)}
+.b3 b,.b4 b{font-size:42px}
+.bl small{font-size:17px}
+.b1 svg,.b2 svg{width:48px;height:48px}
+}
+@media(prefers-reduced-motion:reduce){.bl{transition:none}}
+</style>
 </head>
 <body>
 <div class="vtopo">Demonstração da Vetor · não é o site oficial de Uai Massas · nada é enviado de verdade</div>
-<main><header><img src="../clientes/uaimassas/selo.png" alt="" width="76" height="76"><h1>UAI MASSAS</h1></header><a class="bl" href="app.html#/delivery"><b>Pedir agora</b><small>Entrega ou retirada</small><i aria-hidden="true">▸</i></a><a class="bl" href="app.html#/mesa/1"><b>Na mesa</b><small>Direto para a cozinha</small><i aria-hidden="true">▸</i></a><a class="bl" href="https://www.google.com/maps/search/?api=1&amp;query=Uai+Massas%2C+Av.+Brasil%2C+338+%C2%B7+Jardim+Am%C3%A9rica+%C2%B7+Tr%C3%AAs+Cora%C3%A7%C3%B5es%2FMG" target="_blank" rel="noopener"><b>Onde fica</b><small>Av. Brasil, 338</small><i aria-hidden="true">▸</i></a><a class="bl" href="app.html#/equipe"><b>Equipe</b><small>Salão, caixa e cozinha</small><i aria-hidden="true">▸</i></a><p class="dica">Equipe: escolha um perfil e digite 0001.</p></main>
+<main><header><img src="../clientes/uaimassas/selo.png" alt="" width="76" height="76"><div><h1>Uai Massas</h1><p>Como você quer pedir?</p></div></header><nav class="gr" aria-label="Formas de pedir"><a class="bl b1" href="app.html#/delivery"><span><b>Pedir agora</b><small>Escolha entrega ou retirada</small></span><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="bl b2" href="app.html#/mesa/1"><span><b>Na mesa</b><small>O pedido vai direto para a cozinha</small></span><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="bl b3" href="https://www.google.com/maps/search/?api=1&amp;query=Uai+Massas%2C+Av.+Brasil%2C+338+%C2%B7+Jardim+Am%C3%A9rica+%C2%B7+Tr%C3%AAs+Cora%C3%A7%C3%B5es%2FMG" target="_blank" rel="noopener"><span><b>Onde fica</b><small>Av. Brasil, 338. Abrir no mapa</small></span><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="bl b4" href="app.html#/equipe"><span><b>Equipe</b><small>Salão, caixa e cozinha</small></span><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></nav><p class="dica">Equipe: escolha um perfil e digite 0001.</p></main>
 <button type="button" class="vbtn" data-vetor><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-17 -2 35 23"><path d="M0 0 4 0 4 8 8 12 12 8 12 0 16 0 16 10 8 18 0 10Z" fill="#DB3833"/><path d="M-14 2h1v1h-1ZM-14 3h1v1h-1ZM-14 4h1v1h-1ZM-14 5h1v1h-1ZM-14 6h1v1h-1ZM-14 7h1v1h-1ZM-14 8h1v1h-1ZM-14 9h1v1h-1ZM-14 10h1v1h-1ZM-14 11h1v1h-1ZM-14 12h1v1h-1ZM-14 13h1v1h-1ZM-14 14h1v1h-1ZM-13 3h1v1h-1ZM-13 4h1v1h-1ZM-13 5h1v1h-1ZM-13 6h1v1h-1ZM-13 7h1v1h-1ZM-13 8h1v1h-1ZM-13 9h1v1h-1ZM-13 10h1v1h-1ZM-13 11h1v1h-1ZM-13 12h1v1h-1ZM-13 13h1v1h-1ZM-12 4h1v1h-1ZM-12 5h1v1h-1ZM-12 6h1v1h-1ZM-12 7h1v1h-1ZM-12 8h1v1h-1ZM-12 9h1v1h-1ZM-12 10h1v1h-1ZM-12 11h1v1h-1ZM-12 12h1v1h-1ZM-11 5h1v1h-1ZM-11 6h1v1h-1ZM-11 7h1v1h-1ZM-11 8h1v1h-1ZM-11 9h1v1h-1ZM-11 10h1v1h-1ZM-11 11h1v1h-1ZM-10 6h1v1h-1ZM-10 7h1v1h-1ZM-10 8h1v1h-1ZM-10 9h1v1h-1ZM-10 10h1v1h-1ZM-10 11h1v1h-1ZM-10 12h1v1h-1ZM-10 13h1v1h-1ZM-9 7h1v1h-1ZM-9 8h1v1h-1ZM-9 9h1v1h-1ZM-9 10h1v1h-1ZM-9 11h1v1h-1ZM-9 12h1v1h-1ZM-9 13h1v1h-1ZM-9 14h1v1h-1ZM-9 15h1v1h-1ZM-8 8h1v1h-1ZM-8 9h1v1h-1ZM-8 10h1v1h-1ZM-8 14h1v1h-1ZM-8 15h1v1h-1ZM-8 16h1v1h-1ZM-8 17h1v1h-1ZM-7 9h1v1h-1ZM-7 10h1v1h-1ZM-7 16h1v1h-1ZM-7 17h1v1h-1ZM-6 10h1v1h-1Z" fill="#FFFFFF" shape-rendering="crispEdges"/><path d="M-15 0h1v1h-1ZM-15 1h1v1h-1ZM-15 2h1v1h-1ZM-15 3h1v1h-1ZM-15 4h1v1h-1ZM-15 5h1v1h-1ZM-15 6h1v1h-1ZM-15 7h1v1h-1ZM-15 8h1v1h-1ZM-15 9h1v1h-1ZM-15 10h1v1h-1ZM-15 11h1v1h-1ZM-15 12h1v1h-1ZM-15 13h1v1h-1ZM-15 14h1v1h-1ZM-15 15h1v1h-1ZM-15 16h1v1h-1ZM-14 1h1v1h-1ZM-14 15h1v1h-1ZM-13 2h1v1h-1ZM-13 14h1v1h-1ZM-12 3h1v1h-1ZM-12 13h1v1h-1ZM-11 4h1v1h-1ZM-11 12h1v1h-1ZM-11 13h1v1h-1ZM-10 5h1v1h-1ZM-10 14h1v1h-1ZM-10 15h1v1h-1ZM-9 6h1v1h-1ZM-9 16h1v1h-1ZM-9 17h1v1h-1ZM-8 7h1v1h-1ZM-8 11h1v1h-1ZM-8 12h1v1h-1ZM-8 13h1v1h-1ZM-8 18h1v1h-1ZM-7 8h1v1h-1ZM-7 11h1v1h-1ZM-7 14h1v1h-1ZM-7 15h1v1h-1ZM-7 18h1v1h-1ZM-6 9h1v1h-1ZM-6 11h1v1h-1ZM-6 16h1v1h-1ZM-6 17h1v1h-1ZM-5 10h1v1h-1ZM-5 11h1v1h-1ZM-4 11h1v1h-1Z" fill="#141414" shape-rendering="crispEdges"/></svg><span>Referências</span></button>
-<span class="vver">v1.1</span>
+<span class="vver">v1.2</span>
 <div class="vpainel" id="vpainel" hidden><div class="vcaixa" role="dialog" aria-modal="true" aria-label="Referências de design"><header><h2>De onde veio o desenho</h2><button type="button" class="vfechar" aria-label="Fechar">×</button></header><div class="vref"><img src="../ref/russ.jpg" alt="Tela da referência Russ &amp; Daughters" loading="lazy"><div><b>Russ &amp; Daughters</b><a href="https://www.russanddaughters.com/" target="_blank" rel="noopener">www.russanddaughters.com</a><p><em>Lá:</em> Letras enormes e um bloco para cada forma de comprar. Ninguém fica na dúvida de onde tocar.</p><p><em>Aqui:</em> A entrada é uma pilha de blocos grandes: pedir, mesa, onde fica e equipe.</p></div></div><div class="vref"><img src="../ref/bao.jpg" alt="Tela da referência BAO London" loading="lazy"><div><b>BAO London</b><a href="https://baolondon.com/" target="_blank" rel="noopener">baolondon.com</a><p><em>Lá:</em> Cada unidade tem o seu atalho e a sua página; nada de procurar numa lista longa.</p><p><em>Aqui:</em> O menu central: cada casa tem endereço próprio, com atalho direto para o cardápio e para a equipe.</p></div></div></div></div>
 <script>(function(){var p=document.getElementById('vpainel');function a(v){p.hidden=!v}document.addEventListener('click',function(ev){var t=ev.target;if(t.closest&&t.closest('[data-vetor]'))a(true);else if(t===p||(t.closest&&t.closest('.vfechar')))a(false)},true);document.addEventListener('keydown',function(ev){if(ev.key==='Escape')a(false)})})()</script>
 </body>

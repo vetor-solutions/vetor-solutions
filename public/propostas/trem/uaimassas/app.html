@@ -33,6 +33,25 @@ try { document.documentElement.dataset.modo = localStorage.getItem('trem:modo') 
 <link rel="icon" href="../clientes/uaimassas/icon-32.png">
 <link rel="stylesheet" href="../vetor.css">
 <style>.demo-bar{flex-wrap:wrap;gap:6px}.demo-bar a,.demo-bar button{font:inherit;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor;border-radius:99px;padding:3px 11px;min-height:30px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}</style>
+<style>
+a:focus-visible,button:focus-visible{outline:3px solid #E8B84A;outline-offset:2px}
+button,a{touch-action:manipulation}
+.demo-bar.demo-bar a,.demo-bar.demo-bar button{min-height:26px;padding:1px 14px}
+.sf .sf-brand-h1>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sf .sf-brand-h1 .brand-palavra{display:block;height:84px;width:auto;margin-bottom:8px}
+.sf .sf-hero>.sf-wrap{padding-top:0;padding-bottom:0}
+.sf .sf-hero{padding-top:16px;padding-bottom:16px}
+.sf .sf-hero-info{margin-top:10px}
+.sf .sf-main{padding-bottom:110px}
+@media(max-width:600px){
+.demo-bar.demo-bar a,.demo-bar.demo-bar button{min-height:40px;padding:3px 16px}
+.demo-bar.demo-bar{font-size:12px;padding:6px 8px}
+.sf .sf-brand-h1 .brand-palavra{height:72px}
+.sf .sf-hero-info{font-size:13.5px;gap:4px 14px}
+.sf .sf-sec-title{margin-top:12px}
+}
+</style>
+<style>.sf-status small,.sf-hero-info{display:none!important}</style>
 </head>
 <body>
 <a class="skip-link" href="#app">Pular para o conteúdo</a>

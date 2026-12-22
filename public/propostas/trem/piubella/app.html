@@ -33,6 +33,21 @@ try { document.documentElement.dataset.modo = localStorage.getItem('trem:modo') 
 <link rel="icon" href="../clientes/piubella/icon-32.png">
 <link rel="stylesheet" href="../vetor.css">
 <style>.demo-bar{flex-wrap:wrap;gap:6px}.demo-bar a,.demo-bar button{font:inherit;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor;border-radius:99px;padding:3px 11px;min-height:30px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}</style>
+<style>
+.sf-brand-h1>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sf-item .sf-title-row{flex-wrap:wrap;row-gap:4px}
+.sf-item .sf-title-row h3{flex:1 0 100%}
+.sf-item .sf-leader{display:none}
+.sf-item .sf-price{margin:0!important;flex:1 0 100%!important;text-align:left!important;font-variant-numeric:tabular-nums}
+.sf-item .sf-price small{font-size:12px}
+.sf-item .sf-desc{margin-top:4px}
+.sf-item .sf-plus{width:38px;height:38px;background:#FFE600!important;color:#111!important;border:2px solid #111!important}.sf-item .sf-plus i{color:#111!important}
+.sf-cats .chip{font-weight:600;color:#2b2a22;border-color:#cfc88f}
+.sf-cats .chip.active{color:#FFE600;border-color:#111}
+@media(max-width:600px){.sf-grid{grid-template-columns:minmax(0,1fr)!important}.sf-item .sf-price{font-size:16px!important;white-space:normal!important}.sf-hero .brand-palavra{max-height:72px!important;width:auto!important}.sf-hero-info{column-gap:16px;row-gap:4px;font-size:13px}}
+@media(min-width:1050px){.sf-cats{gap:4px!important}.sf-cats .chip{padding-left:8px!important;padding-right:8px!important;font-size:12.5px!important;flex:1 0 auto}}
+</style>
+<style>.sf-status small,.sf-hero-info{display:none!important}</style>
 </head>
 <body>
 <a class="skip-link" href="#app">Pular para o conteúdo</a>

@@ -33,6 +33,26 @@ try { document.documentElement.dataset.modo = localStorage.getItem('trem:modo') 
 <link rel="icon" href="../clientes/cabana/icon-32.png">
 <link rel="stylesheet" href="../vetor.css">
 <style>.demo-bar{flex-wrap:wrap;gap:6px}.demo-bar a,.demo-bar button{font:inherit;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor;border-radius:99px;padding:3px 11px;min-height:30px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}</style>
+<style>
+.sf-brand-h1>span{letter-spacing:.06em!important;font-size:14px!important;line-height:1.3}
+.sf-cats .chip{white-space:nowrap!important;flex:0 0 auto;font-size:14px;font-weight:700}
+.sf-desc{color:#5A4033}
+.sf-item:hover{border-color:#D9A55B}
+.sf-hit:focus-visible,.sf-cats .chip:focus-visible{outline:3px solid #8A4B22;outline-offset:2px}
+@media(max-width:699px){
+.demo-bar a,.demo-bar button{min-height:40px!important;padding:4px 16px!important}
+.demo-bar{padding:6px 10px!important;font-size:12px!important}
+.sf-hero{padding:12px 0 14px!important}
+.sf-brand-h1 .brand-palavra{width:auto!important;height:68px!important}
+.sf-hero-info{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:4px 14px!important;font-size:13px!important;margin-top:10px!important}
+.sf-sec{padding-top:12px!important}
+}
+@media(min-width:1000px){
+.sf-hero{padding:16px 0 18px!important}
+.sf-vazia{box-shadow:0 8px 22px rgba(51,25,13,.22)}
+}
+</style>
+<style>.sf-status small,.sf-hero-info{display:none!important}</style>
 </head>
 <body>
 <a class="skip-link" href="#app">Pular para o conteúdo</a>
