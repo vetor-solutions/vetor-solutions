@@ -56,3 +56,5 @@ O dono edita itens, fotos e preços por um painel escondido (`public/hallum-gest
 Página pessoal do Maurício (noindex, fora do sitemap e do portfólio) em `public/termometro/`: `index.html` + `app.js`, sem biblioteca e sem CDN. Quatro telas por âncora (`#agora`, `#historico`, `#mapas`, `#descobertas`).
 Os dados vêm do Apps Script preso à planilha "Temperatura e umidade do quarto" (arquivo `Api`, só leitura; `?v=resumo` devolve a versão curta usada pelo widget). `dados.json` é só a primeira pintura e o plano B; a última resposta boa fica no navegador. O clima de fora vem do Open-Meteo.
 A versão fica na constante `VERSAO` do `app.js` e no `?v=` do script no HTML.
+
+Desde a v1.1 há a tela `#nicho`, o estudo do nicho do PS5 (com e sem ventoinha). O estado é marcado na aba Nicho da mesma planilha (célula B2); cada troca vira uma linha do registro, que o script devolve em `nicho`. Leituras feitas dentro do nicho, e até meia hora depois, ficam fora das contas do quarto.

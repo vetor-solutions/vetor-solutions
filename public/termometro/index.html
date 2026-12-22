@@ -155,11 +155,25 @@ th:first-child,td:first-child{text-align:left}
 /* navegação */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:10;display:flex;gap:2px;padding:5px;border-radius:26px;
   background:rgba(18,20,30,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
-  width:min(440px,calc(100vw - 24px))}
-nav button{flex:1;min-height:58px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--tinta2);transition:background .2s,color .2s}
+  width:min(480px,calc(100vw - 20px))}
+nav button{flex:1;min-width:0;min-height:58px;white-space:nowrap;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--tinta2);transition:background .2s,color .2s}
 nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{background:rgba(255,255,255,.18);color:#fff}
 
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:18px;font-size:15px;font-weight:600;background:rgba(0,0,0,.22)}
+.chip i{width:10px;height:10px;border-radius:50%}
+.cmp{display:grid;grid-template-columns:118px 1fr 58px;align-items:center;gap:10px;min-height:40px;font-size:15px}
+.cmp b{text-align:right;font-variant-numeric:tabular-nums}
+.cmp .trilho{height:10px;border-radius:5px}
+.cmp .trilho i{border-radius:5px}
+.passos{list-style:none;margin:12px 0 0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.4;color:var(--tinta2)}
+.passos li::before{content:counter(p);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.passos b{color:#fff;font-weight:600}
+a.botao{text-decoration:none;color:#fff}
+.rolavel{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rolavel table{min-width:440px}
+@media (max-width:400px){nav button{font-size:10px}}
 .rodape{margin-top:22px;text-align:center;font-size:11px;color:var(--tinta3);line-height:1.6}
 .rodape a{color:inherit}
 .vazio{padding:60px 0;text-align:center;color:var(--tinta2)}
@@ -201,7 +215,7 @@ nav button[aria-current=page]{background:rgba(255,255,255,.18);color:#fff}
     <div class="cartao">
       <div class="rot">Últimas 24 horas <small id="r24"></small></div>
       <div class="plot"><canvas id="g24"></canvas><div class="dica"></div></div>
-      <div class="legenda"><span><u></u>Quarto</span><span><u class="tr"></u>Estimativa das próximas 6 h</span></div>
+      <div class="legenda" id="leg24"></div>
     </div>
     <div class="cartao">
       <div class="rot">Últimos 7 dias</div>
@@ -273,6 +287,11 @@ nav button[aria-current=page]{background:rgba(255,255,255,.18);color:#fff}
   <div class="pontos" id="pontos"></div>
 </section>
 
+<section class="tela" id="nicho">
+  <div class="cab"><h1>Nicho do PS5</h1><p id="nEstado"></p></div>
+  <div id="nCorpo"></div>
+</section>
+
 <p class="rodape">Sensor Xiaomi LYWSD03MMC · clima externo por <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a><br><a href="https://vetorsolutions.dev.br/" rel="noopener">Vetor Solutions</a> · <span id="versao"></span></p>
 </main>
 
@@ -281,8 +300,9 @@ nav button[aria-current=page]{background:rgba(255,255,255,.18);color:#fff}
   <button data-tela="historico"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 4"/><path d="M3 21h18"/></svg>Histórico</button>
   <button data-tela="mapas"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Mapas</button>
   <button data-tela="descobertas"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></svg>Descobertas</button>
+  <button data-tela="nicho"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="3.2"/><path d="M9 8.8v6.4M5.8 12h6.4M15.5 9.5h2.5M15.5 12h2.5M15.5 14.5h2.5"/></svg>Nicho</button>
 </nav>
 
-<script src="app.js?v=1.0"></script>
+<script src="app.js?v=1.1"></script>
 </body>
 </html>
