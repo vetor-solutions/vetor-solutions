@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lú Gourmet · Enrole a primeira garfada</title>
+<meta name="description" content="Proposta de site da Vetor Solutions para a Lú Gourmet Cantina, em Três Corações. Não é o site oficial.">
+<meta name="theme-color" content="#0f3937">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lú Gourmet · Enrole a primeira garfada">
+<meta property="og:description" content="Proposta de site da Vetor Solutions. Não é o site oficial.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/propostas/lu-gourmet/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/lu-gourmet/img/miniatura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone-48.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+SC:wght@500;700&family=Karla:wght@400;600;800&family=Kalam:wght@400&display=swap">
+<link rel="stylesheet" href="estilo.css?v=1.0">
+</head>
+<body data-tela="garfada">
+<button type="button" id="faixa" data-abre="sobre">Proposta da Vetor Solutions, não é o site oficial</button>
+<header class="topo"><a href="#/" aria-label="Lú Gourmet Cantina, início"><img src="img/logo.webp" alt="Lú Gourmet Cantina" width="678" height="275"></a></header>
+
+<main>
+<section id="t-garfada" class="tela garfada">
+  <p class="nota-mao">#01 a mesa já está posta</p>
+  <h1>Enrole a primeira garfada</h1>
+  <div class="mesa-posta">
+    <svg class="volta" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="roda" d="M50 50m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#roda" textLength="286">enrole a massa · receita de família · enrole a massa · receita de família ·</textPath></text></svg>
+    <canvas id="prato" tabindex="0" aria-label="Prato de espaguete: gire o dedo em volta do garfo para enrolar"></canvas>
+  </div>
+  <div class="barra"><i id="aro"></i></div>
+  <p id="dica" class="dica" aria-live="polite">Gire o dedo em volta do garfo</p>
+  <button type="button" id="enrola" class="bt">Enrola pra mim</button>
+  <article id="revela" class="revela" hidden>
+    <img id="r-foto" alt="" width="640" height="640">
+    <div>
+      <p class="nota-mao">saiu pra você</p>
+      <h2 id="r-nome"></h2>
+      <p id="r-desc"></p>
+      <p id="r-fam" class="selo">receita de família</p>
+      <div class="acoes"><a id="r-ver" class="bt cheio" href="#/cardapio">Ver no cardápio</a><button type="button" id="r-outra" class="bt">Outra garfada</button></div>
+    </div>
+  </article>
+</section>
+
+<section id="t-cardapio" class="tela cardapio" hidden>
+  <p class="nota-mao">#02 abra o cardápio</p>
+  <h1>Cardápio da casa</h1>
+  <div class="capa">
+    <div id="fitas" class="fitas" role="tablist" aria-label="Partes do cardápio"></div>
+    <article id="pagina" class="pagina"></article>
+  </div>
+</section>
+
+<section id="t-semana" class="tela semana" hidden>
+  <p class="nota-mao">#03 escolha o dia</p>
+  <h1>A semana na cantina</h1>
+  <div id="dias" class="dias"></div>
+  <article class="dia" aria-live="polite">
+    <p class="quando" id="d-nome"></p>
+    <h2 id="d-tit"></h2>
+    <p id="d-hora"></p>
+    <ul id="d-rod" class="trio">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12c10-6 22-6 32 0L24 42z"/><circle cx="19" cy="17" r="3"/><circle cx="29" cy="19" r="3"/><circle cx="24" cy="29" r="3"/></svg>Pizzas artesanais</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 28h36c-2 8-10 12-18 12S8 36 6 28z"/><path d="M12 28c0-10 10-14 16-8s-2 12-7 8M22 28c2-12 14-12 16 0M14 24c4-12 18-14 22-4"/></svg>Massas artesanais variadas</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 26c0-10 10-16 20-15s14 9 9 17-13 6-18 9-11-2-11-11z"/><circle cx="29" cy="22" r="4"/></svg>Carnes especiais</li>
+    </ul>
+    <p id="d-pratos" class="pratos">Pizzas, massas, filés, peixes e porções à la carte.</p>
+    <svg id="d-off" class="off" viewBox="0 0 160 110" aria-hidden="true"><path d="M14 62h132M34 62v42M126 62v42M58 62V34h44v28M58 34V8M102 34V8M58 12h44"/></svg>
+    <a id="d-mesa" class="bt cheio" href="#/mesa">Pedir uma mesa</a>
+  </article>
+  <p class="recado-casa"><b>Fim de ano:</b> a casa avisou que fecha em 24 e 25/12 e em 31/12 e 01/01.</p>
+</section>
+
+<section id="t-mesa" class="tela mesa-tela" hidden>
+  <p class="nota-mao">#04 puxe as cadeiras</p>
+  <h1>Quantos vêm?</h1>
+  <div class="redonda">
+    <svg id="mesa" viewBox="-100 -100 200 200" aria-hidden="true"><defs><pattern id="xad" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f6efe2"/><path d="M0 0h8v16H0zM0 0h16v8H0z" fill="#b3262b" opacity=".55"/></pattern></defs><circle r="56" fill="url(#xad)" stroke="#4a2a15" stroke-width="3"/><g id="cadeiras"></g></svg>
+  </div>
+  <div class="passo"><button type="button" id="menos" aria-label="Menos uma pessoa">−</button><output id="quantos"></output><button type="button" id="mais" aria-label="Mais uma pessoa">+</button></div>
+  <h2>Que dia?</h2>
+  <div id="datas" class="fila"></div>
+  <h2>Que horas?</h2>
+  <div id="horas" class="fila"></div>
+  <p id="balao" class="balao" aria-live="polite"></p>
+  <button type="button" id="pedir" class="bt cheio">Pedir mesa</button>
+  <p id="aviso-mesa" class="aviso" hidden><b>Nada foi enviado, isto é uma proposta.</b> No site oficial, esse recado abre no WhatsApp da casa, já escrito.</p>
+</section>
+
+<section id="t-casa" class="tela casa" hidden>
+  <p class="nota-mao">#05 é só chegar</p>
+  <h1>Av. Brasil, 399</h1>
+  <p class="bairro">Jardim América, Três Corações</p>
+  <div class="parede">
+    <figure id="quadro" class="quadro">
+      <img src="img/fachada.webp" width="918" height="606" alt="Pintura da fachada: parede azul-turquesa, pergolado de madeira e mesas com toalha xadrez">
+      <img class="placa" src="img/logo.webp" alt="">
+    </figure>
+    <button type="button" id="luz" class="bt" aria-pressed="false">Acender as luzes</button>
+  </div>
+  <p id="estado" class="estado"></p>
+  <div class="acoes">
+    <a class="bt cheio" href="https://www.google.com/maps/search/?api=1&amp;query=L%C3%BA+Gourmet+Cantina+Tr%C3%AAs+Cora%C3%A7%C3%B5es" target="_blank" rel="noopener">Abrir no mapa</a>
+    <a class="bt" href="tel:+553532351724">(35) 3235-1724</a>
+    <a class="bt" href="https://www.facebook.com/lugourmet15/" target="_blank" rel="noopener">Facebook da casa</a>
+  </div>
+  <table class="horas"><caption>Horário</caption><tbody>
+    <tr><th>Segunda e terça</th><td>Fechado</td></tr>
+    <tr><th>Quarta a sexta</th><td>17h às 23h30</td></tr>
+    <tr><th>Sábado</th><td>11h às 23h30</td></tr>
+    <tr><th>Domingo</th><td>11h às 17h</td></tr>
+  </tbody></table>
+  <p class="google"><b>4,5</b> em 727 avaliações no Google <small>(visto em 23/12/2026)</small></p>
+</section>
+</main>
+
+<footer class="assina">
+  <button type="button" class="vet" data-abre="refs"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-17 -2 35 23"><path d="M0 0 4 0 4 8 8 12 12 8 12 0 16 0 16 10 8 18 0 10Z" fill="#DB3833"/><path d="M-14 2h1v1h-1ZM-14 3h1v1h-1ZM-14 4h1v1h-1ZM-14 5h1v1h-1ZM-14 6h1v1h-1ZM-14 7h1v1h-1ZM-14 8h1v1h-1ZM-14 9h1v1h-1ZM-14 10h1v1h-1ZM-14 11h1v1h-1ZM-14 12h1v1h-1ZM-14 13h1v1h-1ZM-14 14h1v1h-1ZM-13 3h1v1h-1ZM-13 4h1v1h-1ZM-13 5h1v1h-1ZM-13 6h1v1h-1ZM-13 7h1v1h-1ZM-13 8h1v1h-1ZM-13 9h1v1h-1ZM-13 10h1v1h-1ZM-13 11h1v1h-1ZM-13 12h1v1h-1ZM-13 13h1v1h-1ZM-12 4h1v1h-1ZM-12 5h1v1h-1ZM-12 6h1v1h-1ZM-12 7h1v1h-1ZM-12 8h1v1h-1ZM-12 9h1v1h-1ZM-12 10h1v1h-1ZM-12 11h1v1h-1ZM-12 12h1v1h-1ZM-11 5h1v1h-1ZM-11 6h1v1h-1ZM-11 7h1v1h-1ZM-11 8h1v1h-1ZM-11 9h1v1h-1ZM-11 10h1v1h-1ZM-11 11h1v1h-1ZM-10 6h1v1h-1ZM-10 7h1v1h-1ZM-10 8h1v1h-1ZM-10 9h1v1h-1ZM-10 10h1v1h-1ZM-10 11h1v1h-1ZM-10 12h1v1h-1ZM-10 13h1v1h-1ZM-9 7h1v1h-1ZM-9 8h1v1h-1ZM-9 9h1v1h-1ZM-9 10h1v1h-1ZM-9 11h1v1h-1ZM-9 12h1v1h-1ZM-9 13h1v1h-1ZM-9 14h1v1h-1ZM-9 15h1v1h-1ZM-8 8h1v1h-1ZM-8 9h1v1h-1ZM-8 10h1v1h-1ZM-8 14h1v1h-1ZM-8 15h1v1h-1ZM-8 16h1v1h-1ZM-8 17h1v1h-1ZM-7 9h1v1h-1ZM-7 10h1v1h-1ZM-7 16h1v1h-1ZM-7 17h1v1h-1ZM-6 10h1v1h-1Z" fill="#FFFFFF" shape-rendering="crispEdges"/><path d="M-15 0h1v1h-1ZM-15 1h1v1h-1ZM-15 2h1v1h-1ZM-15 3h1v1h-1ZM-15 4h1v1h-1ZM-15 5h1v1h-1ZM-15 6h1v1h-1ZM-15 7h1v1h-1ZM-15 8h1v1h-1ZM-15 9h1v1h-1ZM-15 10h1v1h-1ZM-15 11h1v1h-1ZM-15 12h1v1h-1ZM-15 13h1v1h-1ZM-15 14h1v1h-1ZM-15 15h1v1h-1ZM-15 16h1v1h-1ZM-14 1h1v1h-1ZM-14 15h1v1h-1ZM-13 2h1v1h-1ZM-13 14h1v1h-1ZM-12 3h1v1h-1ZM-12 13h1v1h-1ZM-11 4h1v1h-1ZM-11 12h1v1h-1ZM-11 13h1v1h-1ZM-10 5h1v1h-1ZM-10 14h1v1h-1ZM-10 15h1v1h-1ZM-9 6h1v1h-1ZM-9 16h1v1h-1ZM-9 17h1v1h-1ZM-8 7h1v1h-1ZM-8 11h1v1h-1ZM-8 12h1v1h-1ZM-8 13h1v1h-1ZM-8 18h1v1h-1ZM-7 8h1v1h-1ZM-7 11h1v1h-1ZM-7 14h1v1h-1ZM-7 15h1v1h-1ZM-7 18h1v1h-1ZM-6 9h1v1h-1ZM-6 11h1v1h-1ZM-6 16h1v1h-1ZM-6 17h1v1h-1ZM-5 10h1v1h-1ZM-5 11h1v1h-1ZM-4 11h1v1h-1Z" fill="#141414" shape-rendering="crispEdges"/></svg><span>Referências</span></button>
+  <span>Imagens ilustrativas</span>
+  <span class="ver">v1.0</span>
+</footer>
+
+<nav class="abas" aria-label="Principal"><a href="#/" data-aba="garfada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v6a3 3 0 0 0 6 0V3M10 3v18"/><path d="M16 14c3-1 5 0 5 2s-3 3-5 1"/></svg><span>Garfada</span></a><a href="#/cardapio" data-aba="cardapio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span>Cardápio</span></a><a href="#/semana" data-aba="semana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>A semana</span></a><a href="#/mesa" data-aba="mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3 8v8M21 8v8M8 3h8M8 21h8"/></svg><span>Mesa</span></a><a href="#/casa" data-aba="casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>A casa</span></a></nav>
+
+<dialog id="refs" aria-labelledby="r-t">
+  <header><h2 id="r-t">De onde veio o desenho</h2><button type="button" class="fechar" aria-label="Fechar">×</button></header>
+  <div id="r-lista"></div>
+</dialog>
+<dialog id="sobre" aria-labelledby="so-t">
+  <header><h2 id="so-t">Sobre esta proposta</h2><button type="button" class="fechar" aria-label="Fechar">×</button></header>
+  <p>Feita pela Vetor Solutions para mostrar à Lú Gourmet como a casa poderia aparecer na internet. Não é o site oficial.</p>
+  <ul>
+    <li>Logo, nomes dos pratos, horário e aviso de fim de ano vêm das publicações da casa.</li>
+    <li>Endereço e nota são os do Google em 23/12/2026.</li>
+    <li>As descrições dos pratos são um exemplo, e os preços ficam de fora.</li>
+    <li>As fotos e a pintura da fachada são feitas por computador. O site final usa as fotos da casa.</li>
+    <li>O pedido de mesa não envia nada.</li>
+  </ul>
+</dialog>
+
+<script src="dados.js?v=1.0"></script>
+<script src="referencias.js?v=1.0"></script>
+<script src="garfada.js?v=1.0"></script>
+<script src="app.js?v=1.0"></script>
+</body>
+</html>
