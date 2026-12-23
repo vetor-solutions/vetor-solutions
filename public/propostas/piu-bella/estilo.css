@@ -178,3 +178,28 @@ dialog{margin:auto;border-radius:18px}
 #faixa+.topo{margin-top:0}
 body:before{content:"";position:absolute;left:0;right:0;top:25px;height:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2222%22%20viewBox%3D%220%200%20120%2022%22%3E%3Cpath%20fill%3D%22%23151210%22%20d%3D%22M0%200h120v6c-10%200-12%2014-22%2014S88%206%2076%206%2066%2012%2056%2012%2046%205%2034%205%2028%2018%2018%2018%2010%206%200%206z%22/%3E%3C/svg%3E") repeat-x;pointer-events:none;z-index:5}
 .topo{padding-top:20px}
+@media(max-width:899px){
+.topo{padding-top:18px;padding-bottom:4px}
+.marca img{height:40px}
+.comanda-bt{min-height:40px}
+.chamada h1{font-size:clamp(30px,9.2vw,56px)}
+.chamada .mao{font-size:19px}
+.palco{height:clamp(240px,min(100vw,calc(100dvh - 446px)),520px)}
+.ficha h2{font-size:clamp(21px,6vw,30px);margin-top:4px}
+.ficha .precos{font-size:20px;margin:2px 0 8px}
+.ficha .acoes{flex-wrap:nowrap;gap:8px}
+.ficha .bt{min-height:44px;padding:6px 14px;font-size:14.5px}
+.ficha .aberto{margin-top:8px}
+.abas a{font-size:13.5px;white-space:nowrap}
+}
+@media(max-width:520px){
+.comandao{padding:14px 12px 18px}
+.comandao li{gap:8px}
+.olha,.olha img{width:52px;height:52px}
+.olha{flex-basis:52px}
+.mais{width:42px;height:42px}
+.linha{display:block}
+.linha span{display:none}
+.linha b{display:block;font-size:16.5px}
+.linha em{display:block;margin-top:1px}
+}
