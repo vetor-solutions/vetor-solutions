@@ -153,6 +153,7 @@ cv.addEventListener('pointermove',function(e){
   pega=a;soma(Math.max(-.6,Math.min(.6,d)));
 });
 ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){pega=null})});
+cv.addEventListener('wheel',function(e){if(cheio)return;e.preventDefault();soma(Math.max(-.5,Math.min(.5,(e.deltaY||e.deltaX)*.004)))},{passive:false});
 cv.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'||e.key.indexOf('Arrow')===0){e.preventDefault();soma(.6)}});
 monta();
 if(window.ResizeObserver)new ResizeObserver(mede).observe(cv);else window.addEventListener('resize',mede);

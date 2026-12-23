@@ -23,8 +23,12 @@ var por={};
 D.partes.forEach(function(p){p.itens.forEach(function(i){if(i.f&&!por[i.f])por[i.f]={i:i,p:p.id}})});
 
 var aro=$('#aro'),dica=$('#dica'),cartao=$('#revela'),vez=0;
+var rato=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var comeco=rato?'Clique, segure e gire em volta do garfo':'Gire o dedo em volta do garfo';
+dica.textContent=comeco;
+if(rato)$('#prato').setAttribute('aria-label','Prato de espaguete: clique, segure e gire em volta do garfo, ou use a rolagem do mouse');
 var jogo=window.Garfada($('#prato'),function(f){
-  dica.textContent=f<=0?'Gire o dedo em volta do garfo':f<.45?'Isso, continue rodando':f<.85?'Está enrolando bonito':'Só mais uma voltinha';
+  dica.textContent=f<=0?comeco:f<.45?'Isso, continue rodando':f<.85?'Está enrolando bonito':'Só mais uma voltinha';
   aro.style.width=Math.round(f*100)+'%';
 },function(){
   var k=D.garfadas[vez%D.garfadas.length],x=por[k];
