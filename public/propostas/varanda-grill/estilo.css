@@ -52,8 +52,8 @@ main{flex:1;display:flex;flex-direction:column}
 .versao{margin-left:auto;opacity:.45;font-size:.7rem}
 
 /* início */
-[data-rota=inicio] #topo{position:absolute;left:0;right:0;top:30px;pointer-events:none;mix-blend-mode:normal}
-[data-rota=inicio] #topo>*{pointer-events:auto}
+[data-rota=inicio] #topo{position:absolute;left:0;right:0;top:30px;pointer-events:none;z-index:auto}
+[data-rota=inicio] #topo>*{pointer-events:auto;position:relative;z-index:4}
 [data-rota=inicio] #topo .marca{color:#fff;mix-blend-mode:difference}
 [data-rota=inicio] #topo .status{display:none}
 .t-inicio{flex:1;display:flex;flex-direction:column}
@@ -206,6 +206,43 @@ dialog pre{padding:14px;background:var(--c-gelo);white-space:pre-wrap;font:inher
 figcaption{font-size:.8rem;color:var(--sub);padding-top:4px}
 
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+/* início no celular */
+@media (max-width:899px){
+  body[data-rota=inicio]{background:var(--c-carvao)}
+  body[data-rota=inicio] #nav{background:var(--c-carvao);--fio:color-mix(in srgb,var(--c-claro) 14%,transparent);--texto:var(--c-claro);--sub:var(--c-apagado)}
+  .t-inicio{position:relative}
+  .corte{min-height:520px}
+  .espetos{bottom:128px}
+  .espetos img{flex:none}
+  .linha::before{-webkit-mask-image:linear-gradient(#000 calc(100% - 190px),transparent calc(100% - 140px));mask-image:linear-gradient(#000 calc(100% - 190px),transparent calc(100% - 140px))}
+  .linha span{bottom:150px}
+  .ini-pe{position:absolute;inset:auto 0 0 0;z-index:2;gap:2px;padding:52px 18px 0;pointer-events:none;color:var(--c-claro);--texto:var(--c-claro);--fundo:var(--c-carvao);--sub:var(--c-apagado);background:linear-gradient(transparent,#100d0bd9 38px,var(--c-carvao) 66px)}
+  .ini-pe>p{display:none}
+  .ini-pe .acoes,.ini-pe .pe>button{pointer-events:auto}
+  .ini-pe .bt{flex:1 1 auto;padding:0 12px;white-space:nowrap;border-color:#f6f1ec59}
+  .ini-pe .bt.cheio{background:var(--c-brasa);border-color:var(--c-brasa);color:var(--c-tinta)}
+  .ini-pe .pe{padding:2px 0 4px}
+}
+@media (max-width:599px){
+  .espetos img{width:188vw}
+  .espetos img:nth-child(4){display:none}
+}
+@media (min-width:600px) and (max-width:899px){
+  .espetos img{width:128vw}
+  .espetos img:nth-child(n){margin-left:-14vw}
+  .espetos img:nth-child(even){margin-left:-8vw}
+}
+@media (max-width:899px) and (max-height:700px){
+  .corte{min-height:420px}
+  .chamada{top:62px;font-size:clamp(2.8rem,14vw,3.6rem)}
+  .espetos{top:calc(62px + clamp(2.8rem,14vw,3.6rem)*2);bottom:108px}
+  .linha span{bottom:140px}
+  .ini-pe{padding-top:44px}
+}
+@media (max-width:899px) and (max-height:600px){
+  .espetos img:nth-child(n+3){display:none}
+}
 
 @media (min-width:900px){
   body,body.com-faixa{padding-bottom:0}
