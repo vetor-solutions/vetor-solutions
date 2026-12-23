@@ -30,8 +30,8 @@ window.Pizza=function(cv,aoServir){
       fios.push({ax:Math.cos(a)*r*R,ay:Math.sin(a)*r*R,bx:Math.cos(a)*r2*R,by:Math.sin(a)*r2*R,
         max:max*R,w:w*R,caimento:.05+Math.random()*.2,solto:0});
     }
-    for(var k=0;k<9;k++)fio(k%2,.02+Math.random()*.34,.01+Math.random()*.15,.5+Math.random()*.85,.006+Math.random()*Math.random()*.03);
-    for(var j=0;j<8;j++){var r=.34+(j>>1)*.14+Math.random()*.07;fio(j%2,r,r-.08-Math.random()*.14,.22+Math.random()*.45,.01+Math.random()*.02)}
+    for(var k=0;k<9;k++)fio(k%2,.02+Math.random()*.34,.01+Math.random()*.15,.5+Math.random()*.85,.018+Math.random()*.045);
+    for(var j=0;j<8;j++){var r=.34+(j>>1)*.14+Math.random()*.07;fio(j%2,r,r-.08-Math.random()*.14,.22+Math.random()*.45,.018+Math.random()*.03)}
   }
   function desloc(p){
     var k=Math.hypot(pos.x,pos.y)/R;
@@ -55,15 +55,16 @@ window.Pizza=function(cv,aoServir){
     var d=Math.hypot(b.x-a.x,b.y-a.y);
     var mx=(a.x+b.x)/2,my=(a.y+b.y)/2+d*f.caimento+2;
     var dx=b.x-a.x,dy=b.y-a.y,nx=-dy/(d||1),ny=dx/(d||1);
-    var w=f.w,wm=Math.max(.8,f.w*(1-ten)*.8);
+    var w=f.w,wm=Math.max(1.4,f.w*(1-ten)*1.15);
     ctx.beginPath();
     ctx.moveTo(a.x+nx*w,a.y+ny*w);
     ctx.quadraticCurveTo(mx+nx*wm/2,my+ny*wm/2,b.x+nx*w,b.y+ny*w);
     ctx.lineTo(b.x-nx*w,b.y-ny*w);
     ctx.quadraticCurveTo(mx-nx*wm/2,my-ny*wm/2,a.x-nx*w,a.y-ny*w);
     ctx.closePath();
-    ctx.fillStyle='#f8dc85';ctx.fill();
-    ctx.strokeStyle='rgba(176,112,12,.55)';ctx.lineWidth=.8;ctx.stroke();
+    ctx.fillStyle='#fbe39a';
+    ctx.strokeStyle='rgba(190,122,14,.6)';ctx.lineWidth=1;ctx.stroke();ctx.fill();
+    ctx.beginPath();ctx.ellipse(a.x,a.y,w*1.7,w*1.2,0,0,TAU);ctx.ellipse(b.x,b.y,w*1.5,w*1.1,0,0,TAU);ctx.fill();
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(mx,my,b.x,b.y);
     ctx.strokeStyle='rgba(255,247,205,.85)';ctx.lineWidth=Math.max(.7,wm*.5);ctx.stroke();
   }
@@ -143,7 +144,7 @@ window.Pizza=function(cv,aoServir){
   function serve(){
     servida=true;
     var a=meio(fatia);
-    alvo={x:Math.cos(a)*R*.3,y:Math.sin(a)*R*.3};
+    alvo={x:Math.cos(a)*R*.46,y:Math.sin(a)*R*.46};
     aoServir&&aoServir(true);
   }
   function devolve(){servida=false;alvo={x:0,y:0};aoServir&&aoServir(false);acordar()}
@@ -175,7 +176,7 @@ window.Pizza=function(cv,aoServir){
     pega=null;
     if(voltar)return devolve();
     if(toque&&e.type==='pointerup')return serve();
-    if(Math.hypot(alvo.x,alvo.y)>R*.38){serve()}else devolve();
+    if(Math.hypot(alvo.x,alvo.y)>R*.3){serve()}else devolve();
     acordar();
   }
   cv.addEventListener('pointerup',solta);
