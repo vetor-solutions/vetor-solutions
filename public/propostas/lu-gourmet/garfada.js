@@ -84,9 +84,10 @@ function garfo(R){
 }
 function bola(R){
   if(mostra<.02)return;
-  var raio=R*(.07+.25*mostra),voltas=Math.ceil(4+mostra*26),i,k;
+  var raio=R*(.09+.3*mostra),voltas=Math.ceil(4+mostra*26),i,k;
   g.save();g.translate(Math.sin(.62)*sobe*R*.34,-Math.cos(.62)*sobe*R*.34);
-  g.fillStyle='rgba(70,30,5,.28)';g.beginPath();g.ellipse(R*.03,R*.06,raio*1.12,raio*1.02,0,0,6.283);g.fill();
+  g.fillStyle='rgba(60,22,0,.42)';g.beginPath();g.ellipse(R*.06,R*(.1+.08*sobe),raio*1.2,raio*1.06,0,0,6.283);g.fill();
+  var miolo=g.createRadialGradient(-raio*.3,-raio*.3,raio*.1,0,0,raio*1.05);miolo.addColorStop(0,'#f3c95f');miolo.addColorStop(1,'#a8661a');g.fillStyle=miolo;g.beginPath();g.ellipse(0,0,raio*1.02,raio*.9,0,0,6.283);g.fill();
   for(i=0;i<voltas;i++){
     var base=i*2.4+giro,rr=raio*(.3+.7*((i*37)%100)/100),pts=[];
     for(k=0;k<9;k++){
@@ -108,7 +109,7 @@ function desenha(){
   var R=S*.39;
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S,S);g.translate(S/2,S*.49);
   prato(R);
-  var n=Math.round(fios.length*(1-mostra*.38));
+  var n=Math.round(fios.length*(1-mostra*.72));
   for(var i=0;i<n;i++){
     var f=fios[i];
     fio(f.p.map(function(p){return pos(p[0],p[1],R)}),R*.03,f.c);

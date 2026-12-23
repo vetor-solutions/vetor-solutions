@@ -58,7 +58,7 @@ function cardapio(id){
 
 var dias=$('#dias'),sel=agora().dia.getDay();
 [3,4,5,6,0,1,2].forEach(function(n){
-  var s=D.semana[n],b=el('button',s.h?(s.rod?'rod':''):'off','<b>'+s.d+'</b><span>'+(s.h?hora(s.h[0]):'–')+'</span>');
+  var s=D.semana[n],b=el('button',s.h?(s.rod?'rod':''):'fech','<b>'+s.d+'</b><span>'+(s.h?hora(s.h[0]):'–')+'</span>');
   b.type='button';b.dataset.n=n;b.addEventListener('click',function(){sel=n;semana()});dias.appendChild(b);
 });
 function semana(){
@@ -66,7 +66,7 @@ function semana(){
   $$('#dias button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===sel);b.classList.toggle('hoje',+b.dataset.n===hoje)});
   $('#d-nome').textContent=s.nome+(sel===hoje?', hoje':'');
   $('#d-tit').textContent=s.t;$('#d-hora').textContent=s.x;
-  $('#d-rod').hidden=!s.rod;$('#d-off').hidden=!!s.h;$('#d-mesa').hidden=!!(s.h&&!s.rod);
+  $('#d-rod').hidden=!s.rod;$('#d-off').toggleAttribute('hidden',!!s.h);
   $('#d-pratos').hidden=!(s.h&&!s.rod);$('#d-mesa').hidden=!s.h;
 }
 
@@ -89,7 +89,7 @@ function datas(){
     var d=new Date(a.dia);d.setDate(d.getDate()+i);i++;
     var h=doDia(d);if(i===1&&h&&a.h>h[1]-1)continue;
     n++;
-    var b=el('button',h?'':'off','<span>'+D.semana[d.getDay()].d+'</span><b>'+d.getDate()+'</b>');
+    var b=el('button',h?'':'fech','<span>'+D.semana[d.getDay()].d+'</span><b>'+d.getDate()+'</b>');
     b.type='button';b.disabled=!h;b.dataset.k=chave(d);
     if(!h)b.title=D.fechado.indexOf(chave(d))>=0?'A casa avisou que fecha':'Segunda e terça a casa fecha';
     (function(d,h){b.addEventListener('click',function(){quando=d;as=null;horarios(h)})})(d,h);
@@ -101,7 +101,7 @@ function horarios(h){
   var a=agora(),box=$('#horas');box.innerHTML='';
   $$('#datas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===chave(quando))});
   var lista=h[0]<12?[11.5,12,12.5,13,13.5,14]:[];
-  if(h[1]>18)lista=lista.concat([19,19.5,20,20.5,21,21.5]);
+  if(h[1]>18)lista=lista.concat([18,18.5,19,19.5,20,20.5,21,21.5]);
   if(chave(quando)===chave(a.dia))lista=lista.filter(function(x){return x>a.h+.5});
   if(!lista.length)lista=[Math.min(h[1]-1,Math.ceil(a.h*2+1)/2)];
   lista.forEach(function(x){

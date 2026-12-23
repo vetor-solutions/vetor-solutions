@@ -7,7 +7,7 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--turq);outline-offset:2px}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:'Alegreya SC',Georgia,serif;font-weight:700;line-height:1.1}
 h1{font-size:30px}
 h2{font-size:23px}
@@ -21,7 +21,7 @@ h2{font-size:23px}
 .bt:disabled{opacity:.4}
 .acoes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 
-.garfada{position:relative;background-color:#f6efe2;background-image:linear-gradient(90deg,rgba(179,38,43,.4) 50%,transparent 50%),linear-gradient(rgba(179,38,43,.4) 50%,transparent 50%);background-size:46px 46px;padding-bottom:14px}
+.garfada{position:relative;background-color:#f6efe2;background-image:linear-gradient(90deg,rgba(179,38,43,.4) 50%,transparent 50%),linear-gradient(rgba(179,38,43,.4) 50%,transparent 50%);background-size:46px 46px;padding-bottom:14px;overflow:hidden}
 .garfada .nota-mao,.garfada h1,.dica{background:var(--papel);display:table;margin-inline:auto;padding:0 12px;box-shadow:0 2px 6px #0002}
 .garfada h1{font-size:25px;padding:5px 14px 7px;margin-top:2px;border:1px solid var(--verde)}
 .mesa-posta{position:relative;width:min(100%,calc(100dvh - 330px));min-width:272px;max-width:470px;margin:4px auto 0;aspect-ratio:1}
@@ -32,8 +32,8 @@ h2{font-size:23px}
 .barra{width:160px;height:7px;margin:4px auto;border-radius:9px;background:var(--papel);border:1px solid var(--verde);overflow:hidden}
 .barra i{display:block;height:100%;width:0;background:var(--verde)}
 .dica{font-weight:800;font-size:14px;margin-bottom:8px;padding:2px 12px}
-.revela{position:absolute;left:10px;right:10px;bottom:10px;background:var(--papel);border:2px solid var(--verde);border-radius:10px;overflow:hidden;box-shadow:0 14px 40px #0007;animation:sobe .45s cubic-bezier(.2,.9,.3,1.1)}
-.revela img{width:100%;height:min(240px,32dvh);object-fit:cover}
+.revela{position:absolute;display:flex;flex-direction:column;left:10px;right:10px;top:8px;bottom:8px;background:var(--papel);border:2px solid var(--verde);border-radius:10px;overflow:hidden;box-shadow:0 14px 40px #0007;animation:sobe .45s cubic-bezier(.2,.9,.3,1.1)}
+.revela img{width:100%;flex:1;min-height:0;height:0;object-fit:cover}
 .revela>div{padding:6px 14px 14px}
 .revela h2{margin:2px 0 4px}
 .revela p{margin-bottom:6px}
@@ -63,7 +63,7 @@ h2{font-size:23px}
 .dias b{font:700 16px 'Alegreya SC',serif}
 .dias span{font-size:11px}
 .dias .rod{background:#f4e7a6}
-.dias .off{border-style:dashed;opacity:.6}
+.dias .fech{border-style:dashed;opacity:.6}
 .dias button[aria-pressed=true]{background:var(--verde);color:var(--creme);opacity:1;transform:translateY(-3px)}
 .dias .hoje::after{content:'';position:absolute;top:-5px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--xad);border:2px solid var(--creme)}
 .dia{background:var(--papel);border:1px solid #0f393733;border-radius:12px;padding:18px 14px;box-shadow:0 8px 22px #0001}
@@ -87,7 +87,7 @@ h2{font-size:23px}
 .fila::-webkit-scrollbar{display:none}
 .fila button{flex:none;min-width:54px;min-height:50px;padding:2px 8px;border:1.5px solid var(--verde);border-radius:8px;background:var(--papel);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .fila button[aria-pressed=true]{background:var(--verde);color:var(--creme)}
-.fila button.off{opacity:.35;text-decoration:line-through}
+.fila button.fech{opacity:.35;text-decoration:line-through}
 .fila span{font-size:12px}
 .balao{margin:16px 0 12px auto;max-width:300px;padding:10px 14px;border-radius:14px 14px 2px 14px;background:#eee8d8;text-align:left;font-size:15px}
 .balao.pronto{background:#d9f4c8}
@@ -96,7 +96,7 @@ h2{font-size:23px}
 .bairro{margin-bottom:10px}
 .parede{margin:0 -16px;padding:18px 16px 14px;background-color:var(--turq);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' fill='none' stroke='%23e9d46c' stroke-opacity='.4' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M14 30V8m0 6-6-5m6 5 6-5m-6 12-6-5m6 5 6-5M42 62V40m0 6-6-5m6 5 6-5m-6 12-6-5m6 5 6-5'/%3E%3C/svg%3E")}
 .quadro{position:relative;border:9px solid #c49a3a;border-image:linear-gradient(135deg,#f1d98a,#8a6420 30%,#e9c766 55%,#7c5a1c 80%,#e6c46a) 9;box-shadow:0 12px 26px #0007;background:#f4f2ee}
-.quadro>img{width:100%;height:auto;filter:brightness(.42) saturate(.55);transition:filter .9s}
+.quadro>img{width:100%;height:auto;filter:brightness(.62) saturate(.7);transition:filter .9s}
 .quadro.acesa>img{filter:none}
 .quadro .placa{position:absolute;left:50%;top:28.6%;width:12.5%;transform:translate(-50%,-50%);filter:brightness(.7)}
 .quadro.acesa .placa{filter:drop-shadow(0 0 5px #fff8)}
