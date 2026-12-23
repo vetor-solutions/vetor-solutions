@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Piu Bella · Puxa uma fatia</title>
+<meta name="description" content="Proposta de site da Vetor Solutions para a Piu Bella, em Três Corações. Não é o site oficial.">
+<meta name="theme-color" content="#ffd814">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Piu Bella · Puxa uma fatia">
+<meta property="og:description" content="Proposta de site da Vetor Solutions. Não é o site oficial.">
+<meta property="og:url" content="https://vetorsolutions.dev.br/propostas/piu-bella/">
+<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/piu-bella/img/miniatura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone-48.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;700;800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="estilo.css?v=1.0">
+</head>
+<body data-tela="puxar">
+<button type="button" id="faixa" data-abre="sobre">Proposta da Vetor Solutions, não é o site oficial</button>
+<header class="topo">
+  <a class="marca" href="#/" aria-label="Piu Bella, início"><img src="img/logo-preto.png" alt="Piu Bella, amamos pizza"></a>
+  <nav class="abas" aria-label="Principal">
+    <a href="#/" data-aba="puxar">Puxar</a>
+    <a href="#/cardapio" data-aba="cardapio">Cardápio</a>
+    <a href="#/meio" data-aba="meio">Meio a meio</a>
+    <a href="#/casa" data-aba="casa">A casa</a>
+  </nav>
+  <a class="comanda-bt" href="#/comanda">Comanda <b id="qtd">0</b></a>
+</header>
+
+<main>
+  <section id="t-puxar" class="tela puxar">
+    <div class="chamada">
+      <h1>Puxa uma <span>fatia.</span></h1>
+      <p class="mao">arraste pra fora e veja o queijo</p>
+    </div>
+    <div class="palco">
+      <canvas id="pizza" aria-label="Pizza: arraste uma fatia para fora"></canvas>
+      <button type="button" class="seta ant" data-sabor="-1" aria-label="Sabor anterior">‹</button>
+      <button type="button" class="seta prox" data-sabor="1" aria-label="Próximo sabor">›</button>
+    </div>
+    <div class="ficha" aria-live="polite">
+      <h2 id="s-nome"></h2>
+      <p id="s-desc"></p>
+      <p class="precos"><span id="s-ind"></span><span id="s-gra"></span></p>
+      <div class="acoes">
+        <button type="button" id="s-por" class="bt cheio">Essa vai pra comanda</button>
+        <button type="button" id="s-puxar" class="bt">Puxar fatia</button>
+      </div>
+      <p id="aberto" class="aberto"></p>
+    </div>
+  </section>
+
+  <section id="t-cardapio" class="tela cardapio" hidden>
+    <div class="varal" role="tablist" aria-label="Partes do cardápio"></div>
+    <article class="comandao" id="folha"></article>
+  </section>
+
+  <section id="t-meio" class="tela meio" hidden>
+    <h1>Meio a meio</h1>
+    <p class="mao">gire a pizza, escolha cada lado</p>
+    <div class="roda" id="roda" tabindex="0" aria-label="Pizza meio a meio, arraste para girar">
+      <img id="m-a" alt="" draggable="false"><img id="m-b" alt="" draggable="false"><i></i>
+    </div>
+    <div class="lado"><h2>Metade de cá</h2><div class="fichas" data-lado="0"></div></div>
+    <div class="lado"><h2>Metade de lá</h2><div class="fichas" data-lado="1"></div></div>
+    <p class="nota" id="m-nota"></p>
+    <button type="button" class="bt cheio" id="m-por">Pôr meio a meio na comanda</button>
+  </section>
+
+  <section id="t-casa" class="tela casa" hidden>
+    <figure class="muro">
+      <img src="img/mural.webp" width="1024" height="681" alt="Pintura de duas mãos dividindo uma fatia, o queijo esticado entre elas">
+      <figcaption>Pintura criada para esta proposta, lembrando o muro da casa</figcaption>
+    </figure>
+    <div class="fachada">
+      <div class="placa"><img src="img/logo-preto.png" alt=""></div>
+      <div class="porta" id="porta">
+        <div class="dentro"><strong id="p-titulo"></strong><span id="p-sub"></span></div>
+        <div class="rolo" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="dados">
+      <h1>Av. Brasil, 277</h1>
+      <p>Jardim América, Três Corações</p>
+      <div class="acoes">
+        <a class="bt cheio" href="https://www.google.com/maps/search/?api=1&query=Piu+Bella+Amamos+Pizza+Tr%C3%AAs+Cora%C3%A7%C3%B5es" target="_blank" rel="noopener">Abrir no mapa</a>
+        <a class="bt" href="tel:+553532352002">(35) 3235-2002</a>
+        <a class="bt" href="https://www.instagram.com/piubellatc/" target="_blank" rel="noopener">@piubellatc</a>
+      </div>
+      <table class="horas"><caption>Horário</caption><tbody id="horas"></tbody></table>
+      <p class="nota">Em feriado o horário pode mudar.</p>
+      <p class="google"><b>4,7</b> em 469 avaliações no Google <small>(visto em 23/12/2026)</small></p>
+    </div>
+  </section>
+
+  <section id="t-comanda" class="tela pedido" hidden>
+    <article class="comandao">
+      <h1>Sua comanda</h1>
+      <ul id="lista"></ul>
+      <p class="total" id="total"></p>
+      <button type="button" class="bt cheio" id="mandar">Mandar pra cozinha</button>
+      <div id="mandou" hidden>
+        <p><strong>Nada foi enviado, isto é uma proposta.</strong> No site final, o pedido aparece na tela da cozinha e do caixa pelo sistema Trem.</p>
+        <a class="bt" href="../trem/piubella/app.html#/equipe">Ver o lado da cozinha</a>
+        <p class="nota">Na demonstração da equipe, o código é 0001.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="assina">
+  <button type="button" class="vet" data-abre="refs"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-17 -2 35 23"><path d="M0 0 4 0 4 8 8 12 12 8 12 0 16 0 16 10 8 18 0 10Z" fill="#DB3833"/><path d="M-14 2h1v1h-1ZM-14 3h1v1h-1ZM-14 4h1v1h-1ZM-14 5h1v1h-1ZM-14 6h1v1h-1ZM-14 7h1v1h-1ZM-14 8h1v1h-1ZM-14 9h1v1h-1ZM-14 10h1v1h-1ZM-14 11h1v1h-1ZM-14 12h1v1h-1ZM-14 13h1v1h-1ZM-14 14h1v1h-1ZM-13 3h1v1h-1ZM-13 4h1v1h-1ZM-13 5h1v1h-1ZM-13 6h1v1h-1ZM-13 7h1v1h-1ZM-13 8h1v1h-1ZM-13 9h1v1h-1ZM-13 10h1v1h-1ZM-13 11h1v1h-1ZM-13 12h1v1h-1ZM-13 13h1v1h-1ZM-12 4h1v1h-1ZM-12 5h1v1h-1ZM-12 6h1v1h-1ZM-12 7h1v1h-1ZM-12 8h1v1h-1ZM-12 9h1v1h-1ZM-12 10h1v1h-1ZM-12 11h1v1h-1ZM-12 12h1v1h-1ZM-11 5h1v1h-1ZM-11 6h1v1h-1ZM-11 7h1v1h-1ZM-11 8h1v1h-1ZM-11 9h1v1h-1ZM-11 10h1v1h-1ZM-11 11h1v1h-1ZM-10 6h1v1h-1ZM-10 7h1v1h-1ZM-10 8h1v1h-1ZM-10 9h1v1h-1ZM-10 10h1v1h-1ZM-10 11h1v1h-1ZM-10 12h1v1h-1ZM-10 13h1v1h-1ZM-9 7h1v1h-1ZM-9 8h1v1h-1ZM-9 9h1v1h-1ZM-9 10h1v1h-1ZM-9 11h1v1h-1ZM-9 12h1v1h-1ZM-9 13h1v1h-1ZM-9 14h1v1h-1ZM-9 15h1v1h-1ZM-8 8h1v1h-1ZM-8 9h1v1h-1ZM-8 10h1v1h-1ZM-8 14h1v1h-1ZM-8 15h1v1h-1ZM-8 16h1v1h-1ZM-8 17h1v1h-1ZM-7 9h1v1h-1ZM-7 10h1v1h-1ZM-7 16h1v1h-1ZM-7 17h1v1h-1ZM-6 10h1v1h-1Z" fill="#FFFFFF" shape-rendering="crispEdges"/><path d="M-15 0h1v1h-1ZM-15 1h1v1h-1ZM-15 2h1v1h-1ZM-15 3h1v1h-1ZM-15 4h1v1h-1ZM-15 5h1v1h-1ZM-15 6h1v1h-1ZM-15 7h1v1h-1ZM-15 8h1v1h-1ZM-15 9h1v1h-1ZM-15 10h1v1h-1ZM-15 11h1v1h-1ZM-15 12h1v1h-1ZM-15 13h1v1h-1ZM-15 14h1v1h-1ZM-15 15h1v1h-1ZM-15 16h1v1h-1ZM-14 1h1v1h-1ZM-14 15h1v1h-1ZM-13 2h1v1h-1ZM-13 14h1v1h-1ZM-12 3h1v1h-1ZM-12 13h1v1h-1ZM-11 4h1v1h-1ZM-11 12h1v1h-1ZM-11 13h1v1h-1ZM-10 5h1v1h-1ZM-10 14h1v1h-1ZM-10 15h1v1h-1ZM-9 6h1v1h-1ZM-9 16h1v1h-1ZM-9 17h1v1h-1ZM-8 7h1v1h-1ZM-8 11h1v1h-1ZM-8 12h1v1h-1ZM-8 13h1v1h-1ZM-8 18h1v1h-1ZM-7 8h1v1h-1ZM-7 11h1v1h-1ZM-7 14h1v1h-1ZM-7 15h1v1h-1ZM-7 18h1v1h-1ZM-6 9h1v1h-1ZM-6 11h1v1h-1ZM-6 16h1v1h-1ZM-6 17h1v1h-1ZM-5 10h1v1h-1ZM-5 11h1v1h-1ZM-4 11h1v1h-1Z" fill="#141414" shape-rendering="crispEdges"/></svg><span>Referências</span></button>
+  <span class="ilus">Fotos ilustrativas</span>
+  <span class="ver">v1.0</span>
+</footer>
+
+<dialog id="refs" aria-labelledby="r-t">
+  <header><h2 id="r-t">De onde veio o desenho</h2><button type="button" class="fechar" aria-label="Fechar">×</button></header>
+  <div id="r-lista"></div>
+</dialog>
+<dialog id="sobre" aria-labelledby="so-t">
+  <header><h2 id="so-t">Sobre esta proposta</h2><button type="button" class="fechar" aria-label="Fechar">×</button></header>
+  <p>Feita pela Vetor Solutions para mostrar à Piu Bella como a casa poderia aparecer na internet. Não é o site oficial.</p>
+  <ul>
+    <li>Nomes, descrições e preços são os do cardápio de pedido da casa, consultados em dezembro de 2026.</li>
+    <li>Horário, endereço, telefone e nota são os do Google em 23/12/2026.</li>
+    <li>As fotos de pizza e a pintura são feitas por computador. O site final usa as fotos da casa.</li>
+    <li>A comanda não envia nada. O pedido de verdade depende do sistema Trem instalado.</li>
+  </ul>
+</dialog>
+
+<script src="dados.js?v=1.0"></script>
+<script src="referencias.js?v=1.0"></script>
+<script src="pizza.js?v=1.0"></script>
+<script src="app.js?v=1.0"></script>
+</body>
+</html>
