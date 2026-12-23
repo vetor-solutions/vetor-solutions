@@ -62,3 +62,7 @@ Desde a v1.2 há o botão de atualizar: busca os dados na hora e deixa um pedido
 Desde a v1.3 as telas do quarto mostram só leituras do quarto; as do nicho aparecem apenas em `#nicho`. O trecho em que o sensor caiu na cama fica na constante `CAIDO`.
 Desde a v1.4 a tela `#nicho` tem três partes (Agora, Gráficos, Estudo) e usa também as linhas por hora do histórico que caíram inteiras num mesmo estado.
 Desde a v1.5 o local e o estado podem ser mudados no próprio site: o script aceita `POST` só com a chave do aparelho, que fica na propriedade do script e no navegador ativado, nunca no código.
+
+## Treino (`/treino/`)
+
+App de academia para o iPhone (noindex, fora do sitemap e do portfólio) em `public/treino/`: cronômetro do treino, contador de repetições e descanso com aviso. Tudo fica no próprio aparelho (`localStorage`) e o `sw.js` faz abrir sem internet. Ao publicar uma versão nova, subir o número no rodapé dos Ajustes, no `?v=` do `app.js` (HTML e `sw.js`) e no nome do cache.
