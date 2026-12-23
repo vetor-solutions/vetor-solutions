@@ -3,7 +3,7 @@
 // Recebe a versão da constante única de versao.js via query string (?v=VERSAO) no registro
 // e valida coerência com SW_VERSION em app/tests/meta.test.mjs.
 const SW_URL = new URL(self.location.href);
-const SW_VERSION = '4.9';
+const SW_VERSION = '5.0';
 const QUERY_VERSION = SW_URL.searchParams.get('v');
 // Se o navegador baixar o sw.js novo a partir de um registro antigo (?v=4.0), prevalece a versão mais nova (SW_VERSION)
 const VERSAO =
@@ -31,6 +31,7 @@ const ASSETS = [
   './styles.css',
   './app.js',
   './pitch.js',
+  './rastreador.js',
   './instruments.js',
   './settings.js',
   './audio-controller.js',

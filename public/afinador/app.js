@@ -34,6 +34,7 @@ import {
   loadSettings,
   saveSettings,
 } from './settings.js';
+import { Rastreador } from './rastreador.js';
 import { AudioController, BatteryMonitor, describeMicError } from './audio-controller.js';
 import {
   NeedlePhysics,
@@ -382,7 +383,7 @@ export function initTunerApp(env = {}) {
   const sensInit = getSensitivityParams(settings.sensitivity);
   const tracker =
     env.tracker ??
-    new PitchTracker({
+    new Rastreador({
       a4: settings.a4,
       mode: settings.mode,
       strings: currentStrings,

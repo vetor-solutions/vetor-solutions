@@ -2,7 +2,7 @@
   "name": "Afinador · Vetor Solutions",
   "short_name": "Afinador",
   "description": "Afinador de cordas e cromático offline da Vetor Solutions. O áudio é processado apenas no aparelho.",
-  "version": "4.9",
+  "version": "5.0",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
