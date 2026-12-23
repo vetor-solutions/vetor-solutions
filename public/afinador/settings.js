@@ -43,7 +43,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   chromaticFlats: false, // P2-1: preferência explícita ♯ / ♭ no modo cromático
   diagnostic: false,     // v3.0: modo diagnóstico (nível, freq bruta, clareza, confiança, janela)
   strobe: false,         // v3.5: estroboscópio visual opcional
-  history: true,         // v3.5: gráfico de histórico de cents em tempo real
+  history: false,        // v3.5: gráfico de histórico de cents em tempo real
   haptics: true,         // v3.5: vibração háptica ao travar afinado (quando suportada)
   wakeLock: true,        // v3.5: manter tela sempre acesa enquanto afina
   a4: 440,

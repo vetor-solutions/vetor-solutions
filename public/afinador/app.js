@@ -115,9 +115,9 @@ export function initTunerApp(env = {}) {
   const verEl = $('verBadge');
   if (verEl) verEl.textContent = `v${VERSAO}`;
   const setVerEl = $('settingsVersion');
-  if (setVerEl) setVerEl.textContent = `Afinador v${VERSAO}`;
+  if (setVerEl) setVerEl.textContent = `Afinaí v${VERSAO}`;
   const helpVerEl = $('helpVersion');
-  if (helpVerEl) helpVerEl.textContent = `Afinador v${VERSAO}`;
+  if (helpVerEl) helpVerEl.textContent = `Afinaí v${VERSAO}`;
 
   // Preferência do sistema de movimento reduzido (acessibilidade v3.5)
   const motionMedia =
@@ -140,7 +140,7 @@ export function initTunerApp(env = {}) {
     }
     const meta = $('themeColorMeta');
     if (meta && meta.setAttribute) {
-      meta.setAttribute('content', effective === 'dark' ? '#141414' : '#ffffff');
+      meta.setAttribute('content', effective === 'dark' ? '#0b2436' : '#d9f1ff');
     }
     drawDial();
     highlight();
@@ -828,7 +828,7 @@ export function initTunerApp(env = {}) {
       ['sl', 'sn', 'slb', 'snb'].forEach((p) => {
         const el = $(p + j);
         if (!el) return;
-        el.setAttribute('stroke', j === target ? '#db3833' : 'var(--str-idle)');
+        el.setAttribute('stroke', j === target ? 'var(--vetor-red)' : 'var(--str-idle)');
         el.setAttribute('opacity', j === target ? '1' : '.55');
       });
     }

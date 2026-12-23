@@ -6,40 +6,39 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Afinador">
-<meta name="theme-color" id="themeColorMeta" content="#ffffff">
-<meta name="description" content="Afine o violão no celular. O áudio fica no seu aparelho.">
+<meta name="apple-mobile-web-app-title" content="Afinaí">
+<meta name="theme-color" id="themeColorMeta" content="#d9f1ff">
+<meta name="description" content="Afinador de violão online e grátis. Toque a corda e o Afinaí mostra se é para apertar ou afrouxar. Sem instalar, sem cadastro, e o som não sai do seu aparelho.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vetor Solutions">
+<meta property="og:site_name" content="Afinaí">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://vetorsolutions.dev.br/afinador/">
-<meta property="og:title" content="Afinador · Vetor Solutions">
-<meta property="og:description" content="Afine o violão no celular. O áudio fica no seu aparelho.">
+<meta property="og:title" content="Afinaí: afinador de violão online e grátis">
+<meta property="og:description" content="Afinador de violão online e grátis. Toque a corda e o Afinaí mostra se é para apertar ou afrouxar. Sem instalar, sem cadastro, e o som não sai do seu aparelho.">
 <meta property="og:image" content="https://vetorsolutions.dev.br/afinador/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Afinador da Vetor Solutions, com um diapasão.">
+<meta property="og:image:alt" content="Afinaí, afinador de violão. Uma corda ondulada atravessa uma palheta de vidro e sai reta e verde.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Afinador · Vetor Solutions">
-<meta name="twitter:description" content="Afine o violão no celular. O áudio fica no seu aparelho.">
+<meta name="twitter:title" content="Afinaí: afinador de violão online e grátis">
+<meta name="twitter:description" content="Afinador de violão online e grátis. Toque a corda e o Afinaí mostra se é para apertar ou afrouxar. Sem instalar, sem cadastro, e o som não sai do seu aparelho.">
 <meta name="twitter:image" content="https://vetorsolutions.dev.br/afinador/og.jpg">
-<link rel="manifest" href="./manifest.webmanifest?v=20261218-48">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261218-48">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261218-48">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261218-48">
+<link rel="manifest" href="./manifest.webmanifest?v=20261223-51">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261223-51">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261223-51">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261223-51">
 <link rel="stylesheet" href="./styles.css">
-<title>Afinador · Vetor Solutions</title>
+<link rel="stylesheet" href="./marca.css">
+<title>Afinaí: afinador de violão online e grátis</title>
 </head>
 <body>
 <!-- Tela de boas-vindas curta -->
 <section id="start" aria-label="Boas-vindas">
   <div class="start-card">
-    <div class="vetor-brand">
-      <img class="logo-img logo-light" src="./assets/vetor-logo.webp" alt="Vetor Solutions" width="480" height="130" decoding="async">
-      <img class="logo-img logo-dark" src="./assets/vetor-logo-negativo.webp" alt="Vetor Solutions" width="480" height="130" decoding="async">
-    </div>
-    <h1>AFINADOR</h1>
+    <img class="start-icone" src="./assets/afinai.svg" alt="" width="112" height="112">
+    <h1 class="marca">afina<i>í</i></h1>
+    <p class="start-lema">Toque a corda. A gente te guia.</p>
     <p class="start-sub" id="startSub">Violão · Padrão · E A D G B E</p>
     <button id="go" type="button">Começar</button>
     <p class="start-hint">Ao tocar em começar, permita o uso do microfone.</p>
@@ -52,7 +51,7 @@
 <main class="app" id="app" inert>
   <header class="top">
     <div class="brand">
-      <b>AFINADOR</b>
+      <b class="marca">afina<i>í</i></b>
       <span id="tuningSub">VIOLÃO · PADRÃO · A4 440 Hz</span>
     </div>
     <div class="top-actions">
@@ -280,7 +279,7 @@
 <section class="settings-view" id="instrumentView" role="dialog" aria-modal="true" aria-labelledby="instrumentTitle" hidden>
   <div class="settings-sheet">
     <header class="settings-header">
-      <h2 id="instrumentTitle">INSTRUMENTO</h2>
+      <h2 id="instrumentTitle">Instrumento</h2>
       <button class="icon-btn" id="instrumentClose" type="button" aria-label="Fechar seleção de instrumento">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12"/>
@@ -304,7 +303,7 @@
 <section class="settings-view" id="settingsView" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
   <div class="settings-sheet">
     <header class="settings-header">
-      <h2 id="settingsTitle">AJUSTES</h2>
+      <h2 id="settingsTitle">Ajustes</h2>
       <button class="icon-btn" id="settingsClose" type="button" aria-label="Fechar ajustes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12"/>
@@ -505,8 +504,7 @@
     </div>
 
     <footer class="settings-footer">
-      <img class="logo-img-sm logo-light" src="./assets/vetor-logo.webp" alt="Vetor Solutions" width="480" height="130" decoding="async">
-      <img class="logo-img-sm logo-dark" src="./assets/vetor-logo-negativo.webp" alt="Vetor Solutions" width="480" height="130" decoding="async">
+      <a class="credito" href="https://vetorsolutions.dev.br/" target="_blank" rel="noopener">feito pela <b>Vetor Solutions</b></a>
       <span id="settingsVersion"></span>
     </footer>
   </div>
@@ -516,7 +514,7 @@
 <section class="settings-view" id="helpView" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
   <div class="settings-sheet">
     <header class="settings-header">
-      <h2 id="helpTitle">AJUDA</h2>
+      <h2 id="helpTitle">Ajuda</h2>
       <button class="icon-btn" id="helpClose" type="button" aria-label="Fechar ajuda">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12"/>
@@ -550,8 +548,7 @@
       </div>
     </div>
     <footer class="settings-footer">
-      <img class="logo-img-sm logo-light" src="./assets/vetor-logo.webp" alt="Vetor Solutions" width="480" height="130" decoding="async">
-      <img class="logo-img-sm logo-dark" src="./assets/vetor-logo-negativo.webp" alt="Vetor Solutions" width="480" height="130" decoding="async">
+      <a class="credito" href="https://vetorsolutions.dev.br/" target="_blank" rel="noopener">feito pela <b>Vetor Solutions</b></a>
       <span id="helpVersion"></span>
     </footer>
   </div>

@@ -1,14 +1,14 @@
 {
-  "name": "Afinador · Vetor Solutions",
-  "short_name": "Afinador",
-  "description": "Afinador de cordas e cromático offline da Vetor Solutions. O áudio é processado apenas no aparelho.",
-  "version": "5.0",
+  "name": "Afinaí: afinador de violão",
+  "short_name": "Afinaí",
+  "description": "Afinador de violão online e grátis. O som é processado só no seu aparelho.",
+  "version": "5.1",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#141414",
-  "theme_color": "#db3833",
+  "background_color": "#eef8ff",
+  "theme_color": "#1fa3ee",
   "lang": "pt-BR",
   "icons": [
     {
