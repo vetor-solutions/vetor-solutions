@@ -2026,6 +2026,8 @@ export function initTunerApp(env = {}) {
     if (appEl) {
       appEl.classList.toggle('in', inTune);
       appEl.classList.toggle('holding', res.holding);
+      appEl.classList.toggle('soando', !res.holding);
+      appEl.classList.remove('ocioso');
     }
 
     if (isChromatic && res.note) {
@@ -2234,7 +2236,10 @@ export function initTunerApp(env = {}) {
     }
     setStateColors('var(--mut)', 'var(--mut)');
     const appEl = $('app');
-    if (appEl) appEl.classList.remove('in', 'holding');
+    if (appEl) {
+      appEl.classList.remove('in', 'holding', 'soando');
+      appEl.classList.add('ocioso');
+    }
     const stageEl = $('tunerStage');
     if (stageEl) stageEl.classList.remove('locked-tune');
     setStatusPill('', true);

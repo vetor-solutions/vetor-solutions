@@ -300,6 +300,18 @@ export function synthPluck(freq, sr, secs = 2.4, opts = {}) {
     applyBiquad(out, sr, 'lowpass', 5400, 0.707);
   }
 
+  // presença na faixa em que o falante do celular rende, e saturação suave para ganhar volume
+  applyBiquad(out, sr, 'peaking', 1500, 0.9, 5);
+  let pico0 = 0;
+  for (let i = 0; i < n; i++) {
+    const a = Math.abs(out[i]);
+    if (a > pico0) pico0 = a;
+  }
+  if (pico0 > 1e-9) {
+    const k = 2.4 / pico0;
+    for (let i = 0; i < n; i++) out[i] = Math.tanh(out[i] * k);
+  }
+
   // Normalização segura com fade-in (4 ms) e fade-out (220 ms) sem cliques
   let peak = 0;
   for (let i = 0; i < n; i++) {
@@ -676,6 +688,7 @@ export class AudioController {
 
   _restoreMicAfterRef(gen) {
     if (gen !== this.opGen) return;
+    this._setSession('play-and-record');
 
     // P1-1 CORRIGIDO: se o AudioContext foi interrompido/suspenso durante "Ouvir a nota",
     // sempre mostra o estado Pausado e o banner #diag com botão "Tentar de novo"!
@@ -998,6 +1011,7 @@ export class AudioController {
 
     const track = this.getActiveTrack();
     if (track) track.enabled = false;
+    this._setSession('playback');
 
     const finishRef = () => {
       if (this.refFallbackTimer !== null) {
@@ -1028,10 +1042,10 @@ export class AudioController {
       const node = this.ctx.createBufferSource();
       node.buffer = ab;
       const comp = this.ctx.createDynamicsCompressor();
-      comp.threshold.value = -12;
-      comp.ratio.value = 3.5;
+      comp.threshold.value = -18;
+      comp.ratio.value = 6;
       const gain = this.ctx.createGain();
-      gain.gain.value = 1.25;
+      gain.gain.value = 2.2;
       node.connect(comp);
       comp.connect(gain);
       gain.connect(this.ctx.destination);

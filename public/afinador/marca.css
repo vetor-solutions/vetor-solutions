@@ -693,3 +693,170 @@ body:has(#app.in) {
   box-shadow: none;
   border-color: var(--edge);
 }
+
+/* tato */
+.peg,
+.ref,
+#go {
+  transition: transform 0.07s ease, box-shadow 0.07s ease, background-color 0.15s ease;
+}
+
+.head {
+  padding-bottom: 5px;
+}
+
+.peg {
+  width: 52px;
+  height: 52px;
+  background: var(--bg);
+  box-shadow: 0 4px 0 var(--txt);
+}
+
+.peg:active,
+.peg.target,
+.peg.locked {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--txt);
+  background: var(--sol);
+  color: var(--tinta);
+  border-color: var(--txt);
+}
+
+#app.in .peg {
+  background: var(--sol);
+}
+
+#app.in .peg.target,
+#app.in .peg.locked {
+  background: var(--tinta);
+  color: var(--sol);
+}
+
+.ref {
+  background: var(--sol);
+  color: var(--tinta);
+  border: 2.5px solid var(--txt);
+  box-shadow: 0 6px 0 var(--txt);
+  margin-bottom: 6px;
+}
+
+.ref:active,
+.ref.playing {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 var(--txt);
+}
+
+#app.in .ref {
+  background: var(--papel);
+}
+
+#go {
+  background: var(--papel);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  box-shadow: 0 7px 0 var(--tinta);
+}
+
+#go:active {
+  transform: translateY(7px);
+  box-shadow: 0 0 0 var(--tinta);
+}
+
+.icon-btn:active {
+  transform: scale(0.88);
+}
+
+/* volume da bola */
+.bola {
+  box-shadow: inset -13px -15px 0 rgba(17, 17, 17, 0.1);
+}
+
+#app.in .bola {
+  box-shadow: inset 11px 12px 0 rgba(243, 238, 226, 0.09);
+}
+
+/* movimento */
+@keyframes encaixa {
+  0% { scale: 1; }
+  32% { scale: 1.16; }
+  62% { scale: 0.95; }
+  100% { scale: 1; }
+}
+
+@keyframes sobe {
+  from { translate: 0 10px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes vibra {
+  from { translate: 0 -2px; }
+  to { translate: 0 2px; }
+}
+
+#app.in .bola {
+  animation: encaixa 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+#app.in .status {
+  animation: sobe 0.3s ease-out;
+}
+
+#app.soando .fios i.on {
+  animation: vibra 55ms linear infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app.in .bola,
+  #app.in .status,
+  #app.soando .fios i.on {
+    animation: none;
+  }
+}
+
+/* parado */
+.tuner-stage {
+  min-height: 438px;
+}
+
+#app.ocioso .note-wrap {
+  display: none;
+}
+
+#app.ocioso .cents {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 3px solid var(--txt);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 68%;
+  font-size: clamp(34px, 11vw, 44px);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+/* microfone discreto */
+.mic-bar.live .mic-dot,
+.mic-bar.live .mic-label {
+  display: none;
+}
+
+.mic-bar .meter-track {
+  height: 3px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--txt) 14%, transparent);
+}
+
+.mic-bar .meter-fill {
+  background: var(--txt);
+  border-radius: 0;
+}
+
+@media (min-width: 1000px) and (min-height: 640px) {
+  .control-col {
+    justify-content: center;
+  }
+
+  #app.ocioso .cents {
+    font-size: 44px;
+  }
+}
