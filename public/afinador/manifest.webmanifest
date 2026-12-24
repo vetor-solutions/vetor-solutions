@@ -2,13 +2,13 @@
   "name": "Afinaí: afinador de violão",
   "short_name": "Afinaí",
   "description": "Afinador de violão online e grátis. O som é processado só no seu aparelho.",
-  "version": "5.1",
+  "version": "5.2",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#eef8ff",
-  "theme_color": "#1fa3ee",
+  "background_color": "#ffc400",
+  "theme_color": "#ffc400",
   "lang": "pt-BR",
   "icons": [
     {

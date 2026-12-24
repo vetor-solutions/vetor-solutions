@@ -56,6 +56,8 @@ function formatHzSigned(diff) {
   return `${sign}${rounded.toFixed(1).replace('.', ',')} Hz`;
 }
 
+const NOMES_NOTA = { C: 'Dó', D: 'Ré', E: 'Mi', F: 'Fá', G: 'Sol', A: 'Lá', B: 'Si' };
+
 function renderNoteMarkup(name, oct) {
   const { letter, accidental } = splitNoteName(name);
   const accHtml = accidental ? `<sup class="acc">${accidental}</sup>` : '';
@@ -140,7 +142,7 @@ export function initTunerApp(env = {}) {
     }
     const meta = $('themeColorMeta');
     if (meta && meta.setAttribute) {
-      meta.setAttribute('content', effective === 'dark' ? '#0b2436' : '#d9f1ff');
+      meta.setAttribute('content', effective === 'dark' ? '#111111' : '#f3eee2');
     }
     drawDial();
     highlight();
@@ -821,7 +823,23 @@ export function initTunerApp(env = {}) {
     };
   });
 
+  function desenhaFios() {
+    const cx = $('fios');
+    if (!cx || !doc || !doc.createElement) return;
+    const cromatico = settings.mode !== 'strings';
+    const n = cromatico ? 6 : currentStrings.length;
+    if (cx.childElementCount !== n) {
+      cx.textContent = '';
+      for (let j = 0; j < n; j++) cx.appendChild(doc.createElement('i'));
+    }
+    const fios = cx.children;
+    for (let j = 0; j < n; j++) {
+      fios[j].className = !cromatico && n - 1 - j === target ? 'on' : '';
+    }
+  }
+
   function highlight() {
+    desenhaFios();
     if (settings.mode !== 'strings') return;
     pegBtns.forEach((b, j) => b && b.classList.toggle('target', j === target));
     for (let j = 0; j < currentStrings.length; j++) {
@@ -840,11 +858,14 @@ export function initTunerApp(env = {}) {
     lastShownNoteKey = key;
     const noteEl = $('note');
     if (!noteEl) return;
+    const nomeEl = $('noteNome');
     if (!name) {
       noteEl.textContent = '–';
+      if (nomeEl) nomeEl.textContent = '';
       return;
     }
     noteEl.innerHTML = renderNoteMarkup(name, oct);
+    if (nomeEl) nomeEl.textContent = NOMES_NOTA[String(name).charAt(0)] ?? '';
   }
 
   function showTarget() {
@@ -2067,7 +2088,7 @@ export function initTunerApp(env = {}) {
           })();
       statusMsg = `Parece ser outra corda (${nearNote})`;
     } else if (inTune) {
-      statusMsg = '✓ Afinada';
+      statusMsg = 'Aí sim!';
       outOfTuneStreak = 0;
       if (!isChromatic && !res.holding && res.stableCount >= 4 && target !== null) {
         const s = currentStrings[target];
@@ -2094,11 +2115,11 @@ export function initTunerApp(env = {}) {
       statusMsg =
         c < 0
           ? ac > 30
-            ? '↑ Aperte bastante'
-            : '↑ Aperte um pouco'
+            ? '↑ Aperta mais'
+            : '↑ Aperta um tiquinho'
           : ac > 30
-            ? '↓ Afrouxe bastante'
-            : '↓ Afrouxe um pouco';
+            ? '↓ Afrouxa mais'
+            : '↓ Passou! Volta um tiquinho';
 
       if (!isChromatic && !res.holding && target !== null && ac > Math.max(15, tol * 3)) {
         const s = currentStrings[target];
@@ -2224,7 +2245,7 @@ export function initTunerApp(env = {}) {
           ? 'Toque qualquer nota'
           : guided.active && guided.getCurrentStep()
             ? guided.getCurrentStep().prompt
-            : 'Toque uma corda'
+            : 'Toca uma corda aí'
     );
 
     if (settings.mode === 'chromatic') {
@@ -2351,6 +2372,8 @@ export function initTunerApp(env = {}) {
       if (needleEl && needleEl.style) {
         needleEl.style.transform = `rotate(${degStr}deg)`;
       }
+      const bolaEl = $('bola');
+      if (bolaEl && bolaEl.style) bolaEl.style.setProperty('--d', (degVal / 72).toFixed(4));
     }
 
     if (settings.strobe) {

@@ -3,7 +3,7 @@
 // Recebe a versão da constante única de versao.js via query string (?v=VERSAO) no registro
 // e valida coerência com SW_VERSION em app/tests/meta.test.mjs.
 const SW_URL = new URL(self.location.href);
-const SW_VERSION = '5.1';
+const SW_VERSION = '5.2';
 const QUERY_VERSION = SW_URL.searchParams.get('v');
 // Se o navegador baixar o sw.js novo a partir de um registro antigo (?v=4.0), prevalece a versão mais nova (SW_VERSION)
 const VERSAO =
@@ -41,7 +41,7 @@ const ASSETS = [
   './versao.js',
   './manifest.webmanifest',
   './favicon.svg',
-  './fonts/figtree-latin-wght-normal.woff2',
+  './fonts/archivo.woff2',
   './assets/afinai.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

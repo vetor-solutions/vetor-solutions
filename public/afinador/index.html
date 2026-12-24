@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Afinaí">
-<meta name="theme-color" id="themeColorMeta" content="#d9f1ff">
+<meta name="theme-color" id="themeColorMeta" content="#f3eee2">
 <meta name="description" content="Afinador de violão online e grátis. Toque a corda e o Afinaí mostra se é para apertar ou afrouxar. Sem instalar, sem cadastro, e o som não sai do seu aparelho.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Afinaí">
@@ -19,15 +19,15 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Afinaí, afinador de violão. Uma corda ondulada atravessa uma palheta de vidro e sai reta e verde.">
+<meta property="og:image:alt" content="Afinaí, afinador de violão. Um círculo preto, a boca do violão, cortado por seis cordas sobre fundo amarelo.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Afinaí: afinador de violão online e grátis">
 <meta name="twitter:description" content="Afinador de violão online e grátis. Toque a corda e o Afinaí mostra se é para apertar ou afrouxar. Sem instalar, sem cadastro, e o som não sai do seu aparelho.">
 <meta name="twitter:image" content="https://vetorsolutions.dev.br/afinador/og.jpg">
-<link rel="manifest" href="./manifest.webmanifest?v=20261223-51">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261223-51">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261223-51">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261223-51">
+<link rel="manifest" href="./manifest.webmanifest?v=20261223-52">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261223-52">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20261223-52">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261223-52">
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./marca.css">
 <title>Afinaí: afinador de violão online e grátis</title>
@@ -36,9 +36,9 @@
 <!-- Tela de boas-vindas curta -->
 <section id="start" aria-label="Boas-vindas">
   <div class="start-card">
-    <img class="start-icone" src="./assets/afinai.svg" alt="" width="112" height="112">
-    <h1 class="marca">afina<i>í</i></h1>
-    <p class="start-lema">Toque a corda. A gente te guia.</p>
+    <div class="start-boca" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1 class="marca">Afinaí</h1>
+    <p class="start-lema">Toca a corda. A gente te guia.</p>
     <p class="start-sub" id="startSub">Violão · Padrão · E A D G B E</p>
     <button id="go" type="button">Começar</button>
     <p class="start-hint">Ao tocar em começar, permita o uso do microfone.</p>
@@ -51,7 +51,7 @@
 <main class="app" id="app" inert>
   <header class="top">
     <div class="brand">
-      <b class="marca">afina<i>í</i></b>
+      <b class="marca">Afinaí</b>
       <span id="tuningSub">VIOLÃO · PADRÃO · A4 440 Hz</span>
     </div>
     <div class="top-actions">
@@ -160,8 +160,15 @@
           </svg>
         </div>
 
+        <div class="disco" aria-hidden="true">
+          <div class="bola" id="bola"></div>
+          <div class="alvo"></div>
+          <div class="fios" id="fios"></div>
+        </div>
+
         <div class="note-wrap">
           <div class="note" id="note">–</div>
+          <div class="nome" id="noteNome"></div>
         </div>
 
         <!-- Estroboscópio opcional (v3.5) -->
@@ -170,7 +177,7 @@
           <span class="strobe-center"></span>
         </div>
 
-        <div class="cents" id="cents">Toque uma corda</div>
+        <div class="cents" id="cents">Toca uma corda aí</div>
         <div class="target-meta" id="targetMeta"></div>
         <div class="status hide" id="status"></div>
       </section>
@@ -243,7 +250,7 @@
           </svg>
           <div class="pegs r" id="pegsR"></div>
         </div>
-        <div class="tip" id="tipText">Toque uma corda. Para travar nela, toque na tarraxa correspondente.</div>
+        <div class="tip" id="tipText">Toca uma corda. Pra travar nela, toque no botão dela.</div>
       </section>
 
       <!-- Seção Modo Cromático: faixa de notas vizinhas -->
@@ -376,7 +383,7 @@
         <div class="setting-row">
           <div>
             <label class="setting-label" for="tolRange">Precisão</label>
-            <p class="setting-desc">Afinada até essa margem. A agulha acompanha a corda ao vivo; o verde confirma quando ela fica nessa margem.</p>
+            <p class="setting-desc">Afinada até essa margem. A bola acompanha a corda ao vivo; a tela fica amarela quando ela entra nessa margem.</p>
           </div>
           <div class="setting-val" id="tolValue">±4 cents</div>
         </div>
@@ -527,8 +534,8 @@
         <p class="setting-desc">Apoie o celular perto do instrumento, toque uma corda de cada vez e abafe as outras cordas para evitar interferência. A barra de microfone no topo mostra se o som está chegando bem.</p>
       </div>
       <div class="setting-card">
-        <span class="setting-label">2. Cores, agulha e estroboscópio</span>
-        <p class="setting-desc">Esquerda pede para apertar a tarraxa; direita, para afrouxar. No verde, até ±4 cents (ajustável em Precisão), a corda já está afinada. A agulha acompanha o giro da tarraxa ao vivo e o verde confirma a afinação.</p>
+        <span class="setting-label">2. A bola e o centro</span>
+        <p class="setting-desc">Bola à esquerda do centro pede para apertar a tarraxa; à direita, para afrouxar. Quando ela encaixa no centro, a tela fica amarela: a corda está afinada, dentro de ±4 cents (ajustável em Precisão).</p>
       </div>
       <div class="setting-card">
         <span class="setting-label">3. Afinação guiada e histórico</span>
@@ -536,7 +543,7 @@
       </div>
       <div class="setting-card">
         <span class="setting-label">4. Travar corda e ouvir referência</span>
-        <p class="setting-desc">Toque em qualquer tarraxa para travar o afinador naquela corda (na Viola, escolha Bordão ou Corda fina). Use <strong>Ouvir a nota</strong> para escutar o tom exato.</p>
+        <p class="setting-desc">Toque no botão de uma corda para travar o afinador nela (na Viola, escolha Bordão ou Corda fina). Use <strong>Ouvir a nota</strong> para escutar o tom exato.</p>
       </div>
       <div class="setting-card">
         <span class="setting-label">5. Ambiente ruidoso, microfone e autoteste</span>
