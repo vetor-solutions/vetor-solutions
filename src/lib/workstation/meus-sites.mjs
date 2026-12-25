@@ -152,7 +152,7 @@ export const GRUPOS = [
         site: `${V}/`,
         admin: 'https://github.com/vetor-solutions/vetor-solutions',
         adminRotulo: 'Repositório',
-        versao: 'v1.3.9',
+        versao: 'v1.3.21',
         pendente: [],
       },
       {
@@ -161,7 +161,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: `${V}/portfolio/`,
         admin: '',
-        versao: 'Mesmo site (v1.3.9)',
+        versao: 'Mesmo site (v1.3.21)',
         pendente: [],
       },
       {
@@ -170,7 +170,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: `${V}/orcamento/`,
         admin: '',
-        versao: 'Mesmo site (v1.3.9)',
+        versao: 'Mesmo site (v1.3.21)',
         pendente: [],
       },
       {
@@ -179,7 +179,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: `${V}/links/`,
         admin: '',
-        versao: 'Mesmo site (v1.3.9)',
+        versao: 'Mesmo site (v1.3.21)',
         pendente: [],
       },
       {
@@ -189,7 +189,7 @@ export const GRUPOS = [
         site: `${V}/starlink/`,
         admin: `${V}/cartao/`,
         adminRotulo: 'Cartão',
-        versao: 'Mesmo site (v1.3.9)',
+        versao: 'Mesmo site (v1.3.21)',
         pendente: [],
       },
       {
@@ -370,7 +370,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: `${V}/sunset06/`,
         admin: '',
-        versao: 'v1.1.1',
+        versao: 'v1.1.2',
         pendente: [],
       },
       {
@@ -379,7 +379,7 @@ export const GRUPOS = [
         estado: 'ok',
         site: `${V}/lab/`,
         admin: '',
-        versao: 'Mesmo site (v1.3.9)',
+        versao: 'Mesmo site (v1.3.21)',
         pendente: [],
       },
       {

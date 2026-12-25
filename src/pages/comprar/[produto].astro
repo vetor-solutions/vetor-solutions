@@ -260,6 +260,8 @@ const v = c.vendedor;
   const volta = new URLSearchParams(location.search);
   const pedido = volta.get('order_nsu') || volta.get('external_reference');
   if (pedido) {
+    const numero = /^VS-[A-Z2-9]{8}$/.test(pedido) ? pedido : '';
+    const rotulo = numero && ` · pedido ${numero}`;
     const codigos = { pedido, transacao: volta.get('transaction_nsu'), fatura: volta.get('slug'), pagamento: volta.get('payment_id') };
     const q = new URLSearchParams(Object.entries(codigos).filter((c): c is [string, string] => !!c[1] && c[1] !== 'null'));
     const mostrar = (situacao: string) => {
@@ -270,13 +272,13 @@ const v = c.vendedor;
       const selo = document.querySelector<HTMLElement>('[data-selo]')!;
       const zap = document.querySelector<HTMLAnchorElement>('[data-zap]')!;
       const pago = situacao === 'pago';
-      selo.textContent = pago ? `Pagamento confirmado · pedido ${pedido}` : `Esperando a confirmação · pedido ${pedido}`;
+      selo.textContent = pago ? `Pagamento confirmado${rotulo}` : `Esperando a confirmação${rotulo}`;
       selo.hidden = false;
       document.querySelector('[data-texto]')!.textContent = pago ? 'Mande pelo WhatsApp:' : 'Você já pode mandar a imagem. O prazo começa quando o pagamento cair.';
       document.querySelector<HTMLElement>('[data-comprovante]')!.hidden = pago;
       document.querySelector<HTMLElement>('[data-voltar]')!.hidden = true;
       const u = new URL(zap.href);
-      u.searchParams.set('text', `Olá! Comprei a vetorização de logo no site da Vetor, pedido ${pedido}. Vou mandar a imagem da logo.`);
+      u.searchParams.set('text', `Olá! Comprei a vetorização de logo no site da Vetor${numero && `, pedido ${numero}`}. Vou mandar a imagem da logo.`);
       zap.href = u.href;
       etapa('enviar');
     };

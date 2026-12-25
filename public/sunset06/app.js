@@ -1,8 +1,8 @@
-/* Sunset 06 v1.1.1 */
+/* Sunset 06 v1.1.2 */
 (function () {
   "use strict";
 
-  const VERSAO = "v1.1.1";
+  const VERSAO = "v1.1.2";
   const COR_OUTROS = "#A8B3C4";
 
   // ---------- armazenamento local ----------

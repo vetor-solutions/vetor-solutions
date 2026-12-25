@@ -1,16 +1,17 @@
-/* Sunset 06 service worker v1.1.1 */
-const VERSAO = "s6-1.1.1";
-const SHELL = ["./", "index.html", "app.css?v=1.1.1", "app.js?v=1.1.1", "vendor/leaflet/leaflet.js",
+/* Sunset 06 service worker v1.1.2 */
+const VERSAO = "s6-1.1.2";
+const SHELL = ["./", "index.html", "app.css?v=1.1.2", "app.js?v=1.1.2", "vendor/leaflet/leaflet.js",
   "vendor/leaflet/leaflet.css", "data/locais.json", "data/rotulos.json", "data/veiculos.json", "data/guia.json", "fonts/inter.woff2", "fonts/bricolage.woff2",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 const TILES = "s6-tiles-1";
 const MAX_TILES = 3000;
+const MEU = /^(s6|vh)-/;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSAO && k !== TILES).map((k) => caches.delete(k))))
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => MEU.test(k) && k !== VERSAO && k !== TILES).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

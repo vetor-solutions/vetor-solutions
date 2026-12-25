@@ -3,7 +3,7 @@ const cpf = (globalThis.process?.env?.VENDEDOR_CPF ?? '').match(/^\s*(\d{3})\D?[
 
 /** Pagamento fechado com a InfinitePay; o Mercado Pago entra com a chave. */
 export const compra = {
-  versao: '1.8',
+  versao: '1.9',
   /** true = a página não é gerada. */
   teste: false,
   mercadopago: false,
