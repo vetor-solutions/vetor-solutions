@@ -226,4 +226,10 @@ dialog{background:var(--paper)}.preco b{font-family:Elite,'Courier New',monospac
 
 .meios{text-align:center;font-size:15px;margin:-4px 0 4px!important}[hidden]{display:none!important}
 dialog .dupla .btn{padding-left:8px;padding-right:8px;font-size:16px}
-#g-bt,#g-bt iframe{color-scheme:light}
+
+.goo{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;margin:14px 0;padding:8px 14px 8px 10px;border:2px solid var(--ink);background:#fffdf7;color:var(--ink);text-align:left}
+.goo i{flex:none;width:46px;height:46px;display:grid;place-items:center;background:#fff;border:1px solid #cfc8b6;box-shadow:0 2px 5px #0003;transform:rotate(-4deg);position:relative}
+.goo i::before{content:'';position:absolute;top:-5px;left:18px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.goo svg{width:25px;height:25px}
+.goo span{font:400 18px/1.15 Elite,'Courier New',monospace;padding-top:4px}
+.goo:active:not(:disabled){transform:translateY(2px)}.goo:disabled{opacity:.55;cursor:default}

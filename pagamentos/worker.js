@@ -125,8 +125,20 @@ async function contaGoogle(env, credencial, jogo) {
   const chave = await crypto.subtle.importKey('jwk', jwk, alg, false, ['verify']);
   if (!(await crypto.subtle.verify(alg, chave, b64(a), new TextEncoder().encode(c + '.' + d)))) return null;
   if (dados.aud !== env.GOOGLE_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(dados.iss) || dados.exp * 1000 < Date.now() || !dados.sub) return null;
-  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(jogo + ':' + dados.sub));
+  return resumo(jogo, dados.sub);
+}
+
+async function resumo(jogo, numero) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(jogo + ':' + numero));
   return [...new Uint8Array(h)].map((n) => n.toString(16).padStart(2, '0')).join('');
+}
+
+/* O botão próprio do jogo recebe um acesso, não um crachá: quem confirma de quem é, e que foi dado a este site, é o Google. */
+async function contaAcesso(env, acesso, jogo) {
+  if (typeof acesso !== 'string' || acesso.length > 4096) return null;
+  const d = await chamar('https://oauth2.googleapis.com/tokeninfo', { method: 'POST', body: new URLSearchParams({ access_token: acesso }) });
+  if (d.aud !== env.GOOGLE_ID || !d.sub || !(Number(d.expires_in) > 0)) return null;
+  return resumo(jogo, d.sub);
 }
 
 /* Enquanto o login está desligado, o código vale uma vez e fica preso ao aparelho. */
@@ -152,9 +164,9 @@ async function resgatar(req, env) {
 
 async function conta(req, env) {
   if (!env.GOOGLE_ID) return [503, { erro: 'indisponivel' }];
-  const { credencial, codigo, jogo = 'espiao', aparelho } = await req.json();
+  const { credencial, acesso, codigo, jogo = 'espiao', aparelho } = await req.json();
   if (jogo !== 'espiao' && jogo !== 'seita') return [400, { erro: 'jogo' }];
-  const id = await contaGoogle(env, credencial, jogo).catch(() => null);
+  const id = await (acesso ? contaAcesso(env, acesso, jogo) : contaGoogle(env, credencial, jogo)).catch(() => null);
   if (!id) return [401, { erro: 'conta' }];
   const tem = await env.COMPRAS.get('G:' + id);
   if (tem) return [200, { situacao: 'pago', codigo: tem }];

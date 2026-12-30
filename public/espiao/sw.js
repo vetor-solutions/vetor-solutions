@@ -1,5 +1,5 @@
-var CAIXA = 'dossie-2.3';
-var ARQUIVOS = ['./', 'style.css?v=2.3', 'palavras.js?v=2.3', 'game.js?v=2.3', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'fontes/elite.woff2', 'fontes/courier-400.woff2', 'fontes/courier-700.woff2', 'img/cortica.svg', 'img/pessoa.svg'];
+var CAIXA = 'dossie-2.4';
+var ARQUIVOS = ['./', 'style.css?v=2.4', 'palavras.js?v=2.4', 'game.js?v=2.4', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'fontes/elite.woff2', 'fontes/courier-400.woff2', 'fontes/courier-700.woff2', 'img/cortica.svg', 'img/pessoa.svg'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CAIXA).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));

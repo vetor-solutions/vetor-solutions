@@ -340,10 +340,16 @@
   }
   function comGoogle(id) {
     $('rs-t').textContent = S.compra ? 'Entre com o Google para usar a sua compra em outros aparelhos.' : 'Tem um código? Digite e entre com o Google. Ele vale uma vez e fica na sua conta. Se já resgatou ou salvou a compra, é só entrar.';
-    $('rs').innerHTML = (S.compra ? '' : CAMPO) + '<div id="g-bt" style="margin:14px 0;min-height:44px"></div>';
+    $('rs').innerHTML = (S.compra ? '' : CAMPO) + '<button class="goo" id="g-bt" type="button" disabled><i><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></i><span>Entrar com Google</span></button>';
     function pronto() {
-      google.accounts.id.initialize({ client_id: id, callback: function (r) { entra(r.credential); } });
-      google.accounts.id.renderButton($('g-bt'), { size: 'large', text: 'continue_with', shape: 'rectangular', locale: 'pt-BR' });
+      if (!$('g-bt')) return;
+      var g = google.accounts.oauth2.initTokenClient({
+        client_id: id, scope: 'openid', prompt: 'select_account',
+        callback: function (r) { if (r.access_token) entra(r.access_token); else avisa('O login não foi concluído.'); },
+        error_callback: function (e) { avisa(e.type === 'popup_failed_to_open' ? 'O navegador bloqueou a janela do Google. Libere e toque de novo.' : 'O login não foi concluído.'); }
+      });
+      $('g-bt').onclick = function () { avisa(''); g.requestAccessToken(); };
+      $('g-bt').disabled = false;
     }
     if (window.google && google.accounts) return pronto();
     var g = document.createElement('script');
@@ -351,11 +357,11 @@
     g.onerror = function () { avisa('O login do Google não abriu. Tente pelo Safari ou pelo Chrome.'); };
     document.head.appendChild(g);
   }
-  function entra(credencial) {
+  function entra(acesso) {
     var c = S.compra || ($('cod') ? $('cod').value.trim().toUpperCase() : '');
     if (c && !/^S[JR]-[A-Z2-9]{8}$/.test(c)) return avisa('Confira o código: são 8 letras ou números depois de SR-.');
     avisa('Conferindo...');
-    envia('/conta', { credencial: credencial, codigo: c }).then(function (r) {
+    envia('/conta', { acesso: acesso, codigo: c }).then(function (r) {
       if (r.situacao === 'pago') { S.google = true; return libera(r.codigo); }
       avisa(RECADO[r.situacao]);
     }).catch(function () { avisa('Não deu para conferir. Tente de novo.'); });
