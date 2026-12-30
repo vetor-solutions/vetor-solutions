@@ -208,7 +208,7 @@ dialog{background:var(--paper)}.preco b{font-family:Elite,'Courier New',monospac
   #inicio .capa__texto{width:42%;max-width:none;padding:48px;align-content:center;text-align:left;position:relative}
   #inicio footer{position:absolute;left:48px;right:48px;bottom:28px}
   .capa h1{font-size:min(9.4vw,150px)}.capa p{font-size:22px}
-  .mural{padding:32px}.mural svg{max-height:none}.mural::after{display:none}
+  .mural{padding:32px}.mural svg{max-height:calc(100dvh - 64px)}.mural::after{display:none}
   .paineis{background:none;border:0;padding:0;gap:28px}.painel{background:var(--paper);border:2px solid var(--ink);padding:24px 22px}
   .topo{margin-bottom:14px}.topo .ico{margin:0}
   .barra{border-top-width:2px}
@@ -223,3 +223,6 @@ dialog{background:var(--paper)}.preco b{font-family:Elite,'Courier New',monospac
 .pals{margin-top:14px}.pals .sim{min-height:56px;padding:9px 0;font-size:18px;font-weight:400}.pals .sim[aria-checked=false] span{text-decoration:line-through;color:var(--graphite)}
 .pe-dlg{position:sticky;bottom:-24px;background:var(--paper);padding:12px 0 24px;margin-bottom:-24px;border-top:2px solid var(--ink)}
 @media (min-width:900px){.temas{grid-template-columns:1fr 1fr}.pals{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}#dlg:has(.pals){width:min(760px,80vw)}.tema{grid-template-columns:1fr 60px}}
+
+.meios{text-align:center;font-size:15px;margin:-4px 0 4px!important}[hidden]{display:none!important}
+dialog .dupla .btn{padding-left:8px;padding-right:8px;font-size:16px}

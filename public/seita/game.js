@@ -35,6 +35,8 @@
 
   var telas = ['inicio', 'montar', 'ver', 'missao', 'aprovar', 'votar', 'resultado', 'acusar', 'fim', 'rever'];
   function mostra(id) {
+    $('b-cod').hidden = S.completo && !S.compra;
+    $('b-cod').textContent = S.compra ? 'Minha compra' : 'Resgatar código';
     telas.forEach(function (t) { $(t).hidden = t !== id; });
     var cor = getComputedStyle($(id)).backgroundColor;
     if (cor === 'rgba(0, 0, 0, 0)') cor = '#17142a';
@@ -295,26 +297,45 @@
   function oferta() {
     dialogo('<h2>Seita completo</h2><p class="preco"><b>' + PRECO + '</b> uma vez só. Vale para o grupo todo neste celular.</p>' +
       '<ul class="vem"><li>Os dez personagens, sem limite de partidas</li><li>Guardião, Gêmeas e Fofoqueira na aldeia</li><li>Sombra, Farsante e Solitário na seita</li><li>Você escolhe quem entra em cada partida</li></ul>' +
-      '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar com Pix ou cartão</button>' +
-      '<button class="btn btn--ghost" data-a="fecha">Agora não</button>' + '</div>' +
-      '<p id="pg-aviso" role="status"></p><button class="sair" style="padding-left:0" data-a="resgate">Já comprei ou tenho um código</button>' +
+      '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar agora</button><p class="meios">Pix, Apple Pay, Google Pay ou cartão</p>' +
+      '<div class="dupla"><button class="btn btn--ghost" data-a="resgate">Tenho um código</button><button class="btn btn--ghost" data-a="fecha">Agora não</button></div></div>' +
+      '<p id="pg-aviso" role="status"></p>' +
       '<p class="miudo">Pagamento na página da InfinitePay. Desistiu em até 7 dias? Devolvemos tudo, é só chamar no <a href="https://wa.me/5535984323278" target="_blank" rel="noopener">WhatsApp</a>. Vendido por Mauricio Pereira do Amaral Veiga, vetorsolutions@gmail.com. <a href="/comprar/vetorizacao/" target="_blank" rel="noopener">Dados do vendedor</a> e <a href="/privacidade/" target="_blank" rel="noopener">privacidade</a>.</p>');
   }
   function avisa(t) { if ($('pg-aviso')) $('pg-aviso').textContent = t; }
-  function resgate() {
-    dialogo('<h2>Resgatar</h2><p id="rs-t">Carregando...</p><div id="rs"></div><p id="pg-aviso" role="status"></p><button class="btn btn--ghost" data-a="fecha">Voltar</button>');
-    fetch(PAGAR + '/conta').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) { if ($('rs')) (r.google ? comGoogle : semGoogle)(r.google); }).catch(function () { if ($('rs-t')) $('rs-t').textContent = 'Sem conexão. Tente de novo.'; });
+  function resgate(b, cod) {
+    dialogo('<h2>' + (S.compra ? 'Sua compra' : 'Resgatar código') + '</h2><p id="rs-t">Carregando...</p><div id="rs"></div><p id="pg-aviso" role="status"></p><button class="btn btn--ghost" data-a="fecha">Voltar</button>');
+    fetch(PAGAR + '/conta').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) { if (!$('rs')) return; (r.google ? comGoogle : semGoogle)(r.google); if (cod && $('cod')) $('cod').value = cod; }).catch(function () { if ($('rs-t')) $('rs-t').textContent = 'Sem conexão. Tente de novo.'; });
   }
   var CAMPO = '<input id="cod" placeholder="SR-XXXXXXXX" aria-label="Código" autocomplete="off" autocapitalize="characters" maxlength="11">';
+  function aparelho() {
+    if (!S.aparelho) { S.aparelho = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (n) { return n.toString(16).padStart(2, '0'); }).join(''); salvar(); }
+    return S.aparelho;
+  }
+  function envia(rota, d) {
+    d.jogo = 'seita'; d.aparelho = aparelho();
+    return fetch(PAGAR + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  }
+  var RECADO = { usado: 'Esse código já foi usado.', invalido: 'Código não encontrado. Confira as letras.', vazio: 'Essa conta ainda não tem o jogo completo.' };
   function semGoogle() {
-    $('rs-t').textContent = 'Digite o código que apareceu quando você comprou.';
-    $('rs').innerHTML = '<form id="tenho">' + CAMPO.replace('SR', 'SJ') + '<button class="btn">Liberar</button></form>';
+    if (S.compra) {
+      $('rs-t').innerHTML = recibo();
+      if (COMPRA.test(S.compra)) $('rs').innerHTML = '<button class="btn" style="margin-bottom:14px" data-a="guardar">Guardar o código</button>';
+      return;
+    }
+    $('rs-t').textContent = 'Digite o código que você ganhou ou o da sua compra.';
+    $('rs').innerHTML = '<form id="tenho">' + CAMPO + '<button class="btn">Liberar</button></form>';
     $('tenho').addEventListener('submit', function (e) {
       e.preventDefault();
       var c = $('cod').value.trim().toUpperCase();
-      if (!COMPRA.test(c)) return avisa('O código começa com SJ- e tem mais 8 letras ou números.');
+      if (!/^S[JR]-[A-Z2-9]{8}$/.test(c)) return avisa('O código tem SR- ou SJ- e mais 8 letras ou números.');
       avisa('Conferindo...');
-      confere(c).then(function (ok) { if (ok === false) avisa('Código não encontrado. Se acabou de pagar, espere um minuto.'); if (ok === null) avisa('Sem conexão com o pagamento. Tente de novo.'); });
+      if (c[1] === 'J') return confere(c).then(function (ok) { if (ok === false) avisa('Código não encontrado. Se acabou de pagar, espere um minuto.'); if (ok === null) avisa('Sem conexão com o pagamento. Tente de novo.'); });
+      envia('/resgatar', { codigo: c }).then(function (r) {
+        if (r.situacao === 'pago') return libera(r.codigo);
+        if (r.situacao === 'entrar') return resgate(null, c);
+        avisa(RECADO[r.situacao]);
+      }).catch(function () { avisa('Não deu para conferir. Tente de novo.'); });
     });
   }
   function comGoogle(id) {
@@ -334,19 +355,17 @@
     var c = S.compra || ($('cod') ? $('cod').value.trim().toUpperCase() : '');
     if (c && !/^S[JR]-[A-Z2-9]{8}$/.test(c)) return avisa('Confira o código: são 8 letras ou números depois de SR-.');
     avisa('Conferindo...');
-    fetch(PAGAR + '/conta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'seita', credencial: credencial, codigo: c }) })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (r) {
-        if (r.situacao === 'pago') { S.conta = true; return libera(r.codigo); }
-        avisa({ usado: 'Esse código já foi usado em outra conta.', invalido: 'Código não encontrado.', vazio: 'Essa conta ainda não tem o jogo completo.' }[r.situacao]);
-      }).catch(function () { avisa('Não deu para conferir. Tente de novo.'); });
+    envia('/conta', { credencial: credencial, codigo: c }).then(function (r) {
+      if (r.situacao === 'pago') { S.google = true; return libera(r.codigo); }
+      avisa(RECADO[r.situacao]);
+    }).catch(function () { avisa('Não deu para conferir. Tente de novo.'); });
   }
   function pagar() {
     var b = $('pg'); b.disabled = true; b.textContent = 'Abrindo o pagamento...';
     fetch(PAGAR + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'seita' }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (r) { S.pedido = r.pedido; salvar(); location.href = r.url; })
-      .catch(function () { b.disabled = false; b.textContent = 'Pagar com Pix ou cartão'; $('pg-aviso').textContent = 'Não abriu. Confira a internet e tente de novo.'; });
+      .catch(function () { b.disabled = false; b.textContent = 'Pagar agora'; $('pg-aviso').textContent = 'Não abriu. Confira a internet e tente de novo.'; });
   }
   function confere(pedido, t, f) {
     var q = 'pedido=' + pedido + (t && f ? '&transacao=' + encodeURIComponent(t) + '&fatura=' + encodeURIComponent(f) : '');
@@ -359,11 +378,16 @@
   }
   function libera(cod) {
     S.completo = true; S.compra = cod; delete S.pedido;
-    salvar(); pintaPapeis(); liberado();
+    salvar(); $('b-cod').textContent = 'Minha compra'; pintaPapeis(); liberado();
+  }
+  function recibo() {
+    if (S.google) return 'Está salvo na sua conta do Google.';
+    if (COMPRA.test(S.compra)) return 'Seu código é <b>' + S.compra + '</b>. Guarde para usar em outro celular.';
+    return 'O jogo completo está liberado neste celular. Não apague os dados do navegador, porque o código só vale uma vez.';
   }
   function liberado() {
     if ($('dlg').open) $('dlg').close();
-dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.' + (S.conta ? ' Está salvo na sua conta do Google.</p>' : ' Seu código é <b>' + S.compra + '</b>. Guarde para usar em outro celular.</p>') + '<div class="acoes"><button class="btn btn--red" data-a="fecha">Jogar</button>' + (S.conta ? '' : '<button class="btn btn--ghost" data-a="guardar">Guardar o código</button>') + '</div>');
+dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.</p><p>' + recibo() + '</p>' + '<div class="acoes"><button class="btn btn--red" data-a="fecha">Jogar</button>' + (S.google || !COMPRA.test(S.compra) ? '' : '<button class="btn btn--ghost" data-a="guardar">Guardar o código</button>') + '</div>');
   }
   var olho = 0;
   function espia(n) {
@@ -386,7 +410,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.' + (S.c
   }
 
   var acoes = {
-    inicio: function () { mostra('inicio'); }, montar: montar, distribuir: distribuir, oferta: oferta, pagar: pagar, resgate: resgate,
+    inicio: function () { mostra('inicio'); }, montar: montar, distribuir: distribuir, oferta: oferta, pagar: pagar, resgate: function () { resgate(); },
     guardar: function () { manda({ text: 'Meu código do jogo Seita: ' + S.compra, url: 'https://vetorsolutions.dev.br/seita/?compra=' + S.compra }); },
     convidar: function () { manda({ text: 'Seita: tem gente infiltrada na aldeia. Joguem aí:', url: 'https://vetorsolutions.dev.br/seita/' }); },
     regras: function () {
@@ -439,7 +463,10 @@ dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.' + (S.c
   if (S.R) fase(); else mostra('inicio');
   (function () {
     var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('compra') || '';
-    if (!COMPRA.test(c)) return espia(12);
+    if (!COMPRA.test(c)) {
+      if (/^SR-[A-Z2-9]{8}$/.test(q.get('codigo') || '')) { history.replaceState(null, '', location.pathname); if (!S.compra) resgate(null, q.get('codigo')); }
+      return espia(12);
+    }
     history.replaceState(null, '', location.pathname);
     if (S.completo && S.compra === c) return;
     if (q.get('order_nsu')) S.pedido = c;

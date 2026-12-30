@@ -1,5 +1,5 @@
-var CAIXA = 'vitral-2.0';
-var ARQUIVOS = ['./', 'style.css?v=2.0', 'papeis.js?v=2.0', 'game.js?v=2.0', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'fontes/gotisch-700.woff2', 'fontes/grenze-500.woff2', 'fontes/grenze-700.woff2'].concat('capa fechada aldeao vidente guardiao avo gemeas fofoqueira capanga sombra farsante solitario'.split(' ').map(function (n) { return 'vitrais/' + n + '.svg?v=2.0'; }));
+var CAIXA = 'vitral-2.1';
+var ARQUIVOS = ['./', 'style.css?v=2.1', 'papeis.js?v=2.1', 'game.js?v=2.1', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'fontes/gotisch-700.woff2', 'fontes/grenze-500.woff2', 'fontes/grenze-700.woff2'].concat('capa fechada aldeao vidente guardiao avo gemeas fofoqueira capanga sombra farsante solitario'.split(' ').map(function (n) { return 'vitrais/' + n + '.svg?v=2.1'; }));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CAIXA).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));

@@ -129,9 +129,30 @@ async function contaGoogle(env, credencial, jogo) {
   return [...new Uint8Array(h)].map((n) => n.toString(16).padStart(2, '0')).join('');
 }
 
+/* Enquanto o login está desligado, o código vale uma vez e fica preso ao aparelho. */
+async function doAparelho(aparelho) {
+  if (!/^[\w-]{20,64}$/.test(aparelho || '')) return null;
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aparelho:' + aparelho));
+  return 'A:' + [...new Uint8Array(h)].map((n) => n.toString(16).padStart(2, '0')).join('');
+}
+
+async function resgatar(req, env) {
+  const { codigo, jogo, aparelho } = await req.json();
+  const id = await doAparelho(aparelho);
+  if (!id || (jogo !== 'espiao' && jogo !== 'seita')) return [400, { erro: 'pedido' }];
+  if (!CODIGO_JOGO.test(codigo) || codigo[1] !== 'R' || codigo[0] !== JOGOS[jogo].letra) return [200, { situacao: 'invalido' }];
+  const dono = await env.COMPRAS.get(codigo);
+  if (!dono) return [200, { situacao: 'invalido' }];
+  if (dono === id) return [200, { situacao: 'pago', codigo }];
+  if (dono !== 'livre') return [200, { situacao: 'usado' }];
+  if (env.GOOGLE_ID) return [200, { situacao: 'entrar' }];
+  await env.COMPRAS.put(codigo, id);
+  return [200, { situacao: 'pago', codigo }];
+}
+
 async function conta(req, env) {
   if (!env.GOOGLE_ID) return [503, { erro: 'indisponivel' }];
-  const { credencial, codigo, jogo = 'espiao' } = await req.json();
+  const { credencial, codigo, jogo = 'espiao', aparelho } = await req.json();
   if (jogo !== 'espiao' && jogo !== 'seita') return [400, { erro: 'jogo' }];
   const id = await contaGoogle(env, credencial, jogo).catch(() => null);
   if (!id) return [401, { erro: 'conta' }];
@@ -141,7 +162,7 @@ async function conta(req, env) {
   if (!CODIGO_JOGO.test(codigo) || codigo[0] !== JOGOS[jogo].letra) return [200, { situacao: 'invalido' }];
   const dono = await env.COMPRAS.get(codigo);
   if (!dono) return [200, { situacao: 'invalido' }];
-  if (dono !== (codigo[1] === 'J' ? '1' : 'livre') && dono !== id) return [200, { situacao: 'usado' }];
+  if (dono !== (codigo[1] === 'J' ? '1' : 'livre') && dono !== id && dono !== (await doAparelho(aparelho))) return [200, { situacao: 'usado' }];
   await env.COMPRAS.put(codigo, id);
   await env.COMPRAS.put('G:' + id, codigo);
   return [200, { situacao: 'pago', codigo }];
@@ -198,10 +219,12 @@ export default {
 
     let saida = [404, { erro: 'rota' }];
     try {
-      if (req.method === 'POST' && (url.pathname === '/pagar' || url.pathname === '/conta')) {
+      if (req.method === 'POST' && ['/pagar', '/conta', '/resgatar'].includes(url.pathname)) {
         if (req.headers.get('Origin') !== SITE) saida = [403, { erro: 'origem' }];
         else if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') || '-' })).success) saida = [429, { erro: 'limite' }];
-        else saida = url.pathname === '/conta' ? await conta(req, env) : await pagar(req, env, url.origin);
+        else if (url.pathname === '/conta') saida = await conta(req, env);
+        else if (url.pathname === '/resgatar') saida = await resgatar(req, env);
+        else saida = await pagar(req, env, url.origin);
       } else if (req.method === 'POST' && url.pathname === '/aviso') saida = await aviso(req, env);
       else if (req.method === 'GET' && url.pathname === '/conta') saida = [200, { google: env.GOOGLE_ID || '' }];
       else if (req.method === 'GET' && url.pathname === '/conferir') saida = await conferir(url.searchParams, env);

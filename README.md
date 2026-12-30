@@ -74,4 +74,4 @@ Jogos de festa num celular só. O Espião usa a identidade Dossiê e o Seita a V
 - Espião: palavras em `espiao/palavras.js`. Grátis: 5 lugares. A primeira versão, com a cara da Vetor, continua em `/jogos/espiao/`.
 - Seita: personagens em `seita/papeis.js`, vitrais em `seita/vitrais/`. Grátis: Vidente e Avó ranzinza. A v1.0 está em `arquivo/seita-v1.0/`; `/jogos/seita/` só redireciona.
 - Preço: `src/content/compra.ts` (`jogos`) e `PRECO` em cada `game.js`; mudou, publique também o serviço de pagamentos.
-- Códigos no KV `COMPRAS`: `VJ-`/`SJ-` = compra do Espião/Seita, `VR-`/`SR-` = resgate, com valor `livre` até ser usado. O login liga quando `GOOGLE_ID` for preenchido no serviço.
+- Códigos no KV `COMPRAS`: `VJ-`/`SJ-` = compra do Espião/Seita, `VR-`/`SR-` = resgate, com valor `livre` até ser usado. Sem login, o código fica preso ao navegador (`A:`); com login, à conta. Link pronto: `/espiao/?codigo=VR-...`. O login liga quando `GOOGLE_ID` for preenchido no serviço.
