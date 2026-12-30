@@ -8,6 +8,7 @@ const CENTAVOS = Math.round(compra.preco * 100);
 const TITULO = 'Vetorização de logo';
 const JOGO = compra.jogos.espiao;
 const PEDIDO_JOGO = /^VJ-[A-Z2-9]{8}$/;
+const CODIGO_JOGO = /^V[JR]-[A-Z2-9]{8}$/;
 
 const PEDIDO = /^VS-[A-Z2-9]{8}$/;
 const CODIGO = /^[\w.-]{1,80}$/;
@@ -93,7 +94,7 @@ async function confirmarJogo(env, pedido, transacao, fatura) {
   if (!CODIGO.test(transacao) || !CODIGO.test(fatura)) return false;
   const r = await chamar(IP + '/payment_check', json({ handle: env.INFINITEPAY_TAG, order_nsu: pedido, transaction_nsu: transacao, slug: fatura }));
   if (!(r.success && r.paid && r.amount >= Math.round(JOGO.preco * 100))) return false;
-  await env.COMPRAS.put(pedido, '1');
+  if (!(await env.COMPRAS.get(pedido))) await env.COMPRAS.put(pedido, '1');
   return true;
 }
 
@@ -101,6 +102,42 @@ async function aviso(req, env) {
   const a = await req.json();
   if (!PEDIDO_JOGO.test(a.order_nsu || '')) return [400, { erro: 'pedido' }];
   return (await confirmarJogo(env, a.order_nsu, a.transaction_nsu || '', a.invoice_slug || '')) ? [200, { ok: true }] : [400, { erro: 'pagamento' }];
+}
+
+const b64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const lerJson = (t) => JSON.parse(new TextDecoder().decode(b64(t)));
+
+/* Confere a assinatura do Google e devolve só um resumo do número da conta: nome e e-mail não são guardados. */
+async function contaGoogle(env, credencial) {
+  const [c, d, a] = String(credencial).split('.');
+  const topo = lerJson(c);
+  const dados = lerJson(d);
+  const { keys } = await chamar('https://www.googleapis.com/oauth2/v3/certs');
+  const jwk = keys.find((k) => k.kid === topo.kid);
+  if (!jwk || topo.alg !== 'RS256') return null;
+  const alg = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
+  const chave = await crypto.subtle.importKey('jwk', jwk, alg, false, ['verify']);
+  if (!(await crypto.subtle.verify(alg, chave, b64(a), new TextEncoder().encode(c + '.' + d)))) return null;
+  if (dados.aud !== env.GOOGLE_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(dados.iss) || dados.exp * 1000 < Date.now() || !dados.sub) return null;
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('espiao:' + dados.sub));
+  return [...new Uint8Array(h)].map((n) => n.toString(16).padStart(2, '0')).join('');
+}
+
+async function conta(req, env) {
+  if (!env.GOOGLE_ID) return [503, { erro: 'indisponivel' }];
+  const { credencial, codigo } = await req.json();
+  const id = await contaGoogle(env, credencial).catch(() => null);
+  if (!id) return [401, { erro: 'conta' }];
+  const tem = await env.COMPRAS.get('G:' + id);
+  if (tem) return [200, { situacao: 'pago', codigo: tem }];
+  if (!codigo) return [200, { situacao: 'vazio' }];
+  if (!CODIGO_JOGO.test(codigo)) return [200, { situacao: 'invalido' }];
+  const dono = await env.COMPRAS.get(codigo);
+  if (!dono) return [200, { situacao: 'invalido' }];
+  if (dono !== (codigo.startsWith('VJ') ? '1' : 'livre') && dono !== id) return [200, { situacao: 'usado' }];
+  await env.COMPRAS.put(codigo, id);
+  await env.COMPRAS.put('G:' + id, codigo);
+  return [200, { situacao: 'pago', codigo }];
 }
 
 async function pagar(req, env, origem) {
@@ -154,11 +191,12 @@ export default {
 
     let saida = [404, { erro: 'rota' }];
     try {
-      if (req.method === 'POST' && url.pathname === '/pagar') {
+      if (req.method === 'POST' && (url.pathname === '/pagar' || url.pathname === '/conta')) {
         if (req.headers.get('Origin') !== SITE) saida = [403, { erro: 'origem' }];
         else if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') || '-' })).success) saida = [429, { erro: 'limite' }];
-        else saida = await pagar(req, env, url.origin);
+        else saida = url.pathname === '/conta' ? await conta(req, env) : await pagar(req, env, url.origin);
       } else if (req.method === 'POST' && url.pathname === '/aviso') saida = await aviso(req, env);
+      else if (req.method === 'GET' && url.pathname === '/conta') saida = [200, { google: env.GOOGLE_ID || '' }];
       else if (req.method === 'GET' && url.pathname === '/conferir') saida = await conferir(url.searchParams, env);
     } catch (e) {
       console.error(e.message);

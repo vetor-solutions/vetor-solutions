@@ -157,3 +157,4 @@ dialog h2{line-height:1.3}dialog .acoes{margin-bottom:14px}
 summary{padding:12px 0;font-weight:600;cursor:pointer}
 #tenho{display:flex;gap:8px;margin-bottom:14px}#tenho .btn{width:auto}
 .miudo{font-size:13px;color:var(--graphite);margin:0}.miudo a{color:inherit}
+#rs-t{margin-bottom:14px}#tenho{margin-top:0}

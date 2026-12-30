@@ -226,7 +226,7 @@
     $('rodada').innerHTML = '<div class="meio"><div class="passo" style="color:inherit"><span>' + plural(R.espioes.length, 'espião', 'espiões') + ' entre ' + R.grupo.length + '</span><button class="sair" data-a="sair">Sair</button></div>' +
       '<div class="centro">' + (R.tempo ? '<div class="rel" id="rel" role="timer"></div><div class="fita"><i id="fita"></i></div>' : '<div class="tit" style="font-size:34px;text-align:center;margin-bottom:22px">Valendo</div>') +
       '<p class="comeca" id="comeca"><b>' + esc(R.comeca) + '</b> faz a primeira pergunta.</p>' +
-      '<button class="perg" data-a="perg" id="perg">Sem ideia? Toque para uma pergunta</button></div>' +
+      '<button class="perg" data-a="perg" id="perg">' + (S.completo ? 'Sem ideia? Toque para uma pergunta' : 'Sem ideia? Perguntas prontas na versão completa') + '</button></div>' +
       '<div class="acoes acoes--2">' + (R.tempo ? '<button class="btn btn--ghost" data-a="pausa" id="pausa"></button>' : '') +
       (R.modo === 'classico' ? '<button class="btn btn--ghost" data-a="arriscar">' + (um1 ? 'O espião' : 'Um espião') + ' quer arriscar a palavra</button>' : '') +
       '<button class="btn btn--red" data-a="votar" style="grid-column:1/-1">Votar em quem é o espião</button></div></div>';
@@ -284,24 +284,58 @@
   }
   function oferta(acabou) {
     dialogo('<h2>' + (acabou ? 'Acabaram os lugares grátis' : 'Espião completo') + '</h2><p class="preco"><b>' + PRECO + '</b> uma vez só. Vale para o grupo todo neste celular.</p>' +
-      '<ul class="vem"><li>494 palavras em 13 temas</li><li>Países, cidades, comidas, praia, animais e mais</li><li>As palavras do seu grupo, sem limite</li></ul>' +
+      '<ul class="vem"><li>494 palavras em 13 temas</li><li>Países, cidades, comidas, praia, animais e mais</li><li>Perguntas prontas para quando faltar assunto</li><li>As palavras do seu grupo, sem limite</li></ul>' +
       '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar com Pix ou cartão</button>' +
       (acabou ? '<button class="btn btn--ghost" data-a="repetir">Repetir os 5 lugares</button>' : '<button class="btn btn--ghost" data-a="fecha">Agora não</button>') + '</div>' +
-      '<p id="pg-aviso" role="status"></p><details><summary>Resgatar código</summary><form id="tenho" autocomplete="off"><input id="cod" placeholder="VJ-XXXXXXXX" aria-label="Código" autocapitalize="characters" maxlength="11"><button class="btn">Liberar</button></form></details>' +
+      '<p id="pg-aviso" role="status"></p><button class="sair" style="padding-left:0" data-a="resgate">Já comprei ou tenho um código</button>' +
       '<p class="miudo">Pagamento na página da InfinitePay. Desistiu em até 7 dias? Devolvemos tudo, é só chamar no <a href="https://wa.me/5535984323278" target="_blank" rel="noopener">WhatsApp</a>. Vendido por Mauricio Pereira do Amaral Veiga, vetorsolutions@gmail.com. <a href="/comprar/vetorizacao/" target="_blank" rel="noopener">Dados do vendedor</a> e <a href="/privacidade/" target="_blank" rel="noopener">privacidade</a>.</p>');
+  }
+  function avisa(t) { if ($('pg-aviso')) $('pg-aviso').textContent = t; }
+  function resgate() {
+    dialogo('<h2>Resgatar</h2><p id="rs-t">Carregando...</p><div id="rs"></div><p id="pg-aviso" role="status"></p><button class="btn btn--ghost" data-a="fecha">Voltar</button>');
+    fetch(PAGAR + '/conta').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) { if ($('rs')) (r.google ? comGoogle : semGoogle)(r.google); }).catch(function () { if ($('rs-t')) $('rs-t').textContent = 'Sem conexão. Tente de novo.'; });
+  }
+  var CAMPO = '<input id="cod" placeholder="VR-XXXXXXXX" aria-label="Código" autocomplete="off" autocapitalize="characters" maxlength="11">';
+  function semGoogle() {
+    $('rs-t').textContent = 'Digite o código que apareceu quando você comprou.';
+    $('rs').innerHTML = '<form id="tenho">' + CAMPO.replace('VR', 'VJ') + '<button class="btn">Liberar</button></form>';
     $('tenho').addEventListener('submit', function (e) {
       e.preventDefault();
       var c = $('cod').value.trim().toUpperCase();
-      if (!COMPRA.test(c)) { $('pg-aviso').textContent = 'O código começa com VJ- e tem mais 8 letras ou números.'; return; }
-      $('pg-aviso').textContent = 'Conferindo...';
-      confere(c).then(function (ok) { if (ok === false && $('pg-aviso')) $('pg-aviso').textContent = 'Código não encontrado. Se acabou de pagar, espere um minuto.'; if (ok === null && $('pg-aviso')) $('pg-aviso').textContent = 'Sem conexão com o pagamento. Tente de novo.'; });
+      if (!COMPRA.test(c)) return avisa('O código começa com VJ- e tem mais 8 letras ou números.');
+      avisa('Conferindo...');
+      confere(c).then(function (ok) { if (ok === false) avisa('Código não encontrado. Se acabou de pagar, espere um minuto.'); if (ok === null) avisa('Sem conexão com o pagamento. Tente de novo.'); });
     });
+  }
+  function comGoogle(id) {
+    $('rs-t').textContent = S.compra ? 'Entre com o Google para usar a sua compra em outros aparelhos.' : 'Tem um código? Digite e entre com o Google. Ele vale uma vez e fica na sua conta. Se já resgatou ou salvou a compra, é só entrar.';
+    $('rs').innerHTML = (S.compra ? '' : CAMPO) + '<div id="g-bt" style="margin:14px 0;min-height:44px"></div>';
+    function pronto() {
+      google.accounts.id.initialize({ client_id: id, callback: function (r) { entra(r.credential); } });
+      google.accounts.id.renderButton($('g-bt'), { size: 'large', text: 'continue_with', shape: 'rectangular', locale: 'pt-BR' });
+    }
+    if (window.google && google.accounts) return pronto();
+    var g = document.createElement('script');
+    g.src = 'https://accounts.google.com/gsi/client'; g.onload = pronto;
+    g.onerror = function () { avisa('O login do Google não abriu. Tente pelo Safari ou pelo Chrome.'); };
+    document.head.appendChild(g);
+  }
+  function entra(credencial) {
+    var c = S.compra || ($('cod') ? $('cod').value.trim().toUpperCase() : '');
+    if (c && !/^V[JR]-[A-Z2-9]{8}$/.test(c)) return avisa('Confira o código: são 8 letras ou números depois de VR-.');
+    avisa('Conferindo...');
+    fetch(PAGAR + '/conta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ credencial: credencial, codigo: c }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (r) {
+        if (r.situacao === 'pago') { S.conta = true; return libera(r.codigo); }
+        avisa({ usado: 'Esse código já foi usado em outra conta.', invalido: 'Código não encontrado.', vazio: 'Essa conta ainda não tem o jogo completo.' }[r.situacao]);
+      }).catch(function () { avisa('Não deu para conferir. Tente de novo.'); });
   }
   function pagar() {
     var b = $('pg'); b.disabled = true; b.textContent = 'Abrindo o pagamento...';
     fetch(PAGAR + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'espiao' }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (r) { S.pedido = r.pedido; salvar(); location.href = r.url; })
+      .then(function (r) { S.pedido = r.pedido; if (S.R && S.R.fase === 'rodada') para(); salvar(); location.href = r.url; })
       .catch(function () { b.disabled = false; b.textContent = 'Pagar com Pix ou cartão'; $('pg-aviso').textContent = 'Não abriu. Confira a internet e tente de novo.'; });
   }
   function confere(pedido, t, f) {
@@ -309,15 +343,18 @@
     return fetch(PAGAR + '/conferir?' + q).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
       if (r.situacao !== 'pago') return false;
       if (S.completo && S.compra === pedido) return true;
-      S.completo = true; S.compra = pedido; delete S.pedido;
-      S.temas = CATEGORIAS.map(function (c) { return c.id; });
-      salvar(); pintaTemas(); liberado();
+      libera(pedido);
       return true;
     }).catch(function () { return null; });
   }
+  function libera(cod) {
+    if (!S.completo) S.temas = CATEGORIAS.map(function (c) { return c.id; });
+    S.completo = true; S.compra = cod; delete S.pedido;
+    salvar(); pintaTemas(); if (S.R && S.R.fase === 'rodada') rodada(); liberado();
+  }
   function liberado() {
     if ($('dlg').open) $('dlg').close();
-    dialogo('<h2>Tudo liberado</h2><p>Os 13 temas já estão no sorteio. Seu código é <b>' + S.compra + '</b>. Com ele você libera o jogo em outro celular.</p><div class="acoes"><button class="btn btn--red" data-a="fecha">Jogar</button><button class="btn btn--ghost" data-a="guardar">Guardar o código</button></div>');
+dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão valendo.' + (S.conta ? ' Está salvo na sua conta do Google.</p>' : ' Seu código é <b>' + S.compra + '</b>. Guarde para usar em outro celular.</p>') + '<div class="acoes"><button class="btn btn--red" data-a="fecha">Jogar</button>' + (S.conta ? '' : '<button class="btn btn--ghost" data-a="guardar">Guardar o código</button>') + '</div>');
   }
   var olho = 0;
   function espia(n) {
@@ -350,7 +387,7 @@
   var acoes = {
     inicio: function () { mostra('inicio'); },
     montar: montar, regras: regras, sortear: function () { audio(); sortear(); },
-    repetir: function () { $('dlg').close(); sortear(true); }, oferta: function () { oferta(false); }, pagar: pagar,
+    repetir: function () { $('dlg').close(); sortear(true); }, oferta: function () { oferta(false); }, resgate: resgate, pagar: pagar,
     guardar: function () { manda({ text: 'Meu código do jogo Espião: ' + S.compra, url: 'https://vetorsolutions.dev.br/jogos/espiao/?compra=' + S.compra }); },
     convidar: function () { manda({ text: 'Espião: todos sabem a palavra, menos um. Joguem aí:', url: 'https://vetorsolutions.dev.br/jogos/espiao/' }); },
     fecha: function () { $('dlg').close(); },
@@ -372,7 +409,12 @@
       else { if (R.tempo) R.ate = Date.now() + R.tempo * 1000; vai('rodada'); }
     },
     pausa: function () { var R = S.R; audio(); if (R.ate) para(); else R.ate = Date.now() + R.resta * 1000; salvar(); bate(); },
-    perg: function () { var l = PERGUNTAS[S.R.tipo], a = $('perg').textContent, p; do { p = um(l); } while (p === a); $('perg').textContent = p; },
+    perg: function () {
+      if (!S.completo) return oferta(false);
+      var R = S.R, l = PERGUNTAS[R.tipo], f = R.feitas || [], n = l.filter(function (p) { return f.indexOf(p) < 0; });
+      if (!n.length) { f = []; n = l; }
+      var p = um(n); R.feitas = f.concat(p); salvar(); $('perg').textContent = p;
+    },
     votar: function () { para(); S.R.marcados = []; vai('acusar'); },
     arriscar: function () { para(); S.R.pego = false; S.R.aberta = false; vai('palpite'); },
     volta: function () { var R = S.R; if (R.tempo && R.resta > 0) R.ate = Date.now() + R.resta * 1000; vai('rodada'); },
@@ -399,14 +441,14 @@
   $('minhas').addEventListener('input', function () { S.minhas = this.value; salvar(); pintaAviso(); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) tampa();
-    else { espia(5); if (S.R && S.R.fase === 'rodada') tela(true); }
+    else { espia(12); if (S.R && S.R.fase === 'rodada') tela(true); }
   });
   addEventListener('blur', tampa);
 
   if (S.R) fase(); else mostra('inicio');
   (function () {
     var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('compra') || '';
-    if (!COMPRA.test(c)) return espia(5);
+    if (!COMPRA.test(c)) return espia(12);
     history.replaceState(null, '', location.pathname);
     if (S.completo && S.compra === c) return;
     if (q.get('order_nsu')) S.pedido = c;
@@ -416,7 +458,7 @@
       if (ok) return;
       $('dlg').close();
       dialogo('<h2>Ainda não confirmou</h2><p>Se você já pagou, o jogo libera sozinho assim que o pagamento cair. Pedido <b>' + c + '</b>.</p><p>Demorou? Chame no <a href="https://wa.me/5535984323278?text=' + encodeURIComponent('Paguei o jogo Espião e não liberou. Pedido ' + c) + '" target="_blank" rel="noopener">WhatsApp</a>.</p><button class="btn" data-a="fecha">Continuar</button>');
-      espia(10);
+      espia(12);
     });
   })();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});

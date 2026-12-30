@@ -71,7 +71,7 @@ App de academia para o iPhone (noindex, fora do sitemap e do portfólio) em `pub
 
 Jogo de festa num celular só, em `public/jogos/espiao/`. Temas e palavras em `palavras.js`. Ao publicar versão nova, subir o número no rodapé e nos `?v=` do `index.html` e do `sw.js`, e no nome do cache.
 
-Desde a v1.1 são 5 lugares grátis e o resto pago. O preço fica em `src/content/compra.ts` (`jogos.espiao`) e em `PRECO` no `game.js`; mudou, publique também o serviço de pagamentos. As compras ficam no KV `COMPRAS` (chave = código `VJ-`). Quem já usava o jogo antes da v1.1 continua com tudo aberto.
+Desde a v1.1 são 5 lugares grátis e o resto pago. O preço fica em `src/content/compra.ts` (`jogos.espiao`) e em `PRECO` no `game.js`; mudou, publique também o serviço de pagamentos. As compras ficam no KV `COMPRAS` (chave = código `VJ-`). Códigos de resgate: chave `VR-` com valor `livre`; ao resgatar, o valor vira o resumo da conta Google. O login liga quando `GOOGLE_ID` for preenchido no serviço. Quem já usava o jogo antes da v1.1 continua com tudo aberto.
 
 ## Seita (`/jogos/seita/`)
 

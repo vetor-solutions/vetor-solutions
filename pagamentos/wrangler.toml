@@ -4,6 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 INFINITEPAY_TAG = "mauricio_veiga"
+GOOGLE_ID = "" # ID do cliente OAuth; vazio = login desligado
 
 # As chaves não entram aqui: são coladas no painel da Cloudflare, como segredo (MP_ACCESS_TOKEN e INFINITEPAY_KEY).
 # Workers > vetor-pagamentos > Settings > Variables and Secrets > Add > tipo Secret
@@ -15,4 +16,4 @@ simple = { limit = 10, period = 60 }
 
 [[kv_namespaces]]
 binding = "COMPRAS"
-id = "" # vetor-compras-jogos
+id = "0696c57354cb4b639830b914cfee5c92" # vetor-compras-jogos
