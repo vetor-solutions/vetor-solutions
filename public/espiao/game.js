@@ -422,7 +422,7 @@
     carrega('https://js.stripe.com/v3/', 'Stripe').then(function () {
       if (!$('cx-exp')) return;
       var st = Stripe(CX.stripe, { locale: 'pt-BR' });
-      var el = st.elements({ mode: 'payment', amount: Math.round(CX.valor * 100), currency: 'brl', paymentMethodTypes: ['card'] });
+      var el = st.elements({ mode: 'payment', amount: Math.round(CX.valor * 100), currency: 'brl', allowedPaymentMethodTypes: ['card'] });
       var bt = el.create('expressCheckout', { buttonHeight: 55, paymentMethods: { link: 'never' }, layout: { maxColumns: 1, maxRows: 2 } });
       bt.on('confirm', function () {
         avisa('Confirmando...');

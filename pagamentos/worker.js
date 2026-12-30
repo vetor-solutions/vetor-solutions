@@ -120,7 +120,7 @@ async function prepararJogo(env, origem, jogo) {
 
 /* Apple Pay e Google Pay passam pelo Stripe. Sem as duas chaves, os botões não aparecem. */
 const temStripe = (env) => Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PUBLIC_KEY);
-const stripe = (env, rota, opcoes = {}) => chamar('https://api.stripe.com/v1/payment_intents' + rota, { ...opcoes, headers: { ...opcoes.headers, Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY } }, 15000);
+const stripe = (env, rota, opcoes = {}) => chamar('https://api.stripe.com/v1/payment_intents' + rota, { ...opcoes, headers: { ...opcoes.headers, Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Stripe-Version': '2026-12-16.endive' } }, 15000);
 
 async function abrirCarteira(req, env) {
   if (!temStripe(env)) return [503, { erro: 'indisponivel' }];
@@ -130,7 +130,7 @@ async function abrirCarteira(req, env) {
   const p = await stripe(env, '', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Idempotency-Key': pedido },
-    body: new URLSearchParams({ amount: String(Math.round(jogo.preco * 100)), currency: 'brl', 'payment_method_types[]': 'card', description: jogo.titulo, 'metadata[pedido]': pedido }).toString(),
+    body: new URLSearchParams({ amount: String(Math.round(jogo.preco * 100)), currency: 'brl', 'allowed_payment_method_types[]': 'card', description: jogo.titulo, 'metadata[pedido]': pedido }).toString(),
   });
   return [200, { pagamento: p.id, segredo: p.client_secret }];
 }
