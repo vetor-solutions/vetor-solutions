@@ -159,7 +159,7 @@ h1,h2,.tit{font-weight:400}
 #inicio .capa{gap:0;justify-content:flex-start}
 .mural{flex:1;min-height:0;background:#b9854f url(img/cortica.svg) 0 0/240px;display:flex;justify-content:center;padding:calc(var(--t) + 8px) 0 14px;position:relative}
 .mural::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:14px;background:var(--ink);clip-path:polygon(0 50%,6% 0,13% 60%,21% 10%,30% 70%,38% 20%,47% 60%,55% 0,64% 60%,72% 20%,81% 70%,90% 10%,100% 50%,100% 100%,0 100%)}
-.mural svg{height:100%;width:100%;max-height:58dvh;overflow:visible}
+.mural svg{height:100%;width:100%;max-height:max(230px,calc(100dvh - 392px));overflow:visible}
 #alvo{transition:transform .5s cubic-bezier(.3,.8,.3,1)}
 #inicio .capa__texto{padding:14px var(--g) calc(var(--b) + 14px);text-align:center;gap:12px}
 .capa h1{font-size:min(19.5vw,104px);line-height:1;letter-spacing:.02em}.capa p{font-size:17px;margin:0 0 6px}
