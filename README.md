@@ -67,12 +67,11 @@ Desde a v1.5 o local e o estado podem ser mudados no próprio site: o script ace
 
 App de academia para o iPhone (noindex, fora do sitemap e do portfólio) em `public/treino/`: cronômetro do treino, contador de repetições e descanso com aviso. Tudo fica no próprio aparelho (`localStorage`) e o `sw.js` faz abrir sem internet. Ao publicar uma versão nova, subir o número no rodapé dos Ajustes, no `?v=` do `app.js` (HTML e `sw.js`) e no nome do cache.
 
-## Espião (`/jogos/espiao/`)
+## Espião (`/espiao/`) e Seita (`/seita/`)
 
-Jogo de festa num celular só, em `public/jogos/espiao/`. Temas e palavras em `palavras.js`. Ao publicar versão nova, subir o número no rodapé e nos `?v=` do `index.html` e do `sw.js`, e no nome do cache.
+Jogos de festa num celular só. O Espião usa a identidade Dossiê e o Seita a Vitral; cada pasta tem fontes, imagens e `sw.js` próprios. Ao publicar versão nova, subir o número no rodapé, nos `?v=` do `index.html` e do `sw.js` e no nome do cache.
 
-Desde a v1.1 são 5 lugares grátis e o resto pago. O preço fica em `src/content/compra.ts` (`jogos.espiao`) e em `PRECO` no `game.js`; mudou, publique também o serviço de pagamentos. As compras ficam no KV `COMPRAS` (chave = código `VJ-`). Códigos de resgate: chave `VR-` com valor `livre`; ao resgatar, o valor vira o resumo da conta Google. O login liga quando `GOOGLE_ID` for preenchido no serviço. Quem já usava o jogo antes da v1.1 continua com tudo aberto.
-
-## Seita (`/jogos/seita/`)
-
-Jogo de festa num celular só (4 a 10 pessoas), em `public/jogos/seita/`. Personagens, desenhos, tamanhos de equipe e sugestões em `papeis.js`. Versão: mesmo procedimento do Espião.
+- Espião: palavras em `espiao/palavras.js`. Grátis: 5 lugares. A primeira versão, com a cara da Vetor, continua em `/jogos/espiao/`.
+- Seita: personagens em `seita/papeis.js`, vitrais em `seita/vitrais/`. Grátis: Vidente e Avó ranzinza. A v1.0 está em `arquivo/seita-v1.0/`; `/jogos/seita/` só redireciona.
+- Preço: `src/content/compra.ts` (`jogos`) e `PRECO` em cada `game.js`; mudou, publique também o serviço de pagamentos.
+- Códigos no KV `COMPRAS`: `VJ-`/`SJ-` = compra do Espião/Seita, `VR-`/`SR-` = resgate, com valor `livre` até ser usado. O login liga quando `GOOGLE_ID` for preenchido no serviço.

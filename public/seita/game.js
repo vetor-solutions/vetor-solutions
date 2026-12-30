@@ -1,0 +1,456 @@
+(function () {
+  'use strict';
+  var CHAVE = 'vetor-seita', MIN = 4, MAX = 10;
+  var PAGAR = 'https://vetor-pagamentos.vetorsolutions.workers.dev', PRECO = 'R$ 4,90', COMPRA = /^SJ-[A-Z2-9]{8}$/, LIVRES = ['vidente', 'avo'];
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { grupo: [], auto: true, papeis: [], aprova: true, conta: true, pontos: {}, R: null };
+  try {
+    var g = JSON.parse(localStorage.getItem(CHAVE));
+    if (g) { Object.assign(S, g); if (!('completo' in g)) S.completo = true; }
+    else S.grupo = ((JSON.parse(localStorage.getItem('vetor-espiao')) || {}).grupo || []).slice(0, MAX);
+  } catch (e) {}
+  S.completo = !!S.completo;
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function sorteio(n) {
+    var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n;
+    do { crypto.getRandomValues(a); } while (a[0] >= lim);
+    return a[0] % n;
+  }
+  function um(l) { return l[sorteio(l.length)]; }
+  function embaralha(l) {
+    l = l.slice();
+    for (var i = l.length - 1; i > 0; i--) { var j = sorteio(i + 1), t = l[i]; l[i] = l[j]; l[j] = t; }
+    return l;
+  }
+  function lista(n) { return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1]; }
+  function plural(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
+
+  var V = '?v=1.1';
+  function rosto(id) { return '<img class="r" src="./vitrais/' + id + '.svg' + V + '" alt="" width="340" height="440" draggable="false">'; }
+  Object.keys(PAPEIS).concat('fechada').forEach(function (id) { new Image().src = './vitrais/' + id + '.svg' + V; });
+  var CADEADO = '<svg viewBox="0 0 26 28"><path d="M5 12V9a8 8 0 0 1 16 0v3h3v16H2V12zm4 0h8V9a4 4 0 0 0-8 0z"/></svg>';
+  var SIM = '<svg viewBox="0 0 16 16"><path d="M1 8l3-3 3 3 6-6 3 3-9 9z"/></svg>', NAO = '<svg viewBox="0 0 14 14"><path d="M0 2 2 0l5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z"/></svg>';
+
+  var telas = ['inicio', 'montar', 'ver', 'missao', 'aprovar', 'votar', 'resultado', 'acusar', 'fim', 'rever'];
+  function mostra(id) {
+    telas.forEach(function (t) { $(t).hidden = t !== id; });
+    var cor = getComputedStyle($(id)).backgroundColor;
+    if (cor === 'rgba(0, 0, 0, 0)') cor = '#17142a';
+    document.body.style.background = cor;
+    document.querySelector('meta[name=theme-color]').content = cor;
+    scrollTo(0, 0);
+  }
+  function cabe(el, min) {
+    if (!el) return;
+    var t = parseFloat(getComputedStyle(el).fontSize);
+    while (t > min && el.scrollWidth > el.clientWidth + 1) { t -= 2; el.style.fontSize = t + 'px'; }
+  }
+
+  function vagas() { var n = S.grupo.length, s = TIMES[n] || 0; return { seita: s, aldeia: n - s }; }
+  function escolhidos() {
+    var l = S.auto ? SUGESTAO[Math.min(MAX, Math.max(MIN, S.grupo.length))] : S.papeis;
+    return S.completo ? l : l.filter(function (p) { return LIVRES.indexOf(p) >= 0; });
+  }
+  function usa(time) {
+    return escolhidos().reduce(function (s, p) { return s + (PAPEIS[p].time === time ? PAPEIS[p].vagas || 1 : 0); }, 0);
+  }
+  function pintaGrupo() {
+    $('n-grupo').textContent = S.grupo.length || '';
+    $('lista').innerHTML = S.grupo.map(function (n, i) {
+      var p = S.pontos[n];
+      return '<li><span>' + esc(n) + (p ? '<i>' + plural(p, 'ponto', 'pontos') + '</i>' : '') + '</span><button class="ico" data-a="tira" data-i="' + i + '" aria-label="Tirar ' + esc(n) + '">' + NAO + '</button></li>';
+    }).join('');
+    pintaPapeis();
+  }
+  function pintaPapeis() {
+    var v = vagas(), e = escolhidos(), h = '<h2>Personagens</h2>' + (S.completo ? '' : '<div class="oferta"><strong>Versão grátis</strong><p>Com Vidente e Avó ranzinza. Libere os outros seis personagens.</p><button class="btn btn--red" data-a="oferta">Liberar tudo por ' + PRECO + '</button></div>') + '<button class="mini" style="width:100%" data-a="sugerir" ' + (S.auto ? 'disabled' : '') + '>' + (S.auto ? 'Sugestão para o tamanho do grupo' : 'Voltar à sugestão') + '</button>';
+    [['aldeia', 'Aldeia', 'aldeões'], ['seita', 'Seita', 'capangas']].forEach(function (t) {
+      var livre = v[t[0]] - usa(t[0]);
+      h += '<div class="vagas">' + t[1] + '<span>' + (S.grupo.length < MIN ? '' : livre < 0 ? 'Passou ' + -livre : livre === 0 ? 'Completa' : 'Mais ' + plural(livre, t[0] === 'aldeia' ? 'aldeão' : 'capanga', t[2])) + '</span></div><div class="papeis">';
+      Object.keys(PAPEIS).forEach(function (p) {
+        var x = PAPEIS[p];
+        var tr = !S.completo && LIVRES.indexOf(p) < 0;
+        if (x.time === t[0] && !x.base) h += '<button class="pp" data-a="papel" data-i="' + p + '" ' + (tr ? 'data-trava aria-label="' + x.nome + ', na versão completa"' : 'aria-pressed="' + (e.indexOf(p) >= 0) + '"') + '>' + rosto(p) + '<span><strong>' + x.nome + '</strong><small>' + x.faz + '</small></span><i>' + (tr ? CADEADO : '') + '</i></button>';
+      });
+      h += '</div>';
+    });
+    $('p-papeis').innerHTML = h;
+    pintaAviso();
+  }
+  function sim(ch, t, d) {
+    return '<button class="sim" role="switch" data-a="liga" data-k="' + ch + '" aria-checked="' + S[ch] + '"><span>' + t + '<small>' + d + '</small></span><i></i></button>';
+  }
+  function pintaAjustes() {
+    $('ajustes').innerHTML = sim('aprova', 'Votar a equipe', 'O grupo aprova ou recusa quem o líder escolheu. Cinco recusas seguidas dão a vitória à seita.') +
+      sim('conta', 'Mostrar quantas sabotagens', 'Desligado, aparece só se a missão deu certo ou errado.');
+  }
+  function pintaAviso() {
+    var n = S.grupo.length, v = vagas(), t, ok = false, a = usa('aldeia') - v.aldeia, s = usa('seita') - v.seita;
+    if (n < MIN) t = n ? 'Falta' + (MIN - n > 1 ? 'm ' : ' ') + plural(MIN - n, 'pessoa', 'pessoas') + ' para começar.' : 'Adicione de 4 a 10 pessoas.';
+    else if (a > 0) t = 'Personagens demais na aldeia. Tire ' + a + '.';
+    else if (s > 0) t = 'Personagens demais na seita. Tire ' + s + '.';
+    else { ok = true; t = v.aldeia + ' da aldeia contra ' + v.seita + ' da seita.'; }
+    $('aviso').textContent = t;
+    document.querySelector('[data-a=distribuir]').disabled = !ok;
+    return ok;
+  }
+  function aba(n) {
+    document.querySelector('.paineis').dataset.aba = n;
+    document.querySelectorAll('.abas button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.aba === n); });
+    scrollTo(0, 0);
+  }
+  function montar() { pintaGrupo(); pintaAjustes(); mostra('montar'); }
+  function adiciona(txt) {
+    txt.split(/[,;\n]/).forEach(function (n) {
+      n = n.trim().replace(/\s+/g, ' ').slice(0, 18);
+      if (!n || S.grupo.length >= MAX) return;
+      var base = n, k = 2;
+      while (S.grupo.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) n = base + ' ' + k++;
+      S.grupo.push(n);
+    });
+    salvar(); pintaGrupo();
+  }
+
+  function distribuir() {
+    if (!pintaAviso()) return montar();
+    var v = vagas(), m = { aldeia: [], seita: [] };
+    escolhidos().forEach(function (p) { for (var i = 0; i < (PAPEIS[p].vagas || 1); i++) m[PAPEIS[p].time].push(p); });
+    while (m.aldeia.length < v.aldeia) m.aldeia.push('aldeao');
+    while (m.seita.length < v.seita) m.seita.push('capanga');
+    var sorte = embaralha(m.aldeia.concat(m.seita)), quem = {};
+    S.grupo.forEach(function (n, i) { quem[n] = sorte[i]; });
+    var R = S.R = {
+      fase: 'ver', i: 0, visto: false, grupo: S.grupo.slice(), quem: quem, fofoca: [], ordem: embaralha(S.grupo),
+      equipes: EQUIPES[S.grupo.length], placar: [], lider: sorteio(S.grupo.length), recusas: 0, equipe: [], votos: [], vi: 0,
+      bengala: false, aprova: S.aprova, conta: S.conta
+    };
+    R.fofoca = embaralha([um(da('seita')), um(da('aldeia').filter(function (n) { return quem[n] !== 'fofoqueira'; }))]);
+    salvar(); fase();
+  }
+  function da(time) { return S.R.grupo.filter(function (n) { return PAPEIS[S.R.quem[n]].time === time; }); }
+  function com(l) { return S.R.ordem.filter(function (n) { return l.indexOf(S.R.quem[n]) >= 0; }); }
+  function sabe(n) {
+    var R = S.R, p = R.quem[n], l;
+    if (p === 'vidente') { l = R.ordem.filter(function (x) { return PAPEIS[R.quem[x]].time === 'seita' && R.quem[x] !== 'sombra'; }); return l.length ? 'Da seita: ' + lista(l) + (com(['sombra']).length ? '. Falta alguém.' : '') : 'A seita está escondida de você.'; }
+    if (p === 'guardiao') { l = com(['vidente', 'farsante']); return l.length > 1 ? 'O vidente é um destes: ' + l.join(' ou ') : 'O vidente é ' + l[0]; }
+    if (p === 'gemeas') return 'Sua irmã: ' + com(['gemeas']).filter(function (x) { return x !== n; })[0];
+    if (p === 'fofoqueira') return 'Um dos dois é da seita: ' + R.fofoca.join(' ou ');
+    if (p === 'solitario') return 'Você não conhece os parceiros.';
+    if (PAPEIS[p].time === 'seita') { l = R.ordem.filter(function (x) { return x !== n && PAPEIS[R.quem[x]].time === 'seita' && R.quem[x] !== 'solitario'; }); return (l.length ? 'Com você: ' + lista(l) : 'Você está por conta própria') + (com(['solitario']).length ? '. Há mais um, desconhecido.' : ''); }
+    return 'Você não sabe de nada.';
+  }
+
+  function fase() { ({ ver: ver, missao: missao, aprovar: aprovar, votar: votar, resultado: resultado, acusar: acusar, fim: fim })[S.R.fase](); }
+  function vai(f) { S.R.fase = f; salvar(); fase(); }
+  function topo(t, r) { return '<div class="passo"><b>' + t + '</b><span>' + (r ? '<button class="sair" data-a="rever">Rever papel</button>' : '') + '<button class="sair" data-a="sair">Sair</button></span></div>'; }
+
+  var dono = null, aoVer = null;
+  function tampa() {
+    var c = $('carta'); if (!c) return;
+    c.innerHTML = rosto('fechada') + '<strong>Segure aqui para ver</strong><span>Solte para esconder</span>';
+  }
+  function abre() {
+    var p = S.R.quem[dono], x = PAPEIS[p];
+    $('carta').innerHTML = rosto(p) + '<div class="tit">' + (p === 'gemeas' ? 'Gêmea' : x.nome) + '</div><strong>' + (x.time === 'seita' ? 'Você é da seita' : 'Você é da aldeia') + '</strong><span>' + (p === 'gemeas' ? 'Vocês são duas e uma confia na outra.' : x.faz) + '</span><div class="sabe">' + esc(sabe(dono)) + '</div>';
+    cabe($('carta').querySelector('.tit'), 18);
+    if (aoVer) aoVer();
+  }
+  function ligaCarta(n, f) {
+    dono = n; aoVer = f; tampa();
+    var c = $('carta');
+    c.addEventListener('pointerdown', function (e) { e.preventDefault(); abre(); });
+    ['pointerup', 'pointercancel', 'blur', 'keyup'].forEach(function (ev) { c.addEventListener(ev, tampa); });
+    c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    c.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); abre(); } });
+  }
+  function limpa() { ['ver', 'rever'].forEach(function (t) { $(t).innerHTML = ''; }); }
+  function ver() {
+    var R = S.R, n = R.grupo[R.i], fim = R.i + 1 === R.grupo.length;
+    limpa();
+    $('ver').innerHTML = '<div class="meio">' + topo((R.i + 1) + ' de ' + R.grupo.length) + '<div class="quem"><p>Passe o celular para</p><div class="tit" id="qn">' + esc(n) + '</div></div><button class="carta" id="carta"></button><button class="btn" data-a="passar" ' + (R.visto ? '' : 'disabled') + '>' + (fim ? 'Já vi, começar' : 'Já vi, passar adiante') + '</button></div>';
+    ligaCarta(n, function () { R.visto = true; salvar(); document.querySelector('[data-a=passar]').disabled = false; });
+    mostra('ver'); cabe($('qn'), 20);
+  }
+  function rever(n) {
+    limpa();
+    $('rever').innerHTML = '<div class="meio">' + (n ? '<div class="quem"><p>Só pode olhar</p><div class="tit" id="qn">' + esc(n) + '</div></div><button class="carta" id="carta"></button>'
+      : '<h1>Quem esqueceu?</h1><p class="info">Pegue o celular e toque no seu nome.</p><div class="nomes">' + S.R.grupo.map(function (x, i) { return '<button class="op" data-a="revernome" data-i="' + i + '">' + esc(x) + '</button>'; }).join('') + '</div>') +
+      '<div class="acusar-b"><button class="btn btn--ghost" data-a="voltar">Voltar ao jogo</button></div></div>';
+    if (n) ligaCarta(n, null);
+    mostra('rever'); cabe($('qn'), 20);
+  }
+
+  function precisa(i) { return i === 3 && S.R.grupo.length >= 7 ? 2 : 1; }
+  function trilha() {
+    var R = S.R;
+    return '<ol class="trilha" style="list-style:none;padding:0">' + R.equipes.map(function (q, i) {
+      var p = R.placar[i];
+      return '<li class="' + (p === true ? 'ok' : p === false ? 'no' : i === R.placar.length ? 'a' : '') + '"><b>' + q + '</b>' + (p === true ? 'Cumprida' : p === false ? 'Sabotada' : plural(q, 'pessoa', 'pessoas').replace(/^\d+ /, '')) + '</li>';
+    }).join('') + '</ol>';
+  }
+  function missao() {
+    var R = S.R, i = R.placar.length, q = R.equipes[i];
+    limpa();
+    $('missao').innerHTML = '<div class="meio">' + topo('Missão ' + (i + 1) + ' de 5', true) + trilha() +
+      '<h1>' + MISSOES[i] + '</h1><p class="info"><b style="color:#fff">' + esc(R.grupo[R.lider]) + '</b> lidera e escolhe ' + q + ' pessoas. Discutam antes.' + (precisa(i) === 2 ? ' Esta missão só falha com 2 sabotagens.' : '') + '</p>' +
+      (R.recusas ? '<p class="alerta">' + (R.recusas === 4 ? 'Quatro recusas seguidas. Mais uma e a seita vence.' : plural(R.recusas, 'recusa seguida', 'recusas seguidas') + '. Com cinco, a seita vence.') + '</p>' : '') +
+      '<div class="nomes">' + R.grupo.map(function (n, k) { return '<button class="op" data-a="escala" data-i="' + k + '" aria-pressed="' + (R.equipe.indexOf(n) >= 0) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
+      '<div class="acusar-b"><button class="btn btn--red" data-a="propor" ' + (R.equipe.length === q ? '' : 'disabled') + '>' + (R.equipe.length === q ? (R.aprova ? 'Levar ao grupo' : 'Partir em missão') : 'Escolhidos: ' + R.equipe.length + ' de ' + q) + '</button></div></div>';
+    mostra('missao');
+  }
+  function aprovar() {
+    var R = S.R;
+    $('aprovar').innerHTML = '<div class="meio">' + topo('Missão ' + (R.placar.length + 1) + ' de 5', true) + '<div class="centro"><h1>Essa equipe vai?</h1><p class="info">No três, todos mostram o polegar para cima ou para baixo ao mesmo tempo. Empate é recusa.</p><ul class="elenco">' + R.equipe.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="acoes"><button class="btn btn--red" data-a="aprova">Aprovada</button><button class="btn btn--ghost" data-a="recusa">Recusada</button><button class="sair" style="padding:12px" data-a="reescala">Trocar a equipe</button></div></div>';
+    mostra('aprovar');
+  }
+  function partir() { var R = S.R; R.recusas = 0; R.votos = []; R.vi = 0; vai('votar'); }
+
+  var opcao = null;
+  function votar() {
+    var R = S.R, n = R.equipe[R.vi];
+    opcao = null;
+    $('votar').innerHTML = '<div class="meio">' + topo('Voto ' + (R.vi + 1) + ' de ' + R.equipe.length) + '<div class="centro"><div class="quem"><p>Passe o celular para</p><div class="tit" id="qn">' + esc(n) + '</div></div><p class="info">O voto é secreto. Ninguém mais olha a tela.</p></div><button class="btn" data-a="cedula">Sou eu, pode mostrar</button></div>';
+    mostra('votar'); cabe($('qn'), 20);
+  }
+  function cedula() {
+    var R = S.R, n = R.equipe[R.vi], p = R.quem[n], o = [['c', 'Cumprir a missão', ''], ['s', 'Sabotar', '', PAPEIS[p].time === 'aldeia']];
+    if (p === 'avo' && !R.bengala) o.push(['b', 'Cumprir e bater a bengala', 'Desfaz uma sabotagem. Só uma vez na partida.']);
+    $('votar').innerHTML = '<div class="meio">' + topo(esc(n)) + '<div class="centro"><h1>' + MISSOES[R.placar.length] + '</h1><p class="info">Quem é da aldeia só pode cumprir.</p><div class="esc">' +
+      embaralha(o).map(function (x) { return '<button class="op" data-a="opcao" data-i="' + x[0] + '" aria-pressed="false" ' + (x[3] ? 'disabled' : '') + '>' + x[1] + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</button>'; }).join('') +
+      '</div></div><button class="btn btn--red" data-a="deposita" id="dep" disabled>Confirmar voto</button></div>';
+  }
+  function deposita() {
+    var R = S.R;
+    if (!opcao) return;
+    R.votos.push(opcao); R.vi++;
+    if (R.vi < R.equipe.length) { salvar(); return votar(); }
+    var s = R.votos.filter(function (v) { return v === 's'; }).length, b = R.votos.indexOf('b') >= 0;
+    if (b) R.bengala = true;
+    var i = R.placar.length;
+    R.res = { s: s, b: b, ok: s - (b ? 1 : 0) < precisa(i), cartas: embaralha(R.votos.map(function (v) { return v === 's'; })), aberto: false };
+    R.votos = []; R.placar.push(R.res.ok);
+    vai('resultado');
+  }
+
+  var fila = 0;
+  function resultado() {
+    var R = S.R, r = R.res;
+    clearTimeout(fila);
+    $('resultado').innerHTML = '<div class="meio">' + topo('Missão ' + R.placar.length + ' de 5') + '<div class="centro" style="text-align:center"><p class="info">' + MISSOES[R.placar.length - 1] + '</p><ul class="cv">' + (R.conta ? r.cartas.map(function () { return '<li>?</li>'; }).join('') : '<li>?</li>') + '</ul><div id="veredito" role="status" style="min-height:170px"></div></div><div class="acoes"><button class="btn btn--red" id="segue" data-a="segue" disabled>Continuar</button></div></div>';
+    mostra('resultado');
+    if (r.aberto) return conclui();
+    var l = $('resultado').querySelectorAll('.cv li'), k = 0;
+    (function vira() {
+      if (!S.R || S.R.fase !== 'resultado') return;
+      if (k === l.length) { r.aberto = true; salvar(); return conclui(); }
+      fila = setTimeout(function () { carta(l[k], R.conta ? r.cartas[k] : !r.ok); k++; vira(); }, 900);
+    })();
+  }
+  function carta(li, mal) { li.className = mal ? 'no' : 'ok'; li.innerHTML = mal ? NAO : SIM; }
+  function conclui() {
+    var R = S.R, r = R.res, l = $('resultado').querySelectorAll('.cv li');
+    l.forEach(function (li, k) { carta(li, R.conta ? r.cartas[k] : !r.ok); });
+    var t = R.conta ? (r.s ? plural(r.s, 'sabotagem', 'sabotagens') + '.' : 'Nenhuma sabotagem.') : '';
+    if (r.b) t += (R.conta && !r.s) ? ' A avó bateu a bengala à toa.' : ' A avó bateu a bengala' + (R.conta ? ' e desfez uma.' : '.');
+    if (R.conta && r.ok && r.s && !r.b) t += ' Precisava de duas para falhar.';
+    $('veredito').innerHTML = '<div class="tit" style="font-size:36px;margin-bottom:12px">' + (r.ok ? 'Missão cumprida' : 'Missão sabotada') + '</div><p>' + t + '</p>';
+    $('segue').disabled = false;
+  }
+  function segue() {
+    var R = S.R, ok = R.placar.filter(function (x) { return x; }).length, no = R.placar.length - ok;
+    if (no === 3) return termina('seita', 'Três missões sabotadas.');
+    if (ok === 3) {
+      if (com(['vidente']).length) { R.alvo = null; return vai('acusar'); }
+      return termina('aldeia', 'Três missões cumpridas.');
+    }
+    proximo(); R.equipe = []; vai('missao');
+  }
+  function proximo() { S.R.lider = (S.R.lider + 1) % S.R.grupo.length; }
+
+  function acusar() {
+    var R = S.R, s = da('seita');
+    $('acusar').innerHTML = '<div class="meio"><h1>A última chance</h1><p class="info">A aldeia cumpriu três missões, mas a seita ainda vence se achar o vidente. <b style="color:#fff">' + esc(lista(s)) + '</b>, ' + (s.length > 1 ? 'conversem e apontem' : 'aponte') + ' um nome. O vidente não se entrega.</p><div class="nomes">' +
+      da('aldeia').map(function (n) { return '<button class="op" data-a="alvo" data-i="' + R.grupo.indexOf(n) + '" aria-pressed="' + (R.alvo === n) + '">' + esc(n) + '</button>'; }).join('') +
+      '</div><div class="acusar-b"><button class="btn btn--red" data-a="aponta" ' + (R.alvo ? '' : 'disabled') + '>É o vidente</button></div></div>';
+    mostra('acusar');
+  }
+  function termina(t, m) {
+    var R = S.R; R.venceu = t; R.motivo = m;
+    da(t).forEach(function (n) { S.pontos[n] = (S.pontos[n] || 0) + 1; });
+    vai('fim');
+  }
+  function fim() {
+    var R = S.R, s = R.venceu === 'seita';
+    $('fim').className = 'tela ' + (s ? 'verm' : 'claro');
+    $('fim').innerHTML = '<div class="meio"><h1>' + (s ? 'A seita venceu' : 'A aldeia venceu') + '</h1><p style="margin-bottom:18px">' + esc(R.motivo) + '</p><ul class="elenco">' +
+      da('seita').concat(da('aldeia')).map(function (n) { var p = R.quem[n]; return '<li>' + rosto(p) + '<span>' + esc(n) + '<small>' + (p === 'gemeas' ? 'Gêmea' : PAPEIS[p].nome) + (PAPEIS[p].time === 'seita' ? ', da seita' : '') + '</small></span><span>' + plural(S.pontos[n] || 0, 'ponto', 'pontos') + '</span></li>'; }).join('') +
+      '</ul><div class="acoes acoes--2" style="margin-top:auto;padding-top:24px"><button class="btn" data-a="distribuir">Nova partida</button><button class="btn btn--ghost" data-a="mudar">Mudar grupo ou personagens</button>' + (S.completo ? '' : '<button class="btn btn--ghost" data-a="oferta">Jogar com os dez personagens</button>') + '<button class="btn btn--ghost" data-a="convidar">Mandar o jogo para alguém</button></div></div>';
+    mostra('fim');
+  }
+
+  function dialogo(h) { $('dlg-c').innerHTML = h; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; }
+  function oferta() {
+    dialogo('<h2>Seita completo</h2><p class="preco"><b>' + PRECO + '</b> uma vez só. Vale para o grupo todo neste celular.</p>' +
+      '<ul class="vem"><li>Os dez personagens, sem limite de partidas</li><li>Guardião, Gêmeas e Fofoqueira na aldeia</li><li>Sombra, Farsante e Solitário na seita</li><li>Você escolhe quem entra em cada partida</li></ul>' +
+      '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar com Pix ou cartão</button>' +
+      '<button class="btn btn--ghost" data-a="fecha">Agora não</button>' + '</div>' +
+      '<p id="pg-aviso" role="status"></p><button class="sair" style="padding-left:0" data-a="resgate">Já comprei ou tenho um código</button>' +
+      '<p class="miudo">Pagamento na página da InfinitePay. Desistiu em até 7 dias? Devolvemos tudo, é só chamar no <a href="https://wa.me/5535984323278" target="_blank" rel="noopener">WhatsApp</a>. Vendido por Mauricio Pereira do Amaral Veiga, vetorsolutions@gmail.com. <a href="/comprar/vetorizacao/" target="_blank" rel="noopener">Dados do vendedor</a> e <a href="/privacidade/" target="_blank" rel="noopener">privacidade</a>.</p>');
+  }
+  function avisa(t) { if ($('pg-aviso')) $('pg-aviso').textContent = t; }
+  function resgate() {
+    dialogo('<h2>Resgatar</h2><p id="rs-t">Carregando...</p><div id="rs"></div><p id="pg-aviso" role="status"></p><button class="btn btn--ghost" data-a="fecha">Voltar</button>');
+    fetch(PAGAR + '/conta').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) { if ($('rs')) (r.google ? comGoogle : semGoogle)(r.google); }).catch(function () { if ($('rs-t')) $('rs-t').textContent = 'Sem conexão. Tente de novo.'; });
+  }
+  var CAMPO = '<input id="cod" placeholder="SR-XXXXXXXX" aria-label="Código" autocomplete="off" autocapitalize="characters" maxlength="11">';
+  function semGoogle() {
+    $('rs-t').textContent = 'Digite o código que apareceu quando você comprou.';
+    $('rs').innerHTML = '<form id="tenho">' + CAMPO.replace('SR', 'SJ') + '<button class="btn">Liberar</button></form>';
+    $('tenho').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = $('cod').value.trim().toUpperCase();
+      if (!COMPRA.test(c)) return avisa('O código começa com SJ- e tem mais 8 letras ou números.');
+      avisa('Conferindo...');
+      confere(c).then(function (ok) { if (ok === false) avisa('Código não encontrado. Se acabou de pagar, espere um minuto.'); if (ok === null) avisa('Sem conexão com o pagamento. Tente de novo.'); });
+    });
+  }
+  function comGoogle(id) {
+    $('rs-t').textContent = S.compra ? 'Entre com o Google para usar a sua compra em outros aparelhos.' : 'Tem um código? Digite e entre com o Google. Ele vale uma vez e fica na sua conta. Se já resgatou ou salvou a compra, é só entrar.';
+    $('rs').innerHTML = (S.compra ? '' : CAMPO) + '<div id="g-bt" style="margin:14px 0;min-height:44px"></div>';
+    function pronto() {
+      google.accounts.id.initialize({ client_id: id, callback: function (r) { entra(r.credential); } });
+      google.accounts.id.renderButton($('g-bt'), { size: 'large', text: 'continue_with', shape: 'rectangular', locale: 'pt-BR' });
+    }
+    if (window.google && google.accounts) return pronto();
+    var g = document.createElement('script');
+    g.src = 'https://accounts.google.com/gsi/client'; g.onload = pronto;
+    g.onerror = function () { avisa('O login do Google não abriu. Tente pelo Safari ou pelo Chrome.'); };
+    document.head.appendChild(g);
+  }
+  function entra(credencial) {
+    var c = S.compra || ($('cod') ? $('cod').value.trim().toUpperCase() : '');
+    if (c && !/^S[JR]-[A-Z2-9]{8}$/.test(c)) return avisa('Confira o código: são 8 letras ou números depois de SR-.');
+    avisa('Conferindo...');
+    fetch(PAGAR + '/conta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'seita', credencial: credencial, codigo: c }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (r) {
+        if (r.situacao === 'pago') { S.conta = true; return libera(r.codigo); }
+        avisa({ usado: 'Esse código já foi usado em outra conta.', invalido: 'Código não encontrado.', vazio: 'Essa conta ainda não tem o jogo completo.' }[r.situacao]);
+      }).catch(function () { avisa('Não deu para conferir. Tente de novo.'); });
+  }
+  function pagar() {
+    var b = $('pg'); b.disabled = true; b.textContent = 'Abrindo o pagamento...';
+    fetch(PAGAR + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'seita' }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (r) { S.pedido = r.pedido; salvar(); location.href = r.url; })
+      .catch(function () { b.disabled = false; b.textContent = 'Pagar com Pix ou cartão'; $('pg-aviso').textContent = 'Não abriu. Confira a internet e tente de novo.'; });
+  }
+  function confere(pedido, t, f) {
+    var q = 'pedido=' + pedido + (t && f ? '&transacao=' + encodeURIComponent(t) + '&fatura=' + encodeURIComponent(f) : '');
+    return fetch(PAGAR + '/conferir?' + q).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
+      if (r.situacao !== 'pago') return false;
+      if (S.completo && S.compra === pedido) return true;
+      libera(pedido);
+      return true;
+    }).catch(function () { return null; });
+  }
+  function libera(cod) {
+    S.completo = true; S.compra = cod; delete S.pedido;
+    salvar(); pintaPapeis(); liberado();
+  }
+  function liberado() {
+    if ($('dlg').open) $('dlg').close();
+dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.' + (S.conta ? ' Está salvo na sua conta do Google.</p>' : ' Seu código é <b>' + S.compra + '</b>. Guarde para usar em outro celular.</p>') + '<div class="acoes"><button class="btn btn--red" data-a="fecha">Jogar</button>' + (S.conta ? '' : '<button class="btn btn--ghost" data-a="guardar">Guardar o código</button>') + '</div>');
+  }
+  var olho = 0;
+  function espia(n) {
+    clearTimeout(olho);
+    if (!S.pedido || S.completo) return;
+    confere(S.pedido).then(function (ok) { if (!ok && n > 1) olho = setTimeout(function () { espia(n - 1); }, 6000); });
+  }
+  function manda(d) {
+    if (navigator.share) navigator.share(d).catch(function () {});
+    else open('https://wa.me/?text=' + encodeURIComponent(d.text + ' ' + d.url), '_blank', 'noopener');
+  }
+
+  function troca(p) {
+    if (!S.completo && LIVRES.indexOf(p) < 0) return oferta();
+    var e = escolhidos().slice(), i = e.indexOf(p);
+    S.auto = false;
+    if (i < 0) { for (var q = p; q; q = PAPEIS[q].pede) if (e.indexOf(q) < 0) e.push(q); }
+    else { e.splice(i, 1); for (var k = 0; k < 2; k++) e = e.filter(function (x) { return !PAPEIS[x].pede || e.indexOf(PAPEIS[x].pede) >= 0; }); }
+    S.papeis = e; salvar(); var y = scrollY; pintaPapeis(); scrollTo(0, y);
+  }
+
+  var acoes = {
+    inicio: function () { mostra('inicio'); }, montar: montar, distribuir: distribuir, oferta: oferta, pagar: pagar, resgate: resgate,
+    guardar: function () { manda({ text: 'Meu código do jogo Seita: ' + S.compra, url: 'https://vetorsolutions.dev.br/seita/?compra=' + S.compra }); },
+    convidar: function () { manda({ text: 'Seita: tem gente infiltrada na aldeia. Joguem aí:', url: 'https://vetorsolutions.dev.br/seita/' }); },
+    regras: function () {
+      dialogo('<h2>Como se joga</h2><ol><li>O celular passa de mão em mão e cada um vê, em segredo, o seu personagem: da aldeia ou da seita.</li><li>São até cinco missões. A cada uma, um líder diferente escolhe quem vai, e o grupo aprova ou recusa.</li><li>Quem foi escolhido vota em segredo. A aldeia só pode cumprir. A seita pode cumprir ou sabotar.</li><li>Uma sabotagem basta para a missão falhar. Com 7 pessoas ou mais, a quarta missão precisa de duas.</li><li>Três sabotadas: a seita vence. Três cumpridas: a seita ainda tem uma chance de apontar o vidente. Se acertar, vira o jogo.</li></ol><p>O vidente sabe quem é da seita. Ele precisa guiar a aldeia sem deixar ninguém perceber.</p><button class="btn btn--red" data-a="fecha">Entendi</button>');
+    },
+    galeria: function () {
+      dialogo('<h2>Personagens</h2>' + ['aldeia', 'seita'].map(function (t) {
+        return '<div class="vagas">' + (t === 'aldeia' ? 'Aldeia' : 'Seita') + '</div><div class="papeis">' + Object.keys(PAPEIS).filter(function (p) { return PAPEIS[p].time === t; }).map(function (p) { return '<div class="pp" style="margin:0">' + rosto(p) + '<span><strong>' + PAPEIS[p].nome + '</strong><small>' + PAPEIS[p].faz + ' ' + PAPEIS[p].dica + '</small></span></div>'; }).join('') + '</div>';
+      }).join('') + '<button class="btn btn--red" style="margin-top:24px" data-a="fecha">Fechar</button>');
+    },
+    fecha: function () { $('dlg').close(); },
+    tira: function (b) { var n = S.grupo.splice(+b.dataset.i, 1)[0]; delete S.pontos[n]; salvar(); pintaGrupo(); },
+    papel: function (b) { troca(b.dataset.i); },
+    sugerir: function () { S.auto = true; salvar(); pintaPapeis(); },
+    liga: function (b) { S[b.dataset.k] = !S[b.dataset.k]; salvar(); pintaAjustes(); },
+    passar: function () { var R = S.R; if (!R.visto) return; if (R.i + 1 < R.grupo.length) { R.i++; R.visto = false; salvar(); ver(); } else vai('missao'); },
+    rever: function () { rever(); }, revernome: function (b) { rever(S.R.grupo[+b.dataset.i]); }, voltar: function () { limpa(); fase(); },
+    escala: function (b) {
+      var R = S.R, n = R.grupo[+b.dataset.i], i = R.equipe.indexOf(n), y = scrollY;
+      if (i >= 0) R.equipe.splice(i, 1);
+      else { if (R.equipe.length >= R.equipes[R.placar.length]) R.equipe.shift(); R.equipe.push(n); }
+      salvar(); missao(); scrollTo(0, y);
+    },
+    propor: function () { if (S.R.aprova) vai('aprovar'); else partir(); },
+    aprova: partir, reescala: function () { vai('missao'); },
+    recusa: function () { var R = S.R; R.recusas++; if (R.recusas === 5) return termina('seita', 'O grupo recusou cinco equipes seguidas.'); proximo(); R.equipe = []; vai('missao'); },
+    cedula: cedula,
+    opcao: function (b) { opcao = b.dataset.i; b.parentNode.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('dep').disabled = false; },
+    deposita: deposita, segue: segue,
+    alvo: function (b) { S.R.alvo = S.R.grupo[+b.dataset.i]; salvar(); acusar(); },
+    aponta: function () { var R = S.R, v = com(['vidente'])[0]; if (R.alvo === v) termina('seita', 'O vidente era ' + v + ', e a seita acertou.'); else termina('aldeia', 'A seita apontou ' + R.alvo + ', mas o vidente era ' + v + '.'); },
+    mudar: function () { S.R = null; salvar(); montar(); },
+    sair: function () { dialogo('<h2>Sair da partida?</h2><p>Esta partida será descartada. O grupo e os pontos continuam.</p><div class="acoes"><button class="btn btn--red" data-a="descarta">Sair</button><button class="btn btn--ghost" data-a="fecha">Continuar jogando</button></div>'); },
+    descarta: function () { $('dlg').close(); clearTimeout(fila); limpa(); S.R = null; salvar(); montar(); }
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a],.abas [data-aba]');
+    if (!b || b.disabled) return;
+    if (b.dataset.a) acoes[b.dataset.a](b); else aba(b.dataset.aba);
+  });
+  $('novo').addEventListener('submit', function (e) { e.preventDefault(); adiciona($('nome').value); $('nome').value = ''; $('nome').focus(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) return espia(12);
+    tampa();
+    if (S.R && S.R.fase === 'votar') votar();
+  });
+  addEventListener('blur', tampa);
+  addEventListener('pointerup', tampa);
+
+  if (S.R) fase(); else mostra('inicio');
+  (function () {
+    var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('compra') || '';
+    if (!COMPRA.test(c)) return espia(12);
+    history.replaceState(null, '', location.pathname);
+    if (S.completo && S.compra === c) return;
+    if (q.get('order_nsu')) S.pedido = c;
+    salvar();
+    dialogo('<h2>Conferindo o pagamento</h2><p>Leva alguns segundos.</p>');
+    confere(c, q.get('transaction_nsu'), q.get('slug')).then(function (ok) {
+      if (ok) return;
+      $('dlg').close();
+      dialogo('<h2>Ainda não confirmou</h2><p>Se você já pagou, o jogo libera sozinho assim que o pagamento cair. Pedido <b>' + c + '</b>.</p><p>Demorou? Chame no <a href="https://wa.me/5535984323278?text=' + encodeURIComponent('Paguei o jogo Seita e não liberou. Pedido ' + c) + '" target="_blank" rel="noopener">WhatsApp</a>.</p><button class="btn" data-a="fecha">Continuar</button>');
+      espia(12);
+    });
+  })();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
+})();

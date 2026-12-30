@@ -6,9 +6,15 @@ const IP = 'https://api.checkout.infinitepay.io';
 const MP = 'https://api.mercadopago.com';
 const CENTAVOS = Math.round(compra.preco * 100);
 const TITULO = 'Vetorização de logo';
-const JOGO = compra.jogos.espiao;
-const PEDIDO_JOGO = /^VJ-[A-Z2-9]{8}$/;
-const CODIGO_JOGO = /^V[JR]-[A-Z2-9]{8}$/;
+/* A primeira letra do código diz de que jogo ele é. J = compra, R = resgate. */
+const JOGOS = {
+  espiao: { ...compra.jogos.espiao, letra: 'V', volta: '/jogos/espiao/' },
+  dossie: { ...compra.jogos.espiao, letra: 'V', volta: '/espiao/' },
+  seita: { ...compra.jogos.seita, letra: 'S', volta: '/seita/' },
+};
+const PEDIDO_JOGO = /^[VS]J-[A-Z2-9]{8}$/;
+const CODIGO_JOGO = /^[VS][JR]-[A-Z2-9]{8}$/;
+const doCodigo = (c) => Object.values(JOGOS).find((j) => j.letra === c[0]);
 
 const PEDIDO = /^VS-[A-Z2-9]{8}$/;
 const CODIGO = /^[\w.-]{1,80}$/;
@@ -74,14 +80,14 @@ async function abrirMercadoPago(env, pedido, meio) {
   return linkSeguro(r.init_point, ['mercadopago.com.br', 'mercadopago.com']);
 }
 
-async function abrirJogo(env, origem) {
-  const pedido = novoPedido('VJ-');
+async function abrirJogo(env, origem, jogo) {
+  const pedido = novoPedido(jogo.letra + 'J-');
   const envio = json({
     handle: env.INFINITEPAY_TAG,
     order_nsu: pedido,
-    redirect_url: SITE + '/jogos/espiao/',
+    redirect_url: SITE + jogo.volta,
     webhook_url: origem + '/aviso',
-    items: [{ quantity: 1, price: Math.round(JOGO.preco * 100), description: JOGO.titulo }],
+    items: [{ quantity: 1, price: Math.round(jogo.preco * 100), description: jogo.titulo }],
     ...(env.INFINITEPAY_KEY && { options: { require_delivery_address: false, single_payment: true } }),
   });
   if (env.INFINITEPAY_KEY) envio.headers['X-Api-Key'] = env.INFINITEPAY_KEY;
@@ -93,7 +99,7 @@ async function abrirJogo(env, origem) {
 async function confirmarJogo(env, pedido, transacao, fatura) {
   if (!CODIGO.test(transacao) || !CODIGO.test(fatura)) return false;
   const r = await chamar(IP + '/payment_check', json({ handle: env.INFINITEPAY_TAG, order_nsu: pedido, transaction_nsu: transacao, slug: fatura }));
-  if (!(r.success && r.paid && r.amount >= Math.round(JOGO.preco * 100))) return false;
+  if (!(r.success && r.paid && r.amount >= Math.round(doCodigo(pedido).preco * 100))) return false;
   if (!(await env.COMPRAS.get(pedido))) await env.COMPRAS.put(pedido, '1');
   return true;
 }
@@ -108,7 +114,7 @@ const b64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/'))
 const lerJson = (t) => JSON.parse(new TextDecoder().decode(b64(t)));
 
 /* Confere a assinatura do Google e devolve só um resumo do número da conta: nome e e-mail não são guardados. */
-async function contaGoogle(env, credencial) {
+async function contaGoogle(env, credencial, jogo) {
   const [c, d, a] = String(credencial).split('.');
   const topo = lerJson(c);
   const dados = lerJson(d);
@@ -119,22 +125,23 @@ async function contaGoogle(env, credencial) {
   const chave = await crypto.subtle.importKey('jwk', jwk, alg, false, ['verify']);
   if (!(await crypto.subtle.verify(alg, chave, b64(a), new TextEncoder().encode(c + '.' + d)))) return null;
   if (dados.aud !== env.GOOGLE_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(dados.iss) || dados.exp * 1000 < Date.now() || !dados.sub) return null;
-  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('espiao:' + dados.sub));
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(jogo + ':' + dados.sub));
   return [...new Uint8Array(h)].map((n) => n.toString(16).padStart(2, '0')).join('');
 }
 
 async function conta(req, env) {
   if (!env.GOOGLE_ID) return [503, { erro: 'indisponivel' }];
-  const { credencial, codigo } = await req.json();
-  const id = await contaGoogle(env, credencial).catch(() => null);
+  const { credencial, codigo, jogo = 'espiao' } = await req.json();
+  if (jogo !== 'espiao' && jogo !== 'seita') return [400, { erro: 'jogo' }];
+  const id = await contaGoogle(env, credencial, jogo).catch(() => null);
   if (!id) return [401, { erro: 'conta' }];
   const tem = await env.COMPRAS.get('G:' + id);
   if (tem) return [200, { situacao: 'pago', codigo: tem }];
   if (!codigo) return [200, { situacao: 'vazio' }];
-  if (!CODIGO_JOGO.test(codigo)) return [200, { situacao: 'invalido' }];
+  if (!CODIGO_JOGO.test(codigo) || codigo[0] !== JOGOS[jogo].letra) return [200, { situacao: 'invalido' }];
   const dono = await env.COMPRAS.get(codigo);
   if (!dono) return [200, { situacao: 'invalido' }];
-  if (dono !== (codigo.startsWith('VJ') ? '1' : 'livre') && dono !== id) return [200, { situacao: 'usado' }];
+  if (dono !== (codigo[1] === 'J' ? '1' : 'livre') && dono !== id) return [200, { situacao: 'usado' }];
   await env.COMPRAS.put(codigo, id);
   await env.COMPRAS.put('G:' + id, codigo);
   return [200, { situacao: 'pago', codigo }];
@@ -142,7 +149,7 @@ async function conta(req, env) {
 
 async function pagar(req, env, origem) {
   const { meio, jogo } = await req.json();
-  if (jogo === 'espiao') return [200, await abrirJogo(env, origem)];
+  if (Object.hasOwn(JOGOS, jogo ?? '')) return [200, await abrirJogo(env, origem, JOGOS[jogo])];
   const escolha = compra.meios.find((m) => m.id === meio);
   if (!escolha) return [400, { erro: 'meio' }];
   const pedido = novoPedido();
