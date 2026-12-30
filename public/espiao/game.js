@@ -12,7 +12,7 @@
     if (antes) { Object.assign(S, antes); if (!('completo' in antes)) S.completo = true; }
   } catch (e) {}
   S.completo = !!S.completo;
-  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+  function salvar() { if (MESA.convidado()) return; MESA.difunde(); try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
 
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function sorteio(n) {
@@ -30,7 +30,7 @@
   function plural(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
   var LACRE = '<svg class="lacre" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34h100v64H10z" fill="#e8d3a2" stroke="#1d1b18" stroke-width="4"/><path d="M10 34l50 38 50-38" fill="none" stroke="#1d1b18" stroke-width="4"/><circle cx="60" cy="70" r="17" fill="#c81e1e"/><path d="M60 60a6 6 0 0 1 3 11l3 9H54l3-9a6 6 0 0 1 3-11z" fill="#fff"/></svg>';
 
-  var telas = ['inicio', 'montar', 'ver', 'rodada', 'acusar', 'palpite', 'fim'];
+  var telas = ['inicio', 'montar', 'ver', 'rodada', 'acusar', 'palpite', 'fim', 'mesa'];
   function mostra(id) {
     $('b-cod').hidden = S.completo && !S.compra;
     $('b-cod').textContent = S.compra ? 'Minha compra' : 'Resgatar código';
@@ -78,9 +78,10 @@
 
   function pintaGrupo() {
     $('n-grupo').textContent = S.grupo.length || '';
+    $('m-cartao').innerHTML = MESA.cartao();
     $('lista').innerHTML = S.grupo.map(function (n, i) {
       var p = S.pontos[n];
-      return '<li><span>' + esc(n) + (p ? '<i>' + plural(p, 'ponto', 'pontos') + '</i>' : '') + '</span><button class="ico" data-a="tira" data-i="' + i + '" aria-label="Tirar ' + esc(n) + '"><svg viewBox="0 0 14 14"><path d="M0 2 2 0l5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z"/></svg></button></li>';
+      return '<li><span>' + esc(n) + (p ? '<i>' + plural(p, 'ponto', 'pontos') + '</i>' : '') + MESA.selo(n) + '</span><button class="ico" data-a="tira" data-i="' + i + '" aria-label="Tirar ' + esc(n) + '"><svg viewBox="0 0 14 14"><path d="M0 2 2 0l5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z"/></svg></button></li>';
     }).join('');
     if (S.espioes > maxEsp()) S.espioes = maxEsp();
     pintaAjustes();
@@ -136,7 +137,7 @@
 
   function adiciona(txt) {
     txt.split(/[,;\n]/).forEach(function (n) {
-      n = n.trim().replace(/\s+/g, ' ').slice(0, 18);
+      n = n.replace(/[<>"]/g, '').trim().replace(/\s+/g, ' ').slice(0, 18);
       if (!n || S.grupo.length >= 20) return;
       var base = n, k = 2;
       while (S.grupo.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) n = base + ' ' + k++;
@@ -161,7 +162,7 @@
       fase: 'ver', i: 0, visto: false, modo: S.modo, tema: c.nome, tipo: c.tipo, palavra: p,
       outra: S.modo === 'infiltrado' ? um(c.palavras.filter(function (x) { return x !== p; })) : '',
       grupo: S.grupo.slice(), espioes: embaralha(S.grupo).slice(0, S.espioes),
-      dica: S.dica, conhecem: S.conhecem, tempo: S.tempo * 60, resta: S.tempo * 60, ate: 0, comeca: um(S.grupo), marcados: []
+      dica: S.dica, conhecem: S.conhecem, tempo: S.tempo * 60, resta: S.tempo * 60, ate: 0, comeca: um(S.grupo), marcados: [], passo: Date.now(), prontos: []
     };
     salvar(); fase();
   }
@@ -171,14 +172,33 @@
     if (f !== 'rodada') { clearInterval(tic); tela(false); } else tela(true);
     ({ ver: ver, rodada: rodada, acusar: acusar, palpite: palpite, fim: fim })[f]();
   }
-  function vai(f) { S.R.fase = f; salvar(); fase(); }
+  function vai(f) { S.R.fase = f; S.R.passo++; salvar(); fase(); }
 
+  var feitos = [], dono = null;
+  function pronto(n) {
+    var R = S.R;
+    if (R.fase !== 'ver' || R.prontos.indexOf(n) >= 0) return;
+    R.prontos.push(n);
+    if (R.prontos.length >= R.grupo.length) { if (R.tempo) R.ate = Date.now() + R.tempo * 1000; return vai('rodada'); }
+    salvar(); ver();
+  }
   function ver() {
-    var R = S.R, n = R.grupo[R.i];
-    $('ver').innerHTML = '<div class="meio"><div class="passo"><span>' + (R.i + 1) + ' de ' + R.grupo.length + '</span><button class="sair" data-a="sair">Sair</button></div>' +
-      '<div class="quem"><p>Passe o celular para</p><div class="tit" id="qn">' + esc(n) + '</div></div>' +
+    var R = S.R, on = MESA.on(), n, l = [], so = false;
+    if (on) {
+      l = MESA.meus(R.grupo).filter(function (x) { return R.prontos.indexOf(x) < 0 && feitos.indexOf(R.passo + x) < 0; }); n = l[0];
+      so = MESA.meus(R.grupo).length === 1;
+      if (!n) {
+        dono = null;
+        $('ver').innerHTML = '<div class="meio"><div class="passo"><span></span><button class="sair" data-a="sair">Sair</button></div>' + MESA.espera('Cada um vendo a sua carta', R.grupo.filter(function (x) { return R.prontos.indexOf(x) < 0; })) + '</div>';
+        return mostra('ver');
+      }
+      if (dono === n && !$('ver').hidden && $('carta')) return;
+    } else { while (R.i + 1 < R.grupo.length && R.prontos.indexOf(R.grupo[R.i]) >= 0) R.i++; n = R.grupo[R.i]; }
+    dono = n;
+    $('ver').innerHTML = '<div class="meio"><div class="passo"><span>' + (on ? (so ? 'Sua carta' : 'Cartas deste celular') : (R.i + 1) + ' de ' + R.grupo.length) + '</span><button class="sair" data-a="sair">Sair</button></div>' +
+      '<div class="quem"><p>' + (so ? 'Só você pode ver' : 'Passe o celular para') + '</p><div class="tit" id="qn">' + esc(n) + '</div></div>' +
       '<button class="carta" id="carta"></button>' +
-      '<button class="btn" data-a="passar" ' + (R.visto ? '' : 'disabled') + '>' + (R.i + 1 < R.grupo.length ? 'Já vi, passar adiante' : 'Já vi, começar a rodada') + '</button></div>';
+      '<button class="btn" data-a="passar" ' + (R.visto && !on ? '' : 'disabled') + '>' + (on ? (l.length > 1 ? 'Já vi, passar adiante' : 'Já vi') : R.i + 1 < R.grupo.length ? 'Já vi, passar adiante' : 'Já vi, começar a rodada') + '</button></div>';
     tampa(); mostra('ver'); cabe($('qn'), 20);
     var c = $('carta');
     c.addEventListener('pointerdown', function (e) { e.preventDefault(); abre(); });
@@ -191,15 +211,20 @@
     var c = $('carta'); if (!c) return;
     c.innerHTML = LACRE + '<strong>Segure aqui para ver</strong><span>Solte para esconder</span>';
   }
-  function abre() {
-    var R = S.R, n = R.grupo[R.i], esp = R.espioes.indexOf(n) >= 0, a, b, d;
+  function carta(n) {
+    var R = S.R, esp = R.espioes.indexOf(n) >= 0, a, b, d;
+    if (R.cartas) return R.cartas[n] || ['', '', ''];
     if (esp && R.modo === 'classico') {
       a = 'Sua missão'; b = 'Você é o espião';
       var o = R.espioes.filter(function (x) { return x !== n; });
       d = R.dica ? 'Tema: ' + R.tema : 'Descubra a palavra';
       if (o.length && R.conhecem) d += '. Com você: ' + lista(o);
     } else { a = 'A palavra é'; b = esp ? R.outra : R.palavra; d = 'Tema: ' + R.tema; }
-    $('carta').innerHTML = '<div class="carimbo">Confidencial</div><strong>' + a + '</strong><div class="tit">' + esc(b) + '</div><span>' + esc(d) + '</span>';
+    return [a, b, d];
+  }
+  function abre() {
+    var R = S.R, c = carta(dono);
+    $('carta').innerHTML = '<div class="carimbo">Confidencial</div><strong>' + c[0] + '</strong><div class="tit">' + esc(c[1]) + '</div><span>' + esc(c[2]) + '</span>';
     cabe($('carta').querySelector('.tit'), 16);
     R.visto = true; salvar();
     document.querySelector('[data-a=passar]').disabled = false;
@@ -228,7 +253,7 @@
     $('rodada').innerHTML = '<div class="meio"><div class="passo" style="color:inherit"><span>' + plural(R.espioes.length, 'espião', 'espiões') + ' entre ' + R.grupo.length + '</span><button class="sair" data-a="sair">Sair</button></div>' +
       '<div class="centro">' + (R.tempo ? '<div class="rel" id="rel" role="timer"></div><div class="fita"><i id="fita"></i></div>' : '<div class="tit" style="font-size:34px;text-align:center;margin-bottom:22px">Valendo</div>') +
       '<p class="comeca" id="comeca"><b>' + esc(R.comeca) + '</b> faz a primeira pergunta.</p>' +
-      '<button class="perg" data-a="perg" id="perg">' + (S.completo ? 'Sem ideia? Toque para uma pergunta' : 'Sem ideia? Perguntas prontas na versão completa') + '</button></div>' +
+      (MESA.convidado() && !S.completo ? '' : '<button class="perg" data-a="perg" id="perg">' + (S.completo ? 'Sem ideia? Toque para uma pergunta' : 'Sem ideia? Perguntas prontas na versão completa') + '</button>') + '</div>' +
       '<div class="acoes acoes--2">' + (R.tempo ? '<button class="btn btn--ghost" data-a="pausa" id="pausa"></button>' : '') +
       (R.modo === 'classico' ? '<button class="btn btn--ghost" data-a="arriscar">' + (um1 ? 'O espião' : 'Um espião') + ' quer arriscar a palavra</button>' : '') +
       '<button class="btn btn--red" data-a="votar" style="grid-column:1/-1">Votar em quem é o espião</button></div></div>';
@@ -285,6 +310,7 @@
     vai('fim');
   }
   function oferta(acabou) {
+    if (MESA.convidado()) return;
     dialogo('<h2>' + (acabou ? 'Acabaram os lugares grátis' : 'Espião completo') + '</h2><p class="preco"><b>' + PRECO + '</b> uma vez só. Vale para o grupo todo neste celular.</p>' +
       '<ul class="vem"><li>494 palavras em 13 temas</li><li>Países, cidades, comidas, praia, animais e mais</li><li>Perguntas prontas para quando faltar assunto</li><li>As palavras do seu grupo, sem limite</li></ul>' +
       '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar agora</button><p class="meios" id="pg-meios">Pix, Apple Pay, Google Pay ou cartão</p>' +
@@ -536,7 +562,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão 
   var olho = 0;
   function espia(n) {
     clearTimeout(olho);
-    if (!S.pedido || S.completo) return;
+    if (MESA.convidado() || !S.pedido || S.completo) return;
     confere(S.pedido).then(function (ok) { if (!ok && n > 1) olho = setTimeout(function () { espia(n - 1); }, 6000); });
   }
   function manda(d) {
@@ -552,7 +578,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão 
       '<div class="dado"><p>' + (k ? 'Os espiões' : 'O espião') + '</p><div class="tit">' + esc(lista(R.espioes)) + '</div></div>' +
       '<div class="dado"><p>A palavra</p><div class="tit">' + esc(R.palavra) + '</div>' + (R.outra ? '<p style="margin-top:4px">' + (k ? 'Eles receberam' : 'O espião recebeu') + ' ' + esc(R.outra) + '.</p>' : '') + '</div>' +
       '<div class="dado"><p>Placar</p><ul class="placar">' + pl.map(function (n) { return '<li><span>' + esc(n) + '</span><span>' + (S.pontos[n] || 0) + '</span></li>'; }).join('') + '</ul></div>' +
-      '<div class="acoes acoes--2" style="margin-top:auto;padding-top:22px"><button class="btn" data-a="sortear">Nova rodada</button><button class="btn btn--ghost" data-a="mudar">Mudar grupo ou temas</button><button class="btn btn--ghost" data-a="convidar" style="grid-column:1/-1">Mandar o jogo para alguém</button></div></div>';
+      '<div class="acoes acoes--2" style="margin-top:auto;padding-top:22px"><button class="btn" data-a="sortear">Nova rodada</button>' + (MESA.convidado() ? '' : '<button class="btn btn--ghost" data-a="mudar">Mudar grupo ou temas</button>') + '<button class="btn btn--ghost" data-a="convidar" style="grid-column:1/-1">Mandar o jogo para alguém</button></div></div>';
     mostra('fim');
   }
 
@@ -565,8 +591,53 @@ dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão 
       '</div><div class="pe-dlg"><button class="btn" data-a="fecha">Pronto</button></div>');
   }
   function regras() {
-    dialogo('<h2>Como se joga</h2><ol><li>O celular passa de mão em mão. Cada um segura a carta e vê a palavra, sem mostrar a ninguém.</li><li>O espião não vê a palavra: só fica sabendo que é ele.</li><li>Um pergunta a outro sobre a palavra. Quem respondeu faz a próxima pergunta.</li><li>Seja vago: óbvio demais entrega a palavra ao espião, estranho demais faz de você o suspeito.</li><li>Votem. Se pegarem o espião, ele ainda tem um palpite para virar o jogo.</li></ol><p>Vitória do grupo vale 1 ponto para cada um. Vitória do espião vale 2.</p><button class="btn" data-a="fecha">Entendi</button>');
+    dialogo('<h2>Como se joga</h2><ol><li>O celular passa de mão em mão. Cada um segura a carta e vê a palavra, sem mostrar a ninguém. Com vários celulares, cada um vê no seu.</li><li>O espião não vê a palavra: só fica sabendo que é ele.</li><li>Um pergunta a outro sobre a palavra. Quem respondeu faz a próxima pergunta.</li><li>Seja vago: óbvio demais entrega a palavra ao espião, estranho demais faz de você o suspeito.</li><li>Votem. Se pegarem o espião, ele ainda tem um palpite para virar o jogo.</li></ol><p>Vitória do grupo vale 1 ponto para cada um. Vitória do espião vale 2.</p><button class="btn" data-a="fecha">Entendi</button>');
   }
+
+  // o que cada celular pode saber da rodada
+  function recorta(meus) {
+    var R = S.R, o = {}, acabou = R.fase === 'fim';
+    'fase passo modo tipo grupo tempo resta comeca marcados prontos pego aberta venceu motivo'.split(' ').forEach(function (k) { o[k] = R[k]; });
+    o.ate = MESA.servidor(R.ate);
+    o.espioes = acabou || (R.fase === 'palpite' && R.pego) ? R.espioes : R.espioes.map(function () { return ''; });
+    o.palavra = acabou || (R.fase === 'palpite' && R.aberta) ? R.palavra : '';
+    o.outra = acabou ? R.outra : '';
+    o.cartas = {};
+    meus.forEach(function (n) { if (R.grupo.indexOf(n) >= 0) o.cartas[n] = carta(n); });
+    return o;
+  }
+  var REMOTAS = ['marca', 'acusa', 'votar', 'arriscar', 'volta', 'resposta', 'certo', 'errado', 'pausa', 'sortear'], MINHA = null, vista = '';
+  var CABE = { rodada: /^(votar|arriscar|pausa)$/, acusar: /^(marca|acusa|volta)$/, palpite: /^(resposta|certo|errado|volta)$/, fim: /^sortear$/ };
+  var MESA = criaMesa('espiao', {
+    $: $, esc: esc, lista: lista, dialogo: dialogo, mostra: mostra, montar: montar, adiciona: adiciona,
+    grupo: function () { return S.grupo; }, jogando: function () { return S.R && S.R.fase !== 'fim' ? S.R.grupo : []; },
+    pinta: function () { if (!$('montar').hidden) pintaGrupo(); },
+    fase: function () { if (S.R) fase(); },
+    monta: function (id) {
+      var m = MESA.de(id), R = S.R, joga = R && m.some(function (n) { return R.grupo.indexOf(n) >= 0; });
+      return { meus: m, completo: S.completo, pontos: S.pontos, emjogo: !!R && !joga && R.fase !== 'fim', R: joga ? recorta(m) : null };
+    },
+    recebe: function (v) {
+      if (!MINHA) MINHA = S;
+      var k = JSON.stringify([v.R, v.pontos, v.meus]), y = scrollY, antes = S.R && S.R.passo;
+      if (v.R && k === vista) return;
+      if (v.R) v.R.ate = MESA.daqui(v.R.ate);
+      S = Object.assign({}, MINHA, { R: v.R, pontos: v.pontos || {}, completo: !!v.completo });
+      if (!v.R) { vista = ''; clearInterval(tic); tela(false); dono = null; $('ver').innerHTML = ''; return MESA.saguao(); }
+      vista = k;
+      fase();
+      if (antes === v.R.passo) scrollTo(0, y);
+    },
+    acao: function (m, de) {
+      var R = S.R, i = +m.i || 0;
+      if (!R || m.p !== R.passo) return MESA.difunde();
+      if (m.a === 'pronto') { if (MESA.dono(m.n) === de && R.grupo.indexOf(m.n) >= 0) pronto(m.n); return; }
+      if (!CABE[R.fase] || !CABE[R.fase].test(m.a) || (m.a === 'marca' && !R.grupo[i]) || (m.a === 'acusa' && R.marcados.length !== R.espioes.length)) return;
+      if (/^(certo|errado)$/.test(m.a) && !R.aberta) return;
+      acoes[m.a]({ dataset: { i: String(i) } });
+    },
+    sair: function () { if (MINHA) { S = MINHA; MINHA = null; } vista = ''; dono = null; clearInterval(tic); tela(false); $('ver').innerHTML = ''; if (S.R) fase(); else mostra('inicio'); }
+  });
 
   var acoes = {
     inicio: function () { mostra('inicio'); },
@@ -575,7 +646,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão 
     guardar: function () { manda({ text: 'Meu código do jogo Espião: ' + S.compra, url: 'https://vetorsolutions.dev.br/espiao/?compra=' + S.compra }); },
     convidar: function () { manda({ text: 'Espião: todos sabem a palavra, menos um. Joguem aí:', url: 'https://vetorsolutions.dev.br/espiao/' }); },
     copiapix: copiapix, caixa: function () { caixa(); }, telapix: telapix, telacartao: telacartao, fecha: function () { $('dlg').close(); },
-    tira: function (b) { var n = S.grupo.splice(+b.dataset.i, 1)[0]; delete S.pontos[n]; salvar(); pintaGrupo(); },
+    tira: function (b) { var n = S.grupo.splice(+b.dataset.i, 1)[0]; delete S.pontos[n]; MESA.esquece(n); salvar(); pintaGrupo(); },
     tema: function (b) {
       if (!S.completo) return oferta(false);
       var i = S.temas.indexOf(b.dataset.i);
@@ -599,8 +670,10 @@ dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão 
     aj: function (b) { var v = b.dataset.v; S[b.dataset.k] = b.dataset.k === 'modo' ? v : +v; salvar(); pintaAjustes(); },
     liga: function (b) { S[b.dataset.k] = !S[b.dataset.k]; salvar(); pintaAjustes(); },
     passar: function () {
-      var R = S.R; audio();
+      var R = S.R, n = dono; audio();
+      if (MESA.on()) { if (MESA.convidado()) { if (!MESA.age({ a: 'pronto', n: n, p: R.passo })) return; feitos.push(R.passo + n); dono = null; ver(); } else { dono = null; pronto(n); } return; }
       if (!R.visto) return;
+      R.prontos.push(n);
       if (R.i + 1 < R.grupo.length) { R.i++; R.visto = false; salvar(); ver(); }
       else { if (R.tempo) R.ate = Date.now() + R.tempo * 1000; vai('rodada'); }
     },
@@ -625,12 +698,13 @@ dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão 
     certo: function () { termina('espiao', 'O palpite foi certeiro.'); },
     errado: function () { termina('grupo', S.R.pego ? 'Espião descoberto e palpite errado.' : 'O espião arriscou e errou.'); },
     mudar: function () { S.R = null; salvar(); montar(); },
-    sair: function () { dialogo('<h2>Sair da rodada?</h2><p>Esta rodada será descartada. O grupo e o placar continuam.</p><div class="acoes"><button class="btn btn--red" data-a="descarta">Sair</button><button class="btn btn--ghost" data-a="fecha">Continuar jogando</button></div>'); },
+    sair: function () { if (MESA.convidado()) return MESA.sai(); dialogo('<h2>Sair da rodada?</h2><p>Esta rodada será descartada. O grupo e o placar continuam.</p><div class="acoes"><button class="btn btn--red" data-a="descarta">Sair</button><button class="btn btn--ghost" data-a="fecha">Continuar jogando</button></div>'); },
     descarta: function () { $('dlg').close(); clearInterval(tic); tela(false); S.R = null; salvar(); montar(); }
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a],.abas [data-aba]');
     if (!b || b.disabled) return;
+    if (MESA.convidado() && REMOTAS.indexOf(b.dataset.a) >= 0) { audio(); return MESA.age({ a: b.dataset.a, i: b.dataset.i, p: S.R.passo }); }
     if (b.dataset.a) acoes[b.dataset.a](b); else aba(b.dataset.aba);
   });
   $('novo').addEventListener('submit', function (e) { e.preventDefault(); adiciona($('nome').value); $('nome').value = ''; $('nome').focus(); });
@@ -642,10 +716,12 @@ dialogo('<h2>Tudo liberado</h2><p>Os 13 temas e as perguntas prontas já estão 
   });
   addEventListener('blur', tampa);
 
-  if (S.R) fase(); else mostra('inicio');
+  if (S.R) { S.R.passo = S.R.passo || Date.now(); S.R.prontos = S.R.prontos || (S.R.fase === 'ver' ? S.R.grupo.slice(0, S.R.i) : []); }
+  if (!MESA.volta() || !MESA.convidado()) { if (S.R) fase(); else mostra('inicio'); }
   (function () {
     var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('external_reference') || q.get('compra') || '';
     if (!COMPRA.test(c)) {
+      if (/^[A-Za-z]{4}$/.test(q.get('mesa') || '')) { history.replaceState(null, '', location.pathname); return MESA.entra(q.get('mesa').toUpperCase()); }
       if (q.get('payment_intent')) history.replaceState(null, '', location.pathname);
       if (/^VR-[A-Z2-9]{8}$/.test(q.get('codigo') || '')) { history.replaceState(null, '', location.pathname); if (!S.compra) resgate(null, q.get('codigo')); }
       return espia(12);

@@ -1,0 +1,16 @@
+name = "vetor-mesas"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "MESA"
+class_name = "Mesa"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Mesa"]
+
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1071"
+simple = { limit = 60, period = 60 }
