@@ -233,3 +233,4 @@ dialog .dupla .btn{padding-left:8px;padding-right:8px;font-size:16px}
 .goo svg{width:25px;height:25px}
 .goo span{font:400 18px/1.15 Elite,'Courier New',monospace;padding-top:4px}
 .goo:active:not(:disabled){transform:translateY(2px)}.goo:disabled{opacity:.55;cursor:default}
+#mp-tela{margin:0 -4px 14px}#mp-t:empty,#pg-aviso:empty{margin:0}.qr{display:block;width:min(230px,70%);margin:0 auto 18px;padding:12px;background:#fff}

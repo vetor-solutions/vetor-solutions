@@ -31,8 +31,8 @@ const novoPedido = (sigla = 'VS-') => {
   return sigla + [...crypto.getRandomValues(new Uint8Array(8))].map((n) => letras[n % 32]).join('');
 };
 
-async function chamar(url, opcoes = {}) {
-  const r = await fetch(url, { ...opcoes, signal: AbortSignal.timeout(9000) });
+async function chamar(url, opcoes = {}, espera = 9000) {
+  const r = await fetch(url, { ...opcoes, signal: AbortSignal.timeout(espera) });
   if (!r.ok) throw new Error(new URL(url).host + ' ' + r.status);
   return r.json();
 }
@@ -93,6 +93,93 @@ async function abrirJogo(env, origem, jogo) {
   if (env.INFINITEPAY_KEY) envio.headers['X-Api-Key'] = env.INFINITEPAY_KEY;
   const r = await chamar(IP + '/links', envio);
   return { pedido, url: linkSeguro(r.url || r.link || r.checkout_url, ['infinitepay.io', 'infinitepay.com.br']) };
+}
+
+/* Mercado Pago dentro do jogo. Só liga com as duas chaves no painel; sem elas, segue a InfinitePay. */
+const temMP = (env) => Boolean(env.MP_ACCESS_TOKEN && env.MP_PUBLIC_KEY);
+const cabMP = (env, chave) => ({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.MP_ACCESS_TOKEN, 'X-Idempotency-Key': chave });
+
+async function prepararJogo(env, origem, jogo) {
+  const pedido = novoPedido(jogo.letra + 'J-');
+  const volta = SITE + jogo.volta;
+  const r = await chamar(MP + '/checkout/preferences', {
+    method: 'POST',
+    headers: cabMP(env, pedido),
+    body: JSON.stringify({
+      items: [{ id: pedido.slice(0, 1), title: jogo.titulo, quantity: 1, unit_price: jogo.preco, currency_id: 'BRL' }],
+      external_reference: pedido,
+      back_urls: { success: volta, pending: volta, failure: volta },
+      auto_return: 'approved',
+      notification_url: origem + '/aviso-mp?source_news=webhooks',
+      statement_descriptor: 'VETOR',
+      payment_methods: { excluded_payment_types: [{ id: 'ticket' }], installments: 1 },
+    }),
+  });
+  return { por: 'mp', pedido, chave: env.MP_PUBLIC_KEY, preferencia: r.id, valor: jogo.preco };
+}
+
+const texto = (v, max = 120) => (typeof v === 'string' && v.length <= max ? v : undefined);
+
+/* O valor e o produto saem daqui, nunca do navegador. */
+async function cobrarJogo(req, env, origem) {
+  if (!temMP(env)) return [503, { erro: 'indisponivel' }];
+  const { pedido, dados = {} } = await req.json();
+  if (!PEDIDO_JOGO.test(pedido || '')) return [400, { erro: 'pedido' }];
+  const jogo = doCodigo(pedido);
+  const { payer = {} } = dados;
+  const pix = dados.payment_method_id === 'pix';
+  const token = texto(dados.token, 80);
+  if (!texto(payer.email) || !/^[a-z_]{2,30}$/.test(dados.payment_method_id || '') || (!pix && !token)) return [400, { erro: 'dados' }];
+  const doc = payer.identification || {};
+  const p = await chamar(MP + '/v1/payments', {
+    method: 'POST',
+    headers: cabMP(env, pedido + '-' + (pix ? 'pix' : token)),
+    body: JSON.stringify({
+      transaction_amount: jogo.preco,
+      description: jogo.titulo,
+      external_reference: pedido,
+      notification_url: origem + '/aviso-mp?source_news=webhooks',
+      payment_method_id: dados.payment_method_id,
+      payer: {
+        email: payer.email,
+        ...(texto(doc.number, 20) && { identification: { type: texto(doc.type, 6) || 'CPF', number: doc.number } }),
+      },
+      ...(!pix && {
+        token,
+        installments: 1,
+        binary_mode: true,
+        statement_descriptor: 'VETOR',
+        ...(/^\d{1,10}$/.test(dados.issuer_id || '') && { issuer_id: Number(dados.issuer_id) }),
+      }),
+    }),
+  }, 25000);
+  const pago = await conferirMP(env, pedido, p);
+  const qr = p.point_of_interaction?.transaction_data;
+  return [200, {
+    pedido,
+    pagamento: String(p.id),
+    situacao: pago ? 'pago' : p.status === 'rejected' ? 'recusado' : 'pendente',
+    ...(p.status === 'rejected' && { motivo: p.status_detail }),
+    ...(pix && qr?.qr_code && { codigo: qr.qr_code, imagem: qr.qr_code_base64 }),
+  }];
+}
+
+/* Só marca como pago o que o Mercado Pago confirma: aprovado, em reais, no valor cheio e deste pedido. */
+async function conferirMP(env, pedido, p) {
+  if (p.status !== 'approved' || p.external_reference !== pedido || p.currency_id !== 'BRL' || !(p.transaction_amount >= doCodigo(pedido).preco)) return false;
+  if (!(await env.COMPRAS.get(pedido))) await env.COMPRAS.put(pedido, '1');
+  return true;
+}
+
+const lerPagamento = (env, id) => chamar(MP + '/v1/payments/' + id, { headers: { Authorization: 'Bearer ' + env.MP_ACCESS_TOKEN } });
+
+async function avisoMP(req, env, q) {
+  const a = await req.json().catch(() => ({}));
+  const id = String(a.data?.id ?? q.get('data.id') ?? '');
+  if (!env.MP_ACCESS_TOKEN || !/^\d{5,20}$/.test(id) || !String(a.type || q.get('type') || '').startsWith('payment')) return [200, { ok: true }];
+  const p = await lerPagamento(env, id);
+  if (PEDIDO_JOGO.test(p.external_reference || '')) await conferirMP(env, p.external_reference, p);
+  return [200, { ok: true }];
 }
 
 /* O aviso não é assinado: só vale depois de confirmado na própria InfinitePay. */
@@ -181,8 +268,17 @@ async function conta(req, env) {
 }
 
 async function pagar(req, env, origem) {
-  const { meio, jogo } = await req.json();
-  if (Object.hasOwn(JOGOS, jogo ?? '')) return [200, await abrirJogo(env, origem, JOGOS[jogo])];
+  const { meio, jogo, aqui } = await req.json();
+  if (Object.hasOwn(JOGOS, jogo ?? '')) {
+    if (aqui && temMP(env)) {
+      try {
+        return [200, await prepararJogo(env, origem, JOGOS[jogo])];
+      } catch (e) {
+        console.error('mp', e.message);
+      }
+    }
+    return [200, await abrirJogo(env, origem, JOGOS[jogo])];
+  }
   const escolha = compra.meios.find((m) => m.id === meio);
   if (!escolha) return [400, { erro: 'meio' }];
   const pedido = novoPedido();
@@ -194,6 +290,8 @@ async function pagar(req, env, origem) {
 async function conferir(q, env) {
   const pedido = q.get('pedido') || '';
   if (PEDIDO_JOGO.test(pedido)) {
+    const mp = q.get('pagamento') || '';
+    if (env.MP_ACCESS_TOKEN && /^\d{5,20}$/.test(mp) && (await conferirMP(env, pedido, await lerPagamento(env, mp)))) return [200, { pedido, situacao: 'pago' }];
     const pago = (await env.COMPRAS.get(pedido)) || (q.get('transacao') && (await confirmarJogo(env, pedido, q.get('transacao'), q.get('fatura') || '')));
     return [200, { pedido, situacao: pago ? 'pago' : 'pendente' }];
   }
@@ -231,14 +329,16 @@ export default {
 
     let saida = [404, { erro: 'rota' }];
     try {
-      if (req.method === 'POST' && ['/pagar', '/conta', '/resgatar'].includes(url.pathname)) {
+      if (req.method === 'POST' && ['/pagar', '/conta', '/resgatar', '/cobrar'].includes(url.pathname)) {
         if (req.headers.get('Origin') !== SITE) saida = [403, { erro: 'origem' }];
         else if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') || '-' })).success) saida = [429, { erro: 'limite' }];
         else if (url.pathname === '/conta') saida = await conta(req, env);
         else if (url.pathname === '/resgatar') saida = await resgatar(req, env);
+        else if (url.pathname === '/cobrar') saida = await cobrarJogo(req, env, url.origin);
         else saida = await pagar(req, env, url.origin);
       } else if (req.method === 'POST' && url.pathname === '/aviso') saida = await aviso(req, env);
-      else if (req.method === 'GET' && url.pathname === '/conta') saida = [200, { google: env.GOOGLE_ID || '' }];
+      else if (req.method === 'POST' && url.pathname === '/aviso-mp') saida = await avisoMP(req, env, url.searchParams);
+      else if (req.method === 'GET' && url.pathname === '/conta') saida = [200, { google: env.GOOGLE_ID || '', aqui: temMP(env) }];
       else if (req.method === 'GET' && url.pathname === '/conferir') saida = await conferir(url.searchParams, env);
     } catch (e) {
       console.error(e.message);

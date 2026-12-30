@@ -297,10 +297,15 @@
   function oferta() {
     dialogo('<h2>Seita completo</h2><p class="preco"><b>' + PRECO + '</b> uma vez só. Vale para o grupo todo neste celular.</p>' +
       '<ul class="vem"><li>Os dez personagens, sem limite de partidas</li><li>Guardião, Gêmeas e Fofoqueira na aldeia</li><li>Sombra, Farsante e Solitário na seita</li><li>Você escolhe quem entra em cada partida</li></ul>' +
-      '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar agora</button><p class="meios">Pix, Apple Pay, Google Pay ou cartão</p>' +
+      '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar agora</button><p class="meios" id="pg-meios">Pix, Apple Pay, Google Pay ou cartão</p>' +
       '<div class="dupla"><button class="btn btn--ghost" data-a="resgate">Tenho um código</button><button class="btn btn--ghost" data-a="fecha">Agora não</button></div></div>' +
       '<p id="pg-aviso" role="status"></p>' +
-      '<p class="miudo">Pagamento na página da InfinitePay. Desistiu em até 7 dias? Devolvemos tudo, é só chamar no <a href="https://wa.me/5535984323278" target="_blank" rel="noopener">WhatsApp</a>. Vendido por Mauricio Pereira do Amaral Veiga, vetorsolutions@gmail.com. <a href="/comprar/vetorizacao/" target="_blank" rel="noopener">Dados do vendedor</a> e <a href="/privacidade/" target="_blank" rel="noopener">privacidade</a>.</p>');
+      '<p class="miudo"><span id="pg-onde">Pagamento na página da InfinitePay.</span> Desistiu em até 7 dias? Devolvemos tudo, é só chamar no <a href="https://wa.me/5535984323278" target="_blank" rel="noopener">WhatsApp</a>. Vendido por Mauricio Pereira do Amaral Veiga, vetorsolutions@gmail.com. <a href="/comprar/vetorizacao/" target="_blank" rel="noopener">Dados do vendedor</a> e <a href="/privacidade/" target="_blank" rel="noopener">privacidade</a>.</p>');
+    fetch(PAGAR + '/conta').then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.aqui || !$('pg-meios')) return;
+      $('pg-meios').textContent = 'Pix, cartão ou conta Mercado Pago';
+      $('pg-onde').textContent = 'Pagamento seguro pelo Mercado Pago.';
+    }).catch(function () {});
   }
   function avisa(t) { if ($('pg-aviso')) $('pg-aviso').textContent = t; }
   function resgate(b, cod) {
@@ -368,13 +373,65 @@
   }
   function pagar() {
     var b = $('pg'); b.disabled = true; b.textContent = 'Abrindo o pagamento...';
-    fetch(PAGAR + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'seita' }) })
+    fetch(PAGAR + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'seita', aqui: true }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (r) { S.pedido = r.pedido; salvar(); location.href = r.url; })
+      .then(function (r) { S.pedido = r.pedido; delete S.pagamento; salvar(); if (r.por === 'mp') return caixa(r); location.href = r.url; })
       .catch(function () { b.disabled = false; b.textContent = 'Pagar agora'; $('pg-aviso').textContent = 'Não abriu. Confira a internet e tente de novo.'; });
+  }
+  var RECUSA = { cc_rejected_insufficient_amount: 'O cartão não tem limite ou saldo.', cc_rejected_bad_filled_security_code: 'Confira o código de segurança.', cc_rejected_bad_filled_date: 'Confira a validade do cartão.', cc_rejected_bad_filled_card_number: 'Confira o número do cartão.', cc_rejected_call_for_authorize: 'O banco pediu autorização. Libere no app do banco e tente de novo.', cc_rejected_card_disabled: 'Esse cartão ainda não está ativo.' };
+  var tijolo = null;
+  function desmonta() { if (tijolo) { try { tijolo.unmount(); } catch (e) {} tijolo = null; } }
+  function caixa(d) {
+    dialogo('<h2>Pagamento</h2><p class="preco"><b>' + PRECO + '</b> Seita completo</p><p id="mp-t">Abrindo...</p><div id="mp-tela"></div><p id="pg-aviso" role="status"></p><button class="btn btn--ghost" data-a="fecha">Voltar</button>');
+    function falhou() { desmonta(); if ($('mp-t')) $('mp-t').textContent = 'Não abriu. Confira a internet, volte e tente de novo.'; }
+    function monta() {
+      if (!$('mp-tela')) return;
+      desmonta();
+      new MercadoPago(d.chave, { locale: 'pt-BR' }).bricks().create('payment', 'mp-tela', {
+        initialization: { amount: d.valor, preferenceId: d.preferencia },
+        customization: {
+          paymentMethods: { bankTransfer: 'all', creditCard: 'all', debitCard: 'all', prepaidCard: 'all', mercadoPago: ['wallet_purchase'], maxInstallments: 1 },
+          visual: { hideFormTitle: true, defaultPaymentOption: { bankTransferForm: true }, style: { theme: 'dark', customVariables: { baseColor: '#b5173a', baseColorFirstVariant: '#8e1230', baseColorSecondVariant: '#6d0d24', formBackgroundColor: '#17142a', inputBackgroundColor: '#211c3d', textPrimaryColor: '#ffffff', textSecondaryColor: '#c4bfdc', outlinePrimaryColor: '#c9a13b', outlineSecondaryColor: '#c9a13b', buttonTextColor: '#ffffff', borderRadiusSmall: '0px', borderRadiusMedium: '0px', borderRadiusLarge: '0px', formPadding: '0px' } } }
+        },
+        callbacks: {
+          onReady: function () { if ($('mp-t')) $('mp-t').textContent = ''; },
+          onError: function (e) { if (e && e.type === 'critical') falhou(); },
+          onSubmit: function (e) {
+            if (e.selectedPaymentMethod === 'wallet_purchase') return Promise.resolve();
+            avisa('Enviando...');
+            return fetch(PAGAR + '/cobrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pedido: d.pedido, dados: e.formData }) })
+              .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+              .then(function (r) {
+                if (r.situacao === 'recusado') { avisa((RECUSA[r.motivo] || 'O pagamento não foi aprovado.') + ' Tente de novo ou pague com Pix.'); return Promise.reject(new Error('recusado')); }
+                S.pagamento = r.pagamento; salvar();
+                if (r.situacao === 'pago') { desmonta(); libera(d.pedido); }
+                else if (r.codigo) pix(r);
+                else { desmonta(); dialogo('<h2>Pagamento em análise</h2><p>O jogo libera sozinho assim que for aprovado.</p><button class="btn" data-a="fecha">Continuar</button>'); espia(60); }
+              }, function () { avisa('Não deu para concluir. Se o valor saiu da sua conta, espere um minuto: o jogo libera sozinho.'); espia(12); throw new Error('rede'); });
+          }
+        }
+      }).then(function (t) { if ($('mp-tela')) tijolo = t; else t.unmount(); }).catch(falhou);
+    }
+    if (window.MercadoPago) return monta();
+    var j = document.createElement('script');
+    j.src = 'https://sdk.mercadopago.com/js/v2'; j.onload = monta; j.onerror = falhou;
+    document.head.appendChild(j);
+  }
+  function pix(r) {
+    desmonta();
+    dialogo('<h2>Pague com Pix</h2><p class="preco"><b>' + PRECO + '</b></p><p>Copie o código e cole no app do seu banco, em Pix copia e cola.</p><div class="acoes"><button class="btn btn--red" data-a="copiapix">Copiar código Pix</button></div>' +
+      (/^[A-Za-z0-9+\/=]+$/.test(r.imagem || '') ? '<img class="qr" alt="QR code do Pix" src="data:image/png;base64,' + r.imagem + '">' : '') +
+      '<p id="pg-aviso" role="status">Esperando o pagamento. O jogo libera sozinho.</p><button class="btn btn--ghost" data-a="fecha">Fechar</button>');
+    copia = r.codigo; espia(150);
+  }
+  var copia = '';
+  function copiapix(b) {
+    navigator.clipboard.writeText(copia).then(function () { b.textContent = 'Código copiado'; setTimeout(function () { b.textContent = 'Copiar código Pix'; }, 2500); })
+      .catch(function () { avisa('Copie à mão: ' + copia); });
   }
   function confere(pedido, t, f) {
     var q = 'pedido=' + pedido + (t && f ? '&transacao=' + encodeURIComponent(t) + '&fatura=' + encodeURIComponent(f) : '');
+    if (S.pagamento && S.pedido === pedido) q += '&pagamento=' + S.pagamento;
     return fetch(PAGAR + '/conferir?' + q).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
       if (r.situacao !== 'pago') return false;
       if (S.completo && S.compra === pedido) return true;
@@ -383,7 +440,7 @@
     }).catch(function () { return null; });
   }
   function libera(cod) {
-    S.completo = true; S.compra = cod; delete S.pedido;
+    S.completo = true; S.compra = cod; delete S.pedido; delete S.pagamento;
     salvar(); $('b-cod').textContent = 'Minha compra'; pintaPapeis(); liberado();
   }
   function recibo() {
@@ -427,7 +484,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.</p><p>'
         return '<div class="vagas">' + (t === 'aldeia' ? 'Aldeia' : 'Seita') + '</div><div class="papeis">' + Object.keys(PAPEIS).filter(function (p) { return PAPEIS[p].time === t; }).map(function (p) { return '<div class="pp" style="margin:0">' + rosto(p) + '<span><strong>' + PAPEIS[p].nome + '</strong><small>' + PAPEIS[p].faz + ' ' + PAPEIS[p].dica + '</small></span></div>'; }).join('') + '</div>';
       }).join('') + '<button class="btn btn--red" style="margin-top:24px" data-a="fecha">Fechar</button>');
     },
-    fecha: function () { $('dlg').close(); },
+    copiapix: copiapix, fecha: function () { $('dlg').close(); },
     tira: function (b) { var n = S.grupo.splice(+b.dataset.i, 1)[0]; delete S.pontos[n]; salvar(); pintaGrupo(); },
     papel: function (b) { troca(b.dataset.i); },
     sugerir: function () { S.auto = true; salvar(); pintaPapeis(); },
@@ -458,6 +515,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.</p><p>'
     if (b.dataset.a) acoes[b.dataset.a](b); else aba(b.dataset.aba);
   });
   $('novo').addEventListener('submit', function (e) { e.preventDefault(); adiciona($('nome').value); $('nome').value = ''; $('nome').focus(); });
+  $('dlg').addEventListener('close', desmonta);
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) return espia(12);
     tampa();
@@ -468,14 +526,16 @@ dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.</p><p>'
 
   if (S.R) fase(); else mostra('inicio');
   (function () {
-    var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('compra') || '';
+    var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('external_reference') || q.get('compra') || '';
     if (!COMPRA.test(c)) {
       if (/^SR-[A-Z2-9]{8}$/.test(q.get('codigo') || '')) { history.replaceState(null, '', location.pathname); if (!S.compra) resgate(null, q.get('codigo')); }
       return espia(12);
     }
     history.replaceState(null, '', location.pathname);
     if (S.completo && S.compra === c) return;
-    if (q.get('order_nsu')) S.pedido = c;
+    if (q.get('external_reference') && !/^\d+$/.test(q.get('payment_id') || '')) return espia(12);
+    if (q.get('order_nsu') || q.get('external_reference')) S.pedido = c;
+    if (q.get('external_reference')) S.pagamento = q.get('payment_id');
     salvar();
     dialogo('<h2>Conferindo o pagamento</h2><p>Leva alguns segundos.</p>');
     confere(c, q.get('transaction_nsu'), q.get('slug')).then(function (ok) {

@@ -253,3 +253,4 @@ dialog .dupla .btn{padding-left:8px;padding-right:8px;font-size:16px}
 .goo span{flex:1;align-self:center;padding:0 34px 2px 14px;text-align:left;font:700 23px/1 Gotisch,Georgia,serif;text-shadow:0 0 6px #0b1d47,0 0 3px #0b1d47,0 1px 2px #0b1d47}
 .goo:active:not(:disabled){filter:brightness(.82)}.goo:disabled{filter:saturate(.4) brightness(.7);cursor:default}
 @media (max-width:380px){.goo i{width:54px}.goo span{font-size:20px;padding-left:12px}}
+#mp-tela{margin:0 -4px 14px}#mp-t:empty,#pg-aviso:empty{margin:0}.qr{display:block;width:min(230px,70%);margin:0 auto 18px;padding:12px;background:#fff}
