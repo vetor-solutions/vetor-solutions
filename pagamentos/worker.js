@@ -123,7 +123,7 @@ const texto = (v, max = 120) => (typeof v === 'string' && v.length <= max ? v : 
 /* O valor e o produto saem daqui, nunca do navegador. */
 async function cobrarJogo(req, env, origem) {
   if (!temMP(env)) return [503, { erro: 'indisponivel' }];
-  const { pedido, dados = {} } = await req.json();
+  const { pedido, tipo, dados = {} } = await req.json();
   if (!PEDIDO_JOGO.test(pedido || '')) return [400, { erro: 'pedido' }];
   const jogo = doCodigo(pedido);
   const { payer = {} } = dados;
@@ -131,52 +131,74 @@ async function cobrarJogo(req, env, origem) {
   const token = texto(dados.token, 80);
   if (!texto(payer.email) || !/^[a-z_]{2,30}$/.test(dados.payment_method_id || '') || (!pix && !token)) return [400, { erro: 'dados' }];
   const doc = payer.identification || {};
-  const p = await chamar(MP + '/v1/payments', {
+  const valor = jogo.preco.toFixed(2);
+  const resposta = await fetch(MP + '/v1/orders', {
     method: 'POST',
+    signal: AbortSignal.timeout(25000),
     headers: cabMP(env, pedido + '-' + (pix ? 'pix' : token)),
     body: JSON.stringify({
-      transaction_amount: jogo.preco,
-      description: jogo.titulo,
+      type: 'online',
+      processing_mode: 'automatic',
+      total_amount: valor,
       external_reference: pedido,
-      notification_url: origem + '/aviso-mp?source_news=webhooks',
-      payment_method_id: dados.payment_method_id,
       payer: {
         email: payer.email,
         ...(texto(doc.number, 20) && { identification: { type: texto(doc.type, 6) || 'CPF', number: doc.number } }),
       },
-      ...(!pix && {
-        token,
-        installments: 1,
-        binary_mode: true,
-        statement_descriptor: 'VETOR',
-        ...(/^\d{1,10}$/.test(dados.issuer_id || '') && { issuer_id: Number(dados.issuer_id) }),
-      }),
+      transactions: {
+        payments: [{
+          amount: valor,
+          payment_method: pix
+            ? { id: 'pix', type: 'bank_transfer' }
+            : { id: dados.payment_method_id, type: CARTOES.includes(tipo) ? tipo : /^deb/.test(dados.payment_method_id) ? 'debit_card' : 'credit_card', token, installments: 1 },
+        }],
+      },
     }),
-  }, 25000);
-  const pago = await conferirMP(env, pedido, p);
-  const qr = p.point_of_interaction?.transaction_data;
+  });
+  const corpo = await resposta.json().catch(() => ({}));
+  const o = corpo.data?.id ? corpo.data : corpo;
+  const parte = o.transactions?.payments?.[0] || {};
+  if (resposta.status === 402 || o.status === 'failed') {
+    const motivo = Object.keys(RECUSAS).find((m) => JSON.stringify([parte.status_detail, o.status_detail, corpo.errors]).includes(m));
+    return [200, { pedido, situacao: 'recusado', motivo: RECUSAS[motivo] || '' }];
+  }
+  if (!resposta.ok || !NUMERO_MP.test(o.id || '')) throw new Error('orders ' + resposta.status + ' ' + (corpo.errors || []).map((e) => e.code).join(' '));
+  const pago = await conferirMP(env, pedido, o);
+  const m = parte.payment_method || {};
   return [200, {
     pedido,
-    pagamento: String(p.id),
-    situacao: pago ? 'pago' : p.status === 'rejected' ? 'recusado' : 'pendente',
-    ...(p.status === 'rejected' && { motivo: p.status_detail }),
-    ...(pix && qr?.qr_code && { codigo: qr.qr_code, imagem: qr.qr_code_base64 }),
+    pagamento: o.id,
+    situacao: pago ? 'pago' : 'pendente',
+    ...(pix && m.qr_code && { codigo: m.qr_code, imagem: m.qr_code_base64 }),
   }];
 }
 
-/* Só marca como pago o que o Mercado Pago confirma: aprovado, em reais, no valor cheio e deste pedido. */
+/* Compra no jogo chega como order; quem paga pela conta Mercado Pago chega como payment. */
+const NUMERO_MP = /^(\d{5,20}|ORD[A-Z0-9]{8,40})$/;
+const CARTOES = ['credit_card', 'debit_card', 'prepaid_card'];
+const RECUSAS = {
+  insufficient_amount: 'cc_rejected_insufficient_amount',
+  bad_filled_card_data: 'cc_rejected_bad_filled_card_number',
+  required_call_for_authorize: 'cc_rejected_call_for_authorize',
+  card_disabled: 'cc_rejected_card_disabled',
+};
+
+const lerPagamento = (env, id) => chamar(MP + (id.startsWith('ORD') ? '/v1/orders/' : '/v1/payments/') + id, { headers: { Authorization: 'Bearer ' + env.MP_ACCESS_TOKEN } });
+
+/* Só libera o que o Mercado Pago confirma: pago, no valor cheio e deste pedido. */
 async function conferirMP(env, pedido, p) {
-  if (p.status !== 'approved' || p.external_reference !== pedido || p.currency_id !== 'BRL' || !(p.transaction_amount >= doCodigo(pedido).preco)) return false;
+  const certo = String(p.id).startsWith('ORD')
+    ? p.status === 'processed' && p.status_detail === 'accredited' && Number(p.total_paid_amount ?? p.total_amount) >= doCodigo(pedido).preco
+    : p.status === 'approved' && p.currency_id === 'BRL' && p.transaction_amount >= doCodigo(pedido).preco;
+  if (!certo || p.external_reference !== pedido) return false;
   if (!(await env.COMPRAS.get(pedido))) await env.COMPRAS.put(pedido, '1');
   return true;
 }
 
-const lerPagamento = (env, id) => chamar(MP + '/v1/payments/' + id, { headers: { Authorization: 'Bearer ' + env.MP_ACCESS_TOKEN } });
-
 async function avisoMP(req, env, q) {
   const a = await req.json().catch(() => ({}));
-  const id = String(a.data?.id ?? q.get('data.id') ?? '');
-  if (!env.MP_ACCESS_TOKEN || !/^\d{5,20}$/.test(id) || !String(a.type || q.get('type') || '').startsWith('payment')) return [200, { ok: true }];
+  const id = String(a.data?.id ?? q.get('data.id') ?? '').toUpperCase();
+  if (!env.MP_ACCESS_TOKEN || !NUMERO_MP.test(id)) return [200, { ok: true }];
   const p = await lerPagamento(env, id);
   if (PEDIDO_JOGO.test(p.external_reference || '')) await conferirMP(env, p.external_reference, p);
   return [200, { ok: true }];
@@ -291,7 +313,7 @@ async function conferir(q, env) {
   const pedido = q.get('pedido') || '';
   if (PEDIDO_JOGO.test(pedido)) {
     const mp = q.get('pagamento') || '';
-    if (env.MP_ACCESS_TOKEN && /^\d{5,20}$/.test(mp) && (await conferirMP(env, pedido, await lerPagamento(env, mp)))) return [200, { pedido, situacao: 'pago' }];
+    if (env.MP_ACCESS_TOKEN && NUMERO_MP.test(mp) && (await conferirMP(env, pedido, await lerPagamento(env, mp)))) return [200, { pedido, situacao: 'pago' }];
     const pago = (await env.COMPRAS.get(pedido)) || (q.get('transacao') && (await confirmarJogo(env, pedido, q.get('transacao'), q.get('fatura') || '')));
     return [200, { pedido, situacao: pago ? 'pago' : 'pendente' }];
   }

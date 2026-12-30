@@ -399,7 +399,7 @@
           onSubmit: function (e) {
             if (e.selectedPaymentMethod === 'wallet_purchase') return Promise.resolve();
             avisa('Enviando...');
-            return fetch(PAGAR + '/cobrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pedido: d.pedido, dados: e.formData }) })
+            return fetch(PAGAR + '/cobrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pedido: d.pedido, tipo: e.selectedPaymentMethod, dados: e.formData }) })
               .then(function (r) { if (!r.ok) throw 0; return r.json(); })
               .then(function (r) {
                 if (r.situacao === 'recusado') { avisa((RECUSA[r.motivo] || 'O pagamento não foi aprovado.') + ' Tente de novo ou pague com Pix.'); return Promise.reject(new Error('recusado')); }
