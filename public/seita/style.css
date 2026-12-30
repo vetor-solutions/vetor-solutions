@@ -8,7 +8,7 @@ html{-webkit-text-size-adjust:100%;height:100%}
 body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:400 17px/1.45 Grenze,Georgia,serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 h1,h2,.tit{font-family:Gotisch,Georgia,serif;font-weight:400;line-height:1.1}
-button,input,textarea{font:inherit;color:inherit;border-radius:0}
+button:where(:not(#mp-tela *)),input:where(:not(#mp-tela *)),textarea{font:inherit;color:inherit;border-radius:0}
 button{cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -46,7 +46,7 @@ h2{font-size:24px;margin-bottom:16px;display:flex;justify-content:space-between;
 h2 b{font-weight:400;color:var(--red)}
 #novo{display:flex;gap:10px;margin-bottom:16px}
 #novo .btn{width:62px;flex:none;padding:0;background:var(--ink)}
-input,textarea{width:100%;min-width:0;border:2px solid var(--ouro);background:var(--paper);padding:14px 16px;font-size:17px;-webkit-appearance:none;appearance:none}
+input:where(:not(#mp-tela *)),textarea{width:100%;min-width:0;border:2px solid var(--ouro);background:var(--paper);padding:14px 16px;font-size:17px;-webkit-appearance:none;appearance:none}
 textarea{resize:vertical;display:block}
 ::placeholder{color:#767676;opacity:1}
 .lista li{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--pixel);min-height:58px;font-size:19px;font-weight:550;overflow-wrap:anywhere}
@@ -89,8 +89,8 @@ textarea{resize:vertical;display:block}
 .placar li{display:flex;justify-content:space-between;padding:7px 0;font-size:18px;font-weight:550}
 dialog{border:2px solid var(--ouro);padding:24px;width:min(520px,calc(100vw - 40px));max-height:84dvh;overflow:auto;color:var(--ink);}
 dialog::backdrop{background:rgba(0,0,0,.75)}
-dialog ol{margin:0 0 22px;padding-left:22px}dialog li{margin-bottom:10px}
-dialog p{margin-bottom:20px}
+dialog ol{margin:0 0 22px;padding-left:22px}dialog li:where(:not(#mp-tela *)){margin-bottom:10px}
+dialog p:where(:not(#mp-tela *)){margin-bottom:20px}
 
 @media (min-width:900px){
   :root{--g:48px}
@@ -197,7 +197,7 @@ footer a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:n
 .abas button{font-size:17px}.abas button[aria-pressed=true]{background:var(--sol);color:#17142a}
 .ico svg{fill:var(--sol)}.lista .ico svg{fill:#fff}
 h2{font-size:32px}h2 b{color:var(--sol);font-weight:700}
-input{font-size:19px;background:#211c3d}
+input:where(:not(#mp-tela *)){font-size:19px;background:#211c3d}
 .lista li{font-size:21px;font-weight:700}.lista span i{color:var(--sol);font-size:17px}
 #aviso,.passo,.sair,.vagas span,.info{font-size:17px}
 .pp{min-height:104px}.pp .r{width:66px}.pp strong{font-size:21px;font-weight:700}.pp small{font-size:16px}
@@ -253,4 +253,4 @@ dialog .dupla .btn{padding-left:8px;padding-right:8px;font-size:16px}
 .goo span{flex:1;align-self:center;padding:0 34px 2px 14px;text-align:left;font:700 23px/1 Gotisch,Georgia,serif;text-shadow:0 0 6px #0b1d47,0 0 3px #0b1d47,0 1px 2px #0b1d47}
 .goo:active:not(:disabled){filter:brightness(.82)}.goo:disabled{filter:saturate(.4) brightness(.7);cursor:default}
 @media (max-width:380px){.goo i{width:54px}.goo span{font-size:20px;padding-left:12px}}
-#mp-tela{margin:0 -4px 14px}#mp-t:empty,#pg-aviso:empty{margin:0}.qr{display:block;width:min(230px,70%);margin:0 auto 18px;padding:12px;background:#fff}
+#mp-tela{margin:0 0 14px}#mp-tela [class*=value-prop-]{display:none}#mp-t:empty,#pg-aviso:empty{margin:0}.qr{display:block;width:min(230px,70%);margin:0 auto 18px;padding:12px;background:#fff}

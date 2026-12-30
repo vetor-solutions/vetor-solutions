@@ -391,7 +391,7 @@
         initialization: { amount: d.valor, preferenceId: d.preferencia },
         customization: {
           paymentMethods: { bankTransfer: 'all', creditCard: 'all', debitCard: 'all', prepaidCard: 'all', mercadoPago: ['wallet_purchase'], maxInstallments: 1 },
-          visual: { hideFormTitle: true, defaultPaymentOption: { bankTransferForm: true }, style: { theme: 'dark', customVariables: { baseColor: '#b5173a', baseColorFirstVariant: '#8e1230', baseColorSecondVariant: '#6d0d24', formBackgroundColor: '#17142a', inputBackgroundColor: '#211c3d', textPrimaryColor: '#ffffff', textSecondaryColor: '#c4bfdc', outlinePrimaryColor: '#c9a13b', outlineSecondaryColor: '#c9a13b', buttonTextColor: '#ffffff', borderRadiusSmall: '0px', borderRadiusMedium: '0px', borderRadiusLarge: '0px', formPadding: '0px' } } }
+          visual: { hideFormTitle: true, defaultPaymentOption: { bankTransferForm: true }, style: { theme: 'dark', customVariables: { baseColor: '#b5173a', baseColorFirstVariant: '#8e1230', baseColorSecondVariant: '#6d0d24', formBackgroundColor: '#17142a', inputBackgroundColor: '#211c3d', textPrimaryColor: '#ffffff', textSecondaryColor: '#c4bfdc', outlinePrimaryColor: '#c9a13b', outlineSecondaryColor: '#c9a13b', buttonTextColor: '#ffffff', borderRadiusSmall: '0px', borderRadiusMedium: '0px', borderRadiusLarge: '0px', formPadding: '16px' } } }
         },
         callbacks: {
           onReady: function () { if ($('mp-t')) $('mp-t').textContent = ''; },
