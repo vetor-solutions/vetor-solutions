@@ -6,6 +6,8 @@ const IP = 'https://api.checkout.infinitepay.io';
 const MP = 'https://api.mercadopago.com';
 const CENTAVOS = Math.round(compra.preco * 100);
 const TITULO = 'Vetorização de logo';
+const JOGO = compra.jogos.espiao;
+const PEDIDO_JOGO = /^VJ-[A-Z2-9]{8}$/;
 
 const PEDIDO = /^VS-[A-Z2-9]{8}$/;
 const CODIGO = /^[\w.-]{1,80}$/;
@@ -17,9 +19,9 @@ const TIRAR = {
   saldo: ['ticket'],
 };
 
-const novoPedido = () => {
+const novoPedido = (sigla = 'VS-') => {
   const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  return 'VS-' + [...crypto.getRandomValues(new Uint8Array(8))].map((n) => letras[n % 32]).join('');
+  return sigla + [...crypto.getRandomValues(new Uint8Array(8))].map((n) => letras[n % 32]).join('');
 };
 
 async function chamar(url, opcoes = {}) {
@@ -71,8 +73,39 @@ async function abrirMercadoPago(env, pedido, meio) {
   return linkSeguro(r.init_point, ['mercadopago.com.br', 'mercadopago.com']);
 }
 
-async function pagar(req, env) {
-  const { meio } = await req.json();
+async function abrirJogo(env, origem) {
+  const pedido = novoPedido('VJ-');
+  const envio = json({
+    handle: env.INFINITEPAY_TAG,
+    order_nsu: pedido,
+    redirect_url: SITE + '/jogos/espiao/',
+    webhook_url: origem + '/aviso',
+    items: [{ quantity: 1, price: Math.round(JOGO.preco * 100), description: JOGO.titulo }],
+    ...(env.INFINITEPAY_KEY && { options: { require_delivery_address: false, single_payment: true } }),
+  });
+  if (env.INFINITEPAY_KEY) envio.headers['X-Api-Key'] = env.INFINITEPAY_KEY;
+  const r = await chamar(IP + '/links', envio);
+  return { pedido, url: linkSeguro(r.url || r.link || r.checkout_url, ['infinitepay.io', 'infinitepay.com.br']) };
+}
+
+/* O aviso não é assinado: só vale depois de confirmado na própria InfinitePay. */
+async function confirmarJogo(env, pedido, transacao, fatura) {
+  if (!CODIGO.test(transacao) || !CODIGO.test(fatura)) return false;
+  const r = await chamar(IP + '/payment_check', json({ handle: env.INFINITEPAY_TAG, order_nsu: pedido, transaction_nsu: transacao, slug: fatura }));
+  if (!(r.success && r.paid && r.amount >= Math.round(JOGO.preco * 100))) return false;
+  await env.COMPRAS.put(pedido, '1');
+  return true;
+}
+
+async function aviso(req, env) {
+  const a = await req.json();
+  if (!PEDIDO_JOGO.test(a.order_nsu || '')) return [400, { erro: 'pedido' }];
+  return (await confirmarJogo(env, a.order_nsu, a.transaction_nsu || '', a.invoice_slug || '')) ? [200, { ok: true }] : [400, { erro: 'pagamento' }];
+}
+
+async function pagar(req, env, origem) {
+  const { meio, jogo } = await req.json();
+  if (jogo === 'espiao') return [200, await abrirJogo(env, origem)];
   const escolha = compra.meios.find((m) => m.id === meio);
   if (!escolha) return [400, { erro: 'meio' }];
   const pedido = novoPedido();
@@ -83,6 +116,10 @@ async function pagar(req, env) {
 
 async function conferir(q, env) {
   const pedido = q.get('pedido') || '';
+  if (PEDIDO_JOGO.test(pedido)) {
+    const pago = (await env.COMPRAS.get(pedido)) || (q.get('transacao') && (await confirmarJogo(env, pedido, q.get('transacao'), q.get('fatura') || '')));
+    return [200, { pedido, situacao: pago ? 'pago' : 'pendente' }];
+  }
   if (!PEDIDO.test(pedido)) return [400, { erro: 'pedido' }];
 
   const transacao = q.get('transacao');
@@ -120,8 +157,9 @@ export default {
       if (req.method === 'POST' && url.pathname === '/pagar') {
         if (req.headers.get('Origin') !== SITE) saida = [403, { erro: 'origem' }];
         else if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') || '-' })).success) saida = [429, { erro: 'limite' }];
-        else saida = await pagar(req, env);
-      } else if (req.method === 'GET' && url.pathname === '/conferir') saida = await conferir(url.searchParams, env);
+        else saida = await pagar(req, env, url.origin);
+      } else if (req.method === 'POST' && url.pathname === '/aviso') saida = await aviso(req, env);
+      else if (req.method === 'GET' && url.pathname === '/conferir') saida = await conferir(url.searchParams, env);
     } catch (e) {
       console.error(e.message);
       saida = [502, { erro: 'pagamento' }];

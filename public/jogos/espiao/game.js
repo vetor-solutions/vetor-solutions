@@ -6,7 +6,12 @@
     grupo: [], temas: ['lugares', 'turismo', 'mundo', 'brasil', 'paises'], minhas: '',
     modo: 'classico', espioes: 1, tempo: 8, dica: false, conhecem: true, pontos: {}, usadas: [], R: null
   };
-  try { Object.assign(S, JSON.parse(localStorage.getItem(CHAVE) || '{}')); } catch (e) {}
+  var PAGAR = 'https://vetor-pagamentos.vetorsolutions.workers.dev', PRECO = 'R$ 4,90', COMPRA = /^VJ-[A-Z2-9]{8}$/;
+  try {
+    var antes = JSON.parse(localStorage.getItem(CHAVE));
+    if (antes) { Object.assign(S, antes); if (!('completo' in antes)) S.completo = true; }
+  } catch (e) {}
+  S.completo = !!S.completo;
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
 
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -59,6 +64,7 @@
     });
   }
   function ativas() {
+    if (!S.completo) return [GRATIS];
     var l = CATEGORIAS.filter(function (c) { return S.temas.indexOf(c.id) >= 0; });
     var p = proprias();
     if (p.length) l.push({ id: 'minhas', nome: 'Palavras do grupo', tipo: 'coisa', palavras: p });
@@ -77,9 +83,13 @@
     if (S.espioes > maxEsp()) S.espioes = maxEsp();
     pintaAjustes();
   }
+  function jogadas() { return S.usadas.filter(function (u) { return u.indexOf('gratis:') === 0; }).length; }
   function pintaTemas() {
+    var pago = S.completo, j = GRATIS.palavras.length - jogadas();
+    $('gratis').hidden = pago; $('so-pago').hidden = !pago; $('marcar').hidden = !pago;
+    $('gratis').innerHTML = pago ? '' : '<div class="oferta"><strong>' + (j ? (j === 5 ? '5 lugares grátis' : plural(j, 'lugar grátis restante', 'lugares grátis restantes')) : 'Vocês já jogaram os 5 lugares grátis') + '</strong><p>Libere os 13 temas e as palavras do seu grupo.</p><button class="btn btn--red" data-a="oferta">Liberar tudo por ' + PRECO + '</button></div>';
     $('temas').innerHTML = CATEGORIAS.map(function (c) {
-      return '<button class="op" data-a="tema" data-i="' + c.id + '" aria-pressed="' + (S.temas.indexOf(c.id) >= 0) + '">' + c.nome + '<small>' + c.palavras.length + ' palavras</small></button>';
+      return '<button class="op" data-a="tema" data-i="' + c.id + '" ' + (pago ? 'aria-pressed="' + (S.temas.indexOf(c.id) >= 0) + '"' : 'data-trava') + '>' + c.nome + '<small>' + c.palavras.length + ' palavras</small></button>';
     }).join('');
     pintaAviso();
   }
@@ -133,11 +143,12 @@
     salvar(); pintaGrupo();
   }
 
-  function sortear() {
+  function sortear(repetir) {
     var cs = jogaveis();
     if (S.grupo.length < 3 || !cs.length) return montar();
     var c = um(cs), k = function (p) { return c.id + ':' + p; };
     var livres = c.palavras.filter(function (p) { return S.usadas.indexOf(k(p)) < 0; });
+    if (!livres.length && !S.completo && repetir !== true) return oferta(true);
     if (!livres.length) {
       S.usadas = S.usadas.filter(function (u) { return u.indexOf(c.id + ':') !== 0; });
       livres = c.palavras;
@@ -271,6 +282,54 @@
     });
     vai('fim');
   }
+  function oferta(acabou) {
+    dialogo('<h2>' + (acabou ? 'Acabaram os lugares grátis' : 'Espião completo') + '</h2><p class="preco"><b>' + PRECO + '</b> uma vez só. Vale para o grupo todo neste celular.</p>' +
+      '<ul class="vem"><li>494 palavras em 13 temas</li><li>Países, cidades, comidas, praia, animais e mais</li><li>As palavras do seu grupo, sem limite</li></ul>' +
+      '<div class="acoes"><button class="btn btn--red" data-a="pagar" id="pg">Pagar com Pix ou cartão</button>' +
+      (acabou ? '<button class="btn btn--ghost" data-a="repetir">Repetir os 5 lugares</button>' : '<button class="btn btn--ghost" data-a="fecha">Agora não</button>') + '</div>' +
+      '<p id="pg-aviso" role="status"></p><details><summary>Resgatar código</summary><form id="tenho" autocomplete="off"><input id="cod" placeholder="VJ-XXXXXXXX" aria-label="Código" autocapitalize="characters" maxlength="11"><button class="btn">Liberar</button></form></details>' +
+      '<p class="miudo">Pagamento na página da InfinitePay. Desistiu em até 7 dias? Devolvemos tudo, é só chamar no <a href="https://wa.me/5535984323278" target="_blank" rel="noopener">WhatsApp</a>. Vendido por Mauricio Pereira do Amaral Veiga, vetorsolutions@gmail.com. <a href="/comprar/vetorizacao/" target="_blank" rel="noopener">Dados do vendedor</a> e <a href="/privacidade/" target="_blank" rel="noopener">privacidade</a>.</p>');
+    $('tenho').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = $('cod').value.trim().toUpperCase();
+      if (!COMPRA.test(c)) { $('pg-aviso').textContent = 'O código começa com VJ- e tem mais 8 letras ou números.'; return; }
+      $('pg-aviso').textContent = 'Conferindo...';
+      confere(c).then(function (ok) { if (ok === false && $('pg-aviso')) $('pg-aviso').textContent = 'Código não encontrado. Se acabou de pagar, espere um minuto.'; if (ok === null && $('pg-aviso')) $('pg-aviso').textContent = 'Sem conexão com o pagamento. Tente de novo.'; });
+    });
+  }
+  function pagar() {
+    var b = $('pg'); b.disabled = true; b.textContent = 'Abrindo o pagamento...';
+    fetch(PAGAR + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jogo: 'espiao' }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (r) { S.pedido = r.pedido; salvar(); location.href = r.url; })
+      .catch(function () { b.disabled = false; b.textContent = 'Pagar com Pix ou cartão'; $('pg-aviso').textContent = 'Não abriu. Confira a internet e tente de novo.'; });
+  }
+  function confere(pedido, t, f) {
+    var q = 'pedido=' + pedido + (t && f ? '&transacao=' + encodeURIComponent(t) + '&fatura=' + encodeURIComponent(f) : '');
+    return fetch(PAGAR + '/conferir?' + q).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
+      if (r.situacao !== 'pago') return false;
+      if (S.completo && S.compra === pedido) return true;
+      S.completo = true; S.compra = pedido; delete S.pedido;
+      S.temas = CATEGORIAS.map(function (c) { return c.id; });
+      salvar(); pintaTemas(); liberado();
+      return true;
+    }).catch(function () { return null; });
+  }
+  function liberado() {
+    if ($('dlg').open) $('dlg').close();
+    dialogo('<h2>Tudo liberado</h2><p>Os 13 temas já estão no sorteio. Seu código é <b>' + S.compra + '</b>. Com ele você libera o jogo em outro celular.</p><div class="acoes"><button class="btn btn--red" data-a="fecha">Jogar</button><button class="btn btn--ghost" data-a="guardar">Guardar o código</button></div>');
+  }
+  var olho = 0;
+  function espia(n) {
+    clearTimeout(olho);
+    if (!S.pedido || S.completo) return;
+    confere(S.pedido).then(function (ok) { if (!ok && n > 1) olho = setTimeout(function () { espia(n - 1); }, 6000); });
+  }
+  function manda(d) {
+    if (navigator.share) navigator.share(d).catch(function () {});
+    else open('https://wa.me/?text=' + encodeURIComponent(d.text + ' ' + d.url), '_blank', 'noopener');
+  }
+
   function fim() {
     var R = S.R, k = R.espioes.length > 1, e = R.venceu === 'espiao';
     $('fim').className = 'tela ' + (e ? 'verm' : 'escura');
@@ -279,7 +338,7 @@
       '<div class="dado"><p>' + (k ? 'Os espiões' : 'O espião') + '</p><div class="tit">' + esc(lista(R.espioes)) + '</div></div>' +
       '<div class="dado"><p>A palavra</p><div class="tit">' + esc(R.palavra) + '</div>' + (R.outra ? '<p style="margin-top:4px">' + (k ? 'Eles receberam' : 'O espião recebeu') + ' ' + esc(R.outra) + '.</p>' : '') + '</div>' +
       '<div class="dado"><p>Placar</p><ul class="placar">' + pl.map(function (n) { return '<li><span>' + esc(n) + '</span><span>' + (S.pontos[n] || 0) + '</span></li>'; }).join('') + '</ul></div>' +
-      '<div class="acoes acoes--2" style="margin-top:auto;padding-top:22px"><button class="btn" data-a="sortear">Nova rodada</button><button class="btn btn--ghost" data-a="mudar">Mudar grupo ou temas</button></div></div>';
+      '<div class="acoes acoes--2" style="margin-top:auto;padding-top:22px"><button class="btn" data-a="sortear">Nova rodada</button><button class="btn btn--ghost" data-a="mudar">Mudar grupo ou temas</button><button class="btn btn--ghost" data-a="convidar" style="grid-column:1/-1">Mandar o jogo para alguém</button></div></div>';
     mostra('fim');
   }
 
@@ -291,9 +350,13 @@
   var acoes = {
     inicio: function () { mostra('inicio'); },
     montar: montar, regras: regras, sortear: function () { audio(); sortear(); },
+    repetir: function () { $('dlg').close(); sortear(true); }, oferta: function () { oferta(false); }, pagar: pagar,
+    guardar: function () { manda({ text: 'Meu código do jogo Espião: ' + S.compra, url: 'https://vetorsolutions.dev.br/jogos/espiao/?compra=' + S.compra }); },
+    convidar: function () { manda({ text: 'Espião: todos sabem a palavra, menos um. Joguem aí:', url: 'https://vetorsolutions.dev.br/jogos/espiao/' }); },
     fecha: function () { $('dlg').close(); },
     tira: function (b) { var n = S.grupo.splice(+b.dataset.i, 1)[0]; delete S.pontos[n]; salvar(); pintaGrupo(); },
     tema: function (b) {
+      if (!S.completo) return oferta(false);
       var i = S.temas.indexOf(b.dataset.i);
       if (i < 0) S.temas.push(b.dataset.i); else S.temas.splice(i, 1);
       b.setAttribute('aria-pressed', i < 0); salvar(); pintaAviso();
@@ -336,10 +399,25 @@
   $('minhas').addEventListener('input', function () { S.minhas = this.value; salvar(); pintaAviso(); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) tampa();
-    else if (S.R && S.R.fase === 'rodada') tela(true);
+    else { espia(5); if (S.R && S.R.fase === 'rodada') tela(true); }
   });
   addEventListener('blur', tampa);
 
   if (S.R) fase(); else mostra('inicio');
+  (function () {
+    var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('compra') || '';
+    if (!COMPRA.test(c)) return espia(5);
+    history.replaceState(null, '', location.pathname);
+    if (S.completo && S.compra === c) return;
+    if (q.get('order_nsu')) S.pedido = c;
+    salvar();
+    dialogo('<h2>Conferindo o pagamento</h2><p>Leva alguns segundos.</p>');
+    confere(c, q.get('transaction_nsu'), q.get('slug')).then(function (ok) {
+      if (ok) return;
+      $('dlg').close();
+      dialogo('<h2>Ainda não confirmou</h2><p>Se você já pagou, o jogo libera sozinho assim que o pagamento cair. Pedido <b>' + c + '</b>.</p><p>Demorou? Chame no <a href="https://wa.me/5535984323278?text=' + encodeURIComponent('Paguei o jogo Espião e não liberou. Pedido ' + c) + '" target="_blank" rel="noopener">WhatsApp</a>.</p><button class="btn" data-a="fecha">Continuar</button>');
+      espia(10);
+    });
+  })();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
 })();

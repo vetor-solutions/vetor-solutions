@@ -1,5 +1,5 @@
-var CAIXA = 'espiao-1.0';
-var ARQUIVOS = ['./', 'style.css?v=1.0', 'palavras.js?v=1.0', 'game.js?v=1.0', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', '/fonts/vetor.woff2?v=1.2', '/fonts/inter-latin-wght-normal.woff2'];
+var CAIXA = 'espiao-1.1';
+var ARQUIVOS = ['./', 'style.css?v=1.1', 'palavras.js?v=1.1', 'game.js?v=1.1', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', '/fonts/vetor.woff2?v=1.2', '/fonts/inter-latin-wght-normal.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CAIXA).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));

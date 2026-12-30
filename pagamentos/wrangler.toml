@@ -12,3 +12,7 @@ INFINITEPAY_TAG = "mauricio_veiga"
 name = "LIMITE"
 namespace_id = "1070"
 simple = { limit = 10, period = 60 }
+
+[[kv_namespaces]]
+binding = "COMPRAS"
+id = "" # vetor-compras-jogos

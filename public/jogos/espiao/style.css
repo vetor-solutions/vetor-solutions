@@ -147,3 +147,13 @@ dialog p{margin-bottom:20px}
 }
 @media (max-height:640px) and (max-width:899px){.multidao i{width:24px;height:38px}.carta{min-height:200px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.oferta{border:2px solid var(--ink);padding:16px;margin-bottom:16px}
+.oferta strong{font-size:18px}.oferta p{margin:4px 0 14px;color:var(--graphite)}
+.op[data-trava]{border-color:#a8a8a8;color:var(--graphite)}
+.preco b{font:400 40px/1.2 Vetor,Inter,sans-serif;display:block;color:var(--red)}
+.vem{margin:-4px 0 20px;display:grid;gap:8px}.vem li{padding-left:22px;position:relative}.vem li::before{content:'';position:absolute;left:0;top:8px;width:10px;height:10px;background:var(--red)}
+dialog h2{line-height:1.3}dialog .acoes{margin-bottom:14px}
+#pg-aviso{margin:0 0 10px;font-weight:600}#pg-aviso:empty{display:none}
+summary{padding:12px 0;font-weight:600;cursor:pointer}
+#tenho{display:flex;gap:8px;margin-bottom:14px}#tenho .btn{width:auto}
+.miudo{font-size:13px;color:var(--graphite);margin:0}.miudo a{color:inherit}

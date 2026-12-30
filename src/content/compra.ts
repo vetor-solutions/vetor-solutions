@@ -8,6 +8,7 @@ export const compra = {
   teste: false,
   mercadopago: false,
   preco: 70,
+  jogos: { espiao: { preco: 4.9, titulo: 'Jogo Espião completo' } },
   /** Endereço do serviço de pagamentos (pasta pagamentos/). Vazio = usa os links abaixo. */
   servico: 'https://vetor-pagamentos.vetorsolutions.workers.dev',
   links: {
