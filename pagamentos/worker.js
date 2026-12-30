@@ -115,7 +115,39 @@ async function prepararJogo(env, origem, jogo) {
       payment_methods: { excluded_payment_types: [{ id: 'ticket' }], installments: 1 },
     }),
   });
-  return { por: 'mp', pedido, chave: env.MP_PUBLIC_KEY, preferencia: r.id, valor: jogo.preco };
+  return { por: 'mp', pedido, chave: env.MP_PUBLIC_KEY, conta: /^https:\/\/www\.mercadopago\.com(\.br)?\//.test(r.init_point || '') ? r.init_point : '', valor: jogo.preco, ...(temStripe(env) && { stripe: env.STRIPE_PUBLIC_KEY }) };
+}
+
+/* Apple Pay e Google Pay passam pelo Stripe. Sem as duas chaves, os botões não aparecem. */
+const temStripe = (env) => Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PUBLIC_KEY);
+const stripe = (env, rota, opcoes = {}) => chamar('https://api.stripe.com/v1/payment_intents' + rota, { ...opcoes, headers: { ...opcoes.headers, Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY } }, 15000);
+
+async function abrirCarteira(req, env) {
+  if (!temStripe(env)) return [503, { erro: 'indisponivel' }];
+  const { pedido } = await req.json();
+  if (!PEDIDO_JOGO.test(pedido || '')) return [400, { erro: 'pedido' }];
+  const jogo = doCodigo(pedido);
+  const p = await stripe(env, '', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Idempotency-Key': pedido },
+    body: new URLSearchParams({ amount: String(Math.round(jogo.preco * 100)), currency: 'brl', 'payment_method_types[]': 'card', description: jogo.titulo, 'metadata[pedido]': pedido }).toString(),
+  });
+  return [200, { pagamento: p.id, segredo: p.client_secret }];
+}
+
+async function conferirStripe(env, pedido, id) {
+  const p = await stripe(env, '/' + id);
+  if (p.status !== 'succeeded' || p.currency !== 'brl' || !(p.amount_received >= Math.round(doCodigo(pedido).preco * 100)) || p.metadata?.pedido !== pedido) return false;
+  if (!(await env.COMPRAS.get(pedido))) await env.COMPRAS.put(pedido, '1');
+  return true;
+}
+
+async function avisoStripe(req, env) {
+  const id = String((await req.json().catch(() => ({}))).data?.object?.id ?? '');
+  if (!temStripe(env) || !NUMERO_STRIPE.test(id)) return [200, { ok: true }];
+  const { metadata } = await stripe(env, '/' + id);
+  if (PEDIDO_JOGO.test(metadata?.pedido || '')) await conferirStripe(env, metadata.pedido, id);
+  return [200, { ok: true }];
 }
 
 const texto = (v, max = 120) => (typeof v === 'string' && v.length <= max ? v : undefined);
@@ -123,7 +155,7 @@ const texto = (v, max = 120) => (typeof v === 'string' && v.length <= max ? v : 
 /* O valor e o produto saem daqui, nunca do navegador. */
 async function cobrarJogo(req, env, origem) {
   if (!temMP(env)) return [503, { erro: 'indisponivel' }];
-  const { pedido, tipo, dados = {} } = await req.json();
+  const { pedido, tipo, sessao, dados = {} } = await req.json();
   if (!PEDIDO_JOGO.test(pedido || '')) return [400, { erro: 'pedido' }];
   const jogo = doCodigo(pedido);
   const { payer = {} } = dados;
@@ -135,7 +167,7 @@ async function cobrarJogo(req, env, origem) {
   const resposta = await fetch(MP + '/v1/orders', {
     method: 'POST',
     signal: AbortSignal.timeout(25000),
-    headers: cabMP(env, pedido + '-' + (pix ? 'pix' : token)),
+    headers: { ...cabMP(env, pedido + '-' + (pix ? 'pix' : token)), ...(/^[\w:.-]{10,200}$/.test(sessao || '') && { 'X-meli-session-id': sessao }) },
     body: JSON.stringify({
       type: 'online',
       processing_mode: 'automatic',
@@ -175,6 +207,7 @@ async function cobrarJogo(req, env, origem) {
 
 /* Compra no jogo chega como order; quem paga pela conta Mercado Pago chega como payment. */
 const NUMERO_MP = /^(\d{5,20}|ORD[A-Z0-9]{8,40})$/;
+const NUMERO_STRIPE = /^pi_\w{10,60}$/;
 const CARTOES = ['credit_card', 'debit_card', 'prepaid_card'];
 const RECUSAS = {
   insufficient_amount: 'cc_rejected_insufficient_amount',
@@ -314,6 +347,7 @@ async function conferir(q, env) {
   if (PEDIDO_JOGO.test(pedido)) {
     const mp = q.get('pagamento') || '';
     if (env.MP_ACCESS_TOKEN && NUMERO_MP.test(mp) && (await conferirMP(env, pedido, await lerPagamento(env, mp)))) return [200, { pedido, situacao: 'pago' }];
+    if (temStripe(env) && NUMERO_STRIPE.test(mp) && (await conferirStripe(env, pedido, mp))) return [200, { pedido, situacao: 'pago' }];
     const pago = (await env.COMPRAS.get(pedido)) || (q.get('transacao') && (await confirmarJogo(env, pedido, q.get('transacao'), q.get('fatura') || '')));
     return [200, { pedido, situacao: pago ? 'pago' : 'pendente' }];
   }
@@ -351,16 +385,18 @@ export default {
 
     let saida = [404, { erro: 'rota' }];
     try {
-      if (req.method === 'POST' && ['/pagar', '/conta', '/resgatar', '/cobrar'].includes(url.pathname)) {
+      if (req.method === 'POST' && ['/pagar', '/conta', '/resgatar', '/cobrar', '/carteira'].includes(url.pathname)) {
         if (req.headers.get('Origin') !== SITE) saida = [403, { erro: 'origem' }];
         else if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') || '-' })).success) saida = [429, { erro: 'limite' }];
         else if (url.pathname === '/conta') saida = await conta(req, env);
         else if (url.pathname === '/resgatar') saida = await resgatar(req, env);
+        else if (url.pathname === '/carteira') saida = await abrirCarteira(req, env);
         else if (url.pathname === '/cobrar') saida = await cobrarJogo(req, env, url.origin);
         else saida = await pagar(req, env, url.origin);
       } else if (req.method === 'POST' && url.pathname === '/aviso') saida = await aviso(req, env);
+      else if (req.method === 'POST' && url.pathname === '/aviso-stripe') saida = await avisoStripe(req, env);
       else if (req.method === 'POST' && url.pathname === '/aviso-mp') saida = await avisoMP(req, env, url.searchParams);
-      else if (req.method === 'GET' && url.pathname === '/conta') saida = [200, { google: env.GOOGLE_ID || '', aqui: temMP(env) }];
+      else if (req.method === 'GET' && url.pathname === '/conta') saida = [200, { google: env.GOOGLE_ID || '', aqui: temMP(env), carteiras: temStripe(env) }];
       else if (req.method === 'GET' && url.pathname === '/conferir') saida = await conferir(url.searchParams, env);
     } catch (e) {
       console.error(e.message);

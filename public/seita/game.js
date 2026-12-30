@@ -303,8 +303,8 @@
       '<p class="miudo"><span id="pg-onde">Pagamento na página da InfinitePay.</span> Desistiu em até 7 dias? Devolvemos tudo, é só chamar no <a href="https://wa.me/5535984323278" target="_blank" rel="noopener">WhatsApp</a>. Vendido por Mauricio Pereira do Amaral Veiga, vetorsolutions@gmail.com. <a href="/comprar/vetorizacao/" target="_blank" rel="noopener">Dados do vendedor</a> e <a href="/privacidade/" target="_blank" rel="noopener">privacidade</a>.</p>');
     fetch(PAGAR + '/conta').then(function (r) { return r.json(); }).then(function (r) {
       if (!r.aqui || !$('pg-meios')) return;
-      $('pg-meios').textContent = 'Pix, cartão ou conta Mercado Pago';
-      $('pg-onde').textContent = 'Pagamento seguro pelo Mercado Pago.';
+      $('pg-meios').textContent = r.carteiras ? 'Pix, Apple Pay, Google Pay ou cartão' : 'Pix ou cartão de crédito';
+      $('pg-onde').textContent = 'Pagamento seguro pelo Mercado Pago' + (r.carteiras ? ' ou pelo Stripe.' : '.');
     }).catch(function () {});
   }
   function avisa(t) { if ($('pg-aviso')) $('pg-aviso').textContent = t; }
@@ -379,49 +379,139 @@
       .catch(function () { b.disabled = false; b.textContent = 'Pagar agora'; $('pg-aviso').textContent = 'Não abriu. Confira a internet e tente de novo.'; });
   }
   var RECUSA = { cc_rejected_insufficient_amount: 'O cartão não tem limite ou saldo.', cc_rejected_bad_filled_security_code: 'Confira o código de segurança.', cc_rejected_bad_filled_date: 'Confira a validade do cartão.', cc_rejected_bad_filled_card_number: 'Confira o número do cartão.', cc_rejected_call_for_authorize: 'O banco pediu autorização. Libere no app do banco e tente de novo.', cc_rejected_card_disabled: 'Esse cartão ainda não está ativo.' };
-  var tijolo = null;
-  function desmonta() { if (tijolo) { try { tijolo.unmount(); } catch (e) {} tijolo = null; } }
+  var CX = null, pecas = [];
+  function desmonta() { pecas.forEach(function (p) { try { p.unmount(); } catch (e) {} }); pecas = []; }
+  function carrega(src, nome) {
+    if (window[nome]) return Promise.resolve();
+    return new Promise(function (ok, erro) {
+      var j = document.createElement('script');
+      j.src = src; j.onload = ok; j.onerror = erro;
+      document.head.appendChild(j);
+    });
+  }
+  function posta(rota, d) {
+    return fetch(PAGAR + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  }
   function caixa(d) {
-    dialogo('<h2>Pagamento</h2><p class="preco"><b>' + PRECO + '</b> Seita completo</p><p id="mp-t">Abrindo...</p><div id="mp-tela"></div><p id="pg-aviso" role="status"></p><button class="btn btn--ghost" data-a="fecha">Voltar</button>');
-    function falhou() { desmonta(); if ($('mp-t')) $('mp-t').textContent = 'Não abriu. Confira a internet, volte e tente de novo.'; }
-    function monta() {
-      if (!$('mp-tela')) return;
-      desmonta();
-      new MercadoPago(d.chave, { locale: 'pt-BR' }).bricks().create('payment', 'mp-tela', {
-        initialization: { amount: d.valor, preferenceId: d.preferencia },
-        customization: {
-          paymentMethods: { bankTransfer: 'all', creditCard: 'all', debitCard: 'all', prepaidCard: 'all', mercadoPago: ['wallet_purchase'], maxInstallments: 1 },
-          visual: { hideFormTitle: true, defaultPaymentOption: { bankTransferForm: true }, style: { theme: 'dark', customVariables: { baseColor: '#b5173a', baseColorFirstVariant: '#8e1230', baseColorSecondVariant: '#6d0d24', formBackgroundColor: '#17142a', inputBackgroundColor: '#211c3d', textPrimaryColor: '#ffffff', textSecondaryColor: '#c4bfdc', outlinePrimaryColor: '#c9a13b', outlineSecondaryColor: '#c9a13b', buttonTextColor: '#ffffff', borderRadiusSmall: '0px', borderRadiusMedium: '0px', borderRadiusLarge: '0px', formPadding: '16px' } } }
-        },
-        callbacks: {
-          onReady: function () { if ($('mp-t')) $('mp-t').textContent = ''; },
-          onError: function (e) { if (e && e.type === 'critical') falhou(); },
-          onSubmit: function (e) {
-            if (e.selectedPaymentMethod === 'wallet_purchase') return Promise.resolve();
-            avisa('Enviando...');
-            return fetch(PAGAR + '/cobrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pedido: d.pedido, tipo: e.selectedPaymentMethod, dados: e.formData }) })
-              .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-              .then(function (r) {
-                if (r.situacao === 'recusado') { avisa((RECUSA[r.motivo] || 'O pagamento não foi aprovado.') + ' Tente de novo ou pague com Pix.'); return Promise.reject(new Error('recusado')); }
-                S.pagamento = r.pagamento; salvar();
-                if (r.situacao === 'pago') { desmonta(); libera(d.pedido); }
-                else if (r.codigo) pix(r);
-                else { desmonta(); dialogo('<h2>Pagamento em análise</h2><p>O jogo libera sozinho assim que for aprovado.</p><button class="btn" data-a="fecha">Continuar</button>'); espia(60); }
-              }, function () { avisa('Não deu para concluir. Se o valor saiu da sua conta, espere um minuto: o jogo libera sozinho.'); espia(12); throw new Error('rede'); });
-          }
-        }
-      }).then(function (t) { if ($('mp-tela')) tijolo = t; else t.unmount(); }).catch(falhou);
-    }
-    if (window.MercadoPago) return monta();
-    var j = document.createElement('script');
-    j.src = 'https://sdk.mercadopago.com/js/v2'; j.onload = monta; j.onerror = falhou;
-    document.head.appendChild(j);
+    if (d && d.pedido) CX = d;
+    desmonta();
+    dialogo('<div class="cx"><h2>Como quer pagar?</h2><p class="cx-v">Seita completo <b>' + PRECO + '</b></p><div id="cx-exp"></div>' +
+      '<button class="op-p" data-a="telapix"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#32bcad" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg></i><span><b>Pix</b><small>Libera na hora</small></span></button>' +
+      '<button class="op-p" data-a="telacartao"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#1d1b18" stroke-width="1.8" d="M3 5.5h18v13H3zM3 9.7h18M6 15h4"/></svg></i><span><b>Cartão de crédito</b><small>À vista, sem cadastro</small></span></button>' +
+      (CX.conta ? '<a class="cx-l" href="' + CX.conta.replace(/"/g, '') + '">Usar minha conta do Mercado Pago</a>' : '') +
+      '<p id="pg-aviso" role="status"></p><button class="btn btn--ghost" data-a="fecha">Agora não</button></div>');
+    if (CX.stripe) carteiras();
+  }
+  function carteiras() {
+    carrega('https://js.stripe.com/v3/', 'Stripe').then(function () {
+      if (!$('cx-exp')) return;
+      var st = Stripe(CX.stripe, { locale: 'pt-BR' });
+      var el = st.elements({ mode: 'payment', amount: Math.round(CX.valor * 100), currency: 'brl', paymentMethodTypes: ['card'] });
+      var bt = el.create('expressCheckout', { buttonHeight: 55, paymentMethods: { link: 'never' }, layout: { maxColumns: 1, maxRows: 2 } });
+      bt.on('confirm', function () {
+        avisa('Confirmando...');
+        el.submit().then(function (r) {
+          if (r.error) throw r.error;
+          return posta('/carteira', { pedido: CX.pedido });
+        }).then(function (r) {
+          S.pagamento = r.pagamento; salvar();
+          return st.confirmPayment({ elements: el, clientSecret: r.segredo, confirmParams: { return_url: location.origin + location.pathname }, redirect: 'if_required' });
+        }).then(function (r) {
+          if (r.error) throw r.error;
+          avisa('Pagamento feito. Liberando...'); espia(20);
+        }).catch(function (e) { avisa((e && e.message) || 'Não deu para concluir. Tente de novo ou pague com Pix.'); });
+      });
+      bt.mount('#cx-exp'); pecas.push(bt);
+    }).catch(function () {});
+  }
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+  function campoEmail(dica) { return '<label class="cp"><span>Seu e-mail</span><input id="cx-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nome@email.com" value="' + (S.email || '').replace(/[<>"&]/g, '') + '">' + (dica ? '<small>' + dica + '</small>' : '') + '</label>'; }
+  function leEmail() {
+    var v = $('cx-mail').value.trim();
+    if (!EMAIL.test(v)) { avisa('Confira o e-mail.'); $('cx-mail').focus(); return ''; }
+    S.email = v; salvar();
+    return v;
+  }
+  function ocupa(t) { var b = $('cx-ok'); b.disabled = !!t; b.textContent = t || b.dataset.t; if (t) avisa(''); }
+  function telapix() {
+    desmonta();
+    dialogo('<form class="cx" id="cx-f" novalidate><h2>Pagar com Pix</h2><p class="cx-v">Seita completo <b>' + PRECO + '</b></p>' + campoEmail('O Mercado Pago pede um e-mail para gerar o código.') +
+      '<p id="pg-aviso" role="status"></p><button class="btn btn--red" id="cx-ok" data-t="Gerar código Pix">Gerar código Pix</button><button type="button" class="btn btn--ghost" data-a="caixa">Voltar</button></form>');
+    if (!S.email) $('cx-mail').focus();
+    $('cx-f').onsubmit = function (e) {
+      e.preventDefault();
+      var m = leEmail(); if (!m) return;
+      ocupa('Gerando...');
+      posta('/cobrar', { pedido: CX.pedido, dados: { payment_method_id: 'pix', payer: { email: m } } }).then(function (r) {
+        S.pagamento = r.pagamento; salvar();
+        if (!r.codigo) throw 0;
+        pix(r);
+      }).catch(function () { if ($('cx-ok')) { ocupa(); avisa('Não deu para gerar o Pix. Tente de novo ou use o cartão.'); } });
+    };
+  }
+  function cpfOk(c) {
+    if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    return [9, 10].every(function (n) {
+      for (var i = 0, t = 0; i < n; i++) t += c[i] * (n + 1 - i);
+      return (t * 10 % 11) % 10 === +c[n];
+    });
+  }
+  function telacartao() {
+    desmonta();
+    dialogo('<form class="cx" id="cx-f" novalidate><h2>Cartão de crédito</h2><p class="cx-v">Seita completo <b>' + PRECO + '</b></p>' +
+      '<div class="cp"><span>Número do cartão</span><div class="cp-i" id="cx-num"></div></div>' +
+      '<div class="cx-2"><div class="cp"><span>Validade</span><div class="cp-i" id="cx-val"></div></div><div class="cp"><span>Código (CVV)</span><div class="cp-i" id="cx-cvv"></div></div></div>' +
+      '<label class="cp"><span>Nome no cartão</span><input id="cx-nome" autocomplete="cc-name" autocapitalize="characters" spellcheck="false"></label>' +
+      '<label class="cp"><span>CPF do titular</span><input id="cx-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></label>' + campoEmail('') +
+      '<p id="pg-aviso" role="status"></p><button class="btn btn--red" id="cx-ok" data-t="Pagar ' + PRECO + '">Pagar ' + PRECO + '</button><button type="button" class="btn btn--ghost" data-a="caixa">Voltar</button><p class="cx-s">Os dados do cartão vão direto para o Mercado Pago. A Vetor não vê nem guarda.</p></form>');
+    var mp, meio = null;
+    $('cx-cpf').oninput = function () { this.value = this.value.replace(/\D/g, '').slice(0, 11).replace(/(\d{3})(?=\d)/, '$1.').replace(/(\.\d{3})(?=\d)/, '$1.').replace(/(\.\d{3}\.\d{3})(?=\d)/, '$1-'); };
+    carrega('https://sdk.mercadopago.com/js/v2', 'MercadoPago').then(function () {
+      if (!$('cx-num')) return;
+      mp = new MercadoPago(CX.chave, { locale: 'pt-BR' });
+      var estilo = { color: '#ffffff', placeholderColor: '#a9a2c8', fontSize: '18px', fontFamily: 'Arial, sans-serif', height: '100%' };
+      [['cardNumber', 'cx-num', '0000 0000 0000 0000'], ['expirationDate', 'cx-val', 'MM/AA'], ['securityCode', 'cx-cvv', '123']].forEach(function (c) {
+        var f = mp.fields.create(c[0], { placeholder: c[2], style: estilo }).mount(c[1]);
+        f.on('focus', function () { if ($(c[1])) $(c[1]).classList.add('foco'); });
+        f.on('blur', function () { if ($(c[1])) $(c[1]).classList.remove('foco'); });
+        if (c[0] === 'cardNumber') f.on('binChange', function (e) {
+          meio = e.bin ? mp.getPaymentMethods({ bin: e.bin }).then(function (r) {
+            return r.results.filter(function (m) { return m.payment_type_id === 'credit_card'; })[0] || r.results[0];
+          }) : null;
+          if (meio) meio.catch(function () {});
+        });
+        pecas.push(f);
+      });
+    }).catch(function () { avisa('Não abriu. Confira a internet ou pague com Pix.'); });
+    $('cx-f').onsubmit = function (e) {
+      e.preventDefault();
+      var nome = $('cx-nome').value.trim(), cpf = $('cx-cpf').value.replace(/\D/g, '');
+      if (!mp || !meio) return avisa('Confira o número do cartão.');
+      if (nome.length < 3) { avisa('Escreva o nome como está no cartão.'); return $('cx-nome').focus(); }
+      if (!cpfOk(cpf)) { avisa('Confira o CPF.'); return $('cx-cpf').focus(); }
+      var mail = leEmail(); if (!mail) return;
+      ocupa('Pagando...');
+      var doc = { type: 'CPF', number: cpf }, erro = 'Confira os dados do cartão.';
+      meio.then(function (m) {
+        if (!m) { erro = 'Esse cartão não é aceito aqui. Tente outro ou pague com Pix.'; throw 0; }
+        return mp.fields.createCardToken({ cardholderName: nome, identificationType: doc.type, identificationNumber: doc.number }).then(function (t) {
+          erro = 'Não deu para concluir. Se o valor saiu, espere um minuto: o jogo libera sozinho.';
+          return posta('/cobrar', { pedido: CX.pedido, tipo: m.payment_type_id, sessao: window.MP_DEVICE_SESSION_ID, dados: { token: t.id, payment_method_id: m.id, payer: { email: mail, identification: doc } } });
+        });
+      }).then(function (r) {
+        if (r.situacao === 'recusado') { erro = (RECUSA[r.motivo] || 'O pagamento não foi aprovado.') + ' Tente outro cartão ou pague com Pix.'; throw 0; }
+        S.pagamento = r.pagamento; salvar(); desmonta();
+        if (r.situacao === 'pago') return libera(CX.pedido);
+        dialogo('<h2>Pagamento em análise</h2><p>O jogo libera sozinho assim que for aprovado.</p><button class="btn" data-a="fecha">Continuar</button>'); espia(60);
+      }).catch(function () { if ($('cx-ok')) { ocupa(); avisa(erro); } });
+    };
   }
   function pix(r) {
     desmonta();
-    dialogo('<h2>Pague com Pix</h2><p class="preco"><b>' + PRECO + '</b></p><p>Copie o código e cole no app do seu banco, em Pix copia e cola.</p><div class="acoes"><button class="btn btn--red" data-a="copiapix">Copiar código Pix</button></div>' +
-      (/^[A-Za-z0-9+\/=]+$/.test(r.imagem || '') ? '<img class="qr" alt="QR code do Pix" src="data:image/png;base64,' + r.imagem + '">' : '') +
-      '<p id="pg-aviso" role="status">Esperando o pagamento. O jogo libera sozinho.</p><button class="btn btn--ghost" data-a="fecha">Fechar</button>');
+    dialogo('<div class="cx"><h2>Falta só pagar</h2><ol class="cx-p"><li>Copie o código.</li><li>No app do banco, abra <b>Pix copia e cola</b>.</li><li>Pague e volte aqui.</li></ol><button class="btn btn--red" data-a="copiapix">Copiar código Pix</button>' +
+      '<p class="cx-e" id="pg-aviso" role="status">Esperando o pagamento de ' + PRECO.replace(' ', '&nbsp;') + '. O jogo libera sozinho.</p>' +
+      (/^[A-Za-z0-9+\/=]+$/.test(r.imagem || '') ? '<p class="cx-q">Ou aponte a câmera de outro celular</p><img class="qr" alt="QR code do Pix" src="data:image/png;base64,' + r.imagem + '">' : '') +
+      '<button class="btn btn--ghost" data-a="fecha">Fechar</button></div>');
     copia = r.codigo; espia(150);
   }
   var copia = '';
@@ -484,7 +574,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.</p><p>'
         return '<div class="vagas">' + (t === 'aldeia' ? 'Aldeia' : 'Seita') + '</div><div class="papeis">' + Object.keys(PAPEIS).filter(function (p) { return PAPEIS[p].time === t; }).map(function (p) { return '<div class="pp" style="margin:0">' + rosto(p) + '<span><strong>' + PAPEIS[p].nome + '</strong><small>' + PAPEIS[p].faz + ' ' + PAPEIS[p].dica + '</small></span></div>'; }).join('') + '</div>';
       }).join('') + '<button class="btn btn--red" style="margin-top:24px" data-a="fecha">Fechar</button>');
     },
-    copiapix: copiapix, fecha: function () { $('dlg').close(); },
+    copiapix: copiapix, caixa: function () { caixa(); }, telapix: telapix, telacartao: telacartao, fecha: function () { $('dlg').close(); },
     tira: function (b) { var n = S.grupo.splice(+b.dataset.i, 1)[0]; delete S.pontos[n]; salvar(); pintaGrupo(); },
     papel: function (b) { troca(b.dataset.i); },
     sugerir: function () { S.auto = true; salvar(); pintaPapeis(); },
@@ -528,6 +618,7 @@ dialogo('<h2>Tudo liberado</h2><p>Os dez personagens já estão valendo.</p><p>'
   (function () {
     var q = new URLSearchParams(location.search), c = q.get('order_nsu') || q.get('external_reference') || q.get('compra') || '';
     if (!COMPRA.test(c)) {
+      if (q.get('payment_intent')) history.replaceState(null, '', location.pathname);
       if (/^SR-[A-Z2-9]{8}$/.test(q.get('codigo') || '')) { history.replaceState(null, '', location.pathname); if (!S.compra) resgate(null, q.get('codigo')); }
       return espia(12);
     }

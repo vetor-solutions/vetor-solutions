@@ -6,7 +6,7 @@ compatibility_date = "2026-12-01"
 INFINITEPAY_TAG = "mauricio_veiga"
 GOOGLE_ID = "202270061840-lgq925obhp3gbjlo3iul76kovs43anl0.apps.googleusercontent.com" # ID do cliente OAuth; vazio = login desligado
 
-# As chaves não entram aqui: são coladas no painel da Cloudflare, como segredo (MP_ACCESS_TOKEN, MP_PUBLIC_KEY e INFINITEPAY_KEY).
+# As chaves não entram aqui: são coladas no painel da Cloudflare, como segredo (MP_ACCESS_TOKEN, MP_PUBLIC_KEY, STRIPE_SECRET_KEY, STRIPE_PUBLIC_KEY e INFINITEPAY_KEY).
 # Workers > vetor-pagamentos > Settings > Variables and Secrets > Add > tipo Secret
 
 [[ratelimits]]
