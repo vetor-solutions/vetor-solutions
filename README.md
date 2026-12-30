@@ -70,3 +70,7 @@ App de academia para o iPhone (noindex, fora do sitemap e do portfólio) em `pub
 ## Espião (`/jogos/espiao/`)
 
 Jogo de festa num celular só, em `public/jogos/espiao/`. Temas e palavras em `palavras.js`. Ao publicar versão nova, subir o número no rodapé e nos `?v=` do `index.html` e do `sw.js`, e no nome do cache.
+
+## Seita (`/jogos/seita/`)
+
+Jogo de festa num celular só (4 a 10 pessoas), em `public/jogos/seita/`. Personagens, desenhos, tamanhos de equipe e sugestões em `papeis.js`. Versão: mesmo procedimento do Espião.

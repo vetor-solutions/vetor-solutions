@@ -1,0 +1,378 @@
+(function () {
+  'use strict';
+  var CHAVE = 'vetor-seita', MIN = 4, MAX = 10;
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { grupo: [], auto: true, papeis: [], aprova: true, conta: true, pontos: {}, R: null };
+  try {
+    var g = JSON.parse(localStorage.getItem(CHAVE));
+    if (g) Object.assign(S, g);
+    else S.grupo = ((JSON.parse(localStorage.getItem('vetor-espiao')) || {}).grupo || []).slice(0, MAX);
+  } catch (e) {}
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function sorteio(n) {
+    var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n;
+    do { crypto.getRandomValues(a); } while (a[0] >= lim);
+    return a[0] % n;
+  }
+  function um(l) { return l[sorteio(l.length)]; }
+  function embaralha(l) {
+    l = l.slice();
+    for (var i = l.length - 1; i > 0; i--) { var j = sorteio(i + 1), t = l[i]; l[i] = l[j]; l[j] = t; }
+    return l;
+  }
+  function lista(n) { return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1]; }
+  function plural(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
+
+  var CORES = { W: '#fff', R: '#db3833', G: '#8a8a8a', K: '#141414' };
+  function rosto(id) {
+    var h = '';
+    ROSTOS[id].split(' ').forEach(function (m, y) {
+      var l = m + m.split('').reverse().join(''), x = 0;
+      while (x < 16) {
+        var c = l[x], n = 1;
+        while (l[x + n] === c) n++;
+        if (CORES[c]) h += '<path fill="' + CORES[c] + '" d="M' + x + ' ' + y + 'h' + n + 'v1h-' + n + 'z"/>';
+        x += n;
+      }
+    });
+    return '<svg class="r" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' + h + '</svg>';
+  }
+  var SIM = '<svg viewBox="0 0 16 16"><path d="M1 8l3-3 3 3 6-6 3 3-9 9z"/></svg>', NAO = '<svg viewBox="0 0 14 14"><path d="M0 2 2 0l5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z"/></svg>';
+
+  (function () {
+    var h = '<svg viewBox="0 0 400 300" shape-rendering="geometricPrecision">';
+    [[30, 60], [92, 22], [140, 84], [205, 40], [250, 96], [372, 118], [18, 130], [186, 118], [388, 30], [120, 140]].forEach(function (p) { h += '<path fill="#8a8a8a" d="M' + p[0] + ' ' + p[1] + 'h4v4h-4z"/>'; });
+    h += '<path fill="#fff" d="M300 24h32l20 20v32l-20 20h-32l20-20V44z"/>';
+    function casa(x, y, w, t, b) {
+      var m = x + w / 2, a = w / 2 + 6, s = '<g class="c"><path fill="#141414" stroke="#fff" stroke-width="4" d="M' + x + ' ' + b + 'V' + y + 'H' + (x + w) + 'V' + b + '"/><path fill="#141414" stroke="#fff" stroke-width="4" d="M' + (m - a) + ' ' + y + 'L' + m + ' ' + (y - a) + 'L' + (m + a) + ' ' + y + 'z"/>';
+      t.forEach(function (j) { s += '<path class="j" d="M' + (x + j[0]) + ' ' + (y + j[1]) + 'h12v16h-12z"/>'; });
+      return s + '</g>';
+    }
+    h += casa(214, 176, 60, [[10, 16], [38, 16]], 300) + casa(96, 190, 56, [[22, 16]], 300) + casa(318, 196, 62, [[12, 18], [38, 18]], 300);
+    h += casa(20, 220, 76, [[14, 20], [48, 20]], 300) + casa(140, 226, 84, [[16, 20], [54, 20]], 300) + casa(262, 232, 70, [[14, 20], [44, 20]], 300);
+    $('vila').innerHTML = h + '<path fill="#fff" d="M0 296h400v4H0z"/></svg>';
+    var c = $('vila').querySelectorAll('.c'), i = 4;
+    c[i].classList.add('e');
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(function () {
+      if ($('inicio').hidden) return;
+      c[i].classList.remove('e'); i = (i + 1 + sorteio(c.length - 1)) % c.length; c[i].classList.add('e');
+    }, 2000);
+  })();
+
+  var telas = ['inicio', 'montar', 'ver', 'missao', 'aprovar', 'votar', 'resultado', 'acusar', 'fim', 'rever'];
+  function mostra(id) {
+    telas.forEach(function (t) { $(t).hidden = t !== id; });
+    var cor = getComputedStyle($(id)).backgroundColor;
+    if (cor === 'rgba(0, 0, 0, 0)') cor = '#141414';
+    document.body.style.background = cor;
+    document.querySelector('meta[name=theme-color]').content = cor;
+    scrollTo(0, 0);
+  }
+  function cabe(el, min) {
+    if (!el) return;
+    var t = parseFloat(getComputedStyle(el).fontSize);
+    while (t > min && el.scrollWidth > el.clientWidth + 1) { t -= 2; el.style.fontSize = t + 'px'; }
+  }
+
+  function vagas() { var n = S.grupo.length, s = TIMES[n] || 0; return { seita: s, aldeia: n - s }; }
+  function escolhidos() { return S.auto ? (SUGESTAO[Math.min(MAX, Math.max(MIN, S.grupo.length))]) : S.papeis; }
+  function usa(time) {
+    return escolhidos().reduce(function (s, p) { return s + (PAPEIS[p].time === time ? PAPEIS[p].vagas || 1 : 0); }, 0);
+  }
+  function pintaGrupo() {
+    $('n-grupo').textContent = S.grupo.length || '';
+    $('lista').innerHTML = S.grupo.map(function (n, i) {
+      var p = S.pontos[n];
+      return '<li><span>' + esc(n) + (p ? '<i>' + plural(p, 'ponto', 'pontos') + '</i>' : '') + '</span><button class="ico" data-a="tira" data-i="' + i + '" aria-label="Tirar ' + esc(n) + '">' + NAO + '</button></li>';
+    }).join('');
+    pintaPapeis();
+  }
+  function pintaPapeis() {
+    var v = vagas(), e = escolhidos(), h = '<h2>Personagens</h2><button class="mini" style="width:100%" data-a="sugerir" ' + (S.auto ? 'disabled' : '') + '>' + (S.auto ? 'Sugestão para o tamanho do grupo' : 'Voltar à sugestão') + '</button>';
+    [['aldeia', 'Aldeia', 'aldeões'], ['seita', 'Seita', 'capangas']].forEach(function (t) {
+      var livre = v[t[0]] - usa(t[0]);
+      h += '<div class="vagas">' + t[1] + '<span>' + (S.grupo.length < MIN ? '' : livre < 0 ? 'Passou ' + -livre : livre === 0 ? 'Completa' : 'Mais ' + plural(livre, t[0] === 'aldeia' ? 'aldeão' : 'capanga', t[2])) + '</span></div><div class="papeis">';
+      Object.keys(PAPEIS).forEach(function (p) {
+        var x = PAPEIS[p];
+        if (x.time === t[0] && !x.base) h += '<button class="pp" data-a="papel" data-i="' + p + '" aria-pressed="' + (e.indexOf(p) >= 0) + '">' + rosto(p) + '<span><strong>' + x.nome + '</strong><small>' + x.faz + '</small></span><i></i></button>';
+      });
+      h += '</div>';
+    });
+    $('p-papeis').innerHTML = h;
+    pintaAviso();
+  }
+  function sim(ch, t, d) {
+    return '<button class="sim" role="switch" data-a="liga" data-k="' + ch + '" aria-checked="' + S[ch] + '"><span>' + t + '<small>' + d + '</small></span><i></i></button>';
+  }
+  function pintaAjustes() {
+    $('ajustes').innerHTML = sim('aprova', 'Votar a equipe', 'O grupo aprova ou recusa quem o líder escolheu. Cinco recusas seguidas dão a vitória à seita.') +
+      sim('conta', 'Mostrar quantas sabotagens', 'Desligado, aparece só se a missão deu certo ou errado.');
+  }
+  function pintaAviso() {
+    var n = S.grupo.length, v = vagas(), t, ok = false, a = usa('aldeia') - v.aldeia, s = usa('seita') - v.seita;
+    if (n < MIN) t = n ? 'Falta' + (MIN - n > 1 ? 'm ' : ' ') + plural(MIN - n, 'pessoa', 'pessoas') + ' para começar.' : 'Adicione de 4 a 10 pessoas.';
+    else if (a > 0) t = 'Personagens demais na aldeia. Tire ' + a + '.';
+    else if (s > 0) t = 'Personagens demais na seita. Tire ' + s + '.';
+    else { ok = true; t = v.aldeia + ' da aldeia contra ' + v.seita + ' da seita.'; }
+    $('aviso').textContent = t;
+    document.querySelector('[data-a=distribuir]').disabled = !ok;
+    return ok;
+  }
+  function aba(n) {
+    document.querySelector('.paineis').dataset.aba = n;
+    document.querySelectorAll('.abas button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.aba === n); });
+    scrollTo(0, 0);
+  }
+  function montar() { pintaGrupo(); pintaAjustes(); mostra('montar'); }
+  function adiciona(txt) {
+    txt.split(/[,;\n]/).forEach(function (n) {
+      n = n.trim().replace(/\s+/g, ' ').slice(0, 18);
+      if (!n || S.grupo.length >= MAX) return;
+      var base = n, k = 2;
+      while (S.grupo.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) n = base + ' ' + k++;
+      S.grupo.push(n);
+    });
+    salvar(); pintaGrupo();
+  }
+
+  function distribuir() {
+    if (!pintaAviso()) return montar();
+    var v = vagas(), m = { aldeia: [], seita: [] };
+    escolhidos().forEach(function (p) { for (var i = 0; i < (PAPEIS[p].vagas || 1); i++) m[PAPEIS[p].time].push(p); });
+    while (m.aldeia.length < v.aldeia) m.aldeia.push('aldeao');
+    while (m.seita.length < v.seita) m.seita.push('capanga');
+    var sorte = embaralha(m.aldeia.concat(m.seita)), quem = {};
+    S.grupo.forEach(function (n, i) { quem[n] = sorte[i]; });
+    var R = S.R = {
+      fase: 'ver', i: 0, visto: false, grupo: S.grupo.slice(), quem: quem, fofoca: [], ordem: embaralha(S.grupo),
+      equipes: EQUIPES[S.grupo.length], placar: [], lider: sorteio(S.grupo.length), recusas: 0, equipe: [], votos: [], vi: 0,
+      bengala: false, aprova: S.aprova, conta: S.conta
+    };
+    R.fofoca = embaralha([um(da('seita')), um(da('aldeia').filter(function (n) { return quem[n] !== 'fofoqueira'; }))]);
+    salvar(); fase();
+  }
+  function da(time) { return S.R.grupo.filter(function (n) { return PAPEIS[S.R.quem[n]].time === time; }); }
+  function com(l) { return S.R.ordem.filter(function (n) { return l.indexOf(S.R.quem[n]) >= 0; }); }
+  function sabe(n) {
+    var R = S.R, p = R.quem[n], l;
+    if (p === 'vidente') { l = R.ordem.filter(function (x) { return PAPEIS[R.quem[x]].time === 'seita' && R.quem[x] !== 'sombra'; }); return l.length ? 'Da seita: ' + lista(l) + (com(['sombra']).length ? '. Falta alguém.' : '') : 'A seita está escondida de você.'; }
+    if (p === 'guardiao') { l = com(['vidente', 'farsante']); return l.length > 1 ? 'O vidente é um destes: ' + l.join(' ou ') : 'O vidente é ' + l[0]; }
+    if (p === 'gemeas') return 'Sua irmã: ' + com(['gemeas']).filter(function (x) { return x !== n; })[0];
+    if (p === 'fofoqueira') return 'Um dos dois é da seita: ' + R.fofoca.join(' ou ');
+    if (p === 'solitario') return 'Você não conhece os parceiros.';
+    if (PAPEIS[p].time === 'seita') { l = R.ordem.filter(function (x) { return x !== n && PAPEIS[R.quem[x]].time === 'seita' && R.quem[x] !== 'solitario'; }); return (l.length ? 'Com você: ' + lista(l) : 'Você está por conta própria') + (com(['solitario']).length ? '. Há mais um, desconhecido.' : ''); }
+    return 'Você não sabe de nada.';
+  }
+
+  function fase() { ({ ver: ver, missao: missao, aprovar: aprovar, votar: votar, resultado: resultado, acusar: acusar, fim: fim })[S.R.fase](); }
+  function vai(f) { S.R.fase = f; salvar(); fase(); }
+  function topo(t, r) { return '<div class="passo"><b>' + t + '</b><span>' + (r ? '<button class="sair" data-a="rever">Rever papel</button>' : '') + '<button class="sair" data-a="sair">Sair</button></span></div>'; }
+
+  var dono = null, aoVer = null;
+  function tampa() {
+    var c = $('carta'); if (!c) return;
+    c.innerHTML = '<svg class="r" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M4 1h8v3h2v11H2V4h2zM5 3v2h6V3z" fill-rule="evenodd"/><path fill="#141414" d="M7 8h2v4H7z"/></svg><strong>Segure aqui para ver</strong><span>Solte para esconder</span>';
+  }
+  function abre() {
+    var p = S.R.quem[dono], x = PAPEIS[p];
+    $('carta').innerHTML = rosto(p) + '<div class="tit">' + (p === 'gemeas' ? 'Gêmea' : x.nome) + '</div><strong>' + (x.time === 'seita' ? 'Você é da seita' : 'Você é da aldeia') + '</strong><span>' + (p === 'gemeas' ? 'Vocês são duas e uma confia na outra.' : x.faz) + '</span><div class="sabe">' + esc(sabe(dono)) + '</div>';
+    cabe($('carta').querySelector('.tit'), 18);
+    if (aoVer) aoVer();
+  }
+  function ligaCarta(n, f) {
+    dono = n; aoVer = f; tampa();
+    var c = $('carta');
+    c.addEventListener('pointerdown', function (e) { e.preventDefault(); abre(); });
+    ['pointerup', 'pointercancel', 'blur', 'keyup'].forEach(function (ev) { c.addEventListener(ev, tampa); });
+    c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    c.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); abre(); } });
+  }
+  function limpa() { ['ver', 'rever'].forEach(function (t) { $(t).innerHTML = ''; }); }
+  function ver() {
+    var R = S.R, n = R.grupo[R.i], fim = R.i + 1 === R.grupo.length;
+    limpa();
+    $('ver').innerHTML = '<div class="meio">' + topo((R.i + 1) + ' de ' + R.grupo.length) + '<div class="quem"><p>Passe o celular para</p><div class="tit" id="qn">' + esc(n) + '</div></div><button class="carta" id="carta"></button><button class="btn" data-a="passar" ' + (R.visto ? '' : 'disabled') + '>' + (fim ? 'Já vi, começar' : 'Já vi, passar adiante') + '</button></div>';
+    ligaCarta(n, function () { R.visto = true; salvar(); document.querySelector('[data-a=passar]').disabled = false; });
+    mostra('ver'); cabe($('qn'), 20);
+  }
+  function rever(n) {
+    limpa();
+    $('rever').innerHTML = '<div class="meio">' + (n ? '<div class="quem"><p>Só pode olhar</p><div class="tit" id="qn">' + esc(n) + '</div></div><button class="carta" id="carta"></button>'
+      : '<h1>Quem esqueceu?</h1><p class="info">Pegue o celular e toque no seu nome.</p><div class="nomes">' + S.R.grupo.map(function (x, i) { return '<button class="op" data-a="revernome" data-i="' + i + '">' + esc(x) + '</button>'; }).join('') + '</div>') +
+      '<div class="acusar-b"><button class="btn btn--ghost" data-a="voltar">Voltar ao jogo</button></div></div>';
+    if (n) ligaCarta(n, null);
+    mostra('rever'); cabe($('qn'), 20);
+  }
+
+  function precisa(i) { return i === 3 && S.R.grupo.length >= 7 ? 2 : 1; }
+  function trilha() {
+    var R = S.R;
+    return '<ol class="trilha" style="list-style:none;padding:0">' + R.equipes.map(function (q, i) {
+      var p = R.placar[i];
+      return '<li class="' + (p === true ? 'ok' : p === false ? 'no' : i === R.placar.length ? 'a' : '') + '"><b>' + q + '</b>' + (p === true ? 'Cumprida' : p === false ? 'Sabotada' : plural(q, 'pessoa', 'pessoas').replace(/^\d+ /, '')) + '</li>';
+    }).join('') + '</ol>';
+  }
+  function missao() {
+    var R = S.R, i = R.placar.length, q = R.equipes[i];
+    limpa();
+    $('missao').innerHTML = '<div class="meio">' + topo('Missão ' + (i + 1) + ' de 5', true) + trilha() +
+      '<h1>' + MISSOES[i] + '</h1><p class="info"><b style="color:#fff">' + esc(R.grupo[R.lider]) + '</b> lidera e escolhe ' + q + ' pessoas. Discutam antes.' + (precisa(i) === 2 ? ' Esta missão só falha com 2 sabotagens.' : '') + '</p>' +
+      (R.recusas ? '<p class="alerta">' + (R.recusas === 4 ? 'Quatro recusas seguidas. Mais uma e a seita vence.' : plural(R.recusas, 'recusa seguida', 'recusas seguidas') + '. Com cinco, a seita vence.') + '</p>' : '') +
+      '<div class="nomes">' + R.grupo.map(function (n, k) { return '<button class="op" data-a="escala" data-i="' + k + '" aria-pressed="' + (R.equipe.indexOf(n) >= 0) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
+      '<div class="acusar-b"><button class="btn btn--red" data-a="propor" ' + (R.equipe.length === q ? '' : 'disabled') + '>' + (R.equipe.length === q ? (R.aprova ? 'Levar ao grupo' : 'Partir em missão') : 'Escolhidos: ' + R.equipe.length + ' de ' + q) + '</button></div></div>';
+    mostra('missao');
+  }
+  function aprovar() {
+    var R = S.R;
+    $('aprovar').innerHTML = '<div class="meio">' + topo('Missão ' + (R.placar.length + 1) + ' de 5', true) + '<div class="centro"><h1>Essa equipe vai?</h1><p class="info">No três, todos mostram o polegar para cima ou para baixo ao mesmo tempo. Empate é recusa.</p><ul class="elenco">' + R.equipe.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="acoes"><button class="btn btn--red" data-a="aprova">Aprovada</button><button class="btn btn--ghost" data-a="recusa">Recusada</button><button class="sair" style="padding:12px" data-a="reescala">Trocar a equipe</button></div></div>';
+    mostra('aprovar');
+  }
+  function partir() { var R = S.R; R.recusas = 0; R.votos = []; R.vi = 0; vai('votar'); }
+
+  var opcao = null;
+  function votar() {
+    var R = S.R, n = R.equipe[R.vi];
+    opcao = null;
+    $('votar').innerHTML = '<div class="meio">' + topo('Voto ' + (R.vi + 1) + ' de ' + R.equipe.length) + '<div class="centro"><div class="quem"><p>Passe o celular para</p><div class="tit" id="qn">' + esc(n) + '</div></div><p class="info">O voto é secreto. Ninguém mais olha a tela.</p></div><button class="btn" data-a="cedula">Sou eu, pode mostrar</button></div>';
+    mostra('votar'); cabe($('qn'), 20);
+  }
+  function cedula() {
+    var R = S.R, n = R.equipe[R.vi], p = R.quem[n], o = [['c', 'Cumprir a missão', ''], ['s', 'Sabotar', '', PAPEIS[p].time === 'aldeia']];
+    if (p === 'avo' && !R.bengala) o.push(['b', 'Cumprir e bater a bengala', 'Desfaz uma sabotagem. Só uma vez na partida.']);
+    $('votar').innerHTML = '<div class="meio">' + topo(esc(n)) + '<div class="centro"><h1>' + MISSOES[R.placar.length] + '</h1><p class="info">Quem é da aldeia só pode cumprir.</p><div class="esc">' +
+      embaralha(o).map(function (x) { return '<button class="op" data-a="opcao" data-i="' + x[0] + '" aria-pressed="false" ' + (x[3] ? 'disabled' : '') + '>' + x[1] + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</button>'; }).join('') +
+      '</div></div><button class="btn btn--red" data-a="deposita" id="dep" disabled>Confirmar voto</button></div>';
+  }
+  function deposita() {
+    var R = S.R;
+    if (!opcao) return;
+    R.votos.push(opcao); R.vi++;
+    if (R.vi < R.equipe.length) { salvar(); return votar(); }
+    var s = R.votos.filter(function (v) { return v === 's'; }).length, b = R.votos.indexOf('b') >= 0;
+    if (b) R.bengala = true;
+    var i = R.placar.length;
+    R.res = { s: s, b: b, ok: s - (b ? 1 : 0) < precisa(i), cartas: embaralha(R.votos.map(function (v) { return v === 's'; })), aberto: false };
+    R.votos = []; R.placar.push(R.res.ok);
+    vai('resultado');
+  }
+
+  var fila = 0;
+  function resultado() {
+    var R = S.R, r = R.res;
+    clearTimeout(fila);
+    $('resultado').innerHTML = '<div class="meio">' + topo('Missão ' + R.placar.length + ' de 5') + '<div class="centro" style="text-align:center"><p class="info">' + MISSOES[R.placar.length - 1] + '</p><ul class="cv">' + (R.conta ? r.cartas.map(function () { return '<li>?</li>'; }).join('') : '<li>?</li>') + '</ul><div id="veredito" role="status" style="min-height:170px"></div></div><div class="acoes"><button class="btn btn--red" id="segue" data-a="segue" disabled>Continuar</button></div></div>';
+    mostra('resultado');
+    if (r.aberto) return conclui();
+    var l = $('resultado').querySelectorAll('.cv li'), k = 0;
+    (function vira() {
+      if (!S.R || S.R.fase !== 'resultado') return;
+      if (k === l.length) { r.aberto = true; salvar(); return conclui(); }
+      fila = setTimeout(function () { carta(l[k], R.conta ? r.cartas[k] : !r.ok); k++; vira(); }, 900);
+    })();
+  }
+  function carta(li, mal) { li.className = mal ? 'no' : 'ok'; li.innerHTML = mal ? NAO : SIM; }
+  function conclui() {
+    var R = S.R, r = R.res, l = $('resultado').querySelectorAll('.cv li');
+    l.forEach(function (li, k) { carta(li, R.conta ? r.cartas[k] : !r.ok); });
+    var t = R.conta ? (r.s ? plural(r.s, 'sabotagem', 'sabotagens') + '.' : 'Nenhuma sabotagem.') : '';
+    if (r.b) t += (R.conta && !r.s) ? ' A avó bateu a bengala à toa.' : ' A avó bateu a bengala' + (R.conta ? ' e desfez uma.' : '.');
+    if (R.conta && r.ok && r.s && !r.b) t += ' Precisava de duas para falhar.';
+    $('veredito').innerHTML = '<div class="tit" style="font-size:36px;margin-bottom:12px">' + (r.ok ? 'Missão cumprida' : 'Missão sabotada') + '</div><p>' + t + '</p>';
+    $('segue').disabled = false;
+  }
+  function segue() {
+    var R = S.R, ok = R.placar.filter(function (x) { return x; }).length, no = R.placar.length - ok;
+    if (no === 3) return termina('seita', 'Três missões sabotadas.');
+    if (ok === 3) {
+      if (com(['vidente']).length) { R.alvo = null; return vai('acusar'); }
+      return termina('aldeia', 'Três missões cumpridas.');
+    }
+    proximo(); R.equipe = []; vai('missao');
+  }
+  function proximo() { S.R.lider = (S.R.lider + 1) % S.R.grupo.length; }
+
+  function acusar() {
+    var R = S.R, s = da('seita');
+    $('acusar').innerHTML = '<div class="meio"><h1>A última chance</h1><p class="info">A aldeia cumpriu três missões, mas a seita ainda vence se achar o vidente. <b style="color:#fff">' + esc(lista(s)) + '</b>, ' + (s.length > 1 ? 'conversem e apontem' : 'aponte') + ' um nome. O vidente não se entrega.</p><div class="nomes">' +
+      da('aldeia').map(function (n) { return '<button class="op" data-a="alvo" data-i="' + R.grupo.indexOf(n) + '" aria-pressed="' + (R.alvo === n) + '">' + esc(n) + '</button>'; }).join('') +
+      '</div><div class="acusar-b"><button class="btn btn--red" data-a="aponta" ' + (R.alvo ? '' : 'disabled') + '>É o vidente</button></div></div>';
+    mostra('acusar');
+  }
+  function termina(t, m) {
+    var R = S.R; R.venceu = t; R.motivo = m;
+    da(t).forEach(function (n) { S.pontos[n] = (S.pontos[n] || 0) + 1; });
+    vai('fim');
+  }
+  function fim() {
+    var R = S.R, s = R.venceu === 'seita';
+    $('fim').className = 'tela ' + (s ? 'verm' : 'claro');
+    $('fim').innerHTML = '<div class="meio"><h1>' + (s ? 'A seita venceu' : 'A aldeia venceu') + '</h1><p style="margin-bottom:18px">' + esc(R.motivo) + '</p><ul class="elenco">' +
+      da('seita').concat(da('aldeia')).map(function (n) { var p = R.quem[n]; return '<li>' + rosto(p) + '<span>' + esc(n) + '<small>' + (p === 'gemeas' ? 'Gêmea' : PAPEIS[p].nome) + (PAPEIS[p].time === 'seita' ? ', da seita' : '') + '</small></span><span>' + plural(S.pontos[n] || 0, 'ponto', 'pontos') + '</span></li>'; }).join('') +
+      '</ul><div class="acoes acoes--2" style="margin-top:auto;padding-top:24px"><button class="btn" data-a="distribuir">Nova partida</button><button class="btn btn--ghost" data-a="mudar">Mudar grupo ou personagens</button></div></div>';
+    mostra('fim');
+  }
+
+  function dialogo(h) { $('dlg-c').innerHTML = h; $('dlg').showModal(); $('dlg').scrollTop = 0; }
+  function troca(p) {
+    var e = escolhidos().slice(), i = e.indexOf(p);
+    S.auto = false;
+    if (i < 0) { for (var q = p; q; q = PAPEIS[q].pede) if (e.indexOf(q) < 0) e.push(q); }
+    else { e.splice(i, 1); for (var k = 0; k < 2; k++) e = e.filter(function (x) { return !PAPEIS[x].pede || e.indexOf(PAPEIS[x].pede) >= 0; }); }
+    S.papeis = e; salvar(); var y = scrollY; pintaPapeis(); scrollTo(0, y);
+  }
+
+  var acoes = {
+    inicio: function () { mostra('inicio'); }, montar: montar, distribuir: distribuir,
+    regras: function () {
+      dialogo('<h2>Como se joga</h2><ol><li>O celular passa de mão em mão e cada um vê, em segredo, o seu personagem: da aldeia ou da seita.</li><li>São até cinco missões. A cada uma, um líder diferente escolhe quem vai, e o grupo aprova ou recusa.</li><li>Quem foi escolhido vota em segredo. A aldeia só pode cumprir. A seita pode cumprir ou sabotar.</li><li>Uma sabotagem basta para a missão falhar. Com 7 pessoas ou mais, a quarta missão precisa de duas.</li><li>Três sabotadas: a seita vence. Três cumpridas: a seita ainda tem uma chance de apontar o vidente. Se acertar, vira o jogo.</li></ol><p>O vidente sabe quem é da seita. Ele precisa guiar a aldeia sem deixar ninguém perceber.</p><button class="btn btn--red" data-a="fecha">Entendi</button>');
+    },
+    galeria: function () {
+      dialogo('<h2>Personagens</h2>' + ['aldeia', 'seita'].map(function (t) {
+        return '<div class="vagas">' + (t === 'aldeia' ? 'Aldeia' : 'Seita') + '</div><div class="papeis">' + Object.keys(PAPEIS).filter(function (p) { return PAPEIS[p].time === t; }).map(function (p) { return '<div class="pp" style="margin:0">' + rosto(p) + '<span><strong>' + PAPEIS[p].nome + '</strong><small>' + PAPEIS[p].faz + ' ' + PAPEIS[p].dica + '</small></span></div>'; }).join('') + '</div>';
+      }).join('') + '<button class="btn btn--red" style="margin-top:24px" data-a="fecha">Fechar</button>');
+    },
+    fecha: function () { $('dlg').close(); },
+    tira: function (b) { var n = S.grupo.splice(+b.dataset.i, 1)[0]; delete S.pontos[n]; salvar(); pintaGrupo(); },
+    papel: function (b) { troca(b.dataset.i); },
+    sugerir: function () { S.auto = true; salvar(); pintaPapeis(); },
+    liga: function (b) { S[b.dataset.k] = !S[b.dataset.k]; salvar(); pintaAjustes(); },
+    passar: function () { var R = S.R; if (!R.visto) return; if (R.i + 1 < R.grupo.length) { R.i++; R.visto = false; salvar(); ver(); } else vai('missao'); },
+    rever: function () { rever(); }, revernome: function (b) { rever(S.R.grupo[+b.dataset.i]); }, voltar: function () { limpa(); fase(); },
+    escala: function (b) {
+      var R = S.R, n = R.grupo[+b.dataset.i], i = R.equipe.indexOf(n), y = scrollY;
+      if (i >= 0) R.equipe.splice(i, 1);
+      else { if (R.equipe.length >= R.equipes[R.placar.length]) R.equipe.shift(); R.equipe.push(n); }
+      salvar(); missao(); scrollTo(0, y);
+    },
+    propor: function () { if (S.R.aprova) vai('aprovar'); else partir(); },
+    aprova: partir, reescala: function () { vai('missao'); },
+    recusa: function () { var R = S.R; R.recusas++; if (R.recusas === 5) return termina('seita', 'O grupo recusou cinco equipes seguidas.'); proximo(); R.equipe = []; vai('missao'); },
+    cedula: cedula,
+    opcao: function (b) { opcao = b.dataset.i; b.parentNode.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('dep').disabled = false; },
+    deposita: deposita, segue: segue,
+    alvo: function (b) { S.R.alvo = S.R.grupo[+b.dataset.i]; salvar(); acusar(); },
+    aponta: function () { var R = S.R, v = com(['vidente'])[0]; if (R.alvo === v) termina('seita', 'O vidente era ' + v + ', e a seita acertou.'); else termina('aldeia', 'A seita apontou ' + R.alvo + ', mas o vidente era ' + v + '.'); },
+    mudar: function () { S.R = null; salvar(); montar(); },
+    sair: function () { dialogo('<h2>Sair da partida?</h2><p>Esta partida será descartada. O grupo e os pontos continuam.</p><div class="acoes"><button class="btn btn--red" data-a="descarta">Sair</button><button class="btn btn--ghost" data-a="fecha">Continuar jogando</button></div>'); },
+    descarta: function () { $('dlg').close(); clearTimeout(fila); limpa(); S.R = null; salvar(); montar(); }
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a],.abas [data-aba]');
+    if (!b || b.disabled) return;
+    if (b.dataset.a) acoes[b.dataset.a](b); else aba(b.dataset.aba);
+  });
+  $('novo').addEventListener('submit', function (e) { e.preventDefault(); adiciona($('nome').value); $('nome').value = ''; $('nome').focus(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) return;
+    tampa();
+    if (S.R && S.R.fase === 'votar') votar();
+  });
+  addEventListener('blur', tampa);
+  addEventListener('pointerup', tampa);
+
+  if (S.R) fase(); else mostra('inicio');
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
+})();
