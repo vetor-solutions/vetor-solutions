@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Inter Display, Inter, sans-serif">
+<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset=".58" stop-color="#18223d"/><stop offset=".88" stop-color="#4a2c3a"/><stop offset="1" stop-color="#8a4c30"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#c)"/>
+<text x="70" y="190" font-size="118" font-weight="800" fill="#fff" letter-spacing="-3">Bússola Solar</text>
+<text x="74" y="262" font-size="40" font-weight="500" fill="#fff" fill-opacity=".8">Para onde o sol nasce, e a que horas.</text>
+<g transform="translate(74 400)">
+  <rect width="14" height="120" rx="4" fill="#ffb14a"/>
+  <text x="36" y="26" font-size="26" font-weight="600" fill="#fff" fill-opacity=".72">Nascer do sol</text>
+  <text x="34" y="104" font-size="84" font-weight="700" fill="#fff">05:21</text>
+  <text x="270" y="104" font-size="34" font-weight="600" fill="#ffb14a">115° lés-sudeste</text>
+</g>
+<text x="74" y="590" font-size="22" font-weight="600" fill="#fff" fill-opacity=".55">Vetor Solutions</text>
+<g transform="translate(930 400)">
+  <circle r="170" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".85" stroke-width="6"/>
+  <g stroke="#fff" stroke-opacity=".85" stroke-width="6" stroke-linecap="round"><path d="M0-170v26M0 170v-26M-170 0h26M170 0h-26"/></g>
+  <text y="-104" font-size="40" font-weight="800" fill="#ff7a66" text-anchor="middle">N</text>
+  <path d="M0 0 154 72" stroke="#ffb14a" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="154" cy="72" r="34" fill="#ffb14a" stroke="#18223d" stroke-width="6"/>
+  <circle r="15" fill="#fff"/>
+</g>
+</svg>

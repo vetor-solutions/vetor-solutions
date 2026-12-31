@@ -77,3 +77,9 @@ Jogos de festa num celular só. O Espião usa a identidade Dossiê e o Seita a V
 - Códigos no KV `COMPRAS`: `VJ-`/`SJ-` = compra do Espião/Seita, `VR-`/`SR-` = resgate, com valor `livre` até ser usado. Sem login, o código fica preso ao navegador (`A:`); com login, à conta. Link pronto: `/espiao/?codigo=VR-...`.
 - Com `MP_ACCESS_TOKEN` e `MP_PUBLIC_KEY` no serviço, os jogos cobram pelo Mercado Pago na própria tela. Sem as duas, ou se ele falhar, voltam para a InfinitePay. Apple Pay e Google Pay aparecem com `STRIPE_SECRET_KEY` e `STRIPE_PUBLIC_KEY`.
 - Vários celulares: `public/mesa/mesa.js` nos jogos e o serviço `mesas/` (Worker `vetor-mesas`). O celular que cria a mesa roda a partida; o serviço só repassa as mensagens. O login liga quando `GOOGLE_ID` for preenchido no serviço.
+
+## Bússola Solar (`/bussola-solar/`)
+
+App pessoal (noindex, fora do sitemap e do portfólio) em `public/bussola-solar/`: mostra no mapa a linha do nascer e do pôr do sol a partir da localização, com horários, bússola e crepúsculos. Telas por âncora (`#mapa`, `#bussola`, `#dia`).
+`astro.js` faz as contas do sol e da declinação magnética (WMM2025, vale até o fim de 2029; depois trocar os coeficientes). O mapa usa o Leaflet de `vendor/` com imagens do OpenStreetMap; o resto abre sem internet pelo `sw.js`.
+Ao publicar versão nova, subir o número no rodapé da tela Dia, nos `?v=` do `index.html` e do `sw.js` e no nome do cache. A imagem do link sai de `scripts/bussola-solar-og.svg`.
