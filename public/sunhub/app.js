@@ -52,7 +52,7 @@
   var mapa = L.map('mapa', { zoomControl: false, attributionControl: false, zoomSnap: 0.5, worldCopyJump: true })
     .setView(S.pos || [-15.6, -52], S.pos ? 16 : 4);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
-  L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa);
+  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa);
   var camada = L.layerGroup().addTo(mapa), eu = null, alfinete = null;
 
   function px(az, dist) {
@@ -405,11 +405,13 @@
     var cx = $('tempoCx'), e = S.ev, d = dataAtiva(), p = prefixo(), s = '';
     $('tempoSub').textContent = (p ? p + ', ' : '') + longa(d) + ' · ' + (S.manual ? 'no ponto marcado' : 'onde você está');
     if (!S.pos) { cx.innerHTML = '<p class="vazio">Sem localização ainda. Marque um ponto no mapa.</p>'; return; }
-    if (tempo.estado === 'erro') { cx.innerHTML = '<p class="vazio">Não consegui buscar a previsão agora. Confira a internet e abra de novo.</p>'; return; }
-    if (tempo.estado !== 'ok' || !e) { cx.innerHTML = '<p class="vazio">Buscando a previsão…</p>'; return; }
-    if (e.nascer) s += quadroTempo('No nascer do sol', e.nascer.t);
-    if (e.por) s += quadroTempo('No pôr do sol', e.por.t);
-    if (!s) s = '<p class="vazio">Só existe previsão para os próximos 16 dias. Escolha uma data mais perto.</p>';
+    if (tempo.estado === 'buscando' || tempo.estado === 'nada' || !e) { cx.innerHTML = '<p class="vazio">Buscando a previsão…</p>'; return; }
+    if (tempo.estado === 'erro') s = '<p class="vazio">Não consegui buscar a previsão do tempo agora. Confira a internet e abra de novo.</p>';
+    else {
+      if (e.nascer) s += quadroTempo('No nascer do sol', e.nascer.t);
+      if (e.por) s += quadroTempo('No pôr do sol', e.por.t);
+      if (!s) s = '<p class="vazio">Só existe previsão para os próximos 16 dias. Escolha uma data mais perto.</p>';
+    }
     if (tempo.mar) {
       var ini = new Date(d[0], d[1], d[2]).getTime(), lista = mares(tempo.mar, ini, ini + DIA), meio = e.pino.t;
       var onda = em(tempo.mar, 'wave_height', meio), agua = em(tempo.mar, 'sea_surface_temperature', meio), extra = [];

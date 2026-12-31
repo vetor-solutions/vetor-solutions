@@ -78,8 +78,8 @@ Jogos de festa num celular só. O Espião usa a identidade Dossiê e o Seita a V
 - Com `MP_ACCESS_TOKEN` e `MP_PUBLIC_KEY` no serviço, os jogos cobram pelo Mercado Pago na própria tela. Sem as duas, ou se ele falhar, voltam para a InfinitePay. Apple Pay e Google Pay aparecem com `STRIPE_SECRET_KEY` e `STRIPE_PUBLIC_KEY`.
 - Vários celulares: `public/mesa/mesa.js` nos jogos e o serviço `mesas/` (Worker `vetor-mesas`). O celular que cria a mesa roda a partida; o serviço só repassa as mensagens. O login liga quando `GOOGLE_ID` for preenchido no serviço.
 
-## Bússola Solar (`/bussola-solar/`)
+## Sun Hub (`/sunhub/`)
 
-App pessoal (noindex, fora do sitemap e do portfólio) em `public/bussola-solar/`, feito para celular: mapa com a linha do nascer e do pôr do sol, bússola por cima do mapa e a aba de tempo, maré e luz do dia. Telas por âncora (`#mapa`, `#tempo`). `?ll=lat,lng` abre com um ponto já marcado.
+App pessoal (noindex, fora do sitemap e do portfólio) em `public/sunhub/` (antes Bússola Solar; `/bussola-solar/` só redireciona), feito para celular: mapa com a linha do nascer e do pôr do sol, bússola por cima do mapa e a aba de tempo, maré e luz do dia. Telas por âncora (`#mapa`, `#tempo`). `?ll=lat,lng` abre com um ponto já marcado.
 `astro.js` faz as contas do sol e da declinação magnética (WMM2025, vale até o fim de 2029; depois trocar os coeficientes). O mapa usa o Leaflet de `vendor/` com imagens do OpenStreetMap. Tempo e maré vêm do Open-Meteo (previsão e marine), sem chave. O resto abre sem internet pelo `sw.js`.
-Ao publicar versão nova, subir o número no rodapé da aba Tempo, nos `?v=` do `index.html` e do `sw.js` e no nome do cache. A imagem do link sai de `scripts/bussola-solar-og.svg`.
+Ao publicar versão nova, subir o número no rodapé da aba Tempo, nos `?v=` do `index.html` e do `sw.js` e no nome do cache. A imagem do link sai de `scripts/sunhub-og.svg`.

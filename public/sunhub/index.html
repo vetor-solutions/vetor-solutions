@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sun Hub</title>
+<meta name="description" content="Nascer e pôr do sol no mapa, com horário, bússola, previsão do tempo e maré.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf9f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sun Hub">
+<link rel="apple-touch-icon" href="icone-180.png?v=1.2">
+<link rel="icon" type="image/svg+xml" href="icone.svg?v=1.2">
+<link rel="manifest" href="manifest.webmanifest?v=1.2">
+<meta property="og:title" content="Sun Hub">
+<meta property="og:description" content="Para onde o sol nasce e se põe, a que horas, com previsão do tempo e maré.">
+<meta property="og:image" content="https://vetorsolutions.dev.br/sunhub/og-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vetorsolutions.dev.br/sunhub/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="vendor/leaflet.css?v=1.9.4">
+<style>
+:root{
+  --tinta:#1e1a12;--tinta2:rgba(30,26,18,.7);--tinta3:rgba(30,26,18,.48);
+  --vidro:rgba(255,255,255,.94);--borda:rgba(140,105,25,.24);--trilho:rgba(140,105,25,.1);
+  --fundo:#fbf9f4;--ceu:linear-gradient(180deg,#fff 0%,#fcf8ee 55%,#f4e6bd 100%);
+  --ouro:#c99b2c;--ouroClaro:#efd98f;--ouroTexto:#84600b;--grafite:#3b3528;
+  --noite:#2b2619;--crep:#7d6a3c;--aurora:#d9aa3c;--claro:#fff1c4;
+  --raio:20px;--topoH:58px;
+  --num:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{position:fixed;inset:0;overflow:hidden;background:var(--fundo);color:var(--tinta);
+  font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+h1,h2,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ouroTexto);outline-offset:2px}
+.vidro{background:var(--vidro);border:1px solid var(--borda);border-radius:var(--raio);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 6px 22px rgba(60,45,10,.16)}
+.dourado{background:linear-gradient(135deg,var(--ouroClaro),var(--ouro));color:var(--tinta)}
+
+#mapa{position:absolute;inset:0;z-index:0;isolation:isolate;background:var(--fundo)}
+.leaflet-container{font:inherit;background:var(--fundo)}
+.leaflet-tile-pane{filter:grayscale(.55) brightness(1.04) contrast(.96)}
+@media (hover:none){.leaflet-control-zoom{display:none}}
+.leaflet-touch .leaflet-bar{border:1px solid var(--borda);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(60,45,10,.16)}
+.leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px;background:var(--vidro);color:var(--tinta);border-color:var(--borda)}
+
+.raio{fill:none;stroke-linecap:round}
+.raio.b-nascer,.raio.b-agora{stroke:var(--tinta)}
+.raio.b-por{stroke:#fff}
+.raio.nascer{stroke:var(--ouro)}
+.raio.por{stroke:var(--grafite)}
+.raio.agora{stroke:var(--ouroClaro)}
+.rot{width:0!important;height:0!important}
+.chip{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:6px;white-space:nowrap;
+  padding:6px 12px;border-radius:999px;background:var(--vidro);border:1px solid var(--borda);color:var(--tinta);
+  box-shadow:0 3px 10px rgba(60,45,10,.22);font-size:12px;font-weight:600}
+.chip b{font:700 16px/1 var(--num);font-variant-numeric:tabular-nums}
+.chip.nascer{background:linear-gradient(135deg,var(--ouroClaro),var(--ouro));border-color:var(--tinta);font-size:13px;font-weight:700}
+.chip.nascer b{font-size:18px}
+@media (max-width:899px){.chip.nascer{font-size:12px;padding:6px 10px;gap:5px}}
+.chip.agora{font-size:11px;padding:4px 10px}
+.alfinete svg{width:36px;height:46px;overflow:visible;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.alfinete path{fill:var(--ouro);stroke:var(--tinta);stroke-width:2.5}
+.alfinete circle{fill:#fff;stroke:var(--tinta);stroke-width:2}
+.eu{display:grid;place-items:center}
+.eu b{width:20px;height:20px;border-radius:50%;background:#1a6ff0;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.eu .cone{position:absolute;left:50%;top:50%;width:0;height:0;display:none;transform-origin:0 0}
+.eu .cone::before{content:"";position:absolute;left:-26px;top:-60px;width:52px;height:60px;
+  background:linear-gradient(0deg,#1a6ff0,transparent);opacity:.5;clip-path:polygon(50% 100%,0 0,100% 0)}
+body.girando .eu .cone{display:block}
+
+#topo{position:absolute;z-index:20;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);display:flex;gap:8px;align-items:stretch}
+.seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;min-width:0}
+.seg button,.seg label{position:relative;min-height:48px;display:grid;justify-items:center;align-content:center;padding:2px 4px;border-radius:15px;
+  color:var(--tinta2);text-align:center;cursor:pointer;min-width:0}
+.seg b{font-size:15px;font-weight:700;line-height:1.15;white-space:nowrap}
+.seg small{font-size:11px;font-weight:600;line-height:1.15;white-space:nowrap}
+.seg small:empty{display:none}
+.seg .on{background:linear-gradient(135deg,var(--ouroClaro),var(--ouro));color:var(--tinta);box-shadow:0 1px 5px rgba(60,45,10,.28)}
+.seg .on b{font-size:17px}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#abas{position:absolute;z-index:20;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);height:54px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px}
+#abas button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;font-size:15px;font-weight:700;color:var(--tinta2)}
+#abas svg{width:24px;height:24px}
+#abas .on{background:var(--trilho);color:var(--tinta)}
+#abas .on svg{color:var(--ouroTexto)}
+
+#bussola{position:absolute;z-index:12;right:10px;top:calc(env(safe-area-inset-top) + var(--topoH) + 20px);width:150px;display:grid;justify-items:center;gap:6px}
+body:not([data-tela=mapa]) #bussola{display:none}
+#guia{padding:5px 10px;border-radius:14px;font-size:13px;font-weight:700;line-height:1.2;text-align:center;text-wrap:balance}
+#guia:empty{display:none}
+
+#cartao{position:absolute;z-index:10;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 70px);display:grid}
+#resumo{display:grid;gap:2px;padding:10px 14px;width:100%}
+#quando{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ouroTexto)}
+.principal{display:flex;align-items:center;gap:12px;min-width:0}
+.principal strong{font:700 40px/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.principal span{display:grid;min-width:0;flex:1}
+.principal b{font-size:14px;font-weight:700}
+.principal i{font-style:normal;font-size:13px;font-weight:600;color:var(--tinta2)}
+.principal svg{flex:none;width:24px;height:24px;color:var(--tinta3);transition:transform .2s}
+#resumo[aria-expanded=true] .principal svg{transform:rotate(180deg)}
+#onde{font-size:12px;color:var(--tinta2)}
+#aviso{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 10px 10px;padding:6px 6px 6px 12px;border-radius:14px;background:var(--trilho);font-size:13px;font-weight:600}
+#aviso button{min-height:42px;padding:0 14px;border-radius:12px;font-weight:700;white-space:nowrap}
+#mais{display:grid;gap:6px;padding:10px 14px 12px;border-top:1px solid var(--borda);font-size:13px;color:var(--tinta2)}
+#mais .por{display:flex;align-items:baseline;gap:8px;color:var(--tinta)}
+#mais .por strong{font:700 22px/1 var(--num);font-variant-numeric:tabular-nums}
+#mais .por b{font-size:14px}
+#dica{color:var(--tinta3);font-size:12px}
+#bussolaBtn{position:absolute;right:0;top:-122px;width:52px;height:52px;border-radius:26px;display:grid;place-items:center;color:var(--tinta3)}
+#bussolaBtn svg{width:28px;height:28px}
+#bussolaBtn.on{color:var(--ouroTexto)}
+#localizar{position:absolute;right:0;top:-62px;height:52px;min-width:52px;padding:0 13px;border-radius:26px;display:flex;align-items:center;gap:8px;color:var(--tinta3);font-size:14px;font-weight:700}
+#localizar svg{width:26px;height:26px;flex:none}
+#localizar.on{color:var(--ouroTexto)}
+#localizar.manual{color:var(--tinta)}
+#localizar.manual::after{content:"Onde estou"}
+#osm{position:absolute;left:4px;top:-22px;font-size:11px;color:var(--tinta);text-decoration:none;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px}
+
+#lado{position:absolute;inset:0;z-index:15;display:none;background:var(--ceu)}
+body:not([data-tela=mapa]) #lado{display:block}
+body:not([data-tela=mapa]) #cartao{display:none}
+.tela{display:none;height:100%;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;
+  padding:calc(env(safe-area-inset-top) + var(--topoH) + 24px) 16px calc(env(safe-area-inset-bottom) + 84px)}
+body[data-tela=tempo] #telaTempo{display:flex}
+.tela>*{width:100%;max-width:420px;flex:none}
+.tela h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.tela h2+*{margin-top:-2px}
+.tela h2:not(:first-child){margin-top:14px}
+.tela h2 small{display:block;font-size:14px;font-weight:600;color:var(--tinta2);letter-spacing:0}
+#rosa{width:150px;height:152px;filter:drop-shadow(0 4px 10px rgba(60,45,10,.25))}
+#rosa .aro{fill:#fff;stroke:var(--ouro);stroke-width:2}
+#rosa .tr{stroke:var(--tinta3);stroke-width:1.5}
+#rosa .tr.f{stroke:var(--tinta2);stroke-width:2.5}
+#rosa .card{font:700 30px var(--num);fill:var(--tinta);text-anchor:middle;dominant-baseline:central}
+#rosa .card.n{fill:var(--ouroTexto)}
+#rosa .m{opacity:.4;transition:opacity .2s}
+#rosa .m.on{opacity:1}
+#rosa .m line{stroke:var(--tinta);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 7;display:none}
+#rosa .m.on line{display:block}
+#rosa .m circle{stroke:var(--tinta);stroke-width:4}
+#rosa .m.nascer circle{fill:var(--ouro)}#rosa .m.por circle{fill:var(--grafite)}#rosa .m.agora circle{fill:var(--ouroClaro)}
+#rosa .m.baixo circle{fill:#fff}
+#rosa .ponteiro{fill:var(--tinta);transition:fill .2s}
+#rosa .grande{font:700 60px var(--num);fill:var(--tinta);text-anchor:middle;font-variant-numeric:tabular-nums}
+body.alinhado #rosa .ponteiro{fill:var(--ouro);stroke:var(--tinta);stroke-width:2}
+body.alinhado #rosa .aro{stroke-width:6}
+body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--ouro))}
+.nota{font-size:12px;color:var(--tinta3);text-align:center;text-wrap:balance}
+.nota a{color:inherit}
+.rodape{font-size:11px;color:var(--tinta3);text-align:center}
+
+#tempoCx{display:grid;gap:12px}
+.previsao{padding:12px 14px;display:grid;gap:8px}
+.previsao header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.previsao header b{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ouroTexto)}
+.previsao header time{font:700 20px/1 var(--num);font-variant-numeric:tabular-nums}
+.previsao header span{font-size:12px;font-weight:600;color:var(--tinta2);text-align:right}
+.veredito{font:700 20px/1.2 var(--num);text-wrap:balance}
+.medidas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+.medidas li{display:grid;font-size:11px;line-height:1.2;color:var(--tinta2)}
+.medidas b{font:700 18px/1.2 var(--num);color:var(--tinta);font-variant-numeric:tabular-nums}
+.mares li{display:grid;grid-template-columns:62px 1fr auto;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--borda)}
+.mares time{font:700 19px var(--num);font-variant-numeric:tabular-nums}
+.mares b{font-size:15px}
+.mares span{font:600 14px var(--num);color:var(--tinta2);font-variant-numeric:tabular-nums}
+.vazio{font-size:14px;color:var(--tinta2)}
+
+#faixa{position:relative;height:38px;border-radius:12px;border:1px solid var(--borda);background:var(--noite)}
+#faixa i{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--tinta);box-shadow:0 0 0 2px #fff}
+#horas{display:flex;justify-content:space-between;font:600 11px var(--num);color:var(--tinta3);margin-top:-8px}
+#linha{display:grid;overflow:hidden}
+#linha li{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;min-height:50px;padding:6px 14px;border-bottom:1px solid var(--borda)}
+#linha li:last-child{border-bottom:0}
+#linha time{font:600 20px var(--num);font-variant-numeric:tabular-nums}
+#linha b{display:block;font-size:15px;font-weight:600}
+#linha span{display:block;font-size:12px;color:var(--tinta2)}
+#linha em{font:600 11px var(--num);font-style:normal;letter-spacing:.04em;color:var(--tinta2);border:1px solid var(--borda);border-radius:7px;padding:2px 6px}
+#linha li.sol{background:rgba(239,217,143,.3)}
+#linha li.sol time{color:var(--ouroTexto)}
+
+@media (min-width:900px){
+  #mapa{right:440px}
+  #topo{left:20px;top:20px;right:auto;width:400px}
+  #abas,#bussola,#bussolaBtn{display:none!important}
+  #cartao{left:20px;bottom:20px;right:auto;width:400px;display:grid!important}
+  #mais{display:grid!important}
+  .principal svg{display:none}
+  #localizar{right:auto;left:0}
+  #osm{left:auto;right:4px}
+  #lado{display:block!important;left:auto;width:440px;overflow-y:auto;border-left:1px solid var(--borda)}
+  .tela{display:flex!important;height:auto;overflow:visible;padding:24px}
+  .tela{padding-bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-tela="mapa" data-alvo="nascer">
+
+<div id="mapa"></div>
+
+<header id="topo">
+  <div class="seg vidro" id="dias" role="group" aria-label="Dia">
+    <button type="button" data-dia="hoje"><b>Hoje</b><small id="rHoje"></small></button>
+    <button type="button" data-dia="amanha"><b>Amanhã</b><small id="rAmanha"></small></button>
+    <label id="outra"><b id="outraTxt">Outra data</b><input type="date" id="data" aria-label="Escolher outra data"></label>
+  </div>
+</header>
+
+<div id="bussola" hidden>
+  <svg id="rosa" viewBox="-172 -176 344 348" role="img" aria-label="Bússola com a direção do sol">
+    <circle class="aro" r="150"/>
+    <g id="gira"></g>
+    <path class="ponteiro" d="M0-146l14-30h-28z"/>
+    <text class="grande" id="alvoGrau" y="22"></text>
+  </svg>
+  <p id="guia" class="vidro"></p>
+</div>
+
+<section id="cartao" class="vidro" aria-live="polite">
+  <button type="button" id="bussolaBtn" class="vidro" aria-label="Mostrar ou esconder a bússola" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg>
+  </button>
+  <button type="button" id="localizar" class="vidro" aria-label="Voltar para onde estou">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>
+  </button>
+  <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+  <button type="button" id="resumo" aria-expanded="false" aria-controls="mais">
+    <span id="quando">&nbsp;</span>
+    <span class="principal">
+      <strong id="hNascer">--:--</strong>
+      <span><b id="tNascer">Nascer do sol</b><i id="aNascer">&nbsp;</i></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </span>
+    <span id="onde">Procurando sua localização…</span>
+  </button>
+  <p id="aviso" hidden><span>O sol de hoje já nasceu.</span><button type="button" id="verAmanha" class="dourado">Ver amanhã</button></p>
+  <div id="mais" hidden>
+    <p class="por"><b>Pôr do sol</b><strong id="hPor">--:--</strong><span id="aPor"></span></p>
+    <p id="agoraTxt"></p>
+    <p id="norteTxt"></p>
+    <p id="dica"></p>
+  </div>
+</section>
+
+<aside id="lado">
+  <section id="telaTempo" class="tela">
+    <h2>Tempo e maré<small id="tempoSub"></small></h2>
+    <div id="tempoCx"></div>
+    <p class="nota">Previsão do <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. A maré é uma estimativa de modelo e não substitui a tábua de marés da Marinha.</p>
+    <h2>Luz do dia<small id="diaSub"></small></h2>
+    <div id="faixa"><i id="marca" hidden></i></div>
+    <div id="horas"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+    <ol id="linha" class="vidro"></ol>
+    <p class="nota" id="fusoTxt">Horários no fuso deste aparelho.</p>
+    <p class="rodape">Sun Hub · Vetor Solutions · v1.2</p>
+  </section>
+</aside>
+
+<nav id="abas" class="vidro" aria-label="Telas">
+  <button type="button" data-tela="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Sol</button>
+  <button type="button" data-tela="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5a4 4 0 0 1 .6-7.95 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17.5 15.5H7zM3 20c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0"/></svg>Tempo e maré</button>
+</nav>
+
+<script src="vendor/leaflet.js?v=1.9.4"></script>
+<script src="astro.js?v=1.0"></script>
+<script src="app.js?v=1.2"></script>
+</body>
+</html>
