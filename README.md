@@ -80,6 +80,7 @@ Jogos de festa num celular só. O Espião usa a identidade Dossiê e o Seita a V
 
 ## Sun Hub (`/sunhub/`)
 
-App pessoal (noindex, fora do sitemap e do portfólio) em `public/sunhub/` (antes Bússola Solar; `/bussola-solar/` só redireciona), feito para celular: mapa com a linha do nascer e do pôr do sol, bússola por cima do mapa e a aba de tempo, maré e luz do dia. Telas por âncora (`#mapa`, `#tempo`). A aba Tempo mostra só o veredito (céu no nascer e no pôr, vento, mar e maré); os horários de luz ficam recolhidos. `?ll=lat,lng` abre com um ponto já marcado.
+App pessoal (noindex, fora do sitemap e do portfólio) em `public/sunhub/` (antes Bússola Solar; `/bussola-solar/` só redireciona), feito para celular: mapa com a linha do nascer e do pôr do sol, bússola por cima do mapa e a aba de tempo, maré e luz do dia. Telas por âncora (`#mapa`, `#feed`, `#tempo`). A aba Tempo mostra só o veredito (céu no nascer e no pôr, vento, mar e maré); os horários de luz ficam recolhidos. `?ll=lat,lng` abre com um ponto já marcado.
 `astro.js` faz as contas do sol e da declinação magnética (WMM2025, vale até o fim de 2029; depois trocar os coeficientes). O mapa usa o Leaflet de `vendor/` com imagens do OpenStreetMap. Tempo e maré vêm do Open-Meteo (previsão e marine), sem chave. O resto abre sem internet pelo `sw.js`.
+A aba Feed (fotos anônimas do nascer e do pôr do sol, com curtir e denunciar) fala com o serviço de `sunhub/` (Worker `vetor-sunhub`, ver `sunhub/LEIA-ME.md`).
 Ao publicar versão nova, subir o número no rodapé da aba Tempo, nos `?v=` do `index.html` e do `sw.js` e no nome do cache. A imagem do link sai de `scripts/sunhub-og.svg`.

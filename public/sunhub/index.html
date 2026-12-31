@@ -11,9 +11,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sun Hub">
-<link rel="apple-touch-icon" href="icone-180.png?v=1.3">
-<link rel="icon" type="image/svg+xml" href="icone.svg?v=1.3">
-<link rel="manifest" href="manifest.webmanifest?v=1.3">
+<link rel="apple-touch-icon" href="icone-180.png?v=1.4">
+<link rel="icon" type="image/svg+xml" href="icone.svg?v=1.4">
+<link rel="manifest" href="manifest.webmanifest?v=1.4">
 <meta property="og:title" content="Sun Hub">
 <meta property="og:description" content="Para onde o sol nasce e se põe, a que horas, com previsão do tempo e maré.">
 <meta property="og:image" content="https://vetorsolutions.dev.br/sunhub/og-v3.jpg">
@@ -93,7 +93,7 @@ body.girando .eu .cone{display:block}
 .seg .on b{font-size:17px}
 .seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 #abas{position:absolute;z-index:20;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);height:54px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px}
-#abas button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;font-size:15px;font-weight:700;color:var(--tinta2)}
+#abas button{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:15px;font-size:15px;font-weight:700;color:var(--tinta2)}
 #abas svg{width:24px;height:24px}
 #abas .on{background:var(--trilho);color:var(--tinta)}
 #abas .on svg{color:var(--ouroTexto)}
@@ -136,7 +136,7 @@ body:not([data-tela=mapa]) #lado{display:block}
 body:not([data-tela=mapa]) #cartao{display:none}
 .tela{display:none;height:100%;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;
   padding:calc(env(safe-area-inset-top) + var(--topoH) + 24px) 16px calc(env(safe-area-inset-bottom) + 84px)}
-body[data-tela=tempo] #telaTempo{display:flex}
+body[data-tela=tempo] #telaTempo,body[data-tela=feed] #telaFeed{display:flex}
 .tela>*{width:100%;max-width:420px;flex:none}
 .tela h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .tela h2+*{margin-top:-2px}
@@ -160,9 +160,41 @@ body[data-tela=tempo] #telaTempo{display:flex}
 body.alinhado #rosa .ponteiro{fill:var(--ouro);stroke:var(--tinta);stroke-width:2}
 body.alinhado #rosa .aro{stroke-width:6}
 body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--ouro))}
+.botao{min-height:54px;border-radius:18px;font-size:17px;font-weight:700;text-align:center;border:1px solid var(--tinta)}
 .nota{font-size:12px;color:var(--tinta3);text-align:center;text-wrap:balance}
 .nota a{color:inherit}
 .rodape{font-size:11px;color:var(--tinta3);text-align:center}
+
+#novo{min-height:54px;border-radius:18px;border:1px solid var(--tinta);display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:700}
+#novo svg{width:24px;height:24px}
+#feedCx{display:grid;gap:14px}
+.post{overflow:hidden;display:grid}
+.post img{display:block;width:100%;object-fit:cover;background:var(--trilho)}
+.post footer{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;padding:10px 12px 6px}
+.bola{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 17px var(--num)}
+.post b{display:block;font-size:15px;font-weight:700}
+.post small{display:block;font-size:12px;color:var(--tinta2)}
+.curtir i{font-style:normal}
+.curtir{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:22px;background:var(--trilho);font:700 15px var(--num);font-variant-numeric:tabular-nums}
+.curtir svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.curtir.on{color:#b3261e}
+.curtir.on svg{fill:currentColor}
+.acao{grid-column:1/-1;justify-self:start;min-height:34px;font-size:12px;font-weight:600;color:var(--tinta3)}
+.acao.certeza{color:#b3261e}
+dialog{border:0;padding:0;margin:0;background:none;color:inherit;width:100%;height:100%;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(30,26,18,.5)}
+#postarForm{position:absolute;left:0;right:0;bottom:0;max-width:480px;max-height:100%;margin:0 auto;overflow-y:auto;display:grid;gap:12px;
+  padding:18px 16px calc(env(safe-area-inset-bottom) + 14px);border-radius:24px 24px 0 0;background:var(--fundo)}
+#postarForm h2{font-size:22px;font-weight:700}
+.escolhe{position:relative;display:grid;place-items:center;min-height:140px;border-radius:18px;border:2px dashed var(--ouro);background:#fff;font-size:16px;font-weight:700;overflow:hidden;cursor:pointer}
+.escolhe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.escolhe img{display:block;width:100%;max-height:36vh;object-fit:cover}
+.chave{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 14px;border-radius:14px;background:#fff;border:1px solid var(--borda);font-size:16px;font-weight:600}
+.chave input{width:26px;height:26px;accent-color:var(--ouro)}
+#publicar:disabled{opacity:.45}
+#cancelar{min-height:44px;text-align:center;font-weight:700;color:var(--tinta2)}
+#postErro{color:#b3261e;font-size:14px;font-weight:600;text-align:center}
+#postErro:empty{display:none}
 
 #tempoCx{display:grid;gap:12px}
 .previsao{padding:14px 16px;display:grid;gap:2px}
@@ -203,15 +235,16 @@ body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--our
 @media (min-width:900px){
   #mapa{right:440px}
   #topo{left:20px;top:20px;right:auto;width:400px}
-  #abas,#bussola,#bussolaBtn{display:none!important}
+  #bussola,#bussolaBtn,#abas [data-tela=mapa]{display:none!important}
+  #abas{left:auto;right:20px;top:16px;bottom:auto;width:400px}
   #cartao{left:20px;bottom:20px;right:auto;width:400px;display:grid!important}
   #mais{display:grid!important}
   .principal svg{display:none}
   #localizar{right:auto;left:0}
   #osm{left:auto;right:4px}
   #lado{display:block!important;left:auto;width:440px;overflow-y:auto;border-left:1px solid var(--borda)}
-  .tela{display:flex!important;height:auto;overflow:visible;padding:24px}
-  .tela{padding-bottom:24px}
+  .tela{height:auto;overflow:visible;padding:88px 24px 24px}
+  body:not([data-tela=feed]) #telaTempo{display:flex}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -265,6 +298,13 @@ body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--our
 </section>
 
 <aside id="lado">
+  <section id="telaFeed" class="tela">
+    <h2>Feed<small>Fotos do nascer e do pôr do sol, sem nome.</small></h2>
+    <button type="button" id="novo" class="dourado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Postar foto</button>
+    <div id="feedCx"></div>
+    <button type="button" id="maisFeed" class="botao" hidden>Ver mais fotos</button>
+  </section>
+
   <section id="telaTempo" class="tela">
     <h2>Tempo e maré<small id="tempoSub"></small></h2>
     <div id="tempoCx"></div>
@@ -276,17 +316,35 @@ body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--our
       <p class="nota" id="fusoTxt">Horários no fuso deste aparelho.</p>
     </details>
     <p class="nota">Previsão do <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. A maré é uma estimativa de modelo e não substitui a tábua de marés da Marinha.</p>
-    <p class="rodape">Sun Hub · Vetor Solutions · v1.3</p>
+    <p class="rodape">Sun Hub · Vetor Solutions · v1.4</p>
   </section>
 </aside>
 
 <nav id="abas" class="vidro" aria-label="Telas">
   <button type="button" data-tela="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Sol</button>
-  <button type="button" data-tela="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5a4 4 0 0 1 .6-7.95 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17.5 15.5H7zM3 20c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0"/></svg>Tempo e maré</button>
+  <button type="button" data-tela="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>Feed</button>
+  <button type="button" data-tela="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5a4 4 0 0 1 .6-7.95 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17.5 15.5H7zM3 20c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0"/></svg>Tempo</button>
 </nav>
+
+<dialog id="postar">
+  <form id="postarForm" method="dialog">
+    <h2>Postar foto</h2>
+    <label class="escolhe"><span id="escolheTxt">Escolher foto</span><img id="previa" alt="" hidden><input type="file" id="arq" accept="image/*" aria-label="Escolher foto"></label>
+    <div class="seg vidro" id="tipos" role="group" aria-label="Tipo de foto">
+      <button type="button" data-tipo="nascer" class="on"><b>Nascer do sol</b></button>
+      <button type="button" data-tipo="por"><b>Pôr do sol</b></button>
+    </div>
+    <label class="chave">Mostrar a cidade<input type="checkbox" id="comLugar"></label>
+    <label class="chave">Mostrar data e hora da foto<input type="checkbox" id="comHora" checked></label>
+    <p class="nota">A foto fica pública, sem o seu nome. Poste só foto sua, do nascer ou do pôr do sol, sem pessoas.</p>
+    <p id="postErro" role="alert"></p>
+    <button type="button" id="publicar" class="botao dourado" disabled>Publicar</button>
+    <button type="button" id="cancelar">Cancelar</button>
+  </form>
+</dialog>
 
 <script src="vendor/leaflet.js?v=1.9.4"></script>
 <script src="astro.js?v=1.0"></script>
-<script src="app.js?v=1.3"></script>
+<script src="app.js?v=1.4"></script>
 </body>
 </html>

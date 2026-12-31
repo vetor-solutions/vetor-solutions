@@ -1,0 +1,10 @@
+name = "vetor-sunhub"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# O segredo SAL (mistura dos identificadores) e o opcional ADMIN (chave de moderação) ficam só no painel da Cloudflare.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vetor-sunhub"
+database_id = "72473f1a-b669-47f0-be77-d2737fc65bd0"
