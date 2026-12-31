@@ -6,44 +6,54 @@
   var PONTOS = ['norte', 'nor-nordeste', 'nordeste', 'lés-nordeste', 'leste', 'lés-sudeste', 'sudeste', 'sul-sudeste',
     'sul', 'sul-sudoeste', 'sudoeste', 'oés-sudoeste', 'oeste', 'oés-noroeste', 'noroeste', 'nor-noroeste'];
   var NOME = { nascer: 'nascer do sol', por: 'pôr do sol', agora: 'sol' };
+  var CURTO = { nascer: 'Nascer', por: 'Pôr', agora: 'Sol agora' };
 
   var $ = function (id) { return document.getElementById(id); };
   var corpo = document.body;
   var toque = matchMedia('(hover: none)').matches;
 
+  var salvo = {};
+  try { salvo = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) {}
+
   var S = {
     pos: null, gps: null, prec: null, manual: false, antiga: false, erro: null,
-    modo: 'auto', autoAmanha: new Date().getHours() >= 18, data: null,
-    ev: null, sol: null, decl: 0,
-    alvo: 'nascer', rumo: null, giro: 0, precRumo: null, sensor: 'nada'
+    modo: 'auto', autoAmanha: new Date().getHours() >= 6, data: null,
+    ev: null, sol: null, decl: 0, aberto: false,
+    bussola: !!salvo.bussola, alvo: 'nascer', rumo: null, giro: 0, precRumo: null, sensor: 'nada'
   };
 
   function hm(t) { return t == null ? '--:--' : new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
   function ponto(az) { return PONTOS[Math.round(az / 22.5) % 16]; }
   function grau(az) { return (Math.round(az) % 360) + '°'; }
   function menor(a) { return ((a % 360) + 540) % 360 - 180; }
+  function virg(n, casas) { return n.toFixed(casas).replace('.', ',').replace('-', '\u2212'); }
   function hoje() { var n = new Date(); return [n.getFullYear(), n.getMonth(), n.getDate()]; }
   function soma(d, k) { var x = new Date(d[0], d[1], d[2] + k); return [x.getFullYear(), x.getMonth(), x.getDate()]; }
   function igual(a, b) { return a[0] === b[0] && a[1] === b[1] && a[2] === b[2]; }
   function largo() { return innerWidth >= 900; }
+  function curta(d) {
+    return new Date(d[0], d[1], d[2]).toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '').replace(' de ', ' ');
+  }
+  function longa(d) { return new Date(d[0], d[1], d[2]).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); }
 
   function modoReal() { return S.modo === 'auto' ? (S.autoAmanha ? 'amanha' : 'hoje') : S.modo; }
   function dataAtiva() {
     var m = modoReal();
     return m === 'data' ? S.data : m === 'amanha' ? soma(hoje(), 1) : hoje();
   }
+  function prefixo() { var m = modoReal(); return m === 'hoje' ? 'hoje' : m === 'amanha' ? 'amanhã' : ''; }
 
   /* ---------- mapa ---------- */
 
-  var salvo = null;
-  try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) {}
-  if (salvo && typeof salvo.lat === 'number') { S.pos = L.latLng(salvo.lat, salvo.lng); S.antiga = true; }
+  var q = /[?&]ll=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.search);
+  if (q) { S.pos = L.latLng(+q[1], +q[2]); S.manual = true; }
+  else if (typeof salvo.lat === 'number') { S.pos = L.latLng(salvo.lat, salvo.lng); S.antiga = true; }
 
   var mapa = L.map('mapa', { zoomControl: false, attributionControl: false, zoomSnap: 0.5, worldCopyJump: true })
     .setView(S.pos || [-15.6, -52], S.pos ? 16 : 4);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
   L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa);
-  var camada = L.layerGroup().addTo(mapa), pino = null;
+  var camada = L.layerGroup().addTo(mapa), eu = null, alfinete = null;
 
   function px(az, dist) {
     var z = mapa.getZoom(), p = mapa.project(S.pos, z);
@@ -51,32 +61,44 @@
   }
 
   function raio(az, tipo, texto, dist) {
-    var fim = px(az, Math.min(3000, 256 * Math.pow(2, mapa.getZoom()) / 3));
-    var tracejado = tipo === 'agora' ? '2 10' : null;
-    L.polyline([S.pos, fim], { className: 'raio base', weight: 8, interactive: false }).addTo(camada);
-    L.polyline([S.pos, fim], { className: 'raio ' + tipo, weight: 4.5, dashArray: tracejado, interactive: false }).addTo(camada);
+    var fim = px(az, Math.min(3000, 256 * Math.pow(2, mapa.getZoom()) / 3)), forte = tipo === 'nascer';
+    L.polyline([S.pos, fim], { className: 'raio b-' + tipo, weight: forte ? 10 : 7, interactive: false }).addTo(camada);
+    L.polyline([S.pos, fim], { className: 'raio ' + tipo, weight: forte ? 6 : 4, dashArray: tipo === 'agora' ? '2 10' : null, interactive: false }).addTo(camada);
     L.marker(px(az, dist), {
-      icon: L.divIcon({ className: 'rot', html: '<span class="chip ' + tipo + '"><i></i>' + texto + '</span>', iconSize: null }),
+      icon: L.divIcon({ className: 'rot', html: '<span class="chip ' + tipo + '">' + texto + '</span>', iconSize: null }),
       interactive: false, keyboard: false
     }).addTo(camada);
+  }
+
+  function marcadores() {
+    if (S.gps) {
+      if (!eu) {
+        eu = L.marker(S.gps, {
+          icon: L.divIcon({ className: 'eu', html: '<i class="cone"></i><b></b>', iconSize: [30, 30], iconAnchor: [15, 15] }),
+          interactive: false, keyboard: false, zIndexOffset: 500
+        }).addTo(mapa);
+      } else eu.setLatLng(S.gps);
+    }
+    var fixo = S.pos && (S.manual || !S.gps);
+    if (fixo && !alfinete) {
+      alfinete = L.marker(S.pos, {
+        icon: L.divIcon({ className: 'alfinete', html: '<svg viewBox="0 0 36 46"><path d="M18 44C8 31 3 24 3 17a15 15 0 0 1 30 0c0 7-5 14-15 27z"/><circle cx="18" cy="17" r="6"/></svg>', iconSize: [36, 46], iconAnchor: [18, 44] }),
+        draggable: true, zIndexOffset: 1000, keyboard: false
+      }).addTo(mapa);
+      alfinete.on('drag', function () { fixa(alfinete.getLatLng(), true); });
+      alfinete.on('dragend', guarda);
+    } else if (fixo && !alfinete.getLatLng().equals(S.pos)) alfinete.setLatLng(S.pos);
+    else if (!fixo && alfinete) { mapa.removeLayer(alfinete); alfinete = null; }
   }
 
   function desenha() {
     camada.clearLayers();
     if (!S.pos) return;
-    if (!pino) {
-      pino = L.marker(S.pos, {
-        icon: L.divIcon({ className: 'eu', html: '<i class="cone"></i><b></b>', iconSize: [30, 30], iconAnchor: [15, 15] }),
-        draggable: true, zIndexOffset: 1000, keyboard: false
-      }).addTo(mapa);
-      pino.on('drag', function () { fixa(pino.getLatLng(), true); });
-      pino.on('dragend', guarda);
-    } else if (!pino.getLatLng().equals(S.pos)) pino.setLatLng(S.pos);
-
-    var e = S.ev, longe = largo() ? 170 : 122;
-    if (S.sol && S.sol.alt > -0.833) raio(S.sol.az, 'agora', 'Sol agora', 78);
+    marcadores();
+    var e = S.ev, p = prefixo(), longe = largo() ? 170 : 104;
+    if (S.sol && S.sol.alt > -0.833) raio(S.sol.az, 'agora', 'Sol agora', 74);
     if (e && e.por) raio(e.por.az, 'por', '<b>' + hm(e.por.t) + '</b>Pôr', longe);
-    if (e && e.nascer) raio(e.nascer.az, 'nascer', '<b>' + hm(e.nascer.t) + '</b>Nascer', longe);
+    if (e && e.nascer) raio(e.nascer.az, 'nascer', '<b>' + hm(e.nascer.t) + '</b>Nascer' + (p ? ' ' + p : ''), longe);
     cone();
   }
 
@@ -84,23 +106,24 @@
     if (!S.pos) return;
     var m = $('mapa').getBoundingClientRect(), dx = 0, dy = 0;
     if (largo()) dx = -200;
-    else dy = ((m.bottom - $('cartao').getBoundingClientRect().top + 60) - $('topo').getBoundingClientRect().bottom) / 2;
+    else dy = ((m.bottom - $('cartao').getBoundingClientRect().top) - $('topo').getBoundingClientRect().bottom) / 2;
     mapa.setView(S.pos, zoom || mapa.getZoom(), { animate: false });
     mapa.panBy([dx, dy], { animate: false });
   }
 
   function fixa(ll, arrastando) {
-    S.manual = true; S.antiga = false; S.erro = null;
+    S.manual = true; S.antiga = false;
     S.pos = L.latLng(ll.lat, ll.lng);
     calcula();
     if (!arrastando) guarda();
   }
 
   function guarda() {
-    try { localStorage.setItem(CHAVE, JSON.stringify({ lat: S.pos.lat, lng: S.pos.lng })); } catch (e) {}
+    try { localStorage.setItem(CHAVE, JSON.stringify({ lat: S.pos && S.pos.lat, lng: S.pos && S.pos.lng, bussola: S.bussola })); } catch (e) {}
   }
 
   mapa.on('zoomend', desenha);
+  mapa.on('click', function (e) { fixa(e.latlng); });
   mapa.on('contextmenu', function (e) { fixa(e.latlng); });
 
   /* ---------- localização ---------- */
@@ -110,7 +133,7 @@
     var ll = L.latLng(p.coords.latitude, p.coords.longitude), primeira = !S.gps;
     var mudou = primeira || S.gps.distanceTo(ll) > 8;
     S.gps = ll; S.prec = p.coords.accuracy; S.erro = null;
-    if (S.manual) return;
+    if (S.manual) { marcadores(); textoOnde(); return; }
     if (!mudou && !S.antiga) { textoOnde(); return; }
     S.pos = ll; S.antiga = false;
     calcula(); guarda();
@@ -127,9 +150,8 @@
   }
 
   $('localizar').addEventListener('click', function () {
-    S.manual = false;
-    if (S.gps) { S.pos = S.gps; S.antiga = false; calcula(); centra(Math.max(mapa.getZoom(), 15)); guarda(); }
-    else { S.erro = null; textoOnde(); localiza(); if (S.pos) centra(); }
+    if (S.gps) { S.manual = false; S.pos = S.gps; S.antiga = false; calcula(); centra(Math.max(mapa.getZoom(), 15)); guarda(); }
+    else { S.erro = null; textoOnde(); localiza(); }
   });
 
   /* ---------- contas ---------- */
@@ -139,12 +161,13 @@
       var agora = Date.now(), h = hoje();
       if (S.modo === 'auto') {
         var e0 = Astro.dia(h[0], h[1], h[2], S.pos.lat, S.pos.lng);
-        S.autoAmanha = e0.por ? agora > e0.por.t : false;
+        S.autoAmanha = agora > (e0.nascer ? e0.nascer.t : e0.pino.t);
       }
       var d = dataAtiva();
       S.ev = Astro.dia(d[0], d[1], d[2], S.pos.lat, S.pos.lng);
       S.sol = Astro.sol(agora, S.pos.lat, S.pos.lng);
       S.decl = Astro.declinacao(S.pos.lat, S.pos.lng, agora);
+      buscaTempo();
     }
     pinta();
   }
@@ -155,57 +178,66 @@
     return e ? e.az : null;
   }
 
-  /* ---------- telas ---------- */
+  /* ---------- barra de baixo ---------- */
 
   function textoOnde() {
-    var t;
-    if (S.manual) t = 'Ponto escolhido no mapa';
-    else if (S.gps) t = 'Sua localização' + (S.prec ? ' · precisão de ' + Math.max(1, Math.round(S.prec)) + ' m' : '');
-    else if (S.erro === 'negada') t = S.pos ? 'Localização bloqueada · mostrando o último lugar' : 'Localização bloqueada. Libere nos ajustes do navegador ou escolha o ponto no mapa.';
-    else if (S.erro) t = S.pos ? 'Sem sinal de localização · mostrando o último lugar' : 'Não consegui sua localização. Escolha o ponto no mapa.';
+    var t, toca = toque ? 'Toque' : 'Clique';
+    if (S.manual) t = 'A partir do ponto marcado no mapa';
+    else if (S.gps) t = 'A partir de onde você está · ' + toca.toLowerCase() + ' no mapa para marcar outro lugar';
+    else if (S.erro === 'negada') t = S.pos ? 'Localização bloqueada · mostrando o último lugar' : 'Localização bloqueada. ' + toca + ' no mapa para marcar o lugar.';
+    else if (S.erro) t = S.pos ? 'Sem sinal de localização · mostrando o último lugar' : 'Não achei sua localização. ' + toca + ' no mapa para marcar o lugar.';
     else t = S.pos ? 'Último lugar · procurando sua localização…' : 'Procurando sua localização…';
     $('onde').textContent = t;
     $('localizar').classList.toggle('on', !S.manual && !!S.gps);
-    $('dica').textContent = (toque ? 'Segure o dedo no mapa' : 'Clique com o botão direito no mapa') + ' para ver outro lugar.';
+    $('localizar').classList.toggle('manual', S.manual);
   }
 
   function pintaTopo() {
-    var d = dataAtiva(), m = modoReal(), dt = new Date(d[0], d[1], d[2]);
-    $('dataTxt').textContent = dt.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.,/, ',');
+    var d = dataAtiva(), m = modoReal();
+    $('rHoje').textContent = curta(hoje());
+    $('rAmanha').textContent = curta(soma(hoje(), 1));
     [].forEach.call($('dias').children, function (b) { b.classList.toggle('on', (b.dataset.dia || 'data') === m); });
-    $('outraTxt').textContent = m === 'data'
-      ? dt.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: d[0] !== hoje()[0] ? '2-digit' : undefined }).replace(/ de /g, ' ').replace('.', '')
-      : 'Outra data';
+    $('outraTxt').textContent = m === 'data' ? curta(d) : 'Outra data';
     $('data').value = d[0] + '-' + ('0' + (d[1] + 1)).slice(-2) + '-' + ('0' + d[2]).slice(-2);
   }
 
   function pintaCartao() {
-    var e = S.ev;
+    var e = S.ev, d = dataAtiva(), p = prefixo();
     textoOnde();
-    if (!e) return;
+    $('quando').textContent = (p ? p + ', ' : '') + longa(d);
+    $('tNascer').textContent = d[1] === 0 && d[2] === 1 ? '1º nascer do sol de ' + d[0] : 'Nascer do sol';
+    $('resumo').setAttribute('aria-expanded', S.aberto);
+    $('mais').hidden = !S.aberto;
+    $('dica').textContent = 'Arraste o alfinete para ajustar o ponto. O botão de mira volta para onde você está.';
+    if (!e) { $('aviso').hidden = true; return; }
     $('hNascer').textContent = e.nascer ? hm(e.nascer.t) : '--:--';
     $('hPor').textContent = e.por ? hm(e.por.t) : '--:--';
-    var vazio = e.semDia ? 'O sol não nasce nesta data' : 'O sol não se põe nesta data';
-    $('aNascer').textContent = e.nascer ? grau(e.nascer.az) + ' · ' + ponto(e.nascer.az) : vazio;
-    $('aPor').textContent = e.por ? grau(e.por.az) + ' · ' + ponto(e.por.az) : '\u00a0';
+    $('aNascer').textContent = e.nascer ? grau(e.nascer.az) + ' · ' + ponto(e.nascer.az) : e.semDia ? 'O sol não nasce nesta data' : 'O sol não se põe nesta data';
+    $('aPor').textContent = e.por ? grau(e.por.az) + ' · ' + ponto(e.por.az) : '';
+    $('aviso').hidden = !(p === 'hoje' && e.nascer && Date.now() > e.nascer.t);
     $('agoraTxt').textContent = S.sol.alt > -0.833
-      ? 'Sol agora a ' + grau(S.sol.az) + ' (' + ponto(S.sol.az) + '), ' + Math.max(0, Math.round(S.sol.alt)) + '° acima do horizonte'
-      : 'Agora o sol está abaixo do horizonte';
+      ? 'Sol agora a ' + grau(S.sol.az) + ' (' + ponto(S.sol.az) + '), ' + Math.max(0, Math.round(S.sol.alt)) + '° acima do horizonte.'
+      : 'Agora o sol está abaixo do horizonte.';
+    $('norteTxt').textContent = 'Direções pelo norte verdadeiro. Declinação magnética aqui: ' + virg(S.decl, 1) + '°' + (S.sensor === 'ligado' ? ', já corrigida na bússola.' : '.');
   }
+
+  $('resumo').addEventListener('click', function () { S.aberto = !S.aberto; pintaCartao(); });
+  $('verAmanha').addEventListener('click', function () { S.modo = 'amanha'; calcula(); });
+
+  /* ---------- bússola sobre o mapa ---------- */
 
   var letras = [];
   function montaRosa() {
     var s = '', a, f;
-    for (a = 0; a < 360; a += 5) {
-      f = a % 30 === 0;
-      s += '<line class="tr' + (f ? ' f' : '') + '" y1="-150" y2="' + (-150 + (a % 90 === 0 ? 15 : f ? 11 : 6)) + '" transform="rotate(' + a + ')"/>';
-      if (f && a % 90) s += '<text class="numero" data-a="' + a + '" data-r="126">' + a + '</text>';
+    for (a = 0; a < 360; a += 10) {
+      f = a % 90 === 0;
+      s += '<line class="tr' + (a % 30 === 0 ? ' f' : '') + '" y1="-150" y2="' + (f ? -128 : a % 30 === 0 ? -136 : -142) + '" transform="rotate(' + a + ')"/>';
     }
     [['N', 0], ['L', 90], ['S', 180], ['O', 270]].forEach(function (c) {
-      s += '<text class="card' + (c[1] ? '' : ' n') + '" data-a="' + c[1] + '" data-r="118">' + c[0] + '</text>';
+      s += '<text class="card' + (c[1] ? '' : ' n') + '" data-a="' + c[1] + '">' + c[0] + '</text>';
     });
     ['por', 'nascer', 'agora'].forEach(function (t) {
-      s += '<g class="m ' + t + '" id="m-' + t + '"><line y1="-62" y2="-136"/><circle cy="-150" r="' + (t === 'agora' ? 8 : 10) + '"/></g>';
+      s += '<g class="m ' + t + '" id="m-' + t + '"><line y1="-70" y2="-132"/><circle cy="-150" r="' + (t === 'agora' ? 13 : 17) + '"/></g>';
     });
     $('gira').innerHTML = s;
     letras = [].slice.call($('gira').querySelectorAll('text'));
@@ -213,8 +245,10 @@
 
   function pintaRosa() {
     var e = S.ev, az = azAlvo();
-    [].forEach.call($('alvos').children, function (b) { b.classList.toggle('on', b.dataset.alvo === S.alvo); });
     corpo.dataset.alvo = S.alvo;
+    $('bussola').hidden = !S.bussola || !toque;
+    $('bussolaBtn').classList.toggle('on', S.bussola);
+    $('bussolaBtn').setAttribute('aria-pressed', S.bussola);
     [['nascer', e && e.nascer && e.nascer.az], ['por', e && e.por && e.por.az], ['agora', S.sol && S.sol.az]].forEach(function (m) {
       var g = $('m-' + m[0]);
       g.style.display = m[1] == null ? 'none' : '';
@@ -224,58 +258,179 @@
     if (S.sol && S.sol.alt <= -0.833 && S.alvo !== 'agora') $('m-agora').style.display = 'none';
     $('m-agora').classList.toggle('baixo', !!S.sol && S.sol.alt <= -0.833);
     $('alvoGrau').textContent = az == null ? '' : grau(az);
-    $('alvoNome').textContent = az == null ? '' : ponto(az);
     guia();
   }
 
   function guia() {
-    var az = azAlvo(), g = $('guia'), sub = $('guiaSub'), nome = NOME[S.alvo], hora = '';
-    if (S.alvo !== 'agora' && S.ev && S.ev[S.alvo]) hora = ' às ' + hm(S.ev[S.alvo].t);
-    $('ativar').hidden = S.sensor !== 'pedir';
+    var az = azAlvo(), g = $('guia');
     corpo.classList.toggle('girando', S.sensor === 'ligado');
     $('gira').setAttribute('transform', 'rotate(' + (-S.giro).toFixed(1) + ')');
     letras.forEach(function (t) {
       var a = +t.dataset.a;
-      t.setAttribute('transform', 'rotate(' + a + ') translate(0,-' + t.dataset.r + ') rotate(' + (S.giro - a).toFixed(1) + ')');
+      t.setAttribute('transform', 'rotate(' + a + ') translate(0,-104) rotate(' + (S.giro - a).toFixed(1) + ')');
     });
-    var norte = '';
-    if (S.pos) norte = 'Norte verdadeiro · declinação magnética de ' + S.decl.toFixed(1).replace('.', ',').replace('-', '\u2212') + '°' + (S.sensor === 'ligado' ? ' já corrigida' : '');
-    if (S.sensor === 'ligado' && S.precRumo > 0) norte += ' · bússola com precisão de ' + Math.round(S.precRumo) + '°';
-    $('norteTxt').textContent = norte;
-
-    if (az == null) {
-      g.textContent = !S.pos ? 'Sem localização ainda' : S.ev && S.ev.semDia ? 'O sol não nasce nesta data' : 'O sol não se põe nesta data';
-      sub.textContent = !S.pos ? 'Volte ao mapa e escolha um ponto.' : '';
-      corpo.classList.remove('alinhado');
-      return;
-    }
+    if (az == null) { g.textContent = ''; corpo.classList.remove('alinhado'); return; }
     if (S.sensor !== 'ligado') {
-      g.textContent = (S.alvo === 'agora' ? 'Sol agora' : nome.charAt(0).toUpperCase() + nome.slice(1) + hora);
-      sub.textContent = S.sensor === 'pedir' ? 'Ative a bússola e gire o celular até a marca colorida chegar na seta.'
-        : S.sensor === 'negada' ? 'O sensor de movimento está bloqueado neste navegador. O mostrador fica com o norte para cima.'
-        : 'Mostrador com o norte para cima. No celular ele gira junto com você.';
       corpo.classList.remove('alinhado');
+      g.textContent = S.sensor === 'pedir' ? 'Toque para ligar a bússola' : S.sensor === 'negada' ? 'Sensor bloqueado. ' + CURTO[S.alvo] + ' a ' + grau(az) : CURTO[S.alvo] + ' a ' + grau(az);
       return;
     }
     var dif = menor(az - S.rumo), reto = Math.abs(dif) <= 3;
     if (reto && !corpo.classList.contains('alinhado') && navigator.vibrate) navigator.vibrate(25);
     corpo.classList.toggle('alinhado', reto);
-    g.textContent = reto ? 'De frente para o ' + nome : Math.round(Math.abs(dif)) + '° à ' + (dif > 0 ? 'direita' : 'esquerda');
-    sub.textContent = (S.alvo === 'agora' && S.sol.alt <= -0.833 ? 'O sol está abaixo do horizonte. ' : S.alvo === 'agora' ? '' : nome.charAt(0).toUpperCase() + nome.slice(1) + hora + '. ')
-      + 'Você aponta para ' + grau(S.rumo) + ' (' + ponto(S.rumo) + ').';
+    g.textContent = reto ? 'De frente para o ' + NOME[S.alvo] : CURTO[S.alvo] + ': ' + Math.round(Math.abs(dif)) + '° à ' + (dif > 0 ? 'direita' : 'esquerda');
   }
 
   function cone() {
-    var c = pino && pino.getElement() && pino.getElement().querySelector('.cone');
+    var c = eu && eu.getElement() && eu.getElement().querySelector('.cone');
     if (c && S.rumo != null) c.style.transform = 'rotate(' + S.rumo.toFixed(0) + 'deg)';
+  }
+
+  var quadro = 0;
+  function gira(ev) {
+    var h;
+    if (typeof ev.webkitCompassHeading === 'number') {
+      if (ev.webkitCompassHeading < 0) return;
+      h = ev.webkitCompassHeading; S.precRumo = ev.webkitCompassAccuracy;
+    } else if (ev.absolute === true && ev.alpha != null) h = 360 - ev.alpha;
+    else return;
+    h += ((screen.orientation && screen.orientation.angle) || window.orientation || 0) + S.decl;
+    h = ((h % 360) + 360) % 360;
+    if (S.rumo == null) { S.rumo = h; S.giro = h; }
+    else { var passo = menor(h - S.rumo) * 0.3; S.rumo = ((S.rumo + passo) % 360 + 360) % 360; S.giro += passo; }
+    S.sensor = 'ligado';
+    if (!quadro) quadro = requestAnimationFrame(function () { quadro = 0; guia(); cone(); });
+  }
+  var D = window.DeviceOrientationEvent;
+  if (D && toque) {
+    addEventListener('deviceorientationabsolute', gira);
+    addEventListener('deviceorientation', gira);
+    if (typeof D.requestPermission === 'function') S.sensor = 'pedir';
+  }
+  function pede() {
+    if (S.sensor !== 'pedir') return;
+    D.requestPermission().then(function (r) {
+      if (S.sensor !== 'ligado') S.sensor = r === 'granted' ? 'nada' : 'negada';
+      guia();
+    }).catch(function () { S.sensor = 'negada'; guia(); });
+  }
+  $('bussolaBtn').addEventListener('click', function () {
+    S.bussola = !S.bussola;
+    if (S.bussola) pede();
+    guarda(); pintaRosa();
+  });
+  $('bussola').addEventListener('click', function () {
+    if (S.sensor === 'pedir') { pede(); return; }
+    S.alvo = S.alvo === 'nascer' ? 'por' : S.alvo === 'por' ? 'agora' : 'nascer';
+    pintaRosa();
+  });
+
+  /* ---------- tempo e maré ---------- */
+
+  var tempo = { chave: null, estado: 'nada', ar: null, mar: null }, espera = 0;
+
+  function pega(url, fim) {
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) { fim(d && !d.error ? d : null); }).catch(function () { fim(null); });
+  }
+
+  function buscaTempo() {
+    var k = S.pos.lat.toFixed(2) + ',' + S.pos.lng.toFixed(2);
+    clearTimeout(espera);
+    if (k === tempo.chave) return;
+    espera = setTimeout(function () {
+      var lat = S.pos.lat, lng = S.pos.lng, base = 'latitude=' + lat.toFixed(3) + '&longitude=' + lng.toFixed(3) + '&timeformat=unixtime&hourly=';
+      tempo = { chave: k, estado: 'buscando', ar: null, mar: null };
+      pintaTempo();
+      pega('https://api.open-meteo.com/v1/forecast?forecast_days=16&' + base + 'temperature_2m,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,precipitation_probability', function (d) {
+        if (tempo.chave !== k) return;
+        tempo.ar = d && d.hourly; tempo.estado = tempo.ar ? 'ok' : 'erro';
+        pintaTempo();
+      });
+      pega('https://marine-api.open-meteo.com/v1/marine?' + base + 'wave_height,sea_level_height_msl,sea_surface_temperature', function (d) {
+        if (tempo.chave !== k) return;
+        var perto = d && d.hourly && L.latLng(d.latitude, d.longitude).distanceTo([lat, lng]) < 30000;
+        tempo.mar = perto ? d.hourly : false;
+        pintaTempo();
+      });
+    }, 700);
+  }
+
+  function em(h, nome, t) {
+    var T = h.time, v = h[nome], s = t / 1000, i, f;
+    if (!v || s < T[0] || s > T[T.length - 1]) return null;
+    i = Math.min(T.length - 2, Math.floor((s - T[0]) / 3600));
+    if (v[i] == null || v[i + 1] == null) return v[i] == null ? v[i + 1] : v[i];
+    f = (s - T[i]) / 3600;
+    return nome === 'wind_direction_10m' ? v[f < 0.5 ? i : i + 1] : v[i] + (v[i + 1] - v[i]) * f;
+  }
+
+  function mares(h, ini, fim) {
+    var T = h.time, v = h.sea_level_height_msl, lista = [], i, a, b, c, den, d, alta;
+    if (!v) return lista;
+    for (i = 1; i < T.length - 1; i++) {
+      a = v[i - 1]; b = v[i]; c = v[i + 1];
+      if (a == null || b == null || c == null) continue;
+      alta = b >= a && b > c;
+      if (!alta && !(b <= a && b < c)) continue;
+      den = a - 2 * b + c; d = den ? 0.5 * (a - c) / den : 0;
+      var t = (T[i] + d * 3600) * 1000;
+      if (t >= ini && t < fim) lista.push({ t: t, alta: alta, m: b - 0.25 * (a - c) * d });
+    }
+    return lista;
+  }
+
+  function ceu(n, chuva, vis) {
+    var t = n < 25 ? 'Céu limpo, deve dar para ver' : n < 60 ? 'Algumas nuvens, deve dar para ver' : n < 85 ? 'Bem nublado, pode atrapalhar' : 'Céu encoberto, difícil ver o sol';
+    if (chuva != null && chuva >= 50) t += ', e pode chover';
+    else if (vis != null && vis < 5000) t += ', com névoa';
+    return t;
+  }
+
+  function quadroTempo(titulo, t) {
+    var h = tempo.ar, n = em(h, 'cloud_cover', t);
+    if (n == null) return '';
+    var vis = em(h, 'visibility', t), chuva = em(h, 'precipitation_probability', t), vento = em(h, 'wind_speed_10m', t), dir = em(h, 'wind_direction_10m', t), temp = em(h, 'temperature_2m', t);
+    function li(v, rot) { return v == null ? '' : '<li><b>' + v + '</b>' + rot + '</li>'; }
+    return '<article class="vidro previsao"><header><b>' + titulo + '</b><time>' + hm(t) + '</time></header>' +
+      '<p class="veredito">' + ceu(n, chuva, vis) + '</p><ul class="medidas">' +
+      li(Math.round(n) + '%', 'de nuvens') +
+      li(chuva == null ? null : Math.round(chuva) + '%', 'chance de chuva') +
+      li(vis == null ? null : (vis >= 10000 ? Math.round(vis / 1000) : virg(vis / 1000, 1)) + ' km', 'de visibilidade') +
+      li(vento == null ? null : Math.round(vento) + ' km/h', dir == null ? 'de vento' : 'vento de ' + ponto(dir)) +
+      li(temp == null ? null : Math.round(temp) + '°', 'de temperatura') +
+      '</ul></article>';
+  }
+
+  function pintaTempo() {
+    var cx = $('tempoCx'), e = S.ev, d = dataAtiva(), p = prefixo(), s = '';
+    $('tempoSub').textContent = (p ? p + ', ' : '') + longa(d) + ' · ' + (S.manual ? 'no ponto marcado' : 'onde você está');
+    if (!S.pos) { cx.innerHTML = '<p class="vazio">Sem localização ainda. Marque um ponto no mapa.</p>'; return; }
+    if (tempo.estado === 'erro') { cx.innerHTML = '<p class="vazio">Não consegui buscar a previsão agora. Confira a internet e abra de novo.</p>'; return; }
+    if (tempo.estado !== 'ok' || !e) { cx.innerHTML = '<p class="vazio">Buscando a previsão…</p>'; return; }
+    if (e.nascer) s += quadroTempo('No nascer do sol', e.nascer.t);
+    if (e.por) s += quadroTempo('No pôr do sol', e.por.t);
+    if (!s) s = '<p class="vazio">Só existe previsão para os próximos 16 dias. Escolha uma data mais perto.</p>';
+    if (tempo.mar) {
+      var ini = new Date(d[0], d[1], d[2]).getTime(), lista = mares(tempo.mar, ini, ini + DIA), meio = e.pino.t;
+      var onda = em(tempo.mar, 'wave_height', meio), agua = em(tempo.mar, 'sea_surface_temperature', meio), extra = [];
+      if (onda != null) extra.push('ondas de ' + virg(onda, 1) + ' m');
+      if (agua != null) extra.push('água a ' + Math.round(agua) + '°');
+      if (lista.length || extra.length) {
+        s += '<article class="vidro previsao"><header><b>Mar e maré</b><span>' + extra.join(' · ') + '</span></header><ol class="mares">' +
+          lista.map(function (m) { return '<li><time>' + hm(m.t) + '</time><b>Maré ' + (m.alta ? 'alta' : 'baixa') + '</b><span>' + (m.m >= 0 ? '+' : '') + virg(m.m, 2) + ' m</span></li>'; }).join('') +
+          '</ol>' + (lista.length ? '' : '<p class="vazio">Sem previsão de maré para esta data.</p>') + '</article>';
+      }
+    } else if (tempo.mar === false) {
+      s += '<article class="vidro previsao"><header><b>Mar e maré</b></header><p class="vazio">Este ponto fica longe do mar. Marque uma praia no mapa para ver maré, ondas e temperatura da água.</p></article>';
+    }
+    cx.innerHTML = s;
   }
 
   function pintaDia() {
     var e = S.ev, d = dataAtiva(), ini = new Date(d[0], d[1], d[2]).getTime(), fim = new Date(d[0], d[1], d[2] + 1).getTime();
-    var dt = new Date(d[0], d[1], d[2]).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-    if (!e) { $('diaSub').textContent = dt; return; }
+    if (!e) { $('diaSub').textContent = ''; return; }
     var sol = e.nascer && e.por ? e.por.t - e.nascer.t : e.semNoite ? DIA : 0, min = Math.round(sol / 6e4);
-    $('diaSub').textContent = dt + ' · ' + (e.semNoite ? 'sol o dia inteiro' : e.semDia ? 'sem sol' : Math.floor(min / 60) + ' h ' + ('0' + min % 60).slice(-2) + ' min de sol');
+    $('diaSub').textContent = e.semNoite ? 'Sol o dia inteiro' : e.semDia ? 'Sem sol nesta data' : Math.floor(min / 60) + ' h ' + ('0' + min % 60).slice(-2) + ' min de sol';
 
     function p(t) { return Math.max(0, Math.min(100, (t - ini) / (fim - ini) * 100)).toFixed(2) + '%'; }
     var paradas = [];
@@ -299,49 +454,15 @@
       li(e.civil.ini, 'Começa a clarear', 'crepúsculo civil', 'ICMC') +
       li(e.nascer && e.nascer.t, 'Nascer do sol', e.nascer ? grau(e.nascer.az) + ' · ' + ponto(e.nascer.az) : '', '', 'sol') +
       li(e.pino.t, 'Sol mais alto', Math.round(e.pino.alt) + '° de altura, ' + lado, '') +
-      li(e.por && e.por.t, 'Pôr do sol', e.por ? grau(e.por.az) + ' · ' + ponto(e.por.az) : '', '', 'sol p') +
+      li(e.por && e.por.t, 'Pôr do sol', e.por ? grau(e.por.az) + ' · ' + ponto(e.por.az) : '', '', 'sol') +
       li(e.civil.fim, 'Escurece', 'fim do crepúsculo civil', 'FCVC') +
       li(e.nautico.fim, 'Noite fechada', 'fim do crepúsculo náutico', 'FCVN');
-    $('fusoTxt').textContent = 'Horários no fuso deste aparelho.' + (S.manual ? ' Se o ponto escolhido fica em outro fuso, faça a conversão.' : '');
+    $('fusoTxt').textContent = 'Horários no fuso deste aparelho.' + (S.manual ? ' Se o ponto marcado fica em outro fuso, faça a conversão.' : '');
   }
 
   function pinta() {
-    pintaTopo(); pintaCartao(); desenha(); pintaRosa(); pintaDia();
+    pintaTopo(); pintaCartao(); desenha(); pintaRosa(); pintaTempo(); pintaDia();
   }
-
-  /* ---------- bússola ---------- */
-
-  var quadro = 0;
-  function gira(ev) {
-    var h;
-    if (typeof ev.webkitCompassHeading === 'number') {
-      if (ev.webkitCompassHeading < 0) return;
-      h = ev.webkitCompassHeading; S.precRumo = ev.webkitCompassAccuracy;
-    } else if (ev.absolute === true && ev.alpha != null) h = 360 - ev.alpha;
-    else return;
-    h += ((screen.orientation && screen.orientation.angle) || window.orientation || 0) + S.decl;
-    h = ((h % 360) + 360) % 360;
-    if (S.rumo == null) { S.rumo = h; S.giro = h; }
-    else { var passo = menor(h - S.rumo) * 0.3; S.rumo = ((S.rumo + passo) % 360 + 360) % 360; S.giro += passo; }
-    S.sensor = 'ligado';
-    if (!quadro) quadro = requestAnimationFrame(function () { quadro = 0; guia(); cone(); });
-  }
-  function escuta() {
-    addEventListener('deviceorientationabsolute', gira);
-    addEventListener('deviceorientation', gira);
-  }
-  var D = window.DeviceOrientationEvent;
-  if (D && toque) {
-    escuta();
-    if (typeof D.requestPermission === 'function') S.sensor = 'pedir';
-  }
-
-  $('ativar').addEventListener('click', function () {
-    D.requestPermission().then(function (r) {
-      if (S.sensor !== 'ligado') S.sensor = r === 'granted' ? 'nada' : 'negada';
-      guia();
-    }).catch(function () { S.sensor = 'negada'; guia(); });
-  });
 
   /* ---------- controles ---------- */
 
@@ -360,13 +481,9 @@
   $('outra').addEventListener('click', function () {
     try { $('data').showPicker(); } catch (e) {}
   });
-  $('alvos').addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (b) { S.alvo = b.dataset.alvo; pintaRosa(); }
-  });
 
   function tela(nome) {
-    if (['mapa', 'bussola', 'dia'].indexOf(nome) < 0) nome = 'mapa';
+    if (['mapa', 'tempo'].indexOf(nome) < 0) nome = 'mapa';
     corpo.dataset.tela = nome;
     [].forEach.call($('abas').children, function (b) { b.classList.toggle('on', b.dataset.tela === nome); });
     if (nome === 'mapa') mapa.invalidateSize();

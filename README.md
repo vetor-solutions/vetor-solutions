@@ -80,6 +80,6 @@ Jogos de festa num celular só. O Espião usa a identidade Dossiê e o Seita a V
 
 ## Bússola Solar (`/bussola-solar/`)
 
-App pessoal (noindex, fora do sitemap e do portfólio) em `public/bussola-solar/`: mostra no mapa a linha do nascer e do pôr do sol a partir da localização, com horários, bússola e crepúsculos. Telas por âncora (`#mapa`, `#bussola`, `#dia`).
-`astro.js` faz as contas do sol e da declinação magnética (WMM2025, vale até o fim de 2029; depois trocar os coeficientes). O mapa usa o Leaflet de `vendor/` com imagens do OpenStreetMap; o resto abre sem internet pelo `sw.js`.
-Ao publicar versão nova, subir o número no rodapé da tela Dia, nos `?v=` do `index.html` e do `sw.js` e no nome do cache. A imagem do link sai de `scripts/bussola-solar-og.svg`.
+App pessoal (noindex, fora do sitemap e do portfólio) em `public/bussola-solar/`, feito para celular: mapa com a linha do nascer e do pôr do sol, bússola por cima do mapa e a aba de tempo, maré e luz do dia. Telas por âncora (`#mapa`, `#tempo`). `?ll=lat,lng` abre com um ponto já marcado.
+`astro.js` faz as contas do sol e da declinação magnética (WMM2025, vale até o fim de 2029; depois trocar os coeficientes). O mapa usa o Leaflet de `vendor/` com imagens do OpenStreetMap. Tempo e maré vêm do Open-Meteo (previsão e marine), sem chave. O resto abre sem internet pelo `sw.js`.
+Ao publicar versão nova, subir o número no rodapé da aba Tempo, nos `?v=` do `index.html` e do `sw.js` e no nome do cache. A imagem do link sai de `scripts/bussola-solar-og.svg`.
