@@ -379,60 +379,52 @@
     return lista;
   }
 
-  function ceu(n, chuva, vis) {
-    var t = n < 25 ? 'Céu limpo, deve dar para ver' : n < 60 ? 'Algumas nuvens, deve dar para ver' : n < 85 ? 'Bem nublado, pode atrapalhar' : 'Céu encoberto, difícil ver o sol';
-    if (chuva != null && chuva >= 50) t += ', e pode chover';
-    else if (vis != null && vis < 5000) t += ', com névoa';
-    return t;
+  function ceu(n) { return n < 20 ? 'Céu limpo' : n < 50 ? 'Poucas nuvens' : n < 80 ? 'Nublado' : 'Encoberto'; }
+  function chance(n, chuva) {
+    if (chuva != null && chuva >= 60) return 'Deve chover nessa hora.';
+    return (n < 50 ? 'Deve dar para ver o sol.' : n < 80 ? 'Pode dar para ver o sol.' : 'Difícil ver o sol.') + (chuva != null && chuva >= 35 ? ' Pode chover.' : '');
   }
 
   function quadroTempo(titulo, t) {
-    var h = tempo.ar, n = em(h, 'cloud_cover', t);
+    var n = em(tempo.ar, 'cloud_cover', t);
     if (n == null) return '';
-    var vis = em(h, 'visibility', t), chuva = em(h, 'precipitation_probability', t), vento = em(h, 'wind_speed_10m', t), dir = em(h, 'wind_direction_10m', t), temp = em(h, 'temperature_2m', t);
-    function li(v, rot) { return v == null ? '' : '<li><b>' + v + '</b>' + rot + '</li>'; }
     return '<article class="vidro previsao"><header><b>' + titulo + '</b><time>' + hm(t) + '</time></header>' +
-      '<p class="veredito">' + ceu(n, chuva, vis) + '</p><ul class="medidas">' +
-      li(Math.round(n) + '%', 'de nuvens') +
-      li(chuva == null ? null : Math.round(chuva) + '%', 'chance de chuva') +
-      li(vis == null ? null : (vis >= 10000 ? Math.round(vis / 1000) : virg(vis / 1000, 1)) + ' km', 'de visibilidade') +
-      li(vento == null ? null : Math.round(vento) + ' km/h', dir == null ? 'de vento' : 'vento de ' + ponto(dir)) +
-      li(temp == null ? null : Math.round(temp) + '°', 'de temperatura') +
-      '</ul></article>';
+      '<p class="veredito">' + ceu(n) + '</p><p class="sub">' + chance(n, em(tempo.ar, 'precipitation_probability', t)) + '</p></article>';
   }
 
   function pintaTempo() {
-    var cx = $('tempoCx'), e = S.ev, d = dataAtiva(), p = prefixo(), s = '';
+    var cx = $('tempoCx'), e = S.ev, d = dataAtiva(), p = prefixo(), s = '', linhas = '';
     $('tempoSub').textContent = (p ? p + ', ' : '') + longa(d) + ' · ' + (S.manual ? 'no ponto marcado' : 'onde você está');
     if (!S.pos) { cx.innerHTML = '<p class="vazio">Sem localização ainda. Marque um ponto no mapa.</p>'; return; }
     if (tempo.estado === 'buscando' || tempo.estado === 'nada' || !e) { cx.innerHTML = '<p class="vazio">Buscando a previsão…</p>'; return; }
+    function li(rot, txt) { linhas += '<li><b>' + rot + '</b><span>' + txt + '</span></li>'; }
     if (tempo.estado === 'erro') s = '<p class="vazio">Não consegui buscar a previsão do tempo agora. Confira a internet e abra de novo.</p>';
     else {
-      if (e.nascer) s += quadroTempo('No nascer do sol', e.nascer.t);
-      if (e.por) s += quadroTempo('No pôr do sol', e.por.t);
+      if (e.nascer) s += quadroTempo('Nascer do sol', e.nascer.t);
+      if (e.por) s += quadroTempo('Pôr do sol', e.por.t);
       if (!s) s = '<p class="vazio">Só existe previsão para os próximos 16 dias. Escolha uma data mais perto.</p>';
+      else {
+        var ref = e.nascer ? e.nascer.t : e.pino.t, vento = em(tempo.ar, 'wind_speed_10m', ref), dir = em(tempo.ar, 'wind_direction_10m', ref), vis = em(tempo.ar, 'visibility', ref);
+        if (vento != null) li('Vento', (vento < 6 ? 'Calmo' : vento < 20 ? 'Fraco' : vento < 39 ? 'Moderado' : 'Forte') + ', ' + Math.round(vento) + ' km/h' + (dir == null ? '' : ' de ' + ponto(dir)));
+        if (vis != null && vis < 5000) li('Névoa', 'Visibilidade de ' + virg(vis / 1000, 1) + ' km');
+      }
     }
     if (tempo.mar) {
-      var ini = new Date(d[0], d[1], d[2]).getTime(), lista = mares(tempo.mar, ini, ini + DIA), meio = e.pino.t;
-      var onda = em(tempo.mar, 'wave_height', meio), agua = em(tempo.mar, 'sea_surface_temperature', meio), extra = [];
-      if (onda != null) extra.push('ondas de ' + virg(onda, 1) + ' m');
-      if (agua != null) extra.push('água a ' + Math.round(agua) + '°');
-      if (lista.length || extra.length) {
-        s += '<article class="vidro previsao"><header><b>Mar e maré</b><span>' + extra.join(' · ') + '</span></header><ol class="mares">' +
-          lista.map(function (m) { return '<li><time>' + hm(m.t) + '</time><b>Maré ' + (m.alta ? 'alta' : 'baixa') + '</b><span>' + (m.m >= 0 ? '+' : '') + virg(m.m, 2) + ' m</span></li>'; }).join('') +
-          '</ol>' + (lista.length ? '' : '<p class="vazio">Sem previsão de maré para esta data.</p>') + '</article>';
-      }
-    } else if (tempo.mar === false) {
-      s += '<article class="vidro previsao"><header><b>Mar e maré</b></header><p class="vazio">Este ponto fica longe do mar. Marque uma praia no mapa para ver maré, ondas e temperatura da água.</p></article>';
-    }
-    cx.innerHTML = s;
+      var ini = new Date(d[0], d[1], d[2]).getTime(), lista = mares(tempo.mar, ini, ini + DIA);
+      var onda = em(tempo.mar, 'wave_height', e.pino.t), agua = em(tempo.mar, 'sea_surface_temperature', e.pino.t), mar = [];
+      if (onda != null) mar.push('Ondas de ' + virg(onda, 1) + ' m');
+      if (agua != null) mar.push('água a ' + Math.round(agua) + '°');
+      if (mar.length) li('Mar', mar.join(', '));
+      if (lista.length) li('Maré', '<span class="mares">' + lista.map(function (m) { return '<i>' + hm(m.t) + '<small>' + (m.alta ? 'alta' : 'baixa') + '</small></i>'; }).join('') + '</span>');
+    } else if (tempo.mar === false) li('Mar', 'Longe daqui. Marque uma praia no mapa para ver a maré.');
+    cx.innerHTML = s + (linhas ? '<ul class="vidro linhas">' + linhas + '</ul>' : '');
   }
 
   function pintaDia() {
     var e = S.ev, d = dataAtiva(), ini = new Date(d[0], d[1], d[2]).getTime(), fim = new Date(d[0], d[1], d[2] + 1).getTime();
     if (!e) { $('diaSub').textContent = ''; return; }
     var sol = e.nascer && e.por ? e.por.t - e.nascer.t : e.semNoite ? DIA : 0, min = Math.round(sol / 6e4);
-    $('diaSub').textContent = e.semNoite ? 'Sol o dia inteiro' : e.semDia ? 'Sem sol nesta data' : Math.floor(min / 60) + ' h ' + ('0' + min % 60).slice(-2) + ' min de sol';
+    $('diaSub').textContent = e.semNoite ? 'sol o dia inteiro' : e.semDia ? 'sem sol nesta data' : Math.floor(min / 60) + ' h ' + ('0' + min % 60).slice(-2) + ' min de sol';
 
     function p(t) { return Math.max(0, Math.min(100, (t - ini) / (fim - ini) * 100)).toFixed(2) + '%'; }
     var paradas = [];
@@ -504,6 +496,7 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) calcula(); });
   setInterval(calcula, 30000);
 
+  if (largo()) $('luz').open = true;
   montaRosa();
   mede();
   tela(location.hash.slice(1));

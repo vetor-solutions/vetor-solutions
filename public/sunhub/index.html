@@ -11,9 +11,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sun Hub">
-<link rel="apple-touch-icon" href="icone-180.png?v=1.2">
-<link rel="icon" type="image/svg+xml" href="icone.svg?v=1.2">
-<link rel="manifest" href="manifest.webmanifest?v=1.2">
+<link rel="apple-touch-icon" href="icone-180.png?v=1.3">
+<link rel="icon" type="image/svg+xml" href="icone.svg?v=1.3">
+<link rel="manifest" href="manifest.webmanifest?v=1.3">
 <meta property="og:title" content="Sun Hub">
 <meta property="og:description" content="Para onde o sol nasce e se põe, a que horas, com previsão do tempo e maré.">
 <meta property="og:image" content="https://vetorsolutions.dev.br/sunhub/og-v3.jpg">
@@ -165,24 +165,31 @@ body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--our
 .rodape{font-size:11px;color:var(--tinta3);text-align:center}
 
 #tempoCx{display:grid;gap:12px}
-.previsao{padding:12px 14px;display:grid;gap:8px}
+.previsao{padding:14px 16px;display:grid;gap:2px}
 .previsao header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .previsao header b{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ouroTexto)}
-.previsao header time{font:700 20px/1 var(--num);font-variant-numeric:tabular-nums}
-.previsao header span{font-size:12px;font-weight:600;color:var(--tinta2);text-align:right}
-.veredito{font:700 20px/1.2 var(--num);text-wrap:balance}
-.medidas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
-.medidas li{display:grid;font-size:11px;line-height:1.2;color:var(--tinta2)}
-.medidas b{font:700 18px/1.2 var(--num);color:var(--tinta);font-variant-numeric:tabular-nums}
-.mares li{display:grid;grid-template-columns:62px 1fr auto;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--borda)}
-.mares time{font:700 19px var(--num);font-variant-numeric:tabular-nums}
-.mares b{font-size:15px}
-.mares span{font:600 14px var(--num);color:var(--tinta2);font-variant-numeric:tabular-nums}
-.vazio{font-size:14px;color:var(--tinta2)}
+.previsao header time{font:700 18px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--tinta2)}
+.veredito{font:700 32px/1.15 var(--num);letter-spacing:-.01em}
+.previsao .sub{font-size:15px;font-weight:600;color:var(--tinta2)}
+.linhas{padding:4px 16px}
+.linhas li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--borda);font-size:16px;font-weight:600}
+.linhas li:first-child{border-top:0}
+.linhas b{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ouroTexto)}
+.mares{display:flex;flex-wrap:wrap;gap:5px}
+.mares i{font-style:normal;display:grid;justify-items:center;min-width:54px;padding:5px 6px;border-radius:12px;background:var(--trilho);font:700 16px/1.15 var(--num);font-variant-numeric:tabular-nums}
+.mares small{font:600 11px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--tinta2)}
+.vazio{font-size:15px;color:var(--tinta2)}
+#luz{display:grid;gap:12px}
+#luz summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;border-radius:var(--raio);
+  background:var(--vidro);border:1px solid var(--borda);font-size:16px;font-weight:700;cursor:pointer}
+#luz summary::-webkit-details-marker{display:none}
+#luz summary small{font-size:13px;font-weight:600;color:var(--tinta2)}
+#luz[open] summary{margin-bottom:12px}
+#luz>*+*{margin-top:12px}
 
 #faixa{position:relative;height:38px;border-radius:12px;border:1px solid var(--borda);background:var(--noite)}
 #faixa i{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--tinta);box-shadow:0 0 0 2px #fff}
-#horas{display:flex;justify-content:space-between;font:600 11px var(--num);color:var(--tinta3);margin-top:-8px}
+#horas{display:flex;justify-content:space-between;font:600 11px var(--num);color:var(--tinta3);margin-top:4px!important}
 #linha{display:grid;overflow:hidden}
 #linha li{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;min-height:50px;padding:6px 14px;border-bottom:1px solid var(--borda)}
 #linha li:last-child{border-bottom:0}
@@ -261,13 +268,15 @@ body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--our
   <section id="telaTempo" class="tela">
     <h2>Tempo e maré<small id="tempoSub"></small></h2>
     <div id="tempoCx"></div>
+    <details id="luz">
+      <summary>Horários de luz<small id="diaSub"></small></summary>
+      <div id="faixa"><i id="marca" hidden></i></div>
+      <div id="horas"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+      <ol id="linha" class="vidro"></ol>
+      <p class="nota" id="fusoTxt">Horários no fuso deste aparelho.</p>
+    </details>
     <p class="nota">Previsão do <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. A maré é uma estimativa de modelo e não substitui a tábua de marés da Marinha.</p>
-    <h2>Luz do dia<small id="diaSub"></small></h2>
-    <div id="faixa"><i id="marca" hidden></i></div>
-    <div id="horas"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
-    <ol id="linha" class="vidro"></ol>
-    <p class="nota" id="fusoTxt">Horários no fuso deste aparelho.</p>
-    <p class="rodape">Sun Hub · Vetor Solutions · v1.2</p>
+    <p class="rodape">Sun Hub · Vetor Solutions · v1.3</p>
   </section>
 </aside>
 
@@ -278,6 +287,6 @@ body.alinhado #guia{background:linear-gradient(135deg,var(--ouroClaro),var(--our
 
 <script src="vendor/leaflet.js?v=1.9.4"></script>
 <script src="astro.js?v=1.0"></script>
-<script src="app.js?v=1.2"></script>
+<script src="app.js?v=1.3"></script>
 </body>
 </html>

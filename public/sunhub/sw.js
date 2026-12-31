@@ -1,5 +1,5 @@
-var CAIXA = 'sunhub-1.2';
-var ARQUIVOS = ['./', 'app.js?v=1.2', 'astro.js?v=1.0', 'vendor/leaflet.js?v=1.9.4', 'vendor/leaflet.css?v=1.9.4', 'manifest.webmanifest?v=1.2', 'icone-180.png?v=1.2', 'icone.svg?v=1.2'];
+var CAIXA = 'sunhub-1.3';
+var ARQUIVOS = ['./', 'app.js?v=1.3', 'astro.js?v=1.0', 'vendor/leaflet.js?v=1.9.4', 'vendor/leaflet.css?v=1.9.4', 'manifest.webmanifest?v=1.3', 'icone-180.png?v=1.3', 'icone.svg?v=1.3'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CAIXA).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));
