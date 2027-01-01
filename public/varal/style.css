@@ -221,6 +221,7 @@ dialog h2{font-size:23px}
 @media (max-height:520px) and (orientation:landscape) and (max-width:899px){
   #palco.varal,#palco.vento{display:grid;grid-template:auto 1fr/1fr 270px}.faixa{grid-column:1/-1}.cesto{border-radius:12px 0 0 0;align-content:center}
   .pista{grid-template-columns:auto 1fr}.pista .bt{grid-column:1/-1;width:100%}.peca{grid-template-columns:auto 1fr}.mini{grid-column:1/-1;grid-auto-flow:column}
-  #palco.saguao{display:grid;grid-template-columns:1fr 1fr}.capa{display:grid;grid-template-columns:1fr 1fr;max-width:none}
+  #palco.saguao{display:grid;grid-template-columns:1fr 1fr}.capa{display:grid;grid-template-columns:1fr 1fr;max-width:none;align-items:center}
+  #letras{align-items:start}#letras:before{right:-3%}#letras b{font-size:5vw}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
