@@ -229,6 +229,8 @@
             var caiu = g.res.caiu.indexOf(p) >= 0;
             toca(caiu ? 'cai' : 'fica');
             pinta();
+            var e = $('corda') && $('corda').children[i];
+            if (e && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' });
           }, 1500 + i * ritmo));
         });
         anim.push(setTimeout(function () { visto = marca(); passo = g.linha.length; toca(g.res.caiu.length ? '' : 'bom'); pinta(); }, 1900 + g.linha.length * ritmo));

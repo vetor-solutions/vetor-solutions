@@ -59,11 +59,11 @@ footer .logo{height:24px;display:block}
 .preg{width:15px;color:#d98d33}
 #palco{flex:1;min-height:0;display:flex;flex-direction:column}
 
-#palco.saguao{padding:0 18px calc(16px + var(--seg-b));gap:16px;overflow:auto}
+#palco.saguao{padding:0 18px calc(16px + var(--seg-b));gap:16px;overflow:hidden auto}
 .saguao .cv{text-align:center;display:grid;gap:12px;justify-items:center}
 .saguao .cv>p{font-weight:700}
 .cod{position:relative;display:grid;grid-template-columns:repeat(4,76px);gap:8px}
-.cod:before{content:"";position:absolute;left:-50vw;right:-50vw;top:6px;height:3px;background:var(--tinta)}
+.cod:before{content:"";position:absolute;left:-28px;right:-28px;top:6px;height:3px;background:var(--tinta)}
 .cod span:nth-child(even){animation-delay:-1.8s}
 .cod b{position:absolute;inset:32% 0 0;font:400 32px/1 Bowlby;color:#fff}
 .cod b.az,.cod span:nth-child(3) b{color:var(--tinta)}
@@ -200,7 +200,7 @@ dialog h2{font-size:23px}
   #palco.saguao{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:20px 48px 40px;align-items:center;max-width:1240px;width:100%;margin:auto}
   .cod{grid-template-columns:repeat(4,110px)}.cod b{font-size:46px}.cod:before{top:9px}
   .qr{width:200px;height:200px}
-  .gente{padding:28px;gap:20px;min-height:340px;align-content:space-between}
+  .gente{padding:28px;gap:24px}
   #palco.varal,#palco.vento{display:grid;grid-template:auto 1fr/1fr 360px}
   .faixa{grid-column:1/-1;padding:0 48px 10px}
   .faixa p{font-size:19px;max-width:1100px;margin:8px auto 0}
@@ -214,7 +214,7 @@ dialog h2{font-size:23px}
   .mini{grid-auto-flow:column}
   #palco.tema{max-width:820px}.dia h2{font-size:34px}.dia .tico{width:72px;height:72px}
   #palco.fim{max-width:1100px;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:28px 56px}
-  .fim .cv{text-align:left;align-content:end}.fim .hist{grid-row:span 2}.fim .ac{align-content:start}
+  .fim .cv{text-align:left;align-content:end}.fim .hist{grid-row:span 2}.fim .ac{align-content:start}.fim .nota{text-align:left}
 }
 @media (max-height:520px) and (orientation:landscape) and (max-width:899px){
   #palco.varal,#palco.vento{display:grid;grid-template:auto 1fr/1fr 270px}.faixa{grid-column:1/-1}.cesto{border-radius:12px 0 0 0;align-content:center}

@@ -47,7 +47,7 @@ footer .logo{height:24px;display:block}
 .pxe{width:26px;height:16px;flex:none;vertical-align:-2px}
 #palco{flex:1;min-height:0;display:flex;flex-direction:column}
 
-#palco.saguao{padding:6px 18px calc(16px + var(--sb));gap:16px;overflow:auto}
+#palco.saguao{padding:6px 18px calc(16px + var(--sb));gap:16px;overflow:hidden auto}
 .saguao .cv{display:grid;justify-items:center;gap:10px;text-align:center;font-weight:700}
 .cod,.mcod{font:400 58px/1 Holt;letter-spacing:.06em;padding-left:.06em}
 .qr{width:140px;height:140px;border:3px solid var(--t);background:#fff}
