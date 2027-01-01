@@ -174,10 +174,11 @@
     if (!c) return;
     var n = c.children.length, W = c.clientWidth - 24, H = c.clientHeight - 12, best = 0, col = 3;
     for (var k = 2; k <= Math.max(3, n); k++) {
-      var w = Math.min(W / k, (H / Math.ceil(n / k)) / 1.42, 210);
+      var w = Math.min(W / k, (H / Math.ceil(n / k)) / 1.42, innerWidth > 899 ? 270 : 210);
       if (w > best + .5) { best = w; col = k; }
     }
     if (best < 92) { col = Math.max(2, Math.floor(W / 100)); best = Math.min(W / col, 120); }
+    [].forEach.call(c.children, function (e, i) { e.classList.toggle('ini', i % col === 0); e.classList.toggle('fim', i % col === col - 1 || i === n - 1); });
     c.style.setProperty('--col', col);
     c.style.setProperty('--w', Math.floor(best) + 'px');
   }

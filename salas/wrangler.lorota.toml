@@ -1,0 +1,16 @@
+name = "vetor-lorota"
+main = "worker-lorota.js"
+compatibility_date = "2026-08-01"
+
+[[durable_objects.bindings]]
+name = "SALA"
+class_name = "Sala"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sala"]
+
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1082"
+simple = { limit = 60, period = 60 }
