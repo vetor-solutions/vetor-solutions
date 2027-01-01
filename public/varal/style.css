@@ -223,5 +223,7 @@ dialog h2{font-size:23px}
   .pista{grid-template-columns:auto 1fr}.pista .bt{grid-column:1/-1;width:100%}.peca{grid-template-columns:auto 1fr}.mini{grid-column:1/-1;grid-auto-flow:column}
   #palco.saguao{display:grid;grid-template-columns:1fr 1fr}.capa{display:grid;grid-template-columns:1fr 1fr;max-width:none;align-items:center}
   #letras{align-items:start}#letras:before{right:-3%}#letras b{font-size:5vw}
+  .regras{grid-template:1fr auto auto 1fr auto/42% 1fr;gap:8px 18px;height:min(270px,calc(100dvh - 70px))}.regras .fig{grid-row:1/-1;height:100%}.regras>h2{grid-area:2/2}.regras>p{grid-area:3/2;min-height:0}.regras>.pe{grid-area:5/2}
+  .climas{font-size:13px;gap:4px;padding:6px 10px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}

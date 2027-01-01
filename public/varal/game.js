@@ -169,9 +169,16 @@
     mede();
   }
 
+  var olho = window.ResizeObserver && new ResizeObserver(function (l) {
+    var c = l[l.length - 1].target, t = c.offsetWidth + 'x' + c.offsetHeight;
+    if (c.isConnected && t !== c.dataset.t) mede();
+  });
+
   function mede() {
     var c = $('corda');
     if (!c) return;
+    if (olho && !c.dataset.t) { olho.disconnect(); olho.observe(c); }
+    c.dataset.t = c.offsetWidth + 'x' + c.offsetHeight;
     var n = c.children.length, W = c.clientWidth - 24, H = c.clientHeight - 12, best = 0, col = 3;
     for (var k = 2; k <= Math.max(3, n); k++) {
       var w = Math.min(W / k, (H / Math.ceil(n / k) - (innerWidth > 899 ? 72 : 54)) / .96, innerWidth > 899 ? 270 : 210);
