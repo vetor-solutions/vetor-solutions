@@ -5,8 +5,8 @@
   var B = {
     boto: ['Boto', 'O Boto chamou o cardume para a minha canoa.', 'Pega 3 peixes do rio. As duas canoas vizinhas pegam 1 cada.', '+3 peixes, vizinhos +1'],
     garca: ['Garça', 'A Garça viu lá de cima quem tinha peixe sobrando.', 'Tira 3 da canoa mais cheia: 2 ficam com quem contou e 1 vai para a mais vazia.', 'Tira 3 da mais cheia'],
-    jacare: ['Jacaré', 'O Jacaré bateu o rabo na canoa de', 'A canoa escolhida entrega 2 peixes ou perde uma tábua.', '2 peixes ou 1 tábua'],
-    iara: ['Iara', 'A Iara cantou e confundiu a canoa de', 'Troca uma carta com a canoa escolhida, sem ver qual vem.', 'Troca carta com alguém'],
+    jacare: ['Jacaré', 'O Jacaré bateu o rabo na', 'A canoa escolhida entrega 2 peixes ou perde uma tábua.', '2 peixes ou 1 tábua'],
+    iara: ['Iara', 'A Iara cantou e confundiu a', 'Troca uma carta com a canoa escolhida, sem ver qual vem.', 'Troca carta com alguém'],
     tartaruga: ['Tartaruga', 'A Tartaruga remendou a minha canoa.', 'Paga 2 peixes ao rio e conserta uma tábua.', 'Conserta 1 tábua por 2 peixes'],
     piranha: ['Piranha', 'A Piranha ferveu a água toda.', 'Cada outra canoa perde 1 peixe para o rio. Quem contou pega 1.', 'Os outros perdem 1, você +1']
   };
@@ -56,6 +56,7 @@
   function junta(l) { l = l.slice().sort(function (a, b) { return (b === V.eu) - (a === V.eu); }).map(nome); var s = l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1]; return s.charAt(0).toUpperCase() + s.slice(1); }
   function n(q, um, mais) { return q + ' ' + (q === 1 ? um : mais); }
   function verbo(l, um, varios) { return l.length > 1 ? varios : um; }
+  function falta(l) { return l.length > 2 ? 'Faltam ' + l.length + ' pessoas.' : verbo(l, 'Falta ', 'Faltam ') + junta(l) + '.'; }
   function eu() { return G().j && G().j[V.eu]; }
   function dentro() { var x = eu(); return x && !x.fora; }
 
@@ -122,6 +123,7 @@
       var fez = g.f === 'duvida' && g.votou.indexOf(i) >= 0;
       return '<div class="canoa' + (x.fora ? ' fora' : '') + (ativo ? ' ativo' : '') + '"><b>' + esc(p.nome) + '</b>' + (x.fora ? '<small>afundou</small>' : '<span class="px">' + PEIXE + x.px + '</span>' + tabuas(x.tb) + (!p.on ? '<small>sem sinal</small>' : fez ? '<small>decidiu</small>' : '')) + '</div>';
     }).join(''));
+    $('palco').dataset.cheio = l.length > 4 || innerHeight < 720 ? 1 : 0;
     mao();
     meio();
   }
@@ -136,7 +138,7 @@
     troca($('mao'), h);
   }
 
-  function historia(h) { return B[h.carta][1] + (h.alvo ? ' ' + (h.alvo === V.eu ? 'você' : esc(pessoa(h.alvo).nome)) + '.' : ''); }
+  function historia(h) { return B[h.carta][1] + (h.alvo ? (h.alvo === V.eu ? ' sua canoa.' : ' canoa de ' + esc(pessoa(h.alvo).nome) + '.') : ''); }
   function relogio() { return G().prazo ? '<div class="rel"><i id="rel"></i></div>' : ''; }
 
   function folha(h) {
@@ -155,12 +157,12 @@
         }).join('') + '</div><div class="quieto"><button class="bt" data-a="pesca">Pescar quieto: +1</button><button class="bt" data-a="abretroca">Trocar uma carta</button></div>';
       } else h = '<div class="calma"><div class="cenap">' + capaLorota + '</div><h2>Vez de ' + esc(pessoa(g.vez).nome) + '</h2><p>Lá vem história. Fique de olho na cara.</p></div>';
     } else if (g.f === 'duvida') {
-      var vivos = g.ordem.filter(function (i) { return !g.j[i].fora && i !== g.hist.q; }), falta = vivos.filter(function (i) { return g.votou.indexOf(i) < 0; });
-      preso = falta;
+      var vivos = g.ordem.filter(function (i) { return !g.j[i].fora && i !== g.hist.q; }), resta = vivos.filter(function (i) { return g.votou.indexOf(i) < 0; });
+      preso = resta;
       h = folha(g.hist);
-      if (g.hist.q === V.eu) h += '<p class="nota forte">Segura a cara séria. Falta ' + junta(falta) + ' decidir.</p>';
+      if (g.hist.q === V.eu) h += '<p class="nota forte">Segura a cara séria. ' + falta(resta) + '</p>';
       else if (!dentro()) h += '<p class="nota">Os outros estão decidindo.</p>';
-      else if (g.meu) h += '<p class="nota forte">' + (g.meu === 'd' ? 'Você duvidou.' : 'Você acreditou.') + (falta.length ? ' Falta ' + junta(falta) + '.' : '') + '</p>';
+      else if (g.meu) h += '<p class="nota forte">' + (g.meu === 'd' ? 'Você duvidou.' : 'Você acreditou.') + (resta.length ? ' ' + falta(resta) : '') + '</p>';
       else h += '<div class="voto"><button class="bt" data-a="creio">Acredito</button><button class="bt bt--p" data-a="duvido">Duvido!</button></div><p class="nota">Se for verdade, quem duvidou perde uma tábua.</p>';
     } else if (g.f === 'escolha') {
       preso = [g.hist.alvo];

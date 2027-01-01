@@ -78,6 +78,16 @@ Jogos de festa num celular só. O Espião usa a identidade Dossiê e o Seita a V
 - Com `MP_ACCESS_TOKEN` e `MP_PUBLIC_KEY` no serviço, os jogos cobram pelo Mercado Pago na própria tela. Sem as duas, ou se ele falhar, voltam para a InfinitePay. Apple Pay e Google Pay aparecem com `STRIPE_SECRET_KEY` e `STRIPE_PUBLIC_KEY`.
 - Vários celulares: `public/mesa/mesa.js` nos jogos e o serviço `mesas/` (Worker `vetor-mesas`). O celular que cria a mesa roda a partida; o serviço só repassa as mensagens. O login liga quando `GOOGLE_ID` for preenchido no serviço.
 
+## Varal (`/varal/`) e Lorota (`/lorota/`)
+
+Jogos em grupo, cada pessoa no seu celular, sala por código de 4 letras. Varal é cooperativo (2 a 10), Lorota é blefe (3 a 8). Grátis, sem login.
+
+- Regras no servidor: `salas/` (Workers `vetor-varal` e `vetor-lorota`, um por jogo). Cada celular só recebe as próprias cartas.
+- `salas/sala.js` é a sala (entrar, cair, voltar, anfitrião); `varal.js` e `lorota.js` são as regras; temas do Varal em `varal-temas.js`.
+- No site: `public/sala/sala.js` faz a conexão; o QR vem de `public/mesa/qr.js`.
+- A sala some 8 horas depois da última jogada.
+- Ao mudar `public/`, subir a versão no `index.html` (rodapé e `?v=`). Ao mudar `salas/`, publicar o Worker de novo.
+
 ## Sun Hub (`/sunhub/`)
 
 App pessoal (noindex, fora do sitemap e do portfólio) em `public/sunhub/` (antes Bússola Solar; `/bussola-solar/` só redireciona), feito para celular: mapa com a linha do nascer e do pôr do sol, bússola por cima do mapa e a aba de tempo, maré e luz do dia. Telas por âncora (`#mapa`, `#feed`, `#tempo`). A aba Tempo mostra só o veredito (céu no nascer e no pôr, vento, mar e maré); os horários de luz ficam recolhidos. `?ll=lat,lng` abre com um ponto já marcado.

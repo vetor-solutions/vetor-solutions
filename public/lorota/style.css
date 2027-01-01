@@ -110,9 +110,10 @@ footer .logo{height:24px;display:block}
 .cartas{display:flex;gap:8px;flex:1}
 .carta{background:var(--p);color:var(--t);border:3px solid var(--t);text-align:center;padding:4px}
 .carta b{display:block;font:400 15px/1.1 Holt;padding-bottom:3px}
-.carta.mini{flex:1;max-width:190px;display:flex;align-items:center;gap:6px;padding:3px 8px 3px 3px;text-align:left;border-color:var(--p)}
-.carta.mini .bicho{width:62px;flex:none}
-.carta.mini b{font-size:12.500px;padding:0}
+.cartas{min-width:0}
+.carta.mini{flex:1;min-width:0;max-width:150px;padding:0 4px 4px;border-color:var(--p)}
+.carta.mini .bicho{width:60px;margin:auto}
+.carta.mini b{font-size:13.500px;padding:0}
 .meu{display:grid;grid-template-columns:auto auto;gap:4px 9px;align-items:center;--p:var(--t)}
 .meu p{grid-column:1/-1;font-size:14px}
 .meu .px{font-size:23px}.meu .pxe{width:26px;height:16px}
@@ -179,8 +180,14 @@ dialog h2{font-size:25px}
 #aviso.on{opacity:1;transform:translate(-50%,0)}
 #sinal{position:fixed;inset:auto 0 0;background:var(--vm);color:#fff;font-weight:700;text-align:center;padding:10px 16px calc(10px + var(--sb));z-index:30}
 
+@media (max-width:899px){
+  [data-cheio="1"] .folha{grid-template-columns:minmax(84px,31%) 1fr;justify-items:start;align-items:center;text-align:left;gap:12px;padding:12px 14px;outline-offset:-8px}
+  [data-cheio="1"] .folha .bicho{width:100%}[data-cheio="1"] .folha h2{font-size:18px;margin:0 0 5px}[data-cheio="1"] .folha p{font-size:15.500px}[data-cheio="1"] .folha .mais{margin-top:5px;padding:3px 8px}
+  [data-cheio="1"] .conta .bicho{width:min(58px,50%)}[data-cheio="1"] .voto .bt{min-height:58px}
+  [data-cheio="1"] #canoas{gap:4px}[data-cheio="1"] .canoa{min-height:36px;padding:3px 8px;font-size:16px}
+}
 @media (max-height:720px) and (max-width:899px){
-  .conta .bicho{width:min(56px,50%)}.folha .bicho{width:min(130px,34vw)}.fig{height:180px}.cod{font-size:46px}.qr{width:112px;height:112px}#mao{min-height:76px}.carta.mini .bicho{width:48px}.calma .cenap{width:200px}
+  .conta .bicho{width:min(56px,50%)}.folha .bicho{width:min(130px,34vw)}.fig{height:180px}.cod{font-size:46px}.qr{width:112px;height:112px}#mao{min-height:70px}.carta.mini .bicho{width:44px}.carta.mini b{font-size:12px}.calma .cenap{width:200px}
 }
 @media (min-width:900px){
   body{font-size:20px}
@@ -197,7 +204,7 @@ dialog h2{font-size:25px}
   .canoa{padding:10px 14px;font-size:21px;min-height:54px}.canoa .px{font-size:21px}.canoa .tb i{width:28px}
   #meio{padding:0 0 4px;gap:14px;max-width:940px;width:100%;margin:0 auto}
   #mao{grid-column:1/-1;margin:0 -32px;padding:12px 32px;min-height:118px}
-  .carta.mini{max-width:280px}.carta.mini .bicho{width:88px}.carta.mini b{font-size:21px}
+  .carta.mini{max-width:280px;display:flex;align-items:center;gap:10px;padding:2px 14px 2px 4px}.carta.mini .bicho{width:88px;margin:0;flex:none}.carta.mini b{font-size:21px}
   .meu .px{font-size:32px}.meu .tb i{width:44px;height:10px}.meu p{font-size:17px}
   .tit{font-size:32px}.conta{gap:12px}.conta .bicho{width:min(130px,17vh)}.conta b{font-size:21px}.conta small{font-size:17px}.conta em{font-size:16px}
   .quieto .bt{font-size:20px;min-height:54px}
