@@ -194,9 +194,11 @@ dialog h2{font-size:23px}
   .semana li{padding:6px 12px 4px}.semana .tico{width:24px;height:24px}.semana small{font-size:13px}
   .pregs{font-size:32px}.preg{width:20px}.marca{font-size:28px}
   #inicio{padding:28px 40px 18px}
-  .capa{max-width:1180px;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:64px}
-  #letras b{font-size:clamp(40px,5vw,84px)}
-  .capa__t p{text-align:left;font-size:24px}
+  .capa{max-width:min(1180px,150vh);gap:7vh}
+  #letras{margin:0}
+  #letras b{font-size:min(8vw,11vh)}
+  .capa__t{grid-template-columns:1.15fr 1fr;gap:12px 64px;align-items:center}
+  .capa__t p{grid-row:1/4;text-align:left;font-size:30px;line-height:1.25;margin:0}
   #palco.saguao{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:20px 48px 40px;align-items:center;max-width:1240px;width:100%;margin:auto}
   .cod{grid-template-columns:repeat(4,110px)}.cod b{font-size:46px}.cod:before{top:9px}
   .qr{width:200px;height:200px}
