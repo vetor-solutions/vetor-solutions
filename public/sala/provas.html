@@ -6,9 +6,9 @@ for(let i=0;i<9;i++)try{localStorage.removeItem('vetor-'+J+'-salatela'+i)}catch(
 async function cel(i,html){const [w,h]=(T[Math.max(0,VER.indexOf(i))]||T[0]).split('x');const d=document.createElement('div');const f=document.createElement('iframe');f.name='tela'+i;f.width=w;f.height=h;f.style.transform='scale('+E+')';f.style.transformOrigin='0 0';d.style.width=w*E+'px';d.style.height=h*E+'px';if(!VER.includes(i))d.style.cssText='position:absolute;left:-9999px';d.appendChild(f);document.body.appendChild(d);const D=f.contentDocument;D.open();D.write(html.replace('<head>','<head><base href="/'+J+'/">'));D.close();
 const c={w:f.contentWindow,q:s=>f.contentDocument.querySelector(s),qq:s=>[...f.contentDocument.querySelectorAll(s)],toca:s=>{const b=typeof s==='string'?c.q(s):s;if(!b)throw Error('sem '+s);b.click()},envia:n=>c.q('form[data-f='+n+']').requestSubmit()};return c}
 async function ate(f,t=15000){const i=Date.now();for(;;){try{const x=f();if(x)return x}catch(e){}if(Date.now()-i>t)throw Error('tempo '+f);await dorme(60)}}
-(async()=>{try{const html=await(await fetch('/'+J+'/?x='+Date.now())).text();const c=[];for(let i=0;i<N;i++){c.push(await cel(i,html));if(ATE==='inicio')break}await ate(()=>c[0].q('[data-a=criar]')&&c[0].w.criaSala&&c[0].w.PRONTO!==0);await dorme(900);
+(async()=>{try{const html=await(await fetch('/'+J+'/?x='+Date.now())).text();const c=[];for(let i=0;i<N;i++){c.push(await cel(i,html));}await ate(()=>c[0].q('[data-a=criar]')&&c[0].w.criaSala&&c[0].w.PRONTO!==0);await dorme(900);
 const pede=Q.get('abre');
-if(ATE==='inicio'){if(pede)for(const s of pede.split('|')){c[0].toca(s);await dorme(200)}return log('pronto')}
+if(ATE==='inicio'){if(pede)for(const x of c)for(const s of pede.split('|')){x.toca(s);await dorme(120)}return log('pronto')}
 c[0].toca('[data-a=criar]');c[0].q('#i-nome').value=NOMES[0];c[0].envia('criar');const cod=await ate(()=>{const t=c[0].q('#palco .cod');return t&&t.textContent.replace(/[^A-Z]/g,'')});
 for(let i=1;i<N;i++){await ate(()=>c[i].w.criaSala);await dorme(150);c[i].toca('[data-a=entrar]');c[i].q('#i-cod').value=cod;c[i].q('#i-nome').value=NOMES[i];c[i].envia('entrar')}
 await ate(()=>c[0].qq('.gente li').length===N);if(ATE!=='saguao'){c[0].toca('[data-a=comeca]');await window['joga_'+J](c)}
