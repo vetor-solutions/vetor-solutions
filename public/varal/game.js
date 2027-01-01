@@ -174,7 +174,7 @@
     if (!c) return;
     var n = c.children.length, W = c.clientWidth - 24, H = c.clientHeight - 12, best = 0, col = 3;
     for (var k = 2; k <= Math.max(3, n); k++) {
-      var w = Math.min(W / k, (H / Math.ceil(n / k)) / 1.42, innerWidth > 899 ? 270 : 210);
+      var w = Math.min(W / k, (H / Math.ceil(n / k) - (innerWidth > 899 ? 72 : 54)) / .96, innerWidth > 899 ? 270 : 210);
       if (w > best + .5) { best = w; col = k; }
     }
     if (best < 92) { col = Math.max(2, Math.floor(W / 100)); best = Math.min(W / col, 120); }
@@ -196,7 +196,9 @@
     else if (pronto) h += '<p class="nota">' + (g.part.length === g.pronto.length ? 'Lá vem o vento.' : 'Falta ' + lista(g.part.filter(function (x) { return g.pronto.indexOf(x) < 0; })) + '.') + '</p><button class="bt" data-a="pronto">Espera, quero mexer</button>';
     else {
       var diz = g.cego ? 'Esperando a pista de ' + lista(faltam) + '.' : !naLinha(sel) || mover ? 'Toque no ' + '<i class="aqi"></i>' + ' onde a peça entra.' : 'Pendurada.';
-      h += '<div class="peca"><div class="meunum">' + roupa(p.r, cor(V.eu), '', true) + '<b>' + p.n + '</b></div><div><b>' + esc(p.p) + '</b><p>' + diz + '</p></div><div class="mini">' + (naLinha(sel) && !trava && !mover ? '<button data-a="mover">Mudar lugar</button>' : '') + (naLinha(sel) && trava ? '' : '<button data-a="escreve">Mudar pista</button>') + '</div></div>';
+      var botoes = (naLinha(sel) && !trava && !mover ? '<button data-a="mover">Mudar lugar</button>' : '') + (naLinha(sel) && trava ? '' : '<button data-a="escreve">Mudar pista</button>');
+      if (tudo && !mover && innerWidth < 900) h += botoes ? '<div class="mini so">' + botoes + '</div>' : '';
+      else h += '<div class="peca"><div class="meunum">' + roupa(p.r, cor(V.eu), '', true) + '<b>' + p.n + '</b></div><div class="diz"><b>' + esc(p.p) + '</b><p>' + diz + '</p></div><div class="mini">' + botoes + '</div></div>';
       if (tudo && !mover) h += '<button class="bt bt--p" data-a="pronto">Pode soltar o vento</button>';
     }
     var off = g.part.filter(function (x) { return !pessoa(x).on; });
