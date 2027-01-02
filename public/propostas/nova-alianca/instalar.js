@@ -59,6 +59,11 @@ document.documentElement.classList.toggle('pode-instalar', serve);
 document.addEventListener('click', e => { if (e.target.closest('[data-acao=instalar]')) { $('#sobre').close(); abre(); } });
 if (serve) {
   let visto = false; try { visto = localStorage.getItem('na-instalar'); } catch {}
-  if (!visto) setTimeout(() => { if (document.querySelector('dialog[open]')) return; abre(); try { localStorage.setItem('na-instalar', '1'); } catch {} }, 1400);
+  if (!visto) setTimeout(function tenta() {
+    const o = document.querySelector('dialog[open]');
+    if (o) return o.addEventListener('close', () => setTimeout(tenta, 500), { once: true });
+    if (document.body.dataset.modo === 'rede') return;
+    abre(); try { localStorage.setItem('na-instalar', '1'); } catch {}
+  }, 1400);
 }
 })();

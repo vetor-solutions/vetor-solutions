@@ -1,5 +1,5 @@
 (() => {
-const VERSAO = '1.2';
+const VERSAO = '1.3';
 const API = 'https://vetor-postos-nova-alianca.vetorsolutions.workers.dev';
 const COMB = {
   G: { nome: 'Gasolina comum', curto: 'Comum', min: 4, max: 9 },
@@ -36,7 +36,7 @@ for (const [id, nome, end, c, band, lat, lon, comb, rede, reg, novo] of BASE.pos
 for (const [id, [d, ...v]] of Object.entries(BASE.precos))
   ['G', 'A', 'E', 'S', 'D'].forEach((k, i) => { if (v[i]) postos.get(id).precos[k] = { v: v[i], d, f: 'anp' }; });
 
-const S = { comb: guarda.ler('comb', 'G'), cidade: guarda.ler('cidade', 'Varginha'), ordem: 'preco', soRede: false, pos: null, sel: null };
+const S = { comb: guarda.ler('comb', 'G'), cidade: guarda.ler('cidade', 'Varginha'), ordem: 'preco', soRede: false, pos: null, sel: null, modo: 'aberto' };
 if (!COMB[S.comb]) S.comb = 'G';
 
 function juntaPosto(p) {
@@ -60,11 +60,12 @@ async function busca() {
   } catch {}
 }
 
+const vis = () => S.modo === 'rede' ? [...postos.values()].filter(p => p.rede) : [...postos.values()];
 const rad = g => g * Math.PI / 180;
 function km(a, b, c, d) { const x = Math.sin(rad(c - a) / 2) ** 2 + Math.cos(rad(a)) * Math.cos(rad(c)) * Math.sin(rad(d - b) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); }
 const longe = p => S.pos && p.lat ? km(S.pos[0], S.pos[1], p.lat, p.lon) : null;
 const kmTxt = n => n < 10 ? n.toFixed(1).replace('.', ',') + ' km' : Math.round(n) + ' km';
-function centro(c) { const l = [...postos.values()].filter(p => p.cidade === c && p.lat); return l.length ? [l.reduce((s, p) => s + p.lat, 0) / l.length, l.reduce((s, p) => s + p.lon, 0) / l.length] : null; }
+function centro(c) { const l = vis().filter(p => p.cidade === c && p.lat); return l.length ? [l.reduce((s, p) => s + p.lat, 0) / l.length, l.reduce((s, p) => s + p.lon, 0) / l.length] : null; }
 const todas = () => S.cidade === '*';
 const lugar = () => todas() ? 'na região' : 'em ' + S.cidade;
 const bairro = p => { const t = p.end.split(', '); const b = t[t.length - 1]; return t.length > 1 && !/^\d|^km|^BR|^s\/n/.test(b) ? b : t[0]; };
@@ -73,7 +74,7 @@ const podiumOk = p => BASE.podium.includes(p.id);
 const ehPodium = p => p.comb.includes('P') && p.band === 'P';
 
 function lista(k = S.comb, c = S.cidade) {
-  const l = [...postos.values()].filter(p => p.comb.includes(k) && (c === '*' || p.cidade === c));
+  const l = vis().filter(p => p.comb.includes(k) && (c === '*' || p.cidade === c));
   const vale = p => p.precos[k] && (k !== 'P' || p.band === 'P');
   const com = l.filter(vale).sort((a, b) => a.precos[k].v - b.precos[k].v || a.nome.localeCompare(b.nome));
   const sem = l.filter(p => !vale(p));
@@ -177,7 +178,7 @@ function painel() {
   let h = '';
   if (com.length) {
     h = `<h2>Mais baratos ${esc(lugar())}</h2><div class="lst">${topo.map(p => linha(p, k, menor)).join('')}</div>`;
-    if (!topo.includes(rede) && (rede || redeSem)) h += `<h3>Na rede Nova Aliança</h3><div class="lst">${linha(rede || redeSem, k, rede && menor)}</div>`;
+    if (!topo.includes(rede) && (rede || redeSem)) h += `<h3>${S.modo === 'rede' ? 'Também na rede' : 'Na rede Nova Aliança'}</h3><div class="lst">${linha(rede || redeSem, k, rede && menor)}</div>`;
   } else if (sem.length) {
     h = `<h2>${k === 'P' ? 'Onde tem Podium' : 'Quem vende'} ${esc(lugar())}</h2><div class="lst">${sem.slice(0, 4).map(p => linha(p, k)).join('')}</div>`;
     const v = k !== 'P' && !todas() && vizinha(k);
@@ -200,16 +201,16 @@ const T = {
     ligaAnel(); poeEstrela(ANG[S.comb]); miolo(); painel();
   },
   precos() {
-    $('#tela').innerHTML = `<section class="dois"><div class="col"><div class="filtros">${seletor()}<div class="sub"><label class="liga"><input type="checkbox" id="sorede" ${S.soRede ? 'checked' : ''}><i></i>Só Nova Aliança</label><button type="button" class="ordem" data-acao="ordem">${S.ordem === 'preco' ? 'Menor preço' : 'Mais perto'}</button></div></div><div id="lista"></div></div><div class="col ficha" id="ficha"></div></section>`;
+    $('#tela').innerHTML = `<section class="dois"><div class="col"><div class="filtros">${seletor()}<div class="sub"><label class="liga so-aberto"><input type="checkbox" id="sorede" ${S.soRede ? 'checked' : ''}><i></i>Só Nova Aliança</label><button type="button" class="ordem" data-acao="ordem">${S.ordem === 'preco' ? 'Menor preço' : 'Mais perto'}</button></div></div><div id="lista"></div></div><div class="col ficha" id="ficha"></div></section>`;
     const l = lista(); listaCheia(); if (larga()) { ficha($('#ficha'), postos.get(S.sel) || l.com[0] || l.sem[0]); $('#lista .sel')?.scrollIntoView({ block: 'nearest' }); }
   },
   mapa() {
     $('#tela').innerHTML = `<section class="mapa"><div class="filtros">${seletor()}</div><div id="mp"></div></section>`;
     abreMapa();
   },
-  cadastrar(id) { cadastro(id); },
+  cadastrar(id) { S.modo === 'rede' ? location.replace('#precos') : cadastro(id); },
   posto(id) {
-    const p = postos.get(id); if (!p) return location.replace('#precos');
+    const p = postos.get(id); if (!p || (S.modo === 'rede' && !p.rede)) return location.replace('#precos');
     S.sel = id;
     if (larga()) { T.precos(); return; }
     $('#tela').innerHTML = `<section class="ficha so"><button type="button" class="volta" data-acao="volta">${ico.volta}Voltar</button><div id="ficha"></div></section>`;
@@ -241,7 +242,7 @@ function ficha(e, p) {
   e.innerHTML = `<div class="corpo">${totem(p)}<div class="dados"><h1>${esc(p.nome)}</h1><p>${esc(p.end)}<br>${esc(p.cidade)}, MG${d != null ? ' · ' + kmTxt(d) + ' de você' : ''}</p>
   <p class="band">${p.rede ? '<b>Rede Nova Aliança</b>, ' : ''}${p.band === 'B' ? (p.rede ? 'sem bandeira de distribuidora' : 'Sem bandeira de distribuidora') : (p.rede ? 'bandeira ' : 'Bandeira ') + BAND[p.band][0]}</p>
   ${px && !p.novo ? `<p class="nota">${situacao(p, 'P')}.</p>` : ''}${p.novo && !Object.keys(p.precos).length ? `<p class="nota">Posto novo, autorizado pela ANP em ${dm(p.novo)}/${p.novo.slice(0, 4)}. Confirme se já abriu.</p>` : ''}
-  <div class="bts"><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${dest}">${ico.gmaps}Google Maps</a><a class="bt" target="_blank" rel="noopener" href="https://waze.com/ul?${p.lat ? 'll=' + dest : 'q=' + dest}&navigate=yes">${ico.waze}Waze</a><a class="bt cheio" href="#cadastrar-${esc(p.id)}">Informar preço</a></div>
+  <div class="bts"><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${dest}">${ico.gmaps}Google Maps</a><a class="bt" target="_blank" rel="noopener" href="https://waze.com/ul?${p.lat ? 'll=' + dest : 'q=' + dest}&navigate=yes">${ico.waze}Waze</a><a class="bt cheio so-aberto" href="#cadastrar-${esc(p.id)}">Informar preço</a></div>
   <p class="fonte">${p.fonte === 'anp' ? 'Endereço e combustíveis: cadastro da ANP' + (p.reg ? `, no nome de ${esc(p.reg)}.` : '.') : 'Posto cadastrado por motorista, ninguém conferiu.'} ${datas.length ? 'Preços da ANP vistos em ' + datas.map(dm).join(' e ') + '.' : Object.keys(p.precos).length ? '' : 'Ainda não há preço da ANP para este posto.'}</p></div></div>`;
 }
 
@@ -260,7 +261,7 @@ function abreMapa() {
 }
 function enquadra() {
   if (S.pos) { mapa.setView(S.pos, 14); L.circleMarker(S.pos, { radius: 8, color: '#fff', weight: 3, fillColor: '#ED3237', fillOpacity: 1 }).addTo(mapa); return; }
-  const l = [...postos.values()].filter(p => p.lat && (todas() || p.cidade === S.cidade) && !/Rod\.|Rural|rural/.test(p.end)).map(p => [p.lat, p.lon]);
+  const l = vis().filter(p => p.lat && (todas() || p.cidade === S.cidade) && !/Rod\.|Rural|rural/.test(p.end)).map(p => [p.lat, p.lon]);
   l.length ? mapa.fitBounds(l, { paddingTopLeft: [30, 90], paddingBottomRight: [30, 20], maxZoom: 15 }) : mapa.setView([-21.6, -45.4], 10);
 }
 
@@ -344,7 +345,7 @@ async function envia(ev) {
 /* geral */
 let tAviso; function avisa(t) { const a = $('#aviso'); a.textContent = t; a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => a.hidden = true, 4200); }
 function montaCidades() {
-  const com = new Set([...postos.values()].filter(p => Object.keys(p.precos).length).map(p => p.cidade)), o = c => `<option ${c === S.cidade ? 'selected' : ''}>${esc(c)}</option>`, l = [...cidades].sort((a, b) => a.localeCompare(b));
+  const com = new Set(vis().filter(p => Object.keys(p.precos).length).map(p => p.cidade)), o = c => `<option ${c === S.cidade ? 'selected' : ''}>${esc(c)}</option>`, tem = new Set(vis().map(p => p.cidade)), l = cidades.filter(c => tem.has(c)).sort((a, b) => a.localeCompare(b));
   $('#cidade').innerHTML = `<option value="*" ${todas() ? 'selected' : ''}>Toda a região</option><optgroup label="Com preço">${l.filter(c => com.has(c)).map(o).join('')}</optgroup><optgroup label="Ainda sem preço">${l.filter(c => !com.has(c)).map(o).join('')}</optgroup>`;
 }
 function localiza(ok) {
@@ -383,5 +384,13 @@ $('#sobre').addEventListener('click', e => { if (e.target === e.currentTarget) e
 matchMedia('(min-width: 900px)').addEventListener('change', () => { if (tela !== 'cadastrar') desenha(); });
 $('#versao').textContent = 'v' + VERSAO; $('#previa-logo').innerHTML = REFERENCIAS.logo;
 $('#refs').innerHTML = REFERENCIAS.lista.map(r => `<p><a href="${r.url}" target="_blank" rel="noopener">${esc(r.nome)}</a> ${esc(r.original)} ${esc(r.uso)}</p>`).join('');
+window.APP = {
+  get modo() { return S.modo; },
+  troca(m) {
+    S.modo = m; S.sel = null; S.soRede = false; document.body.dataset.modo = m;
+    if (!todas() && !vis().some(p => p.cidade === S.cidade)) S.cidade = '*';
+    montaCidades(); ['#cadastrar', '#posto-'].some(x => location.hash.startsWith(x)) ? location.hash = '#abastecer' : desenha();
+  }
+};
 montaCidades(); desenha(); busca();
 })();
