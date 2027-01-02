@@ -99,7 +99,7 @@ Ao publicar versão nova, subir o número no rodapé da aba Tempo, nos `?v=` do 
 
 Prévia de app para a rede de postos (noindex). Telas por âncora: `#abastecer`, `#precos`, `#mapa`, `#cadastrar`, `#posto-CNPJ`.
 
-- `dados.js`: postos do cadastro da ANP (02/01/2027) e preços do levantamento semanal (17 a 24/12/2026). Último campo do posto = 1 quando é da rede.
+- `dados.js`: postos do cadastro da ANP (02/01/2027) e preços do levantamento semanal (17 a 24/12/2026). Nono campo = 1 quando é da rede (lista do Instagram dela, 26/05/2026, casada pelo endereço); depois vêm o nome no registro da ANP e, em posto novo, a data da autorização.
 - `servidor-postos/`: Worker `vetor-postos-nova-alianca` e banco D1 `nova-alianca-postos`, só deste app. Guarda posto e preço enviados por motorista, sem dado pessoal.
 - Tirar do ar um envio errado: `UPDATE postos SET oculto=1 WHERE id=...` ou `UPDATE precos SET oculto=1 WHERE n=...`.
 - Ao publicar, subir `VERSAO` no `app.js` e os `?v=` do `index.html`; a anterior vai para `arquivo/propostas/`.

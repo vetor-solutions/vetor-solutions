@@ -1,5 +1,5 @@
 (() => {
-const VERSAO = '1.0.1';
+const VERSAO = '1.1';
 const API = 'https://vetor-postos-nova-alianca.vetorsolutions.workers.dev';
 const COMB = {
   G: { nome: 'Gasolina comum', curto: 'Comum', min: 4, max: 9 },
@@ -11,7 +11,7 @@ const COMB = {
   N: { nome: 'GNV', curto: 'GNV', min: 2.5, max: 9 }
 };
 const ORDEM = Object.keys(COMB);
-const BAND = { S: ['Shell', 'marcas/shell.webp'], P: ['Petrobras', 'marcas/petrobras.svg'], I: ['Ipiranga', 'marcas/ipiranga.webp'], A: ['Ale', 'marcas/ale.webp'], N: ['Nexta'], T: ['Potencial'], R: ['Ruff'], B: ['Sem bandeira'], O: ['Outra'] };
+const BAND = { S: ['Shell', 'marcas/shell.webp'], P: ['Petrobras', 'marcas/petrobras.svg'], I: ['Ipiranga', 'marcas/ipiranga.webp'], A: ['Ale', 'marcas/ale.webp'], N: ['Nexta'], T: ['Potencial'], R: ['Ruff'], B: ['Sem bandeira'], C: ['Ciapetro'], U: ['Taurus'], O: ['Outra'] };
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const din = v => v.toFixed(2).replace('.', ',');
@@ -31,8 +31,8 @@ const ico = {
 };
 
 const postos = new Map(), cidades = [...BASE.cidades];
-for (const [id, nome, end, c, band, lat, lon, comb, rede] of BASE.postos)
-  postos.set(id, { id, nome, end, cidade: cidades[c], band, lat, lon, comb, rede: !!rede, precos: {}, fonte: 'anp' });
+for (const [id, nome, end, c, band, lat, lon, comb, rede, reg, novo] of BASE.postos)
+  postos.set(id, { id, nome, end, cidade: cidades[c], band, lat, lon, comb, rede: !!rede, reg, novo, precos: {}, fonte: 'anp' });
 for (const [id, [d, ...v]] of Object.entries(BASE.precos))
   ['G', 'A', 'E', 'S', 'D'].forEach((k, i) => { if (v[i]) postos.get(id).precos[k] = { v: v[i], d, f: 'anp' }; });
 
@@ -77,7 +77,7 @@ function lista(k = S.comb, c = S.cidade) {
   const vale = p => p.precos[k] && (k !== 'P' || p.band === 'P');
   const com = l.filter(vale).sort((a, b) => a.precos[k].v - b.precos[k].v || a.nome.localeCompare(b.nome));
   const sem = l.filter(p => !vale(p));
-  sem.sort((a, b) => k === 'P' ? (podiumOk(b) - podiumOk(a)) || (ehPodium(b) - ehPodium(a)) : (b.rede - a.rede) || a.nome.localeCompare(b.nome));
+  sem.sort((a, b) => k === 'P' ? (podiumOk(b) - podiumOk(a)) || (ehPodium(b) - ehPodium(a)) : (b.rede - a.rede) || (!!a.novo - !!b.novo) || a.nome.localeCompare(b.nome));
   return { com, sem };
 }
 const selo = p => p.rede ? '<span class="selo rede"><img src="simbolo.svg" alt="Rede Nova Aliança" width="34" height="34"></span>'
@@ -87,6 +87,7 @@ const quem = x => (x.f === 'anp' ? 'ANP, ' : 'motorista, ') + dm(x.d);
 const velho = x => idade(x.d) > 14;
 const preco = (v, c = '') => `<b class="preco ${c}"><small>R$</small>${din(v)}</b>`;
 function situacao(p, k) {
+  if (p.novo && !Object.keys(p.precos).length) return 'Posto novo, confirme se já abriu';
   if (k !== 'P') return '';
   if (podiumOk(p)) return 'Podium confirmada pela Petrobras';
   return ehPodium(p) ? 'Premium no registro da ANP, confirme antes' : 'Gasolina premium de outra marca';
@@ -239,9 +240,9 @@ function ficha(e, p) {
   const datas = [...new Set(Object.values(p.precos).filter(x => x.f === 'anp').map(x => x.d))];
   e.innerHTML = `<div class="corpo">${totem(p)}<div class="dados"><h1>${esc(p.nome)}</h1><p>${esc(p.end)}<br>${esc(p.cidade)}, MG${d != null ? ' · ' + kmTxt(d) + ' de você' : ''}</p>
   <p class="band">${p.rede ? '<b>Rede Nova Aliança</b>, ' : ''}${p.band === 'B' ? (p.rede ? 'sem bandeira de distribuidora' : 'Sem bandeira de distribuidora') : (p.rede ? 'bandeira ' : 'Bandeira ') + BAND[p.band][0]}</p>
-  ${px ? `<p class="nota">${situacao(p, 'P')}.</p>` : ''}
+  ${px && !p.novo ? `<p class="nota">${situacao(p, 'P')}.</p>` : ''}${p.novo && !Object.keys(p.precos).length ? `<p class="nota">Posto novo, autorizado pela ANP em ${dm(p.novo)}/${p.novo.slice(0, 4)}. Confirme se já abriu.</p>` : ''}
   <div class="bts"><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${dest}">${ico.gmaps}Google Maps</a><a class="bt" target="_blank" rel="noopener" href="https://waze.com/ul?${p.lat ? 'll=' + dest : 'q=' + dest}&navigate=yes">${ico.waze}Waze</a><a class="bt cheio" href="#cadastrar-${esc(p.id)}">Informar preço</a></div>
-  <p class="fonte">${p.fonte === 'anp' ? 'Endereço e combustíveis: cadastro da ANP.' : 'Posto cadastrado por motorista, ninguém conferiu.'} ${datas.length ? 'Preços da ANP vistos em ' + datas.map(dm).join(' e ') + '.' : Object.keys(p.precos).length ? '' : 'Ainda não há preço da ANP para este posto.'}</p></div></div>`;
+  <p class="fonte">${p.fonte === 'anp' ? 'Endereço e combustíveis: cadastro da ANP' + (p.reg ? `, no nome de ${esc(p.reg)}.` : '.') : 'Posto cadastrado por motorista, ninguém conferiu.'} ${datas.length ? 'Preços da ANP vistos em ' + datas.map(dm).join(' e ') + '.' : Object.keys(p.precos).length ? '' : 'Ainda não há preço da ANP para este posto.'}</p></div></div>`;
 }
 
 function pinos() {
@@ -309,7 +310,7 @@ function campo(e) {
 const limpo = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function iguais(t) {
   const q = limpo(t).split(/\s+/).filter(x => x.length > 2 && !['posto', 'auto'].includes(x));
-  const l = q.length ? [...postos.values()].filter(p => q.every(x => limpo(p.nome + ' ' + p.cidade).includes(x))).slice(0, 3) : [];
+  const l = q.length ? [...postos.values()].filter(p => q.every(x => limpo(p.nome + ' ' + (p.reg || '') + ' ' + p.cidade).includes(x))).slice(0, 3) : [];
   $('#iguais').innerHTML = l.length ? `<p>Já está no app? Toque para só informar o preço.</p>${l.map(p => `<a href="#cadastrar-${esc(p.id)}">${selo(p)}<span><strong>${esc(p.nome)}</strong><span>${esc(bairro(p))}, ${esc(p.cidade)}</span></span></a>`).join('')}` : '';
 }
 async function envia(ev) {

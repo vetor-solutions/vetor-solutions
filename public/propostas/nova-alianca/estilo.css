@@ -55,7 +55,7 @@ main:focus{outline:0}
 #miolo a{text-decoration:none;display:grid;justify-items:center}
 #miolo a strong{font-size:max(15px,3.7cqw);line-height:1.15;font-weight:700;text-decoration:underline;text-decoration-color:var(--verm);text-decoration-thickness:2px;text-underline-offset:4px}
 #miolo a span{font-size:max(13px,2.7cqw);margin-top:5px;line-height:1.2}
-#miolo small:not(.preco small){font-size:max(12px,2.3cqw);color:var(--cinza);margin-top:3px;max-width:17em;line-height:1.25}
+#miolo small:not(.preco small){font-size:max(12px,2.3cqw);color:var(--cinza);margin-top:3px;max-width:13em;line-height:1.25}
 #miolo .nada{font-size:max(15px,3.8cqw);line-height:1.2;margin:8px 0}
 .link{text-decoration:underline;text-underline-offset:4px;font-weight:650;min-height:44px}
 
@@ -85,6 +85,7 @@ main:focus{outline:0}
 .azul h2+.lst .linha:first-child:has(.preco) :is(.txt span,small){color:var(--cinza)}
 .azul h2+.lst .linha:first-child:has(.preco) .velho{color:#A65300}
 .azul h2+.lst .linha:first-child:has(.preco)+.linha{border:0}
+.azul h2+.lst .linha:first-child:has(.preco) .selo.vazio{background:var(--gelo);color:#8485A8}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:99px;border:2px solid var(--azul);color:var(--azul);font-weight:650;text-decoration:none;background:#fff;text-align:center;line-height:1.15}
 .bt .i{width:20px;height:20px;flex:none}
 .bt.cheio{background:var(--verm2);border-color:var(--verm2);color:#fff}
