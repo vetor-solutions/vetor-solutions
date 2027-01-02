@@ -12,11 +12,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nova Aliança">
-<link rel="manifest" href="manifest.webmanifest?v=1.3.1">
+<link rel="manifest" href="manifest.webmanifest?v=1.4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nova Aliança · Onde abastecer mais barato">
-<meta property="og:description" content="Compare o preço dos postos da região e ache a gasolina Podium. Prévia da Vetor Solutions.">
-<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/nova-alianca/miniatura.jpg">
+<meta property="og:title" content="E se a Nova Aliança tivesse um app?">
+<meta property="og:description" content="Proposta de aplicativo da Vetor Solutions para a rede: postos, preços, mapa e rota. Toque para experimentar.">
+<meta property="og:image" content="https://vetorsolutions.dev.br/propostas/nova-alianca/convite-app.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://vetorsolutions.dev.br/propostas/nova-alianca/">
@@ -24,9 +24,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="leaflet/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="estilo.css?v=1.3.1">
+<link rel="stylesheet" href="estilo.css?v=1.4">
 </head>
 <body>
+<script src="espera.js?v=1.4"></script>
 <a class="pula" href="#tela">Pular para o conteúdo</a>
 <button type="button" id="previa" data-acao="sobre"><span id="previa-logo"></span><span>Prévia da Vetor Solutions, não é o app oficial</span><small id="versao"></small></button>
 <header id="topo">
@@ -36,8 +37,10 @@
     <a href="#precos"><svg viewBox="0 0 24 24"><path d="M4 6h9M4 12h13M4 18h16"/></svg><span>Preços</span></a>
     <a href="#mapa"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Mapa</span></a>
     <a href="#cadastrar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Cadastrar</span></a>
+    <a href="#rede"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.1"/></svg><span>A rede</span></a>
   </nav>
   <div class="onde">
+    <a class="insta topo-insta" href="https://www.instagram.com/redenovaaliancaoficial/" target="_blank" rel="noopener" aria-label="Instagram da Rede Nova Aliança" title="Instagram da rede"><img src="marcas/instagram.webp" alt="" width="30" height="30"></a>
     <label class="so-leitor" for="cidade">Cidade</label>
     <select id="cidade"></select>
     <button type="button" id="perto" data-acao="perto" aria-label="Usar minha localização" title="Usar minha localização"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" class="cheio"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg></button>
@@ -54,6 +57,7 @@
     <li><b>Postos:</b> cadastro oficial da ANP de 34 cidades, lido em 2 de janeiro de 2027. Os 46 da rede vêm da lista de unidades que ela publicou no Instagram em maio de 2026, casada com a ANP pelo endereço. Seis são novos e aparecem com aviso para confirmar se já abriram.</li>
     <li><b>Podium:</b> a ANP registra quem vende gasolina premium, e o buscador da Petrobras confirma alguns postos. Ela não pesquisa o preço da Podium.</li>
     <li><b>Motoristas:</b> posto e preço enviados pelo app entram na hora, com o aviso de que ninguém conferiu.</li>
+    <li><b>A rede:</b> história, benefícios e contatos vêm do site atual dela, lido em 2 de janeiro de 2027. O número de postos é o da lista do Instagram, de maio de 2026.</li>
     <li><b>Marca:</b> logo redesenhada a partir do site e do Instagram da rede. No app final entra o arquivo original.</li>
   </ul>
   <button type="button" class="bt so-inst" data-acao="instalar">Pôr o app na tela inicial</button>
@@ -62,11 +66,12 @@
 </dialog>
 <noscript><p style="padding:24px">Este app precisa de JavaScript para mostrar os preços.</p></noscript>
 <script src="dados.js?v=1.1"></script>
-<script src="referencias.js?v=1.0"></script>
+<script src="referencias.js?v=1.4"></script>
 <script src="leaflet/leaflet.js?v=1.9.4"></script>
-<script src="app.js?v=1.3.1"></script>
-<script src="instalar.js?v=1.3.1"></script>
+<script src="rede.js?v=1.4"></script>
+<script src="app.js?v=1.4"></script>
+<script src="instalar.js?v=1.4"></script>
 <!-- guia da prévia: sem esta linha o app fica sem as explicações -->
-<script src="guia.js?v=1.3.1"></script>
+<script src="guia.js?v=1.4"></script>
 </body>
 </html>

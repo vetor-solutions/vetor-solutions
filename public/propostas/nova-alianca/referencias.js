@@ -6,6 +6,9 @@ window.REFERENCIAS = {
       uso: 'O anel da logo virou o seletor: a estrela anda por ele e o preço aparece no centro.' },
     { nome: 'Le prix des carburants', url: 'https://www.prix-carburants.gouv.fr/',
       original: 'Site do governo francês. Você escolhe o combustível e o lugar, e o mapa fica ao lado.',
-      uso: 'Combustível e cidade ficam sempre à mão, e cada preço traz a data em que foi visto.' }
+      uso: 'Combustível e cidade ficam sempre à mão, e cada preço traz a data em que foi visto.' },
+    { nome: 'Grok', url: 'https://grok.com/',
+      original: 'Frases curtas que trocam enquanto a resposta não chega.',
+      uso: 'A espera virou uma estrada, com o anel da logo girando e frases de posto.' }
   ]
 };

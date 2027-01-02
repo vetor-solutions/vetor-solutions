@@ -1,5 +1,5 @@
 (() => {
-const VERSAO = '1.3.1';
+const VERSAO = '1.4';
 const API = 'https://vetor-postos-nova-alianca.vetorsolutions.workers.dev';
 const COMB = {
   G: { nome: 'Gasolina comum', curto: 'Comum', min: 4, max: 9 },
@@ -26,8 +26,9 @@ const ico = {
   volta: '<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
   vai: '<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
   bomba: '<svg class="i" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3.5 21h13M8 7h4v4H8zM15 12h1.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>',
-  gmaps: '<svg class="m gm" viewBox="0 0 24 24"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg>',
-  waze: '<svg class="m wz" viewBox="0 0 24 24"><path d="M13.218 0C9.915 0 6.835 1.49 4.723 4.148c-1.515 1.913-2.31 4.272-2.31 6.706v1.739c0 .894-.62 1.738-1.862 1.813-.298.025-.547.224-.547.522-.05.82.82 2.31 2.012 3.502.82.844 1.788 1.515 2.832 2.036a3 3 0 0 0 2.955 3.528 2.966 2.966 0 0 0 2.931-2.385h2.509c.323 1.689 2.086 2.856 3.974 2.21 1.64-.546 2.36-2.409 1.763-3.924a12.84 12.84 0 0 0 1.838-1.465 10.73 10.73 0 0 0 3.18-7.65c0-2.882-1.118-5.589-3.155-7.625A10.899 10.899 0 0 0 13.218 0zm0 1.217c2.558 0 4.967.994 6.78 2.807a9.525 9.525 0 0 1 2.807 6.78A9.526 9.526 0 0 1 20 17.585a9.647 9.647 0 0 1-6.78 2.807h-2.46a3.008 3.008 0 0 0-2.93-2.41 3.03 3.03 0 0 0-2.534 1.367v.024a8.945 8.945 0 0 1-2.41-1.788c-.844-.844-1.316-1.614-1.515-2.11a2.858 2.858 0 0 0 1.441-.846 2.959 2.959 0 0 0 .795-2.036v-1.789c0-2.11.696-4.197 2.012-5.861 1.863-2.385 4.62-3.726 7.6-3.726zm-2.41 5.986a1.192 1.192 0 0 0-1.191 1.192 1.192 1.192 0 0 0 1.192 1.193A1.192 1.192 0 0 0 12 8.395a1.192 1.192 0 0 0-1.192-1.192zm7.204 0a1.192 1.192 0 0 0-1.192 1.192 1.192 1.192 0 0 0 1.192 1.193 1.192 1.192 0 0 0 1.192-1.193 1.192 1.192 0 0 0-1.192-1.192zm-7.377 4.769a.596.596 0 0 0-.546.845 4.813 4.813 0 0 0 4.346 2.757 4.77 4.77 0 0 0 4.347-2.757.596.596 0 0 0-.547-.845h-.025a.561.561 0 0 0-.521.348 3.59 3.59 0 0 1-3.254 2.061 3.591 3.591 0 0 1-3.254-2.061.64.64 0 0 0-.546-.348z"/></svg>'
+  gmaps: '<img src="marcas/google-maps.webp" alt="" width="26" height="26">',
+  waze: '<img src="marcas/waze.webp" alt="" width="26" height="26">',
+  gira: '<img class="gira" src="simbolo.svg" alt="" width="22" height="22">'
 };
 
 const postos = new Map(), cidades = [...BASE.cidades];
@@ -197,7 +198,7 @@ function painel() {
 let tela = '', mapa = null, camada = null;
 const T = {
   abastecer() {
-    $('#tela').innerHTML = `<section class="casa"><h1 class="so-leitor">Onde abastecer</h1><div class="palco"><div class="roda">${anel()}<div id="miolo" aria-live="polite"></div></div></div><div class="azul" id="painel"></div></section>`;
+    $('#tela').innerHTML = `<section class="casa"><h1 class="so-leitor">Onde abastecer</h1><div class="palco"><div class="roda">${anel()}<div id="miolo" aria-live="polite"></div></div>${REDE.insta('', 'canto')}</div><div class="azul" id="painel"></div></section>`;
     ligaAnel(); poeEstrela(ANG[S.comb]); miolo(); painel();
   },
   precos() {
@@ -208,6 +209,7 @@ const T = {
     $('#tela').innerHTML = `<section class="mapa"><div class="filtros">${seletor()}</div><div id="mp"></div></section>`;
     abreMapa();
   },
+  rede(aba) { $('#tela').innerHTML = REDE.tela(aba); },
   cadastrar(id) { S.modo === 'rede' ? location.replace('#precos') : cadastro(id); },
   posto(id) {
     const p = postos.get(id); if (!p || (S.modo === 'rede' && !p.rede)) return location.replace('#precos');
@@ -234,15 +236,17 @@ function totem(p) {
   return `<div class="totem ${nova ? 'nova' : ''} ${Object.keys(p.precos).length ? '' : 'vago'}"><div class="placa">${nova ? '<img src="nome-branco.svg" alt="Rede de Postos Nova Aliança">' : selo(p) + `<strong>${esc(p.nome || 'Nome do posto')}</strong>`}</div>
   <dl>${ORDEM.filter(k => p.comb.includes(k)).map(k => { const x = p.precos[k], n = k === 'P' && p.band !== 'P' ? 'Gasolina premium' : COMB[k].nome; return `<div class="${x ? '' : 'falta'}"><dt>${n}</dt><dd>${x ? din(x.v) : '<span aria-label="sem preço">-,--</span>'}</dd>${x ? `<small class="${velho(x) ? 'velho' : ''}">${quem(x)}</small>` : ''}</div>`; }).join('') || '<div><dt>Escolha os combustíveis</dt><dd></dd></div>'}</dl></div>`;
 }
+const alvo = p => p.lat ? p.lat + ',' + p.lon : encodeURIComponent((p.rede ? 'Posto ' : '') + p.nome + ', ' + p.end + ', ' + p.cidade + ', MG');
+const rota = p => `<div class="rota" role="group" aria-label="Traçar rota"><span>Traçar rota</span><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${alvo(p)}">${ico.gmaps}Google Maps</a><a class="bt" target="_blank" rel="noopener" href="https://waze.com/ul?${p.lat ? 'll' : 'q'}=${alvo(p)}&navigate=yes">${ico.waze}Waze</a></div>`;
 function ficha(e, p) {
   if (!e) return; if (!p) { e.innerHTML = ''; return; }
   S.sel = p.id; $$('.linha').forEach(l => l.classList.toggle('sel', l.hash === '#posto-' + p.id));
-  const dest = p.lat ? p.lat + ',' + p.lon : encodeURIComponent(p.end + ', ' + p.cidade + ', MG'), d = longe(p), px = p.comb.includes('P');
+  const d = longe(p), px = p.comb.includes('P');
   const datas = [...new Set(Object.values(p.precos).filter(x => x.f === 'anp').map(x => x.d))];
   e.innerHTML = `<div class="corpo">${totem(p)}<div class="dados"><h1>${esc(p.nome)}</h1><p>${esc(p.end)}<br>${esc(p.cidade)}, MG${d != null ? ' · ' + kmTxt(d) + ' de você' : ''}</p>
   <p class="band">${p.rede ? '<b>Rede Nova Aliança</b>, ' : ''}${p.band === 'B' ? (p.rede ? 'sem bandeira de distribuidora' : 'Sem bandeira de distribuidora') : (p.rede ? 'bandeira ' : 'Bandeira ') + BAND[p.band][0]}</p>
   ${px && !p.novo ? `<p class="nota">${situacao(p, 'P')}.</p>` : ''}${p.novo && !Object.keys(p.precos).length ? `<p class="nota">Posto novo, autorizado pela ANP em ${dm(p.novo)}/${p.novo.slice(0, 4)}. Confirme se já abriu.</p>` : ''}
-  <div class="bts"><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${dest}">${ico.gmaps}Google Maps</a><a class="bt" target="_blank" rel="noopener" href="https://waze.com/ul?${p.lat ? 'll=' + dest : 'q=' + dest}&navigate=yes">${ico.waze}Waze</a><a class="bt cheio so-aberto" href="#cadastrar-${esc(p.id)}">Informar preço</a></div>
+  ${rota(p)}<a class="bt cheio so-aberto" href="#cadastrar-${esc(p.id)}">Informar preço</a>
   <p class="fonte">${p.fonte === 'anp' ? 'Endereço e combustíveis: cadastro da ANP' + (p.reg ? `, no nome de ${esc(p.reg)}.` : '.') : 'Posto cadastrado por motorista, ninguém conferiu.'} ${datas.length ? 'Preços da ANP vistos em ' + datas.map(dm).join(' e ') + '.' : Object.keys(p.precos).length ? '' : 'Ainda não há preço da ANP para este posto.'}</p></div></div>`;
 }
 
@@ -252,12 +256,16 @@ function pinos() {
     if (!p.lat) continue; const x = p.precos[k];
     const h = x ? `<span class="pino ${p.rede ? 'rede' : ''} ${x.v === menor && (todas() || p.cidade === S.cidade) ? 'menor' : ''}">${din(x.v)}</span>` : `<span class="ponto ${p.rede ? 'rede' : ''}"></span>`;
     L.marker([p.lat, p.lon], { icon: L.divIcon({ className: '', html: h, iconSize: x ? [54, 30] : [20, 20], iconAnchor: x ? [27, 36] : [10, 10] }), zIndexOffset: x ? 500 : p.rede ? 300 : 0, title: p.nome, alt: p.nome }).addTo(camada)
-      .bindPopup(() => `<div class="pop">${linha(p, k)}</div>`, { minWidth: 250, maxWidth: 290 });
+      .bindPopup(() => `<div class="pop">${linha(p, k)}${rota(p)}</div>`, { minWidth: 274, maxWidth: 290, autoPanPaddingTopLeft: [10, 84] });
   }
 }
 const azulejo = m => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+function girando(m) {
+  const c = m.getContainer(), g = document.createElement('div'); g.className = 'carrega'; g.innerHTML = ico.gira; c.append(g);
+  const fim = () => g.remove(); setTimeout(fim, 6000); return fim;
+}
 function abreMapa() {
-  mapa = L.map('mp', { zoomControl: false, zoomSnap: .5 }); L.control.zoom({ position: 'bottomright' }).addTo(mapa); azulejo(mapa); camada = L.layerGroup().addTo(mapa); enquadra(); pinos();
+  mapa = L.map('mp', { zoomControl: false, zoomSnap: .5 }); L.control.zoom({ position: 'bottomright' }).addTo(mapa); azulejo(mapa).once('load', girando(mapa)); camada = L.layerGroup().addTo(mapa); enquadra(); pinos();
 }
 function enquadra() {
   if (S.pos) { mapa.setView(S.pos, 14); L.circleMarker(S.pos, { radius: 8, color: '#fff', weight: 3, fillColor: '#ED3237', fillOpacity: 1 }).addTo(mapa); return; }
@@ -295,7 +303,7 @@ function passo() {
 }
 function miniMapa() {
   const c = F.lat ? [F.lat, F.lon] : centro(F.cidade) || [-21.6, -45.4];
-  mm = L.map('mm').setView(c, F.lat ? 17 : 14); azulejo(mm); mk = null; if (F.lat) marca(c);
+  mm = L.map('mm').setView(c, F.lat ? 17 : 14); azulejo(mm).once('load', girando(mm)); mk = null; if (F.lat) marca(c);
   mm.on('click', e => marca([e.latlng.lat, e.latlng.lng]));
 }
 function marca(c) { F.lat = +c[0].toFixed(6); F.lon = +c[1].toFixed(6); if (mk) mk.setLatLng(c); else mk = L.marker(c, { icon: L.divIcon({ className: '', html: '<span class="alvo"></span>', iconSize: [34, 34], iconAnchor: [17, 17] }) }).addTo(mm); $('.erro').textContent = ''; }
@@ -327,7 +335,7 @@ async function envia(ev) {
   for (const k in F.precos) { if (!F.precos[k]) continue; const v = numero(F.precos[k]); if (v < COMB[k].min || v > COMB[k].max) return er(`Confira o preço: ${COMB[k].nome} a R$ ${F.precos[k]} está fora do normal.`); pr[k] = v; }
   if (!F.comb) return er('Marque pelo menos um combustível.');
   if (F.de && !Object.keys(pr).length) return er('Escreva pelo menos um preço.');
-  const cidade = F.cidade === '+' ? F.outra.trim() : F.cidade, d = iso(hoje()), bt = $('#form .cheio'); bt.disabled = true; bt.textContent = 'Enviando';
+  const cidade = F.cidade === '+' ? F.outra.trim() : F.cidade, d = iso(hoje()), bt = $('#form .cheio'); bt.disabled = true; bt.innerHTML = ico.gira + 'Enviando';
   const novo = F.de ? null : { nome: F.nome.trim(), band: F.band, cidade, end: F.end.trim() + (F.bairro.trim() ? ', ' + F.bairro.trim() : ''), lat: F.lat, lon: F.lon, comb: F.comb };
   let id = F.id, rede = true;
   try {
@@ -343,14 +351,14 @@ async function envia(ev) {
 }
 
 /* geral */
-let tAviso; function avisa(t) { const a = $('#aviso'); a.textContent = t; a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => a.hidden = true, 4200); }
+let tAviso; function avisa(t, espera) { const a = $('#aviso'); a.innerHTML = (espera ? ico.gira : '') + esc(t); a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => a.hidden = true, espera ? 9500 : 4200); }
 function montaCidades() {
   const com = new Set(vis().filter(p => Object.keys(p.precos).length).map(p => p.cidade)), o = c => `<option ${c === S.cidade ? 'selected' : ''}>${esc(c)}</option>`, tem = new Set(vis().map(p => p.cidade)), l = cidades.filter(c => tem.has(c)).sort((a, b) => a.localeCompare(b));
   $('#cidade').innerHTML = `<option value="*" ${todas() ? 'selected' : ''}>Toda a região</option><optgroup label="Com preço">${l.filter(c => com.has(c)).map(o).join('')}</optgroup><optgroup label="Ainda sem preço">${l.filter(c => !com.has(c)).map(o).join('')}</optgroup>`;
 }
 function localiza(ok) {
   if (!navigator.geolocation) return avisa('Este aparelho não informa a localização.');
-  avisa('Procurando você no mapa');
+  avisa('Procurando você no mapa', true);
   navigator.geolocation.getCurrentPosition(p => { $('#aviso').hidden = true; ok([p.coords.latitude, p.coords.longitude]); }, () => avisa('Não consegui sua localização. Escolha a cidade na lista.'), { timeout: 9000, maximumAge: 6e4 });
 }
 function muda(c) { S.cidade = c; S.sel = null; guarda.por('cidade', c); montaCidades(); if (tela === 'mapa') { enquadra(); pinos(); } else if (tela === 'posto') location.hash = '#precos'; else if (tela !== 'cadastrar') desenha(); }
@@ -392,5 +400,5 @@ window.APP = {
     montaCidades(); ['#cadastrar', '#posto-'].some(x => location.hash.startsWith(x)) ? location.hash = '#abastecer' : desenha();
   }
 };
-montaCidades(); desenha(); busca();
+montaCidades(); desenha(); Espera.fechar(); busca();
 })();
