@@ -94,3 +94,12 @@ App pessoal (noindex, fora do sitemap e do portfólio) em `public/sunhub/` (ante
 `astro.js` faz as contas do sol e da declinação magnética (WMM2025, vale até o fim de 2029; depois trocar os coeficientes). O mapa usa o Leaflet de `vendor/` com imagens do OpenStreetMap. Tempo e maré vêm do Open-Meteo (previsão e marine), sem chave. O resto abre sem internet pelo `sw.js`.
 A aba Feed (fotos anônimas do nascer e do pôr do sol, com curtir e denunciar) fala com o serviço de `sunhub/` (Worker `vetor-sunhub`, ver `sunhub/LEIA-ME.md`).
 Ao publicar versão nova, subir o número no rodapé da aba Tempo, nos `?v=` do `index.html` e do `sw.js` e no nome do cache. A imagem do link sai de `scripts/sunhub-og.svg`.
+
+## Nova Aliança, preços de combustível (`/propostas/nova-alianca/`)
+
+Prévia de app para a rede de postos (noindex). Telas por âncora: `#abastecer`, `#precos`, `#mapa`, `#cadastrar`, `#posto-CNPJ`.
+
+- `dados.js`: postos do cadastro da ANP (02/01/2027) e preços do levantamento semanal (17 a 24/12/2026). Último campo do posto = 1 quando é da rede.
+- `servidor-postos/`: Worker `vetor-postos-nova-alianca` e banco D1 `nova-alianca-postos`, só deste app. Guarda posto e preço enviados por motorista, sem dado pessoal.
+- Tirar do ar um envio errado: `UPDATE postos SET oculto=1 WHERE id=...` ou `UPDATE precos SET oculto=1 WHERE n=...`.
+- Ao publicar, subir `VERSAO` no `app.js` e os `?v=` do `index.html`; a anterior vai para `arquivo/propostas/`.

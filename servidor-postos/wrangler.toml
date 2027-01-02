@@ -1,0 +1,13 @@
+name = "vetor-postos-nova-alianca"
+main = "worker.js"
+compatibility_date = "2026-08-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nova-alianca-postos"
+database_id = "958948c2-fb4f-440d-b4dd-abfa90cfae8c"
+
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1090"
+simple = { limit = 12, period = 60 }
