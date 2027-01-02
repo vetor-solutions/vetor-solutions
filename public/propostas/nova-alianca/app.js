@@ -1,5 +1,5 @@
 (() => {
-const VERSAO = '1.1';
+const VERSAO = '1.2';
 const API = 'https://vetor-postos-nova-alianca.vetorsolutions.workers.dev';
 const COMB = {
   G: { nome: 'Gasolina comum', curto: 'Comum', min: 4, max: 9 },
@@ -189,7 +189,7 @@ function painel() {
   }
   const n = com.length + sem.length;
   if (n) h += `<a class="bt claro" href="#precos">${n > 1 ? `Ver os ${n} postos` : 'Ver na lista'}</a>`;
-  e.innerHTML = h + (['G', 'A', 'E'].includes(k) ? alcool() : '');
+  e.innerHTML = h + (['G', 'A', 'E'].includes(k) ? alcool() : '') + `<button type="button" class="link so-inst" data-acao="instalar">Pôr o app na tela inicial</button>`;
 }
 
 /* telas */
