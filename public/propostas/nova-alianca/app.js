@@ -1,5 +1,5 @@
 (() => {
-const VERSAO = '1.3';
+const VERSAO = '1.3.1';
 const API = 'https://vetor-postos-nova-alianca.vetorsolutions.workers.dev';
 const COMB = {
   G: { nome: 'Gasolina comum', curto: 'Comum', min: 4, max: 9 },

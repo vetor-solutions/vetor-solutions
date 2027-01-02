@@ -243,7 +243,7 @@ dialog b{color:var(--azul)}#refs p{font-size:15px}#refs a{font-weight:700;color:
 #modo{background:var(--azul);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px}
 #guia-txt{position:absolute;left:24px;top:48px;width:380px;max-width:calc(100vw - 24px);background:#fff;color:var(--tinta);border-radius:16px;padding:16px 18px 18px;box-shadow:0 14px 40px rgba(32,33,79,.34);font-weight:500;font-size:15.5px;line-height:1.35}
 #guia-txt h2{font-size:18px;font-weight:750}#guia-txt p{margin-top:6px}#guia-txt .bt{margin-top:12px;min-height:42px}
-#modelos{max-width:760px;padding:26px 28px 22px}
+#modelos{max-width:760px;max-height:95dvh;padding:26px 28px 22px}
 #modelos h2:focus,#modelos h2:focus-visible{outline:0}
 #guia>*{white-space:nowrap}#guia-txt{white-space:normal}
 #modelos .abre{line-height:1.35;max-width:60ch}
@@ -261,7 +261,7 @@ dialog b{color:var(--azul)}#refs p{font-size:15px}#refs a{font-weight:700;color:
 
 @media(max-width:899px){
 :root{--topo:60px;--nav:calc(64px + env(safe-area-inset-bottom))}
-#guia{padding:0 14px;font-size:14px}#guia-txt{left:12px}#modelos{padding:20px 14px 16px;max-height:92dvh}#modelos h2{font-size:22px}#modelos .abre{font-size:14.5px;margin-top:5px}.par2{gap:8px;margin-top:12px}.par2 section{padding:10px}.par2 h3{font-size:18px;margin-bottom:6px}.par2 dl{font-size:13.5px;line-height:1.24;margin:6px 0 10px}.par2 dt{font-size:13px;margin-top:6px}.par2 .bt{font-size:14.5px}#modelos .pe2{font-size:13px;margin-top:10px}
+#guia{padding:0 14px;font-size:14px}#guia-txt{left:12px}#modelos{padding:20px 14px 16px;max-height:95dvh}#modelos h2{font-size:22px}#modelos .abre{font-size:14.5px;margin-top:5px}.par2{gap:8px;margin-top:12px}.par2 section{padding:10px}.par2 h3{font-size:18px;margin-bottom:6px}.par2 dl{font-size:13.5px;line-height:1.24;margin:6px 0 10px}.par2 dt{font-size:13px;margin-top:6px}.par2 .bt{font-size:14.5px}#modelos .pe2{font-size:13px;margin-top:10px}
 body{display:block;height:auto;min-height:100dvh;overflow:auto;padding-bottom:var(--nav)}
 #previa{height:var(--faixa);font-size:12px}
 #topo{height:var(--topo);padding:0 12px;gap:8px;justify-content:space-between;position:sticky;top:0;z-index:1000}
