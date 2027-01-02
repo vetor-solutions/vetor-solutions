@@ -95,6 +95,7 @@ main:focus{outline:0}
 
 /* precos */
 .dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100%}
+.col,.azul{scrollbar-width:thin;scrollbar-color:#B9BACF transparent}
 .col{overflow:auto;position:relative}
 .dois>.col:first-child{padding:0 34px 26px}
 .filtros{position:sticky;top:0;background:#fff;z-index:2;margin-inline:-12px;padding:16px 12px 8px}
@@ -205,7 +206,7 @@ dialog b{color:var(--azul)}#refs p{font-size:15px}#refs a{font-weight:700;color:
 .fecha{position:absolute;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center}.fecha svg{width:24px}
 
 @media(min-width:900px) and (max-width:1180px){.corpo{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center}.totem{width:100%;max-width:300px}.ficha.col{place-items:start center}#nav a svg{display:none}#topo{gap:12px;padding:0 18px}}
-@media(min-width:900px) and (max-height:740px){.azul{padding-block:16px}.linha{min-height:56px;padding-block:6px}.azul h3{margin-top:10px}.bt.claro{margin-top:10px}.alcool{padding-top:10px}.totem dl>div{min-height:46px;padding-block:5px}.totem dd{font-size:29px}.placa{min-height:76px;padding-block:14px}#form{gap:11px;padding-block:16px!important}.vende>div{min-height:50px;padding:1px 0}}
+@media(min-width:900px) and (max-height:740px){#mm{min-height:190px}.azul{padding-block:16px}.linha{min-height:56px;padding-block:6px}.azul h3{margin-top:10px}.bt.claro{margin-top:10px}.alcool{padding-top:10px}.totem dl>div{min-height:46px;padding-block:5px}.totem dd{font-size:29px}.placa{min-height:76px;padding-block:14px}#form{gap:11px;padding-block:16px!important}.vende>div{min-height:50px;padding:1px 0}}
 
 @media(max-width:899px){
 :root{--topo:60px;--nav:calc(64px + env(safe-area-inset-bottom))}

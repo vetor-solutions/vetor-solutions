@@ -1,5 +1,5 @@
 (() => {
-const VERSAO = '1.0';
+const VERSAO = '1.0.1';
 const API = 'https://vetor-postos-nova-alianca.vetorsolutions.workers.dev';
 const COMB = {
   G: { nome: 'Gasolina comum', curto: 'Comum', min: 4, max: 9 },
@@ -255,12 +255,12 @@ function pinos() {
 }
 const azulejo = m => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
 function abreMapa() {
-  mapa = L.map('mp', { zoomControl: false }); L.control.zoom({ position: 'bottomright' }).addTo(mapa); azulejo(mapa); camada = L.layerGroup().addTo(mapa); enquadra(); pinos();
+  mapa = L.map('mp', { zoomControl: false, zoomSnap: .5 }); L.control.zoom({ position: 'bottomright' }).addTo(mapa); azulejo(mapa); camada = L.layerGroup().addTo(mapa); enquadra(); pinos();
 }
 function enquadra() {
   if (S.pos) { mapa.setView(S.pos, 14); L.circleMarker(S.pos, { radius: 8, color: '#fff', weight: 3, fillColor: '#ED3237', fillOpacity: 1 }).addTo(mapa); return; }
   const l = [...postos.values()].filter(p => p.lat && (todas() || p.cidade === S.cidade) && !/Rod\.|Rural|rural/.test(p.end)).map(p => [p.lat, p.lon]);
-  l.length ? mapa.fitBounds(l, { padding: [30, 50], maxZoom: 15 }) : mapa.setView([-21.6, -45.4], 10);
+  l.length ? mapa.fitBounds(l, { paddingTopLeft: [30, 90], paddingBottomRight: [30, 20], maxZoom: 15 }) : mapa.setView([-21.6, -45.4], 10);
 }
 
 /* cadastro */
